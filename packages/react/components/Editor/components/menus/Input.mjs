@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { i18n } from '@freesewing/collection'
 import {
   designOptionType,
@@ -188,7 +188,7 @@ export const MenuListToggle = ({ config, changed, updateHandler, name }) => {
 
 export const MenuMmInput = (props) => {
   const { updateHandler, current, config } = props
-  const units = props.state.settings?.units
+  const units = props.settings?.units
   const imperial = units === 'imperial'
   const mmUpdateHandler = useCallback(
     (path, newCurrent) => {
