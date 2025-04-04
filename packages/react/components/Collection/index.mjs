@@ -368,7 +368,7 @@ const noExample =
  * @param {string} design - The name/id of the design
  * @param {function} Link - An optional framework specific Link component for client-side routing
  */
-export const DesignInfo = ({ Link = false, design = false, noDocsLink = false }) => {
+export const DesignInfo = ({ Link = false, design = false }) => {
   if (!Link) Link = WebLink
 
   // State
@@ -399,7 +399,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
     5: 'error',
   }
 
-  const makeButton = (
+  const button = (
     <div className={`tw-grid tw-grid-cols-1 tw-gap-2 tw-mb-4`}>
       <IconButton href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`} color="primary">
         <NewPatternIcon className="tw-w-8 tw-h-8" />
@@ -407,21 +407,10 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
       </IconButton>
     </div>
   )
-  const buttons = noDocsLink ? (
-    makeButton
-  ) : (
-    <div className={`tw-grid tw-grid-cols-1 lg:tw-grid-cols-2 tw-gap-2 tw-mb-4`}>
-      <IconButton href={`/docs/designs/${design}`} color="secondary">
-        <DocsIcon className="tw-w-8 tw-h-8" />
-        Documentation
-      </IconButton>
-      {makeButton}
-    </div>
-  )
 
   return (
     <>
-      <div className="lg:tw-hidden">{buttons}</div>
+      <div className="lg:tw-hidden">{button}</div>
       <div className={`tw-grid tw-grid-cols-1 lg:tw-grid-cols-2 tw-gap-2`}>
         <div className="tw-relative">
           <div className="tw tw-top-0 tw-left-0">
@@ -538,7 +527,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
               href={`https://www.instagram.com/explore/search/keyword/?q=%23FreeSewing${capitalize(design)}`}
             />
           </div>
-          <div className="tw-my-4">{buttons}</div>
+          <div className="tw-my-4">{button}</div>
         </div>
       </div>
     </>
