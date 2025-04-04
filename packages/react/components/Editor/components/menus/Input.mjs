@@ -203,23 +203,23 @@ export const MenuMmInput = (props) => {
   /*
    * Set a default step that matches the unit
    */
-  const defaultStep = units === 'imperial' ? 0.125 : 0.1
+  const defaultStep = imperial ? 1.27 : 1 // mm
 
   return (
     <MenuSliderInput
       {...props}
       {...{
         config: {
-          step: defaultStep,
           ...config,
           min: imperial ? config.min / 25.4 : config.min / 10,
           max: imperial ? config.max / 25.4 : config.max / 10,
-          dflt: measurementAsUnits(config.dflt, units),
+          dflt: imperial ? config.dflt / 25.4 : config.dflt / 10,
+          step: imperial ? defaultStep / 25.4 : defaultStep / 10,
         },
         current: current === undefined ? undefined : measurementAsUnits(current, units),
         updateHandler: mmUpdateHandler,
-        valFormatter: (val) => (units === 'imperial' ? formatFraction128(val, null) : val),
-        suffix: units === 'imperial' ? '"' : 'cm',
+        valFormatter: (val) => (imperial ? formatFraction128(val, null) : val),
+        suffix: imperial ? '"' : 'cm',
       }}
     />
   )
