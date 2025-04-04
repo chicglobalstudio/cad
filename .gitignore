@@ -53,7 +53,7 @@ sites/org/docs/designs/*/options/readme.mdx
 sites/org/authors.json
 sites/org/showcase-tags.mjs
 sites/org/design-examples.mjs
-sites/org/docs/designs/*.mdx
+sites/org/docs/designs/*/index.mdx
 sites/org/recent-blog-posts.mjs
 
 # sde auto-generated content

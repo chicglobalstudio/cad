@@ -106,12 +106,14 @@ title: ${i18n[design].en.t}
 import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
 import { DesignInfo } from '@freesewing/react/components/Collection'
 import Link from '@docusaurus/Link'
-import Notes from '@site/docs/docs/designs/${design}/_notes.mdx'
+import Notes from '@site/docs/designs/${design}/_notes.mdx'
+import Info from '@site/docs/designs/${design}/_info.mdx'
+import Instructions from '@site/docs/designs/${design}/instructions/_instructions.mdx'
 import DesignExamples from '@site/src/components/DesignExamples.mjs'
 
 <DocusaurusDoc>
 
-<DesignInfo design="${design}" Link={Link} />
+<DesignInfo design="${design}" noDocsLink />
 
 ## Designer notes {#notes}
 
@@ -120,6 +122,10 @@ import DesignExamples from '@site/src/components/DesignExamples.mjs'
 ## Examples
 
 <DesignExamples design="${design}" Link={Link} />
+
+<Info />
+
+<Instructions />
 
 </DocusaurusDoc>
 
@@ -140,7 +146,7 @@ async function generateDesignsDocs() {
         .sort()
         .map(
           (opt) =>
-            `import ${capitalize(opt.toLowerCase())} from '@site/docs/docs/designs/${name}/options/${opt.toLowerCase()}/readme.mdx'`
+            `import ${capitalize(opt.toLowerCase())} from '@site/docs/designs/${name}/options/${opt.toLowerCase()}/readme.mdx'`
         )
       const content = [
         `---`,
@@ -188,11 +194,11 @@ async function generateDesignsDocs() {
             }
           }
         }
-        const dir = `./docs/docs/designs/${name}/options`
+        const dir = `./docs/designs/${name}/options`
         await ensuredir(dir)
         fs.writeFileSync(`${dir}/readme.mdx`, content.join('\n'))
       }
-      fs.writeFileSync(`./docs/designs/${name}.mdx`, designPageTemplate(name))
+      fs.writeFileSync(`./docs/designs/${name}/index.mdx`, designPageTemplate(name))
     }
   }
 }
