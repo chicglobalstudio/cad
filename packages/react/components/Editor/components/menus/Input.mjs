@@ -201,7 +201,12 @@ export const MenuMmInput = (props) => {
   )
 
   /*
-   * Set a default step that matches the unit
+   * Set a default step that matches the unit.
+   *
+   * Note that we could try to use something like 1.5875 for imperial to move in steps of 1/16 inches,
+   * but we round the mm values to two digits in the options, which would accumulate rounding errors.
+   *
+   * Because of this, we use 10ths of inches instead of 16ths of inches.
    */
   const defaultStep = imperial ? 1.27 : 1 // mm
 
@@ -211,10 +216,10 @@ export const MenuMmInput = (props) => {
       {...{
         config: {
           ...config,
-          min: imperial ? config.min / 25.4 : config.min / 10,
-          max: imperial ? config.max / 25.4 : config.max / 10,
-          dflt: imperial ? config.dflt / 25.4 : config.dflt / 10,
-          step: imperial ? defaultStep / 25.4 : defaultStep / 10,
+          min: measurementAsUnits(config.min, units),
+          max: measurementAsUnits(config.max, units),
+          dflt: measurementAsUnits(config.dflt, units),
+          step: measurementAsUnits(defaultStep, units),
         },
         current: current === undefined ? undefined : measurementAsUnits(current, units),
         updateHandler: mmUpdateHandler,
