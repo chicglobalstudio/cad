@@ -26,12 +26,77 @@ import { Bezier as UpstreamBezier } from 'bezier-js'
  * Extend the upstream Bezier class with a custom reduce method
  */
 class Bezier extends UpstreamBezier {
-  reduce(step = 0.01) {
+  reduce() {
     const utils = this.getUtils()
+    const EPSILON = 0.001
+
+    function reduceStep(bezier) {
+      const splitTs = []
+      let t1 = 0
+
+      if (bezier._t2 - bezier._t1 < EPSILON || bezier.simple()) {
+        return [bezier]
+      }
+
+      while (t1 < 1) {
+        // Check if the rest of the curve is already simple
+        const remaining = bezier.split(t1, 1)
+        if (remaining.simple()) {
+          break
+        }
+
+        // Binary search to find the furthest simple segment
+        let low = t1 + EPSILON
+        let high = 1
+        let best = t1 + EPSILON
+
+        if (low > best) {
+          break
+        }
+
+        for (let i = 0; i < 100; i++) {
+          // limit to 20 iterations max
+          const mid = (low + high) / 2
+          const segment = bezier.split(t1, mid)
+
+          if (segment.simple()) {
+            best = mid
+            low = mid
+          } else {
+            high = mid
+          }
+
+          if (t1 !== best && i >= 5) {
+            // we have found a good split location, don't need to be super exact
+            break
+          }
+        }
+
+        splitTs.push(best)
+
+        t1 = best
+      }
+
+      // endpoint
+      splitTs.push(1)
+
+      // Split the curve using the collected t values
+      const parts = []
+      let prevT = 0
+      for (const t of splitTs) {
+        const segment = bezier.split(prevT, t)
+        segment._t1 = utils.map(prevT, 0, 1, bezier._t1, bezier._t2)
+        segment._t2 = utils.map(t, 0, 1, bezier._t1, bezier._t2)
+        parts.push(segment)
+        prevT = t
+      }
+
+      return parts
+    }
 
     // Vars we'll use
     let i,
-      t1 = 0,
+      t1,
       t2 = 0,
       segment,
       pass1 = [],
@@ -39,12 +104,16 @@ class Bezier extends UpstreamBezier {
 
     // First pass: split on extrema
     let extrema = this.extrema().values
-    if (extrema.indexOf(0) === -1) {
-      extrema = [0].concat(extrema)
+    // remove extrema very close to 1 or 0
+    while (extrema[0] < EPSILON) {
+      extrema.shift()
     }
-    if (extrema.indexOf(1) === -1) {
-      extrema.push(1)
+    while (extrema[extrema.length - 1] > 1 - EPSILON) {
+      extrema.shift()
     }
+    // add 1 and 0
+    extrema.unshift(0)
+    extrema.push(1)
 
     for (t1 = extrema[0], i = 1; i < extrema.length; i++) {
       t2 = extrema[i]
@@ -55,43 +124,10 @@ class Bezier extends UpstreamBezier {
       t1 = t2
     }
 
-    try {
-      // Second pass: further reduce these segments to simple segments
-      pass1.forEach(function (p1) {
-        t1 = 0
-        t2 = 0
-        while (t2 <= 1) {
-          for (t2 = t1 + step; t2 <= 1 + step; t2 += step) {
-            segment = p1.split(t1, t2)
-            if (!segment.simple()) {
-              t2 -= step
-              if (Math.abs(t1 - t2) < step) {
-                throw new Error("Couldn't find a reduction")
-              }
-              segment = p1.split(t1, t2)
-              segment._t1 = utils.map(t1, 0, 1, p1._t1, p1._t2)
-              segment._t2 = utils.map(t2, 0, 1, p1._t1, p1._t2)
-              pass2.push(segment)
-              t1 = t2
-              break
-            }
-          }
-        }
-        if (t1 < 1) {
-          segment = p1.split(t1, 1)
-          segment._t1 = utils.map(t1, 0, 1, p1._t1, p1._t2)
-          segment._t2 = p1._t2
-          pass2.push(segment)
-        }
-      })
-    } catch (e) {
-      if (step <= 1e-6) {
-        // FIXME: Do we want to throw here?
-        throw new Error('Step size too small to continue reduction')
-      }
-      // Try again with a smaller step value
-      return this.reduce(step / 10)
-    }
+    // second pass: further reduce these segments to simple segments
+    pass1.forEach(function (p1) {
+      pass2.push(...reduceStep(p1))
+    })
     return pass2
   }
 }

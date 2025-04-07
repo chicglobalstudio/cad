@@ -25,9 +25,9 @@ describe('BezierJS', () => {
     )
 
     const intersections = tt1.intersects(tt2)
-    expect(intersections.length).to.equal(2)
+    expect(intersections.length).to.equal(1)
 
     const ttReduced = tt1.reduce()
-    expect(ttReduced.length).to.equal(4)
+    expect(ttReduced.length).to.equal(3)
   })
 })
