@@ -16,7 +16,7 @@ import { useDropzone } from 'react-dropzone'
 import { useBackend } from '@freesewing/react/hooks/useBackend'
 // Components
 import { Link as WebLink } from '@freesewing/react/components/Link'
-import { TrashIcon, ResetIcon, UploadIcon } from '@freesewing/react/components/Icon'
+import { TrashIcon, ResetIcon, UploadIcon, DocsIcon } from '@freesewing/react/components/Icon'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { isDegreeMeasurement } from '@freesewing/config'
 import { Tabs, Tab } from '@freesewing/react/components/Tab'
@@ -573,6 +573,10 @@ export const MeasurementInput = ({
     setLocalVal('')
   }
 
+  const openTip = () => {
+    window.location = `/docs/measurements/${m}`
+  }
+
   if (!m) return null
 
   // Various visual indicators for validating the input
@@ -620,6 +624,11 @@ export const MeasurementInput = ({
           className={`tw-border-0 tw-grow-2 tw-w-full`}
         />
         {isDegree ? '°' : imperial ? 'inch' : 'cm'}
+        <label>
+          <button onClick={openTip}>
+            <DocsIcon className="tw-w-5 tw-h-5 tw--mb-1" />
+          </button>
+        </label>
         <label>
           <button className="tw-text-warning hover:tw-text-error" onClick={clearValue}>
             <TrashIcon className="tw-w-5 tw-h-5 tw--mb-1" />
