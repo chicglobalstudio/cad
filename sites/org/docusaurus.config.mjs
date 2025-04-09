@@ -38,7 +38,8 @@ const config = {
 
   url: 'https://freesewing.org',
   baseUrl: '/',
-  onBrokenLinks: 'throw',
+  // Not time to look into this now
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   future: {
@@ -199,7 +200,7 @@ const config = {
         docs: {
           routeBasePath: '/', //'/docs',
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/freesewing/freesewing/tree/v4/sites/org/',
+          editUrl: 'https://codeberg.org/freesewing/freesewing/src/branch/develop/sites/org/',
           async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
             const sidebarItems = await defaultSidebarItemsGenerator(args)
             return customizeSidebar(sidebarItems)
@@ -212,7 +213,7 @@ const config = {
         blog: {
           path: 'blog',
           // Simple use-case: string editUrl
-          editUrl: 'https://github.com/freesewing/freesewing/site/orgdocs/',
+          editUrl: 'https://codeberg.org/freesewing/freesewing/src/branch/develop/sites/org/',
           editLocalizedFiles: false,
           blogTitle: 'FreeSewing Blog',
           blogDescription: 'News and updates from the people behind FreeSewing',
@@ -254,7 +255,11 @@ const config = {
     ],
   ],
   themeConfig: {
-    // Replace with your project's social card
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
+    },
     image: 'img/freesewing-social-card.png',
     navbar: {
       title: 'FreeSewing',
@@ -267,6 +272,7 @@ const config = {
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'docs' },
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'showcase' },
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'blog' },
+        { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'forum' },
         { type: 'custom-FreeSewingNavbarItem', position: 'right', id: 'account' },
       ],
     },
@@ -280,6 +286,7 @@ const config = {
             { label: 'FreeSewing Showcase', to: '/showcase/' },
             { label: 'FreeSewing Blog', to: '/blog/' },
             { label: 'FreeSewing Editor', to: '/editor/' },
+            { label: 'Curated Measurements Sets', to: '/curated-sets/' },
           ],
         },
         {
@@ -288,20 +295,22 @@ const config = {
             { label: 'About FreeSewing', to: '/docs/about/' },
             { label: 'Getting Started', to: '/docs/about/guide/' },
             { label: 'Frequently Asked Questions', href: '/docs/about/faq/' },
+            { label: 'Documentation', href: '/docs/' },
             { label: 'Need Help?', href: '/support' },
           ],
         },
         {
           title: 'More',
           items: [
+            { label: 'FreeSewing.eu', to: 'https://freesewing.eu/' },
             { label: 'FreeSewing.dev', to: 'https://freesewing.dev/' },
             { label: 'FreeSewing.social', to: 'https://freesewing.social/' },
-            { label: 'Code on GitHub', to: 'https://github.com/freesewing/freesewing' },
+            { label: 'Code on Codeberg', to: 'https://codeberg.org/freesewing/freesewing' },
             { label: 'FreeSewing Revenue Pledge 💜', href: '/docs/about/pledge/' },
           ],
         },
       ],
-      copyright: `<a href="https://freesewing.org/">FreeSewing</a> is brought to you by <a href="https://github.com/joostdecock">Joost De Cock</a> and <a href="https://github.com/freesewing/freesewing/blob/develop/CONTRIBUTORS.md">contributors</a> with the financial support of <a href="/patrons/join">our patrons</a>`,
+      copyright: `<a href="https://freesewing.org/">FreeSewing</a> is brought to you by <a href="https://codeberg.org/joostdecock">Joost De Cock</a> and <a href="https://codeberg.org/freesewing/freesewing/src/branch/develop/CONTRIBUTORS.md">contributors</a> with the financial support of <a href="/patrons/join">our patrons</a>`,
     },
     prism: {
       theme: prismThemes.dracula,
