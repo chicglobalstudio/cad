@@ -459,7 +459,7 @@ export const Set = ({ id, publicOnly = false, Link = false }) => {
                   title={<MeasurementValue {...{ m, val, imperial: !displayAsMetric }} />}
                   key={m}
                 >
-                  <span className="tw-font-medium">{m}</span>
+                  <span className="tw-font-medium">{measurementTranslations[m]}</span>
                 </DisplayRow>
               ) : null
             )}
