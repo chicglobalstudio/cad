@@ -54,6 +54,17 @@ export const MeasurementsEditor = ({ Design, update, state }) => {
           />
         ))
       )}
+      <br />
+      <h4>Tips for taking measurements</h4>
+      <p>Tips for taking measurements can be found in the following articles:</p>
+      <ul>
+        <li>
+          <a href="/docs/measurements/">/docs/measurements/</a>
+        </li>
+        <li>
+          <a href="/docs/about/faq/measurements-issues/">/docs/about/faq/measurements-issues/</a>
+        </li>
+      </ul>
     </div>
   )
 }
