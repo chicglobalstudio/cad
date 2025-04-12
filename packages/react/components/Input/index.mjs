@@ -541,6 +541,7 @@ export const MeasurementInput = ({
   update, // The onChange handler
   placeholder, // The placeholder content
   id = '', // An id to tie the input to the label
+  helpProvider = false, // a function that provides a url or an action to display help for a measurement
 }) => {
   const isDegree = isDegreeMeasurement(m)
   const units = imperial ? 'imperial' : 'metric'
@@ -604,6 +605,7 @@ export const MeasurementInput = ({
     <FormControl
       label={measurementsTranslations[m] + (isDegree ? ' (°)' : '')}
       forId={id}
+      help={typeof helpProvider === 'function' ? helpProvider(m) : helpProvider}
       labelBL={bottomLeftLabel}
     >
       <label
