@@ -110,6 +110,7 @@ export const Set = ({ id, publicOnly = false, Link = false, measurementHelpProvi
         setImperial(body.set.imperial ? true : false)
         setNotes(body.set.notes)
         setMeasies(body.set.measies)
+        setDisplayAsMetric(body.set.imperial ? false : true)
         setLoadingStatus([true, 'Measurements set loaded', true, true])
       } else setLoadingStatus([true, 'An error occured while contacting the backend', true, false])
     }
@@ -130,6 +131,7 @@ export const Set = ({ id, publicOnly = false, Link = false, measurementHelpProvi
         setImperial(isImperial)
         setNotes(body.notes)
         setMeasies(body.measurements)
+        setDisplayAsMetric(!isImperial)
         setLoadingStatus([true, 'Measurements set loaded', true, true])
       } else
         setLoadingStatus([
