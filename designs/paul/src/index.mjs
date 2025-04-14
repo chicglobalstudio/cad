@@ -2,6 +2,8 @@ import { Design, mergeI18n } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
 import { i18n as titanI18n } from '@freesewing/titan'
 import { i18n as paulI18n } from '../i18n/index.mjs'
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
+
 // Parts
 import { back } from './back.mjs'
 import { front } from './front.mjs'
@@ -37,6 +39,7 @@ const Paul = new Design({
     backPocket,
     gusset,
   ],
+  plugins: [pathUtilsPlugin],
 })
 
 // Merge translations
