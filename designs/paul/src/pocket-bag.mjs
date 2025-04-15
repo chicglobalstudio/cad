@@ -27,7 +27,7 @@ function draftPaulPocketBag({
   let pocketDepth = measurements.waistToUpperLeg * options.pocketDepth
   let pocketBagSlant = 1 - options.pocketBagSlant
   points.pocketBagTop = points.pocketTop.shiftFractionTowards(points.flyTop, options.pocketBagWidth)
-  points.pocketBagLeft = shiftAndExtend(paths.outseam, height + pocketDepth * pocketBagSlant)
+  points.pocketBagLeft = points.pocketSeamBottom
   points.pocketBagBottom = points.pocketBagTop.shift(
     points.styleWaistOut.angle(points.styleWaistIn) - 90,
     pocketDepth + height
@@ -44,6 +44,8 @@ function draftPaulPocketBag({
   } catch (e) {
     paths.outseamC = paths.outseamA
   }
+
+  paths.outseam = paths.outseamC
 
   macro('mirror', {
     points: ['pocketBagTop', 'pocketBagLeft', 'styleWaistOut'],

@@ -20,12 +20,13 @@ function draftPaulBack({
   complete,
   part,
 }) {
-  paths.titanSeam = paths.seam.clone().setClass('lining help').hide()
-
   delete points.kneeOutCp1
   delete points.kneeInCp1
   delete points.kneeOutCp2
   delete points.kneeInCp2
+
+  delete paths.saBase
+  delete paths.seam
 
   points.forkCp2 = points.fork.shiftFractionTowards(points.forkCp2, 4)
 

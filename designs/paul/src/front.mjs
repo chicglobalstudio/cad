@@ -19,12 +19,13 @@ function draftPaulFront({
   log,
   part,
 }) {
-  paths.titanSeam = paths.seam.clone().setClass('lining help').hide()
-
   delete points.kneeOutCp1
   delete points.kneeInCp1
   delete points.kneeOutCp2
   delete points.kneeInCp2
+
+  delete paths.saBase
+  delete paths.seam
 
   points.forkCp1 = points.fork.shiftFractionTowards(points.forkCp1, 4)
 
@@ -60,8 +61,9 @@ function draftPaulFront({
   // Helper object holding the Titan side seam path
   let outseam = new Path()
     .move(points.styleWaistOut)
+    .curve(points.seatOutCp1, points.seatOutCp1, points.seatOut)
     .curve(
-      points.seatOut,
+      points.seatOutCp2,
       points.floorOut.translate(0, points.floorOut.dy(points.kneeIn) * options.ankleShape),
       points.floorOut
     )
@@ -69,6 +71,9 @@ function draftPaulFront({
   if (options.length > 1) {
     outseam.line(points.floorOut.translate(0, bonusLength))
   }
+
+  // mark the bottom of the pocket seam
+  points.pocketSeamBottom = outseam.intersectsY(points.fork.y)[0]
 
   // Mark the bottom of the fly J-seam
   points.flyBottom = utils.curveIntersectsY(
