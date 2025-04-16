@@ -117,7 +117,13 @@ Svg.prototype.__closeGroup = function () {
  * @return {string} escaped - The escaped text
  */
 Svg.prototype.__escapeText = function (text) {
-  return text.replace(/"/g, '&#8220;')
+  // escape some characters to prevent errors with user provided string that e.g. contain < or >
+  // but don't escape '&' since entities are valid inside the pattern code
+  return text
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
 }
 
 /**
@@ -443,9 +449,9 @@ Svg.prototype.__renderText = function (point) {
   // Multi-line text?
   if (this.text.indexOf('\n') !== -1) {
     let lines = this.text.split('\n')
-    svg += `<tspan>${lines.shift()}</tspan>`
+    svg += `<tspan>${this.__escapeText(lines.shift())}</tspan>`
     for (let line of lines) {
-      svg += `<tspan x="${round(point.x)}" dy="${lineHeight}">${line}</tspan>`
+      svg += `<tspan x="${round(point.x)}" dy="${lineHeight}">${this.__escapeText(line)}</tspan>`
     }
   } else {
     svg += `<tspan>${this.__escapeText(this.text)}</tspan>`
