@@ -109,6 +109,8 @@ export const waistband = {
         .join(paths.waistband.reverse())
     }
 
+    points.anchor = points.waistFront
+
     paths.front = new Path()
       .move(points.waistbandFront)
       .line(points.waistFront)
