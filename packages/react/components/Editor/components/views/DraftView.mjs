@@ -1,5 +1,5 @@
 // Dependencies
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { bundlePatternTranslations, draft, missingMeasurements } from '../../lib/index.mjs'
 // Components
 import { Null } from '@freesewing/react/components/Null'
@@ -65,7 +65,7 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
           <DraftErrorHandler {...{ failure, errors }} />
           <PluginOutput {...{ pattern, Design, state, update, config }} />
           <ZoomablePattern update={update}>
-            <div className="tw:w-full tw:h-full" dangerouslySetInnerHTML={{ __html }} />
+            <InlineSVG svgString={__html} />
           </ZoomablePattern>
         </>
       )
@@ -90,4 +90,20 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
   }
 
   return <PatternLayout {...{ update, Design, output, state, pattern, config, strings }} />
+}
+
+function InlineSVG({ svgString }) {
+  const containerRef = useRef(null)
+
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.innerHTML = '' // Clear previous SVG if any
+      const svgEl = new DOMParser().parseFromString(svgString, 'image/svg+xml').documentElement
+      svgEl.style.maxHeight = '100%'
+      svgEl.style.maxWidth = '100%'
+      containerRef.current.appendChild(svgEl)
+    }
+  }, [svgString])
+
+  return <div style={{ maxHeight: '100%', maxWidth: '100%' }} ref={containerRef} />
 }
