@@ -25,12 +25,23 @@ function draftPaulPocketBag({
   let height = store.get('pocketOpeningHeight')
 
   let pocketDepth = measurements.waistToUpperLeg * options.pocketDepth
-  let pocketBagSlant = 1 - options.pocketBagSlant
   points.pocketBagTop = points.pocketTop.shiftFractionTowards(points.flyTop, options.pocketBagWidth)
   points.pocketBagLeft = points.pocketSeamBottom
   points.pocketBagBottom = points.pocketBagTop.shift(
     points.styleWaistOut.angle(points.styleWaistIn) - 90,
     pocketDepth + height
+  )
+  points.pocketBagLeftCp2 = points.pocketBagLeft.shift(
+    points.styleWaistOut.angle(points.styleWaistIn),
+    points.styleWaistOut.dist(points.pocketBagTop) * 0.3
+  )
+  points.pocketBagBottomLeft = points.pocketBagBottom.shift(
+    points.styleWaistOut.angle(points.styleWaistIn),
+    points.styleWaistOut.dist(points.pocketBagTop) * -0.1
+  )
+  points.pocketBagBottomLeftCp1 = points.pocketBagBottomLeft.shift(
+    points.styleWaistOut.angle(points.styleWaistIn),
+    points.styleWaistOut.dist(points.pocketBagTop) * -0.5
   )
 
   paths.outseamA = paths.outseam.split(points.pocketBagLeft)[0].hide()
@@ -48,7 +59,13 @@ function draftPaulPocketBag({
   paths.outseam = paths.outseamC
 
   macro('mirror', {
-    points: ['pocketBagTop', 'pocketBagLeft', 'styleWaistOut'],
+    points: [
+      'pocketBagLeft',
+      'styleWaistOut',
+      'pocketBagLeftCp2',
+      'pocketBagBottomLeft',
+      'pocketBagBottomLeftCp1',
+    ],
     paths: ['outseamA'],
     mirror: [points.pocketBagTop, points.pocketBagBottom],
   })
@@ -56,8 +73,13 @@ function draftPaulPocketBag({
   if (expand) {
     paths.pocketBagBottom = new Path()
       .move(points.pocketBagLeft)
-      .line(points.pocketBagBottom)
-      .line(points.mirroredPocketBagLeft)
+      .curve(points.pocketBagLeftCp2, points.pocketBagBottomLeftCp1, points.pocketBagBottomLeft)
+      .line(points.mirroredPocketBagBottomLeft)
+      .curve(
+        points.mirroredPocketBagBottomLeftCp1,
+        points.mirroredPocketBagLeftCp2,
+        points.mirroredPocketBagLeft
+      )
       .hide()
 
     paths.pocketBagUpper = paths.mirroredOutseamA
@@ -96,7 +118,8 @@ function draftPaulPocketBag({
     })
   } else {
     paths.pocketBagBottom = new Path()
-      .move(paths.outseamB.end())
+      .move(points.pocketBagLeft)
+      .curve(points.pocketBagLeftCp2, points.pocketBagBottomLeftCp1, points.pocketBagBottomLeft)
       .line(points.pocketBagBottom)
       .hide()
 
@@ -105,6 +128,7 @@ function draftPaulPocketBag({
       .line(points.pocketTop)
       .join(paths.pocketCurve)
       .join(paths.outseamB)
+      .join(paths.pocketBagBottom)
       .hide()
 
     paths.pocketBagCurve = paths.saBase
