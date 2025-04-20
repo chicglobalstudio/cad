@@ -72,6 +72,8 @@ function draftPaulYoke({ points, paths, Path, complete, macro, snippets, store, 
     .close()
     .setClass('fabric')
 
+  points.anchor = points.styleWaistIn
+
   if (sa) {
     paths.sa = macro('sa', { paths: ['yoke'] })
   }

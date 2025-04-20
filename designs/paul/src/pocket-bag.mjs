@@ -32,16 +32,16 @@ function draftPaulPocketBag({
     pocketDepth + height
   )
   points.pocketBagLeftCp2 = points.pocketBagLeft.shift(
-    points.styleWaistOut.angle(points.styleWaistIn),
-    points.styleWaistOut.dist(points.pocketBagTop) * 0.3
+    points.styleWaistOut.angle(points.styleWaistIn) - 25,
+    points.styleWaistOut.dist(points.pocketBagTop) * 0.2
   )
   points.pocketBagBottomLeft = points.pocketBagBottom.shift(
     points.styleWaistOut.angle(points.styleWaistIn),
-    points.styleWaistOut.dist(points.pocketBagTop) * -0.1
+    points.styleWaistOut.dist(points.pocketBagTop) * -0.5
   )
   points.pocketBagBottomLeftCp1 = points.pocketBagBottomLeft.shift(
     points.styleWaistOut.angle(points.styleWaistIn),
-    points.styleWaistOut.dist(points.pocketBagTop) * -0.5
+    points.styleWaistOut.dist(points.pocketBagTop) * -0.3
   )
 
   paths.outseamA = paths.outseam.split(points.pocketBagLeft)[0].hide()
@@ -69,6 +69,8 @@ function draftPaulPocketBag({
     paths: ['outseamA'],
     mirror: [points.pocketBagTop, points.pocketBagBottom],
   })
+
+  paths.center = new Path().move(points.pocketBagBottom).line(points.pocketBagTop).hide()
 
   if (expand) {
     paths.pocketBagBottom = new Path()
@@ -106,10 +108,7 @@ function draftPaulPocketBag({
     }
 
     if (complete) {
-      paths.center = new Path()
-        .move(points.pocketBagTop)
-        .line(points.pocketBagBottom)
-        .addClass('lining help')
+      paths.center.unhide().addClass('lining help')
     }
 
     macro('grainline', {
@@ -128,12 +127,11 @@ function draftPaulPocketBag({
       .line(points.pocketTop)
       .join(paths.pocketCurve)
       .join(paths.outseamB)
-      .join(paths.pocketBagBottom)
       .hide()
 
     paths.pocketBagCurve = paths.saBase
       .clone()
-      .line(points.pocketBagBottom)
+      .join(paths.pocketBagBottom)
       .close()
       .unhide()
       .addClass('lining')
@@ -144,15 +142,15 @@ function draftPaulPocketBag({
       .addClass('lining')
 
     if (sa) {
+      paths.saMark = paths.pocketBagBottom.offset(sa).addClass('sa mark')
       paths.sa = macro('sa', {
-        paths: ['saBase', { p: 'pocketBagBottom', offset: 2 * sa }, null],
+        paths: ['saBase', { p: 'pocketBagBottom', offset: sa * 2 }, null],
         class: 'lining sa',
       })
       paths.sa2 = macro('sa', {
         paths: ['alternativeCurve', null],
         class: 'lining sa',
       })
-      paths.saMark = paths.pocketBagBottom.offset(sa).addClass('sa mark')
     }
 
     macro('cutonfold', {

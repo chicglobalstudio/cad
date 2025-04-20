@@ -76,6 +76,8 @@ function draftPaulWaistbandCurved({
   points.ssRightTop = paths.waistbandTop.shiftFractionAlong(outseamFraction)
   points.ssLeftTop = paths.waistbandTop.shiftFractionAlong(1 - outseamFraction)
 
+  points.anchor = points.cfLeftBottom
+
   paths.saBase = new Path()
     .move(points.cfLeftBottom)
     .curve(points.cfLeftBottomCp, points.cfRightBottomCp, points.cfRightBottom)
