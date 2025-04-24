@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { pocketFacing } from './pocket-facing.mjs'
 
 function draftPaulPocketTrim({ points, paths, Path, macro, store, sa, options, part }) {
@@ -93,5 +94,6 @@ export const pocketTrim = {
       menu: (_, mergedOptions) => (mergedOptions.frontPockets ? 'construction' : false),
     },
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulPocketTrim,
 }

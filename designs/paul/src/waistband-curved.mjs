@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { front as titanFront } from '@freesewing/titan'
@@ -317,5 +318,6 @@ function draftPaulWaistbandCurved({
 export const waistbandCurved = {
   name: 'paul.waistbandCurved',
   after: [titanBack, titanFront, front, back],
+  plugins: [pathUtilsPlugin],
   draft: draftPaulWaistbandCurved,
 }

@@ -89,6 +89,11 @@ paco:
   peer:
     '@freesewing/titan': *freesewing
     '@freesewing/snapseries': *freesewing
+paul:
+  _:
+    '@freesewing/plugin-path-utils': *freesewing
+  peer:
+    '@freesewing/titan': *freesewing
 plugintest:
   peer:
     '@freesewing/plugin-annotations': *freesewing

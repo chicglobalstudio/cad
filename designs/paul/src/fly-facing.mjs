@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { front } from './front.mjs'
 
 function draftPaulFlyFacing({ points, Point, paths, Path, macro, snippets, store, sa, part }) {
@@ -82,5 +83,6 @@ function draftPaulFlyFacing({ points, Point, paths, Path, macro, snippets, store
 export const flyFacing = {
   name: 'paul.flyFacing',
   from: front,
+  plugins: [pathUtilsPlugin],
   draft: draftPaulFlyFacing,
 }

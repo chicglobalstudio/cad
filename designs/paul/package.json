@@ -38,9 +38,12 @@
     "testci": "NODE_OPTIONS=\"--conditions=internal\" npx mocha tests/*.test.mjs --reporter ../../tests/reporters/terse.js"
   },
   "peerDependencies": {
-    "@freesewing/core": "4.0.0"
+    "@freesewing/core": "4.0.0",
+    "@freesewing/titan": "4.0.0"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@freesewing/plugin-path-utils": "4.0.0"
+  },
   "devDependencies": {
     "mocha": "10.4.0",
     "chai": "5.1.1",

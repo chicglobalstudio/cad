@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { front } from './front.mjs'
 import { shiftAndExtend } from './utils.mjs'
 
@@ -216,5 +217,6 @@ export const pocketBag = {
     pocketBagSlant: { pct: 0, min: -30, max: 30, menu: 'style.frontPockets' },
     pocketBagWidth: { pct: 90, min: 10, max: 100, menu: 'style.frontPockets' },
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulPocketBag,
 }

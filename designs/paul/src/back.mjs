@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { back as titanBack } from '@freesewing/titan'
 import { front } from './front.mjs'
 import { hidePresets } from '@freesewing/core'
@@ -475,5 +476,6 @@ export const back = {
     yokeBalance: { pct: 80, min: 50, max: 180, menu: 'style.yoke' },
     backPocketAsymmetry: { pct: 0, min: 0, max: 50, menu: 'style.backPockets' },
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulBack,
 }

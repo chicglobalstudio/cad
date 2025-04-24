@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 
@@ -117,5 +118,6 @@ export const gusset = {
   name: 'paul.gusset',
   after: [front, back],
   options: {},
+  plugins: [pathUtilsPlugin],
   draft: draftPaulGusset,
 }

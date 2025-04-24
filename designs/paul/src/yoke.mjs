@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { back } from './back.mjs'
 
 function draftPaulYoke({ points, paths, Path, complete, macro, snippets, store, sa, log, part }) {
@@ -138,5 +139,6 @@ export const yoke = {
   name: 'paul.yoke',
   from: back,
   options: {},
+  plugins: [pathUtilsPlugin],
   draft: draftPaulYoke,
 }

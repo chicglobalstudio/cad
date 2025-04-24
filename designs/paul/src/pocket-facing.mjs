@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { pocketBag } from './pocket-bag.mjs'
 import { shiftAndExtend } from './utils.mjs'
 
@@ -153,5 +154,6 @@ export const pocketFacing = {
     },
     pocketFacingBonus: 0.4,
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulPocketFacing,
 }

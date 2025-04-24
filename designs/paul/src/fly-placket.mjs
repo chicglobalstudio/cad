@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { flyFacing } from './fly-facing.mjs'
 
 function draftPaulFlyPlacket({
@@ -141,5 +142,6 @@ export const flyPlacket = {
     },
     placketOffset: 1.5,
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulFlyPlacket,
 }

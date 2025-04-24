@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { front as titanFront } from '@freesewing/titan'
@@ -189,5 +190,6 @@ export const waistband = {
   options: {
     waistbandCurve: { pct: 0, min: 0, max: 15, menu: 'fit' },
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulWaistband,
 }

@@ -39,7 +39,6 @@ const Paul = new Design({
     backPocket,
     gusset,
   ],
-  plugins: [pathUtilsPlugin],
 })
 
 // Merge translations

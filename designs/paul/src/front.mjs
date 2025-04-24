@@ -1,4 +1,5 @@
 import { hidePresets, pctBasedOn } from '@freesewing/core'
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { elastics } from '@freesewing/snapseries'
 import { front as titanFront } from '@freesewing/titan'
 import { safeSplit } from './utils.mjs'
@@ -536,5 +537,6 @@ export const front = {
     },
     hemWidth: 1.5,
   },
+  plugins: [pathUtilsPlugin],
   draft: draftPaulFront,
 }

@@ -1,3 +1,4 @@
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { flyPlacket } from './fly-placket.mjs'
 
 function draftPaulFlyExtension({ points, paths, Path, Snippet, macro, store, sa, part, snippets }) {
@@ -86,5 +87,6 @@ function draftPaulFlyExtension({ points, paths, Path, Snippet, macro, store, sa,
 export const flyExtension = {
   name: 'paul.flyExtension',
   from: flyPlacket,
+  plugins: [pathUtilsPlugin],
   draft: draftPaulFlyExtension,
 }
