@@ -66,8 +66,13 @@ Part.prototype.asRenderProps = function () {
     attributes: this.attributes.asRenderProps(),
     height: this.height,
     width: this.width,
-    bottomRight: this.bottomRight.asRenderProps(),
-    topLeft: this.topLeft.asRenderProps(),
+    // this.bottomRight can be false for the pages parts created by plugin-tiler.
+    // Actually, both topLeft and bottomRight could be false here, as nothing necessarily calls __boundary() before.
+    // We could call __boundary() here to ensure that we always put a valid bounding box into the render props.
+    // Note that __boundary() currently only checks for this.topLeft to see if we have a cached value, which wouldn't
+    // work for the plugin-tiler pages, and we would need to check both fields, or only bottomRight!
+    topLeft: this.topLeft ? this.topLeft.asRenderProps() : false,
+    bottomRight: this.bottomRight ? this.bottomRight.asRenderProps() : false,
   }
 }
 
