@@ -19,7 +19,7 @@
     "org": "cd sites/org && npm run start",
     "eu": "cd sites/org && npm run start",
     "dev": "cd sites/dev && npm run start",
-    "studio": "cd sites/studio && npm run start",
+    "studio": "rm -rf sites/studio/node_modules && cd sites/studio && npm run start",
     "kickstart": "npm install && husky && npm run reconfigure && npm run tips",
     "cleanall": "npx nx run-many --target=clean",
     "test": "npx nx run-many --target=test",
