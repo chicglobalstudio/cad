@@ -1,4 +1,5 @@
 {
-  "version": "4.0.0",
-  "name": "plugin-theme"
+  "id": "plugin-theme",
+  "description": "A FreeSewing plugin to provide CSS when rendering SVG",
+  "version": "4.0.0"
 }

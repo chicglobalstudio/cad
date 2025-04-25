@@ -32,7 +32,7 @@
 
 # @freesewing/plugin-theme
 
-
+A FreeSewing plugin to provide CSS when rendering SVG
 
 
 
