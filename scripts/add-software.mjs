@@ -209,6 +209,13 @@ function createDesign(name) {
     description,
   })
 
+  //Create about.json
+  templateOut([...template, 'about.json.mustache'], [...design, 'about.json'], {
+    name,
+    description,
+    capitalized_name,
+  })
+
   // Create src/index.mjs
   templateOut([...template, 'src', 'index.mjs.mustache'], [...design, 'src', 'index.mjs'], {
     capitalized_name,
