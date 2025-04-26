@@ -6,15 +6,15 @@
 
 import { Design } from '@freesewing/core'
 import { i18n } from '../i18n/index.mjs'
-import { data } from '../data.mjs'
+import about from '../about.json' with { type: 'json' }
 // Parts
 import { box } from './box.mjs'
 
 // Create new design
 const $$capitalized_name$$ = new Design({
-  data,
+  data: about,
   parts: [box],
 })
 
 // Named exports
-export { box, i18n, $$capitalized_name$$ }
+export { box, i18n, $$capitalized_name$$, about }
