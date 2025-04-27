@@ -1,0 +1,9 @@
+{
+  "t": "{{ Name }}",
+  "d": "A description for sasha",
+  "p": {
+    "box": "Box"
+  },
+  "s": { },
+  "o": { }
+}
