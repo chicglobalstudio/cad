@@ -45,7 +45,22 @@ export const frontOutside = {
     // NOTE: nobleFrontOutside is drawn from waistDartLeft to sideHem to armhole (etc)
     const halvesA = paths.seam.split(points.sideHem)
 
-    const nobleRest = halvesA[1]
+    // TODO: add option to either rotate or ignore the excess
+    // TODO: if ignoring, adjust back outside to match (how?)
+
+    // rotate until the bottom edge is horizontal NOTE: this rotates the points as well!
+    const nobleRest = halvesA[1].rotate(
+      180 - points.sideHem.angle(points.waistDartRight),
+      points.waistDartRight
+    )
+
+    // get the rotated points from the rotated path
+    points.sideHem = nobleRest.start() //.addCircle(10,'lining')
+    points.waistDartRight = nobleRest.end() //.addCircle(10,'note')
+    // TODO: rotate the notch as well (why doesn't this work?)
+    points.snippet
+      .rotate(180 - points.sideHem.angle(points.waistDartRight), points.waistDartRight)
+      .addCircle(10, 'lining')
 
     // skirt portion consists of a rectangle and a 'godet' (but as one piece)
     points.sideSkirtHem = points.sideHem.shift(270, store.get('skirtLength'))
@@ -69,7 +84,7 @@ export const frontOutside = {
       .move(points.sideSkirtHem)
       .join(nobleRest)
       .close()
-      .addClass('note help')
+    //.addClass('note help')
 
     // mark the waist line with notches
     macro('sprinkle', {
@@ -105,13 +120,21 @@ export const frontOutside = {
       ._curve(points.cpPocket, points.pocketEnd)
 
     // TODO: turn this into a macro
-    let pathToCut = new Path().move(points.waistDartRight).line(points.godetEnd)
-    //let pathToCut = paths.seam.translate(0.001,0.001)
+    //let pathToCut = new Path().move(points.waistDartRight).line(points.godetEnd)
+    let pathToCut = new Path()
+      .move(points.waistDartRight)
+      .line(points.sideHemInitial)
+      .line(points.sideSkirtHem)
+      .line(points.godetStart)
+      .close()
+      .addClass('lining')
+    //let pathToCut = paths.seam//.translate(0.001,0.001)
     // let pathThatCuts = new Path()
     // .move(points.pocketStart.shift(0,pocketWidth/10))
     // .line(points.pocketEnd.shift(180,pocketWidth/10))
-    let pathThatCuts = paths.pocketOpening
-    paths.pathThatCuts = pathThatCuts
+    let pathThatCuts = paths.pocketOpening //.hide()
+    //paths.pathToCut = pathToCut // make it visible
+    //paths.pathThatCuts = pathThatCuts
 
     let opToCut = pathToCut.ops[1]
     let opThatCuts = pathThatCuts.ops[1]
@@ -119,7 +142,7 @@ export const frontOutside = {
     console.log(opToCut)
 
     let temp_points
-    if (opToCut.type === 'line') {
+    /*     if (opToCut.type === 'line') {
       paths.bound_a = pathToCut
       paths.bound_b = pathToCut
     } else {
@@ -137,7 +160,7 @@ export const frontOutside = {
       paths.bound_b = new Path()
         .move(temp_points[2])
         .line(temp_points[2].shiftTowards(pathToCut.start, 10))
-    }
+    } */
     if (opThatCuts.type === 'line') {
       paths.bound_c = pathThatCuts
       paths.bound_d = pathThatCuts
@@ -158,7 +181,8 @@ export const frontOutside = {
     }
 
     // TODO: specify path sections and use utils.curvesIntersect
-    let intersections = pathToCut.intersects(pathThatCuts)
+    //let intersections = pathToCut.intersects(pathThatCuts)
+    let intersections = pathThatCuts.intersects(pathToCut)
 
     if (~intersections) {
       // no intersections found
@@ -167,6 +191,11 @@ export const frontOutside = {
     } else if (length(intersections) != 2) {
       log.error('could not chop path; more than two intersections found')
     } else {
+      log.info('attempting to chop path')
+
+      points.firstX = intersections[0].addCircle(10, 'lining').addCircle(20, 'fabric')
+      points.lastX = intersections[1].addCircle(10, 'lining').addCircle(20, 'fabric')
+
       let halves = pathToCut.split(intersections[0])
       paths.begin = halves[0]
       let halves2 = halves[1].split(intersections[1])
@@ -176,7 +205,7 @@ export const frontOutside = {
       let halves4 = halves[1].split(intersections[1])
       paths.middle = halves4[0]
 
-      paths.chopped = paths.begin.join(paths.middle).join(paths.end).attr('class', 'note dotted')
+      paths.chopped = paths.begin.join(paths.middle).join(paths.end).addClass('fabric dotted')
 
       // return paths.chopped
       log.info('path was chopped')
