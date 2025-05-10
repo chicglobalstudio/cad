@@ -127,12 +127,12 @@ export const frontOutside = {
       .line(points.sideSkirtHem)
       .line(points.godetStart)
       .close()
-      .addClass('lining')
+      .addClass('lining stroke-xl')
     //let pathToCut = paths.seam//.translate(0.001,0.001)
     // let pathThatCuts = new Path()
     // .move(points.pocketStart.shift(0,pocketWidth/10))
     // .line(points.pocketEnd.shift(180,pocketWidth/10))
-    let pathThatCuts = paths.pocketOpening //.hide()
+    let pathThatCuts = paths.pocketOpening.reverse() //.hide()
     //paths.pathToCut = pathToCut // make it visible
     //paths.pathThatCuts = pathThatCuts
 
@@ -184,30 +184,63 @@ export const frontOutside = {
     //let intersections = pathToCut.intersects(pathThatCuts)
     let intersections = pathThatCuts.intersects(pathToCut)
 
-    if (~intersections) {
+    if (!intersections) {
+      // (intersections && intersections.length < 1) { <== remember, use ! for NOT, not ~...
       // no intersections found
       // return pathToCut
       log.info('no intersection found')
-    } else if (length(intersections) != 2) {
+      // NOTE: this is where we're ending up (check the FreeSewing logs, not those in the console)
+    } else if (intersections.length < 2) {
+      console.log('intersections', intersections)
+      log.error('could not chop path; less than two intersections found')
+    } else if (intersections.length > 2) {
+      console.log('intersections', intersections)
       log.error('could not chop path; more than two intersections found')
     } else {
       log.info('attempting to chop path')
 
-      points.firstX = intersections[0].addCircle(10, 'lining').addCircle(20, 'fabric')
-      points.lastX = intersections[1].addCircle(10, 'lining').addCircle(20, 'fabric')
+      points.firstX = intersections[0].addCircle(10, 'lining').addCircle(20, 'lining')
+      points.lastX = intersections[1].addCircle(10, 'fabric').addCircle(20, 'fabric')
 
       let halves = pathToCut.split(intersections[0])
-      paths.begin = halves[0]
+      paths.begin = halves[0].addClass('lining help stroke-xl')
       let halves2 = halves[1].split(intersections[1])
-      paths.end = halves2[1]
+      paths.middle = halves2[0].addClass('various help stroke-xl')
+      paths.end = halves2[1].addClass('canvas help stroke-xl')
 
       let halves3 = pathThatCuts.split(intersections[0])
-      let halves4 = halves[1].split(intersections[1])
-      paths.middle = halves4[0]
+      // other section is found either in the first half or the second
+      // whichever split failed will return two null values (in an array)
+      let halves4 = halves3[0].split(intersections[1])
+      let halves5 = halves3[1].split(intersections[1])
 
-      paths.chopped = paths.begin.join(paths.middle).join(paths.end).addClass('fabric dotted')
+      if (!halves4[0]) {
+        // use halves5 together with begin and end
+        paths.chopper = halves5[0].addClass('interface help stroke-xl')
 
-      // return paths.chopped
+        paths.chopped = paths.begin
+          .join(paths.chopper)
+          .join(paths.end)
+          .addClass('fabric sa stroke-2xl')
+      } else {
+        // use halves4 together with middle
+        paths.chopper = halves4[1].addClass('interface help stroke-xl')
+
+        paths.chopped = paths.middle.join(paths.chopper).addClass('fabric sa stroke-2xl')
+      }
+
+      console.log('halves3', halves3, 'halves4', halves4, 'halves5', halves5)
+      /*      paths.middle = halves4[0].addClass('interface help stroke-xl')
+
+      console.log('parts chopped, about to recombine')
+
+      console.log(paths.begin, paths.middle, paths.end)
+       paths.chopped = paths.begin
+        .join(paths.middle)
+        .join(paths.end)
+        .addClass('fabric sa stroke-2xl') */
+
+      // return paths.chopped // <-- once I turn this into a macro, that is
       log.info('path was chopped')
     }
     /*    // end of 'chop' macro */
