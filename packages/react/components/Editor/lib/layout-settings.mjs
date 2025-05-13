@@ -20,7 +20,7 @@ const defaultPrintSettings = (units) => ({
   size: units === 'imperial' ? 'letter' : 'a4',
   orientation: 'portrait',
   margin: units === 'imperial' ? 12.7 : 10,
-  coverPage: true,
+  coverPage: 1,
   iconSize: 0.5,
 })
 
