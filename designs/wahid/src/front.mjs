@@ -185,12 +185,26 @@ function wahidFront({
     points.dartHipLeft,
     points.pocketTopMid.y + pwvh
   )
-  points.pocketTopLeft = points.pocketTopMidLeft.shift(180 + options.pocketAngle, pw / 2)
-  points.pocketBottomLeft = points.pocketTopLeft.shift(options.pocketAngle - 90, pwh)
+  // The pocket can start out offset from the horizontal/vertical.
+  const startingAngleOffset = points.pocketBottomMidLeft.angle(points.pocketTopMidLeft) - 90
+  points.pocketTopLeft = points.pocketTopMidLeft.shift(
+    180 + options.pocketAngle + startingAngleOffset,
+    pw / 2
+  )
+  points.pocketBottomLeft = points.pocketTopLeft.shift(
+    options.pocketAngle - 90 + startingAngleOffset,
+    pwh
+  )
   points.pocketTopMidRight = points.pocketTopMidLeft.flipX(points.pocketTopMid)
   points.pocketBottomMidRight = points.pocketBottomMidLeft.flipX(points.pocketTopMid)
-  points.pocketTopRight = points.pocketTopMidRight.shift(options.pocketAngle, pw / 2)
-  points.pocketBottomRight = points.pocketTopRight.shift(options.pocketAngle - 90, pwh)
+  points.pocketTopRight = points.pocketTopMidRight.shift(
+    options.pocketAngle - startingAngleOffset,
+    pw / 2
+  )
+  points.pocketBottomRight = points.pocketTopRight.shift(
+    options.pocketAngle - 90 - startingAngleOffset,
+    pwh
+  )
   // Store pocket bag length
   store.set('pocketBagLength', points.pocketTopMid.dy(points.cfHem) * 0.75)
   if (options.frontScyeDart) {
