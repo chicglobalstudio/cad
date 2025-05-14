@@ -39,7 +39,7 @@ export const PatternLayout = (props) => {
           <div className="tw:lg:w-2/3 tw:flex tw:flex-col tw:h-full tw:grow tw:p-2 tw:shadow tw:mx-2">
             {props.output}
           </div>
-          {state.ui?.aside ? (
+          {state.ui?.aside || typeof state.ui.aside === 'undefined' ? (
             <div
               className={`tw:hidden tw:md:block tw:w-1/3 tw:shrink tw:grow-0 tw:lg:p-4 tw:max-w-2xl tw:h-full tw:overflow-scroll`}
             >

@@ -348,7 +348,9 @@ export const HeaderMenuDraftViewIcons = (props) => {
           updateHandler={() => update.ui('aside', state.ui.aside ? 0 : 1)}
           tooltip="Toggles the side menu (see UI Preferences)"
         >
-          <AsideIcon className={`${size} ${state.ui.aside ? style.custom : style.dflt}`} />
+          <AsideIcon
+            className={`${size} ${state.ui.aside || typeof state.ui.aside === 'undefined' ? style.custom : style.dflt}`}
+          />
         </Button>
       ) : null}
       {ux >= levels.renderer ? (

@@ -28,7 +28,7 @@ export function menuUiPreferencesStructure() {
         0: 'Do not show the side menu',
         1: 'Show the side menu',
       },
-      dflt: 0,
+      dflt: 1,
       icon: AsideIcon,
     },
     ux: {
