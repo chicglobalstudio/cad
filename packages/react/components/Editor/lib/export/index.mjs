@@ -190,9 +190,9 @@ const flagsToString = (flags, mustache, t) => {
   let first = true
   let string = ''
   for (const flag of Object.values(flags)) {
-    let title = flag.replace ? mustache.render(flag.title, flag.replace) : flag.title
+    let title = flag.replace ? mustache.render(t(flag.title), flag.replace) : t(flag.title)
     title = he.decode(title)
-    let desc = flag.replace ? mustache.render(flag.desc, flag.replace) : flag.desc
+    let desc = flag.replace ? mustache.render(t(flag.desc), flag.replace) : t(flag.desc)
     desc = desc.replaceAll('\n\n', '\n')
     desc = desc.replaceAll('\n', ' ')
     desc = he.decode(desc)
