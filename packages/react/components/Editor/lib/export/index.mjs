@@ -158,7 +158,9 @@ export const handleExport = async ({
       workerArgs.strings.setName = settings?.metadata?.setName
         ? settings.metadata.setName
         : 'ephemeral'
-      workerArgs.strings.yaml = yaml.dump(settings)
+      const settingsWithoutLayout = structuredClone(settings)
+      delete settingsWithoutLayout.layout
+      workerArgs.strings.yaml = yaml.dump(settingsWithoutLayout)
       workerArgs.strings.version = store?.data?.version ? store.data.version : ''
       const notes = store?.plugins?.['plugin-annotations']?.flags?.note
         ? store?.plugins?.['plugin-annotations']?.flags?.note
