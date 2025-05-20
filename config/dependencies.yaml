@@ -263,6 +263,7 @@ react:
     html-react-parser: "^5.2.2"
     jotai: "^2.12.1"
     jotai-location: "^0.5.5"
+    jsdoc: "^4.0.4"
     luxon: "^3.5.0"
     mustache: "^4.2.0"
     pdfkit: "^0.16.0"
