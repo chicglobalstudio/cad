@@ -121,14 +121,14 @@ export const frontOutside = {
 
     // TODO: turn this into a macro
     //let pathToCut = new Path().move(points.waistDartRight).line(points.godetEnd)
-    let pathToCut = new Path()
+    /*     let pathToCut = new Path()
       .move(points.waistDartRight)
       .line(points.sideHemInitial)
       .line(points.sideSkirtHem)
       .line(points.godetStart)
       .close()
-      .addClass('lining stroke-xl')
-    //let pathToCut = paths.seam//.translate(0.001,0.001)
+      .addClass('lining stroke-xl') */
+    let pathToCut = paths.seam //.translate(0.001,0.001)
     // let pathThatCuts = new Path()
     // .move(points.pocketStart.shift(0,pocketWidth/10))
     // .line(points.pocketEnd.shift(180,pocketWidth/10))
@@ -183,20 +183,56 @@ export const frontOutside = {
     // TODO: specify path sections and use utils.curvesIntersect
     //let intersections = pathToCut.intersects(pathThatCuts)
     let intersections = pathThatCuts.intersects(pathToCut)
+    let pathThatCuts_ext
+
+    if (intersections.length < 2) {
+      console.log('not enough intersections, extending pathThatCuts')
+      // try again with pathThatCuts extended slightly
+      let longerHead = new Path()
+        .move(pathThatCuts.shiftAlong(10).shiftOutwards(pathThatCuts.start(), 10))
+        .line(pathThatCuts.start())
+
+      let longerTail = new Path()
+        .move(pathThatCuts.end())
+        .line(
+          pathThatCuts.shiftAlong(pathThatCuts.length() - 10).shiftOutwards(pathThatCuts.end(), 10)
+        )
+
+      //let pathThatCuts_ext = longerHead.combine(pathThatCuts).combine(longerTail).addClass('lining help stroke-xl')
+      let pathThatCuts_ext = longerHead
+        .join(pathThatCuts)
+        .join(longerTail)
+        .addClass('lining help stroke-xl')
+        .clean()
+
+      paths.pathThatCuts = pathThatCuts_ext // just to display the path
+
+      let intersections = pathThatCuts_ext.intersects(pathToCut)
+      // let pathThatCuts_ext = pathThatCuts
+    } else {
+      // TODO: be consistent about _ext vs _orig...
+      pathThatCuts_ext = pathThatCuts
+    }
+
+    console.log('pathToCut', pathToCut, 'pathThatCuts_ext', pathThatCuts_ext)
 
     if (!intersections) {
       // (intersections && intersections.length < 1) { <== remember, use ! for NOT, not ~...
       // no intersections found
       // return pathToCut
+      console.log('no intersections found')
       log.info('no intersection found')
       // NOTE: this is where we're ending up (check the FreeSewing logs, not those in the console)
     } else if (intersections.length < 2) {
       console.log('intersections', intersections)
-      log.error('could not chop path; less than two intersections found')
+      console.log('could not chop path; less than two intersections found')
+      log.info('could not chop path; less than two intersections found')
     } else if (intersections.length > 2) {
       console.log('intersections', intersections)
-      log.error('could not chop path; more than two intersections found')
+      console.log('could not chop path; more than two intersections found')
+      log.info('could not chop path; more than two intersections found')
     } else {
+      console.log('attempting to chop path')
       log.info('attempting to chop path')
 
       points.firstX = intersections[0].addCircle(10, 'lining').addCircle(20, 'lining')
@@ -208,13 +244,28 @@ export const frontOutside = {
       paths.middle = halves2[0].addClass('various help stroke-xl')
       paths.end = halves2[1].addClass('canvas help stroke-xl')
 
-      let halves3 = pathThatCuts.split(intersections[0])
+      let halves3 = pathThatCuts_ext.split(intersections[0])
       // other section is found either in the first half or the second
       // whichever split failed will return two null values (in an array)
       let halves4 = halves3[0].split(intersections[1])
       let halves5 = halves3[1].split(intersections[1])
 
-      if (!halves4[0]) {
+      // NOTE: if pathThatCuts does not extend outside pathToCut, either
+      // - halves3[1] will be a Path with zero length, halves4[0] will be null, halves5 will be [null, null]
+      // - (speculative) halves3[0] will be a Path with zero length, halves5[1] will be null
+
+      console.log(
+        'halves3',
+        halves3,
+        'halves4',
+        halves4,
+        'halves5',
+        halves5,
+        'intersections',
+        intersections
+      )
+
+      if (halves5[0]) {
         // use halves5 together with begin and end
         paths.chopper = halves5[0].addClass('interface help stroke-xl')
 
@@ -229,19 +280,19 @@ export const frontOutside = {
         paths.chopped = paths.middle.join(paths.chopper).addClass('fabric sa stroke-2xl')
       }
 
-      console.log('halves3', halves3, 'halves4', halves4, 'halves5', halves5)
-      /*      paths.middle = halves4[0].addClass('interface help stroke-xl')
+      //      paths.middle = halves4[0].addClass('interface help stroke-xl')
 
       console.log('parts chopped, about to recombine')
 
-      console.log(paths.begin, paths.middle, paths.end)
+      /*console.log(paths.begin, paths.middle, paths.end)
        paths.chopped = paths.begin
         .join(paths.middle)
         .join(paths.end)
-        .addClass('fabric sa stroke-2xl') */
+        .addClass('fabric sa stroke-2xl') 
 
-      // return paths.chopped // <-- once I turn this into a macro, that is
+       // return paths.chopped // <-- once I turn this into a macro, that is
       log.info('path was chopped')
+      */
     }
     /*    // end of 'chop' macro */
 
