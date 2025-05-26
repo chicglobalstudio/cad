@@ -23,7 +23,7 @@ const mirrorGen = (start, end) => {
     // some points returned by utils do not have logs
     if (mirrorCount > 0 && point.log)
       point.log.warn(
-        `Point ${point.name} was mirrored more than once (${
+        `Point (${point.x.toFixed(2) + ', ' + point.y.toFixed(2)}) was mirrored more than once (${
           mirrorCount + 1
         }) which can lead to hard to trace bugs`
       )
