@@ -149,6 +149,13 @@ export const handleExport = async ({
           store.set('data.setName', escapeSvgText(settings.metadata.setName))
       }
 
+      // Save the annotation to pattern stores
+      if (settings?.metadata?.annotation) {
+        pattern.store.set('data.annotation', settings.metadata.annotation)
+        for (const store of pattern.setStores)
+          store.set('data.annotation', settings.metadata.annotation)
+      }
+
       // draft and render the pattern
       pattern.draft()
       workerArgs.svg = pattern.render()
