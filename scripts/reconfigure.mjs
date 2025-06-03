@@ -59,7 +59,6 @@ const repo = {
     ? null
     : JSON.parse(fs.readFileSync(path.join(root, '.all-contributorsrc'), 'utf-8')),
   software: await getSoftware(),
-  hiddenDesigns: ['examples', 'legend', 'plugintest', 'rendertest', 'magde'],
 }
 
 /*
@@ -176,18 +175,17 @@ if (!SITEBUILD) {
 }
 
 // Step 6: Generate collection package and hook dynamic files
-const designList = Object.keys(repo.software.designs).filter(
-  (name) => !repo.hiddenDesigns.includes(name)
-)
+const designList = Object.keys(repo.software.designs)
+const visibleDesigns = designList.filter((design) => !repo.software.designs[design].hide)
 
-const designImports = designList
+const designImports = visibleDesigns
   .map((name) => `import { ${capitalize(name)} as ${name} } from '@freesewing/${name}'`)
   .join('\n')
 await writeFile(
   ['packages', 'collection', 'src', 'index.mjs'],
   mustache.render(repo.templates.collection.pkg, {
     designImports,
-    designList: designList.join(',\n  '),
+    designList: visibleDesigns.join(',\n  '),
   })
 )
 const designI18n = designList
@@ -204,7 +202,7 @@ await writeFile(
   ['packages', 'react', 'hooks', 'useDesign', 'index.mjs'],
   mustache.render(repo.templates.collection.hook, {
     designImports,
-    designList: designList.join(',\n  '),
+    designList: visibleDesigns.join(',\n  '),
   })
 )
 
