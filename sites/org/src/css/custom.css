@@ -206,6 +206,9 @@ a.tw\:daisy-btn-primary.tw\:daisy-btn-outline:hover {
 nav.navbar {
   background-color: var(--ifm-background-surface-color);
 }
+.navbar__logo img {
+  height: 100%;
+}
 
 /*
  * People want the 'account' link in the navbar to show the username
