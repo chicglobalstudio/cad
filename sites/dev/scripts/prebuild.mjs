@@ -1,4 +1,11 @@
-import { root, globDir, readJsonFile, readDirectory, readFile, writeFile } from '../../../scripts/fs.mjs'
+import {
+  root,
+  globDir,
+  readJsonFile,
+  readDirectory,
+  readFile,
+  writeFile,
+} from '../../../scripts/fs.mjs'
 import path from 'path'
 import matter from 'gray-matter'
 import yaml from 'js-yaml'
@@ -101,22 +108,6 @@ function componentFamily(folder) {
   return folder.split(`${prefix}/components/`).pop()
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*
  * Shared header to include in written .js files
  */
@@ -163,7 +154,6 @@ const ensureJargonImports = async () => {
           `content: ${ikey} }`
       )
     }
-
   }
 
   await writeFile(
@@ -203,9 +193,7 @@ const ensureTerminologyImports = async () => {
       const md = await readFile(file)
       const fm = matter(md)
       const key = page
-      const trigger = section === 'api'
-        ? page
-        : `${section}.${page}`.toLowerCase()
+      const trigger = section === 'api' ? page : `${section}.${page}`.toLowerCase()
       data.push(
         `  "${trigger}": {` +
           `title: "${fm.data.title}", ` +
@@ -221,10 +209,10 @@ const ensureTerminologyImports = async () => {
   )
 }
 
-//for (const file of components) {
-//  const data = await processJsdocFile(file)
-//  await writeJsdocFiles(data)
-//}
+for (const file of components) {
+  const data = await processJsdocFile(file)
+  await writeJsdocFiles(data)
+}
 
 ensureJargonImports()
 ensureTerminologyImports()
