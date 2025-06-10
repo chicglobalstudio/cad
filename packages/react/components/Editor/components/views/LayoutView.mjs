@@ -4,10 +4,12 @@ import { defaultPrintSettings } from '../../lib/export/index.mjs'
 import { tilerPlugin } from '../../lib/export/plugin-tiler.mjs'
 import { get } from '@freesewing/utils'
 import { bundlePatternTranslations, draft } from '../../lib/index.mjs'
+import { linkClasses } from '@freesewing/utils'
 // Components
 import { PatternLayout } from '../PatternLayout.mjs'
 import { MovablePattern } from '../MovablePattern.mjs'
 import { DraftErrorHandler } from './DraftErrorHandler.mjs'
+import { Popout } from '@freesewing/react/components/Popout'
 
 export const LayoutView = (props) => {
   const { config, state, update, Design } = props
@@ -32,6 +34,25 @@ export const LayoutView = (props) => {
 
   const output = (
     <>
+      <Popout type="warning" title="Workaround">
+        There are known bugs that can cause a{' '}
+        <a className={linkClasses} href="https://codeberg.org/freesewing/freesewing/issues/340">
+          page crash when changing settings
+        </a>{' '}
+        and{' '}
+        <a className={linkClasses} href="https://codeberg.org/freesewing/freesewing/issues/241">
+          parts to snap back when moved
+        </a>
+        . The bugs can be avoided by performing these steps:
+        <ol>
+          <li>1. Move a pattern piece slightly. (It will snap back to its original location.)</li>
+          <li>
+            2. Press the <strong>Apply Layout</strong> button.
+          </li>
+        </ol>
+        Apply this workaround once when you begin, whenever you generate a new pattern, and whenever
+        the editor or layout is reset.
+      </Popout>
       <DraftErrorHandler {...{ failure, errors }} />
       <MovablePattern
         {...{
