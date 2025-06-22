@@ -19,15 +19,14 @@ function draftPocket({
 
   draft_path194(Path, Point, paths, points, measurements, options, utils, macro, store, part)
 
-  //paths.tempPath = paths.path194.split(points.path194_p5)
-  paths.tempPath = paths.path194.join(
-    paths.pocketOpening.translate(
-      -points.path194_p5.dx(points.pocketEnd),
-      -points.path194_p5.dy(points.pocketEnd)
-    )
+  let shiftedOpening = paths.pocketOpening.translate(
+    -points.path194_p6.dx(points.pocketEnd),
+    -points.path194_p6.dy(points.pocketEnd)
   )
 
-  points.titleAnchor = points.path194_p1.shiftFractionTowards(points.path194_p4, 0.5)
+  paths.seam = paths.path194.reverse().join(shiftedOpening)
+
+  points.titleAnchor = points.path194_p1.shiftFractionTowards(points.path194_p4_ep, 0.5)
 
   macro('title', {
     at: points.titleAnchor,
@@ -35,9 +34,7 @@ function draftPocket({
     title: 'pocket',
   })
 
-  //paths.seam = paths.path194.split(points.path194_p5).join(paths.pocketOpening.reverse)
-
-  // paths.path194.hide()
+  paths.path194.hide()
 
   return part
 }
