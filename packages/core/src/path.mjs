@@ -486,6 +486,8 @@ Path.prototype.intersects = function (path) {
   if (this === path)
     this.log.error('You called Path.intersects(path)` but `path` and `this` are the same object')
   let intersections = []
+  console.log('start', this.start(), 'end', this.end())
+  console.log('divided', this.divide())
   for (let pathA of this.divide()) {
     for (let pathB of path.divide()) {
       if (pathA.ops[1].type === 'line') {
@@ -539,6 +541,7 @@ Path.prototype.intersects = function (path) {
     }
   }
 
+  console.log('intersections found:', intersections)
   return intersections
 }
 
@@ -1359,10 +1362,33 @@ export function pathsProxy(paths, log) {
 function __addIntersectionsToArray(candidates, intersections) {
   if (!candidates) return
   if (typeof candidates === 'object') {
-    if (typeof candidates.x === 'number') intersections.push(candidates)
-    else {
+    console.log('candidates', candidates, 'intersections', intersections)
+    if (typeof candidates.x === 'number') {
+      // (this.__check().x === that.__check().x && this.y === that.y)
+      if (
+        intersections.length > 0 &&
+        Math.abs(candidates.x - intersections[intersections.length - 1].x) < 1e-3 &&
+        Math.abs(candidates.y - intersections[intersections.length - 1].y) < 1e-3
+      ) {
+        console.log('avoid adding duplicate point to intersections Array')
+      } else {
+        console.log('candidates', candidates, 'intersections', intersections)
+        intersections.push(candidates)
+      }
+    } else {
+      if (
+        intersections.length > 0 &&
+        Math.abs(candidates[0].x - intersections[intersections.length - 1].x) < 1e-3 &&
+        Math.abs(candidates[0].y - intersections[intersections.length - 1].y) < 1e-3
+      ) {
+        console.log('avoid adding duplicate point to intersections Array')
+        candidates.shift()
+      }
       for (let candidate of candidates) intersections.push(candidate)
     }
+    console.log('new intersections Array', intersections)
+  } else {
+    console.log('nothing to add to intersections Array')
   }
 }
 
