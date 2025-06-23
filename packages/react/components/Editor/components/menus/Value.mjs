@@ -79,7 +79,7 @@ export const MenuListValue = ({ current, config, changed }) => {
   else if (val) key = <BoolYesIcon />
   else key = <BoolNoIcon />
 
-  const translated = config.doNotTranslate || key
+  const translated = config.doNotTranslate ? val : key
 
   return <MenuHighlightValue changed={changed}>{translated}</MenuHighlightValue>
 }
@@ -119,7 +119,7 @@ export const MenuMmValue = ({ current, config, units, changed }) => (
  * Displays the current percentage value, and the absolute value if configured
  */
 export const MenuPctOptionValue = ({ config, current, settings, changed, patternConfig }) => {
-  const val = changed ? current : config.pct / 100
+  const val = changed ? current : config.dflt
 
   return (
     <MenuHighlightValue changed={changed}>
@@ -160,11 +160,10 @@ export const MenuScaleSettingValue = ({ current, config, changed }) => (
 /**
  * Displays the value for core's only setting
  *
- * @param {object} config - The option config
  * @param {number} current - The current (count) value
  * @param {bool} changed - Whether or not the value is non-default
  */
-export const MenuOnlySettingValue = ({ current, config }) => (
+export const MenuOnlySettingValue = ({ current }) => (
   <MenuHighlightValue changed={current !== undefined}>
     {current === undefined ? '-' : current.length}
   </MenuHighlightValue>

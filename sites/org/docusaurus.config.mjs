@@ -8,9 +8,10 @@ import smartypants from 'remark-smartypants'
  *  - We hide certain dynamic pages (like for measurements sets, patterns, and so on)
  */
 function customizeSidebar(items) {
-  // Filter out design options
+  // Filter out docs
   const docs = items.filter((entry) => entry.label === 'Docs').pop().items
   for (const item in docs) {
+    // Filter out design options
     if (docs[item].label === 'FreeSewing Designs') {
       for (const design in docs[item].items) {
         for (const subpage in docs[item].items[design].items) {
@@ -20,8 +21,25 @@ function customizeSidebar(items) {
         }
       }
     }
-    if (docs[item].label === 'hidden') {
-      console.log(docs[item])
+    // Filter out submenus in Editor docs
+    if (docs[item].label === 'FreeSewing Editor') {
+      docs[item].items = []
+    }
+  }
+
+  // Filter out submenus in Your Measurements Sets and Your Patterns
+  for (const item in items) {
+    if (items[item].label === 'Account') {
+      for (const design in items[item].items) {
+        for (const subpage in items[item].items[design].items) {
+          if (
+            items[item].items[design].items[subpage].label === 'Your Measurements Sets' ||
+            items[item].items[design].items[subpage].label === 'Your Patterns'
+          ) {
+            items[item].items[design].items[subpage].items = []
+          }
+        }
+      }
     }
   }
 
@@ -38,12 +56,44 @@ const config = {
   // Not time to look into this now
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
-
   future: {
     experimental_faster: false, // Too many bugs for now
+    v4: {
+      //useCssCascadeLayers: false,
+    },
   },
-
   plugins: [
+    // Use LightningCSS for CSS minification as it handles Tailwind v4 better
+    () => ({
+      name: 'lightningcss-minimizer',
+      configureWebpack(config, isServer, { isDev }) {
+        if (!isDev && !isServer) {
+          const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+
+          // Replace the default CSS minimizer with LightningCSS
+          if (config.optimization?.minimizer) {
+            config.optimization.minimizer = config.optimization.minimizer.map((plugin) => {
+              if (plugin.constructor.name.includes('CssMinimizerPlugin')) {
+                return new CssMinimizerPlugin({
+                  minify: CssMinimizerPlugin.lightningCssMinify,
+                  minimizerOptions: {
+                    // LightningCSS targets for modern browser support
+                    targets: {
+                      chrome: 120,
+                      firefox: 115,
+                      safari: 16,
+                      edge: 120,
+                    },
+                  },
+                })
+              }
+              return plugin
+            })
+          }
+        }
+        return {}
+      },
+    }),
     ...docusaurusPlugins,
     [
       '@docusaurus/plugin-content-blog',
@@ -53,6 +103,7 @@ const config = {
         path: './showcase',
         authorsMapPath: '../authors.json',
         postsPerPage: 50,
+        blogTitle: 'FreeSewing Showcase',
         blogSidebarCount: 10,
         blogSidebarTitle: 'Recent Showcases',
       },
@@ -162,6 +213,7 @@ const config = {
       logo: {
         alt: 'FreeSewing Logo',
         src: 'img/logo.svg',
+        srcDark: 'img/logo-white.svg',
       },
       items: [
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'designs' },
@@ -170,6 +222,7 @@ const config = {
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'blog' },
         { type: 'custom-FreeSewingNavbarItem', position: 'left', id: 'forum' },
         { type: 'custom-FreeSewingNavbarItem', position: 'right', id: 'account' },
+        { type: 'custom-FreeSewingNavbarItem', position: 'right', id: 'support' },
       ],
     },
     footer: {

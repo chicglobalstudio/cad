@@ -11,11 +11,13 @@ import { ViewIcon, viewLabels } from './views/index.mjs'
 import { Tooltip } from './Tooltip.mjs'
 import {
   AsideIcon,
+  CompactIcon,
   DetailIcon,
   ExpandIcon,
   ExportIcon,
   FixmeIcon,
   FlagIcon,
+  MeasurementsIcon,
   OptionsIcon,
   PaperlessIcon,
   PrintIcon,
@@ -23,7 +25,6 @@ import {
   ResetIcon,
   RightIcon,
   RocketIcon,
-  RotateIcon,
   SaIcon,
   SaveAsIcon,
   SaveIcon,
@@ -52,6 +53,7 @@ const headerMenuIcons = {
   settings: SettingsIcon,
   ui: UiIcon,
   layout: PrintIcon,
+  measurements: MeasurementsIcon,
 }
 
 export const HeaderMenuIcon = (props) => {
@@ -121,7 +123,7 @@ export const HeaderMenuTestViewDesignMeasurements = (props) => {
       tooltip="See how changes to a measurement influence the pattern being generated."
       toggle={
         <>
-          <HeaderMenuIcon name="options" extraClasses="tw:text-secondary" />
+          <HeaderMenuIcon name="measurements" extraClasses="tw:text-secondary" />
           <span className="tw:hidden tw:lg:inline">Test Measurements</span>
         </>
       }
@@ -132,7 +134,7 @@ export const HeaderMenuTestViewDesignMeasurements = (props) => {
 }
 
 export const HeaderMenuDropdown = (props) => {
-  const { tooltip, toggle, open, setOpen, id, end = false } = props
+  const { toggle, open, setOpen, id } = props
   const [localOpen, setLocalOpen] = useState(false)
 
   useEffect(() => {
@@ -241,7 +243,8 @@ export const HeaderMenuDraftViewUiPreferences = (props) => {
 }
 
 export const HeaderMenuDraftViewFlags = (props) => {
-  const count = Object.keys(flattenFlags(props.flags)).length
+  const flatFlags = flattenFlags(props.flags)
+  const count = Object.keys(flatFlags).length
 
   return (
     <HeaderMenuDropdown
@@ -253,13 +256,29 @@ export const HeaderMenuDraftViewFlags = (props) => {
           <HeaderMenuIcon name="flag" extraClasses="tw:text-secondary" />
           <span className="tw:hidden tw:lg:inline">
             Flags
-            <span>({count})</span>
+            <NumberBadge
+              value={count}
+              color={
+                Object.values(flatFlags).some((it) => it.type === 'error') ? 'error' : 'secondary'
+              }
+            />
           </span>
         </>
       }
     >
       <FlagsAccordionEntries {...props} />
     </HeaderMenuDropdown>
+  )
+}
+
+const NumberBadge = ({ value, color = 'secondary', className = '' }) => {
+  return (
+    <div
+      className={`tw:ml-2 tw:inline-flex tw:items-center tw:justify-center tw:rounded-full tw:bg-${color} tw:text-${color}-content tw:text-xs tw:w-5 tw:h-5 tw:leading-none tw:font-semibold ${className}`}
+      style={{ lineHeight: '1rem' }}
+    >
+      {value}
+    </div>
   )
 }
 
@@ -302,7 +321,7 @@ export const HeaderMenuDraftViewIcons = (props) => {
           tooltip="Switches Units between metric and imperial (see Core Settings)"
         >
           <UnitsIcon
-            className={`${size} ${settings.units === accountUnits ? style.dflt : style.custom}`}
+            className={`${size} ${settings.units === accountUnits || typeof settings.units === 'undefined' ? style.dflt : style.custom}`}
           />
         </Button>
       ) : null}
@@ -336,9 +355,11 @@ export const HeaderMenuDraftViewIcons = (props) => {
           }
           tooltip="Turns Expand on or off (see Core Settings)"
         >
-          <ExpandIcon
-            className={`${size} ${[false, 0, '0'].includes(settings.expand) ? style.custom : style.dflt}`}
-          />
+          {[false, 0, '0'].includes(settings.expand) ? (
+            <CompactIcon className={`${size} ${style.custom}`} />
+          ) : (
+            <ExpandIcon className={`${size} ${style.dflt}`} />
+          )}
         </Button>
       ) : null}
       <HeaderMenuIconSpacer />
@@ -440,18 +461,16 @@ export const HeaderMenuUndoIcons = (props) => {
 }
 
 export const HeaderMenuTestIcons = (props) => {
-  const { update, state, Design } = props
+  const { update } = props
   const Button = HeaderMenuButton
-  const size = 'tw:w-5 tw:h-5'
-  const undos = state._?.undos && state._.undos.length > 0 ? state._.undos : false
 
   return (
-    <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:justify-center tw:px-0.5 tw:lg:px-1">
+    <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:justify-center tw:px-0.5 tw:lg:px-1 tw:items-center">
       <Button
         updateHandler={() => update.settings('sample', undefined)}
         tooltip="Clear the test so you can select another"
       >
-        Clear Test
+        <ResetIcon /> <span className="tw:hidden tw:lg:inline">Clear Test</span>
       </Button>
     </div>
   )
@@ -511,7 +530,7 @@ export const HeaderMenuButton = ({
 }) => (
   <Tooltip tip={tooltip}>
     <button
-      className={`${lgOnly ? 'tw:hidden tw:lg:inline' : ''} tw:daisy-btn tw:daisy-btn-ghost tw:daisy-btn-sm tw:px-1 tw:disabled:bg-transparent`}
+      className={`${lgOnly ? 'tw:hidden tw:lg:inline' : ''} tw:daisy-btn tw:daisy-btn-ghost tw:my-1 tw:px-1 tw:disabled:bg-transparent`}
       onClick={updateHandler}
       disabled={disabled}
     >
@@ -587,7 +606,7 @@ export const HeaderMenuViewMenu = (props) => {
 }
 
 export const HeaderMenuLayoutView = (props) => (
-  <>
+  <div className="tw:flex tw:flex-row tw:items-center">
     <HeaderMenuDropdown
       {...props}
       id="layoutOptions"
@@ -602,7 +621,7 @@ export const HeaderMenuLayoutView = (props) => (
       <LayoutSettingsMenu {...props} />
     </HeaderMenuDropdown>
     <HeaderMenuLayoutViewIcons {...props} />
-  </>
+  </div>
 )
 
 export const HeaderMenuLayoutViewIcons = (props) => {
@@ -611,19 +630,15 @@ export const HeaderMenuLayoutViewIcons = (props) => {
   const [tweaks, setTweaks] = useState(0)
 
   // Is the current custom layout an actual layout?
-  const layoutValid = typeof state.ui.layout === 'object'
+  const layoutValid =
+    typeof state.ui.layout === 'object' &&
+    state.ui.layout.width &&
+    state.ui.layout.height &&
+    state.ui.layout.stacks
 
   useEffect(() => {
-    /*
-     * When the layout is reset, the UI won't update to changes
-     * unless we apply them on the first change
-     */
-    if (
-      tweaks === 0 &&
-      typeof state.ui?.layout === 'object' &&
-      typeof settings?.layout !== 'object'
-    )
-      applyLayout()
+    // Handle layout update on drag end
+    if (layoutValid) applyLayout()
     setTweaks(tweaks + 1)
   }, [state.ui.layout])
 
@@ -640,11 +655,6 @@ export const HeaderMenuLayoutViewIcons = (props) => {
   }
 
   const pages = pattern.setStores[0].get('pages', {})
-  const format = state.ui.print?.pages?.size
-    ? state.ui.print.pages.size
-    : settings.units === 'imperial'
-      ? 'letter'
-      : 'a4'
   const { cols, rows, count } = pages
   const blank = cols * rows - count
 
@@ -659,15 +669,6 @@ export const HeaderMenuLayoutViewIcons = (props) => {
             </span>
           </span>
         </span>
-      </Tooltip>
-      <Tooltip tip="Apply this layout to the pattern">
-        <button
-          className="tw:daisy-btn tw:daisy-btn-ghost tw:daisy-btn-sm tw:px-1 tw:disabled:bg-transparent tw:text-secondary"
-          onClick={applyLayout}
-          disabled={!layoutValid}
-        >
-          Apply Layout
-        </button>
       </Tooltip>
       <Tooltip tip="Generate a PDF that you can print">
         <button

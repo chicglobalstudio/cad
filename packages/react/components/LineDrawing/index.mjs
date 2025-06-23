@@ -29,6 +29,7 @@ import { Lumina, LuminaFront, LuminaBack } from './lumina.mjs'
 import { Lumira, LumiraFront, LumiraBack } from './lumira.mjs'
 import { Lunetius, LunetiusFront } from './lunetius.mjs'
 import { Noble, NobleFront, NobleBack } from './noble.mjs'
+import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
 import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
@@ -36,10 +37,13 @@ import { Uma, UmaFront, UmaBack } from './uma.mjs'
 import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
 import { Wahid, WahidFront, WahidBack } from './wahid.mjs'
 
-/*
- * Bundle all fronts
+/**
+ * An object where the key is the design name and the value the front LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawingsFront = {
+export const lineDrawingsFront = {
   aaron: AaronFront,
   albert: AlbertFront,
   bee: BeeFront,
@@ -73,6 +77,7 @@ const lineDrawingsFront = {
   lunetius: LunetiusFront,
   noble: NobleFront,
 
+  sabrina: SabrinaFront,
   simon: SimonFront,
 
   teagan: TeaganFront,
@@ -83,10 +88,13 @@ const lineDrawingsFront = {
   wahid: WahidFront,
 }
 
-/*
- * Bundle all backs
+/**
+ * An object where the key is the design name and the value the back LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawingsBack = {
+export const lineDrawingsBack = {
   aaron: AaronBack,
   bella: BellaBack,
   bent: BentBack,
@@ -108,6 +116,7 @@ const lineDrawingsBack = {
   lumina: LuminaBack,
   lumira: LumiraBack,
   noble: NobleBack,
+  sabrina: SabrinaBack,
   simon: SimonBack,
   teagan: TeaganBack,
   tristan: TristanBack,
@@ -116,10 +125,13 @@ const lineDrawingsBack = {
   wahid: WahidBack,
 }
 
-/*
- * Bundle all linedrawings
+/**
+ * An object where the key is the design name and the value the full LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawings = {
+export const lineDrawings = {
   aaron: Aaron,
   albert: Albert,
   bee: Bee,
@@ -146,17 +158,14 @@ const lineDrawings = {
   huey: Huey,
   hugo: Hugo,
   jane: Jane,
-
   lucy: Lucy,
   lumina: Lumina,
   lumira: Lumira,
   lunetius: Lunetius,
   noble: Noble,
-
+  sabrina: Sabrina,
   simon: Simon,
-
   teagan: Teagan,
-
   tristan: Tristan,
   uma: Uma,
   umbra: Umbra,
@@ -167,10 +176,6 @@ const lineDrawings = {
  * Named exports
  */
 export {
-  // Bundles
-  lineDrawings,
-  lineDrawingsBack,
-  lineDrawingsFront,
   // Aaron
   Aaron,
   AaronFront,

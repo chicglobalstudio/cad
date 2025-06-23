@@ -21,11 +21,18 @@ export const LayoutSettingsMenu = ({ update, state, Design }) => {
     iconSize: (props) => <MenuPctInput {...drillProps} {...props} />,
   }
   const values = {
-    size: ({ current, changed, config }) => (
-      <MenuHighlightValue changed={changed}>
-        {capitalize(current ? current : config.dflt)}
-      </MenuHighlightValue>
-    ),
+    size: ({ current, changed, config }) => {
+      const sizeNames = {
+        // non-breaking space character to avoid wrap
+        'arch d': 'ARCH\u00A0D',
+        'arch e': 'ARCH\u00A0E',
+      }
+      return (
+        <MenuHighlightValue changed={changed}>
+          {capitalize(current ? sizeNames[current] || current : config.dflt)}
+        </MenuHighlightValue>
+      )
+    },
     orientation: ({ current, changed }) => (
       <MenuHighlightValue changed={changed}>
         <PatternIcon
@@ -61,63 +68,3 @@ export const LayoutSettingsMenu = ({ update, state, Design }) => {
     />
   )
 }
-
-/*
-const PrintActions = ({ state, update }) => (
-  <SubAccordion
-    items={[
-      [
-        <div className="tw:w-full tw:flex tw:flex-row tw:gap2 tw:justify-between" key={1}>
-          <div className="tw:flex tw:flex-row tw:items-center tw:gap-2">
-            <LeftRightIcon />
-            <span>{'workbench:partTransfo'}</span>
-          </div>
-          {state.ui.hideMovableButtons ? <BoolNoIcon /> : <BoolYesIcon />}
-        </div>,
-        <ListInput
-          key={2}
-          update={() => update.state.ui('hideMovableButtons', state.ui.hideMovableButtons ? false : true)}
-          label={
-            <span className="tw:text-base tw:font-normal">{'workbench:partTransfoDesc'}</span>
-          }
-          list={[
-            {
-              val: true,
-              label: 'workbench:partTransfoNo',
-              desc: 'workbench:partTransfoNoDesc',
-            },
-            {
-              val: false,
-              label: 'workbench:partTransfoYes',
-              desc: 'workbench:partTransfoYesDesc',
-            },
-          ]}
-          current={state.ui.hideMovableButtons ? true : false}
-        />,
-        'partTransfo',
-      ],
-      [
-        <div className="tw:w-full tw:flex tw:flex-row tw:gap2 tw:justify-between" key={1}>
-          <div className="tw:flex tw:flex-row tw:items-center tw:gap-2">
-            <ResetIcon />
-            <span>{'workbench:resetPrintLayout'}</span>
-          </div>
-          <WarningIcon />
-        </div>,
-
-        <Fragment key={2}>
-          <p>{'workbench:resetPrintLayoutDesc'}</p>
-          <button
-            className={`${horFlexClasses} tw:btn tw:btn-warning tw:btn-outline tw:w-full`}
-            onClick={() => update.ui(['layouts', 'print'])}
-          >
-            <ResetIcon />
-            <span>{'workbench:resetPrintLayout'}</span>
-          </button>
-        </Fragment>,
-        'reset',
-      ],
-    ]}
-  />
-)
-*/
