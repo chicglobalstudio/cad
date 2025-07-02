@@ -1,0 +1,22 @@
+{
+  "id": "sarah",
+  "code": "Timur Duehr",
+  "design": "Timur Duehr",
+  "description": "A FreeSewing pattern for a basic skirt block pattern based on Aldrich",
+  "name": "Sarah skirt block",
+  "difficulty": 2,
+  "tags": [
+    "skirt",
+    "bottoms",
+    "blocks"
+  ],
+  "techniques": [
+    "hem",
+    "curved-seam",
+    "block",
+    "dart"
+  ],
+  "version": "4.0.3",
+  "pkg": "@freesewing/sarah",
+  "collection": true
+}
