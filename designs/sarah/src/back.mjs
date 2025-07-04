@@ -5,31 +5,29 @@ export const back = {
   measurements: [],
   optionalMeasurements: [],
   options: {},
-  draft: ({ Point, points, Path, paths, macro, part }) => {
-    /*
-     * Create the points
-     */
-    points.tl = new Point(0, 0)
-    points.bl = new Point(0, 100)
-    points.br = new Point(200, 100)
-    points.tr = new Point(200, 0)
-
-    /*
-     * Construct the path
-     */
-    paths.box = new Path()
-      .move(points.tl)
-      .line(points.bl)
-      .line(points.br)
-      .line(points.tr)
-      .line(points.tl)
+  from: base,
+  draft: ({ Point, points, Path, paths, sa, macro, part }) => {
+    paths.back = new Path()
+      .move(points.cbTop)
+      .line(points.cbBottom)
+      .line(points.sideBottom)
+      .line(points.sideSeat)
+      .curve(points.sshBCp, points.sshBCp, points.sshCpC)
+      .curve(points.sshTCp, points.sshTCp, points.sbTop)
+      .curve(points.sbtCp, points.bodRCp, points.backOutsideDartRight)
+      .line(points.backOutsideDartBottom)
+      .line(points.backOutsideDartLeft)
+      .curve(points.bodLCp, points.bidRCp, points.backInsideDartRight)
+      .line(points.backInsideDartBottom)
+      .line(points.backInsideDartLeft)
+      .curve(points.bidLCp, points.cbTopCp, points.cbTop)
       .close()
       .addClass('fabric')
 
     /*
      * Add the text
      */
-    points.text = new Point(25, 50).addText('Hello World')
+    points.text = points.cbSeat.shiftFractionTowards(points.sideSeat, 0.25).addText('Hello World')
 
     /*
      * Add the title

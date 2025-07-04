@@ -17,45 +17,6 @@ export function pctBasedOnDiff(measurement1, measurement2) {
 }
 
 /**
- * Shifts this Point a fraction in the direction of that Point
- *
- * @param {Point} that - The Point to shift towards
- * @param {float} fraction - The fraction to shift
- * @param {float} [theta=0] Additional rotation around this after shift
- * @return {Point} shifted - The new shifted Point instance
- */
-Point.prototype.shiftFractionTowardsA = function (that, fraction, theta) {
-  if (that instanceof Point !== true)
-    this.log.warn(
-      'Called `Point.shiftFractionTowards(that, fraction, theta)` but `that` is not a `Point` object'
-    )
-  if (typeof fraction !== 'number')
-    this.log.warn('Called `Point.shiftFractionTowards` but `fraction` is not a number')
-  if (theta != undefined) theta = __asNumber(theta, 'theta', 'Point.shiftFractionTowards', this.log)
-
-  return this.__check().shiftTowardsA(that.__check(), this.dist(that) * fraction, theta)
-}
-
-/**
- * Shifts this Point outwards from that Point
- *
- * @param {Point} that - The Point to shift outwards from
- * @param {float} distance - The distance to shift
- * @param {float} [theta=0] Additional rotation around this after shift
- * @return {Point} shifted - The new shifted Point instance
- */
-Point.prototype.shiftOutwardsA = function (that, distance, theta) {
-  distance = __asNumber(distance, 'distance', 'Point.shiftOutwards', this.log)
-  if (theta != undefined) theta = __asNumber(theta, 'theta', 'Point.shiftOutwards', this.log)
-  if (that instanceof Point !== true)
-    this.log.warn('Called `Point.shiftOutwards(that, distance)` but `that` is not a `Point` object')
-  this.__check()
-  that.__check()
-
-  return this.__check().shiftTowardsA(that.__check(), this.dist(that) + distance, theta)
-}
-
-/**
  * Shifts this Point distance in the direction of that Point
  *
  * @param {Point} that - The Point to short towards
@@ -64,15 +25,12 @@ Point.prototype.shiftOutwardsA = function (that, distance, theta) {
  * @return {Point} shifted - The new shifted Point instance
  */
 Point.prototype.shiftTowardsA = function (that, dist, theta) {
-  dist = __asNumber(dist, 'dist', 'Point.shiftTowards', this.log)
-  if (that instanceof Point !== true)
-    this.log.warn('Called `Point.shiftTowards(that, distance)` but `that` is not a `Point` object')
-  theta =
-    theta == undefined
-      ? this.angle(that.__check())
-      : __asNumber(theta, 'theta', 'Point.shifTowards', this.log) + this.angle(that.__check())
+  // dist = __asNumber(dist, 'dist', 'Point.shiftTowards', this.log)
+  // if (that instanceof Point !== true)
+  //   this.log.warn('Called `Point.shiftTowards(that, distance)` but `that` is not a `Point` object')
+  theta += this.angle(that)
 
-  return this.__check().shift(theta, dist)
+  return this.shift(theta, dist)
 }
 
 function draftBase({
@@ -96,19 +54,20 @@ function draftBase({
   const waistEaseFront = options.waistEaseFront * seatWaistDiff
   const frontDartWidth = waistEaseFront
   const waistEaseBack = options.waistEaseBack * seatWaistDiff
-  const waistRise = options.waistRist * seatWaistDiff
-  const backDartWidth = waistEaseBack / 2
-  const backOutsideDartLength = options.backOutsideDartLength * waistToSeat
-  const backInsideDartLength = options.backInsideaDartLength * waistToSeat
-  const frontDartLength = options.frontDartLength * waistToSeat
+  const waistRise = options.waistRise * seatWaistDiff
+  const backDartHalf = waistEaseBack / 4
+  const backOutsideDartLength = options.backOutsideDartLength * measurements.waistToSeat
+  const backInsideDartLength = options.backInsideDartLength * measurements.waistToSeat
+  const frontDartLength = options.frontDartLength * measurements.waistToSeat
   const sLength = options.length * measurements.waistToFloor
+  const seatCurveOffset = options.seatCurveOffset * seatWaistDiff
 
   const qWaistBack = measurements.waist / 4 + waistEaseBack
   const qWaistFront = measurements.waist / 4 + waistEaseFront
 
   points.cbTop = new Point(0, 0)
-  points.cbSeat = new Point(0, -measurements.waistToSeat)
-  points.cbBottom = new Point(0, -sLength)
+  points.cbSeat = points.cbTop.shift(270, measurements.waistToSeat)
+  points.cbBottom = points.cbTop.shift(270, sLength)
 
   points.sideBottom = points.cbBottom.shift(0, measurements.seat / 4 + seatEase)
   points.sideSeat = points.cbSeat.shift(0, measurements.seat / 4 + seatEase)
@@ -120,16 +79,63 @@ function draftBase({
   points.backInsideDartBottom = points.backInsideDartCenter.shiftTowardsA(
     points.cbTop,
     backInsideDartLength,
-    270
+    90
   )
+
   points.backOutsideDartCenter = points.cbTop.shiftFractionTowards(points.sbTop, 2 / 3)
   points.backOutsideDartBottom = points.backOutsideDartCenter.shiftTowardsA(
     points.cbTop,
     backOutsideDartLength,
-    270
+    90
+  )
+  points.backInsideDartLeft = points.backInsideDartCenter.shiftTowards(points.cbTop, backDartHalf)
+  points.backInsideDartRight = points.backInsideDartCenter.shiftTowards(points.sbTop, backDartHalf)
+  points.backOutsideDartLeft = points.backOutsideDartCenter.shiftTowards(points.cbTop, backDartHalf)
+  points.backOutsideDartRight = points.backOutsideDartCenter.shiftTowards(
+    points.sbTop,
+    backDartHalf
   )
 
-  // points.cbTopCp =
+  const cbt2bidl = points.cbTop.dist(points.backInsideDartLeft)
+  const bidr2bodl = points.backInsideDartRight.dist(points.backOutsideDartLeft)
+  const bodr2sbt = points.backOutsideDartRight.dist(points.sbTop)
+
+  points.cbTopCp = points.cbTop.shiftTowards(points.sbWaist, cbt2bidl * 0.5 * cbqc)
+  points.bidLCp = points.backInsideDartLeft.shiftTowardsA(
+    points.backInsideDartBottom,
+    cbt2bidl * 0.5 * cbqc,
+    -90
+  )
+  points.bidRCp = points.backInsideDartRight.shiftTowardsA(
+    points.backInsideDartBottom,
+    bidr2bodl * 0.5 * cbqc,
+    90
+  )
+  points.bodLCp = points.backOutsideDartLeft.shiftTowardsA(
+    points.backOutsideDartBottom,
+    bidr2bodl * 0.5 * cbqc,
+    -90
+  )
+  points.bodRCp = points.backOutsideDartRight.shiftTowardsA(
+    points.backOutsideDartBottom,
+    bodr2sbt * 0.5 * cbqc,
+    90
+  )
+  points.sbtCp = points.sbTop.shiftTowardsA(points.sideSeat, bodr2sbt * 0.5 * cbqc, -90)
+
+  points.ssh = points.sbTop.shiftFractionTowards(points.sideSeat, 0.5)
+  const sbt2ssh = points.sbTop.dist(points.ssh)
+  points.sshCpC = points.ssh.shiftTowardsA(points.sbTop, seatCurveOffset, 270)
+  points.sshTCp = points.sshCpC.shiftTowardsA(
+    points.ssh,
+    points.sbTop.dist(points.ssh) * 0.5 * cbqc,
+    270
+  )
+  points.sshBCp = points.sshCpC.shiftTowardsA(
+    points.ssh,
+    points.ssh.dist(points.sideSeat) * 0.5 * cbqc,
+    90
+  )
 
   return part
 }
@@ -145,6 +151,13 @@ export const base = {
     waistEaseFront: { pct: 10, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
     waistEaseBack: { pct: 17, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
     waistRise: { pct: 6, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'advanced' },
+    seatCurveOffset: {
+      pct: 2.5,
+      min: 0,
+      max: 5,
+      ...pctBasedOnDiff('seat', 'waist'),
+      menu: 'advanced',
+    },
     backOutsideDartLength: {
       pct: 63,
       min: 50,
