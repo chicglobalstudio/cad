@@ -118,6 +118,7 @@ describe('Point', () => {
     let se = origin.shiftTowards(e, 123)
     let ss = origin.shiftTowards(s, 123)
     let sw = origin.shiftTowards(w, 123)
+    let sn2 = origin.shiftTowards(w, 123, 90)
     expect(round(sn.x)).to.equal(0)
     expect(round(sn.y)).to.equal(-123)
     expect(round(se.x)).to.equal(123)
@@ -126,6 +127,8 @@ describe('Point', () => {
     expect(round(ss.y)).to.equal(123)
     expect(round(sw.x)).to.equal(-123)
     expect(round(sw.y)).to.equal(0)
+    expect(round(sn2.x)).to.equal(0)
+    expect(round(sn2.y)).to.equal(123)
     expect(round(sw.shiftTowards(sn, 100).x)).to.equal(-52.29)
     expect(round(ss.shiftTowards(se, 200).y)).to.equal(-18.42)
   })
@@ -154,6 +157,14 @@ describe('Point', () => {
       expect(round(sn.x)).to.equal(0)
       expect(round(sn.y)).to.equal(5)
     })
+
+    it('Should shift a point a fraction towards another and rotate it', () => {
+      let origin = new Point(0, 0)
+      let n = new Point(0, -10)
+      let sn = origin.shiftFractionTowards(n, 0.5, 90)
+      expect(round(sn.x)).to.equal(-5)
+      expect(round(sn.y)).to.equal(0)
+    })
   })
 
   it('Should shift a point beyond another', () => {
@@ -166,6 +177,7 @@ describe('Point', () => {
     let se = origin.shiftOutwards(e, 100)
     let ss = origin.shiftOutwards(s, 100)
     let sw = origin.shiftOutwards(w, 100)
+    let sn2 = origin.shiftOutwards(w, 100, 90)
     expect(round(sn.x)).to.equal(0)
     expect(round(sn.y)).to.equal(-110)
     expect(round(se.x)).to.equal(110)
@@ -174,6 +186,8 @@ describe('Point', () => {
     expect(round(ss.y)).to.equal(110)
     expect(round(sw.x)).to.equal(-110)
     expect(round(sw.y)).to.equal(0)
+    expect(round(sn2.x)).to.equal(0)
+    expect(round(sn2.y)).to.equal(110)
     expect(round(sw.shiftOutwards(sn, 100).x)).to.equal(70.71)
     expect(round(ss.shiftOutwards(se, 200).y)).to.equal(-141.42)
   })
@@ -338,6 +352,20 @@ describe('Point', () => {
     expect(invalid).to.equal(true)
   })
 
+  it('Should log a warning when shifting towards with an angle that is not a number', () => {
+    let invalid = false
+    const log = { warn: () => (invalid = true) }
+    const p1 = new Point(10, 10).__withLog(log)
+    const p2 = new Point(20, 20).__withLog(log)
+    expect(invalid).to.equal(false)
+    try {
+      p1.shiftTowards(p2, 1, 'a')
+    } catch (err) {
+      expect('' + err).to.contain('check is not a function')
+    }
+    expect(invalid).to.equal(true)
+  })
+
   it('Should log a warning when shifting towards with a target that is not a point', () => {
     let invalid = false
     const log = { warn: () => (invalid = true) }
@@ -365,6 +393,20 @@ describe('Point', () => {
     expect(invalid).to.equal(true)
   })
 
+  it('Should log a warning when shifting fraction towards with an angle that is not a number', () => {
+    let invalid = false
+    const log = { warn: () => (invalid = true) }
+    const p1 = new Point(10, 10).__withLog(log)
+    const p2 = new Point(20, 20).__withLog(log)
+    expect(invalid).to.equal(false)
+    try {
+      p1.shiftFractionTowards(p2, 1, 'a')
+    } catch (err) {
+      expect('' + err).to.contain('check is not a function')
+    }
+    expect(invalid).to.equal(true)
+  })
+
   it('Should log a warning when shifting a fraction towards with a target that is not a point', () => {
     let invalid = false
     const log = { warn: () => (invalid = true) }
@@ -378,7 +420,7 @@ describe('Point', () => {
     expect(invalid).to.equal(true)
   })
 
-  it('Should log a warning when shifting outowards with a distance that is not a number', () => {
+  it('Should log a warning when shifting outwards with a distance that is not a number', () => {
     let invalid = false
     const log = { warn: () => (invalid = true) }
     const p1 = new Point(10, 10).__withLog(log)
@@ -392,7 +434,7 @@ describe('Point', () => {
     expect(invalid).to.equal(true)
   })
 
-  it('Should log a warning when shifting a outowards with a target that is not a point', () => {
+  it('Should log a warning when shifting outwards with a target that is not a point', () => {
     let invalid = false
     const log = { warn: () => (invalid = true) }
     const p1 = new Point(10, 10).__withLog(log)

@@ -237,17 +237,19 @@ Point.prototype.shift = function (deg, dist) {
  *
  * @param {Point} that - The Point to shift towards
  * @param {float} fraction - The fraction to shift
+ * @param {float} [theta=0] Additional rotation around this after shift
  * @return {Point} shifted - The new shifted Point instance
  */
-Point.prototype.shiftFractionTowards = function (that, fraction) {
+Point.prototype.shiftFractionTowards = function (that, fraction, theta) {
   if (that instanceof Point !== true)
     this.log.warn(
-      'Called `Point.shiftFractionTowards(that, fraction)` but `that` is not a `Point` object'
+      'Called `Point.shiftFractionTowards(that, fraction, theta)` but `that` is not a `Point` object'
     )
   if (typeof fraction !== 'number')
     this.log.warn('Called `Point.shiftFractionTowards` but `fraction` is not a number')
+  if (theta != undefined) theta = __asNumber(theta, 'theta', 'Point.shiftFractionTowards', this.log)
 
-  return this.__check().shiftTowards(that.__check(), this.dist(that) * fraction)
+  return this.__check().shiftTowards(that.__check(), this.dist(that) * fraction, theta)
 }
 
 /**
@@ -255,16 +257,18 @@ Point.prototype.shiftFractionTowards = function (that, fraction) {
  *
  * @param {Point} that - The Point to shift outwards from
  * @param {float} distance - The distance to shift
+ * @param {float} [theta=0] Additional rotation around this after shift
  * @return {Point} shifted - The new shifted Point instance
  */
-Point.prototype.shiftOutwards = function (that, distance) {
+Point.prototype.shiftOutwards = function (that, distance, theta) {
   distance = __asNumber(distance, 'distance', 'Point.shiftOutwards', this.log)
+  if (theta != undefined) theta = __asNumber(theta, 'theta', 'Point.shiftOutwards', this.log)
   if (that instanceof Point !== true)
     this.log.warn('Called `Point.shiftOutwards(that, distance)` but `that` is not a `Point` object')
   this.__check()
   that.__check()
 
-  return this.__check().shiftTowards(that.__check(), this.dist(that) + distance)
+  return this.__check().shiftTowards(that.__check(), this.dist(that) + distance, theta)
 }
 
 /**
@@ -272,14 +276,19 @@ Point.prototype.shiftOutwards = function (that, distance) {
  *
  * @param {Point} that - The Point to short towards
  * @param {float} dist - The distance to shift
+ * @param (float) [theta=0] Additional rotation around this
  * @return {Point} shifted - The new shifted Point instance
  */
-Point.prototype.shiftTowards = function (that, dist) {
+Point.prototype.shiftTowards = function (that, dist, theta) {
   dist = __asNumber(dist, 'dist', 'Point.shiftTowards', this.log)
   if (that instanceof Point !== true)
     this.log.warn('Called `Point.shiftTowards(that, distance)` but `that` is not a `Point` object')
+  theta =
+    theta == undefined
+      ? this.angle(that.__check())
+      : __asNumber(theta, 'theta', 'Point.shifTowards', this.log) + this.angle(that.__check())
 
-  return this.__check().shift(this.angle(that.__check()), dist)
+  return this.__check().shift(theta, dist)
 }
 
 /**
