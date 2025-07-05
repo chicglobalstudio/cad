@@ -8,7 +8,9 @@ export const back = {
   options: {},
   plugins: [pathUtilsPlugin],
   from: base,
-  draft: ({ Point, points, Path, paths, sa, macro, part, store }) => {
+  draft: ({ Point, points, Path, paths, options, sa, macro, part, store }) => {
+    const paperlessOffset = options.paperlessOffset
+
     paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
 
     paths.sideBack = new Path()
@@ -50,19 +52,102 @@ export const back = {
       })
     }
 
-    /*
-     * Add the text
-     */
-    points.text = points.cbSeat.shiftFractionTowards(points.sideSeat, 0.25).addText('Hello World')
+    macro('cutOnFold', {
+      from: points.cbTop,
+      to: points.cbBottom,
+      grainline: true,
+    })
+
+    macro('vd', {
+      id: 'centerBack',
+      from: points.cbTop,
+      to: points.cbBottom,
+      x: -paperlessOffset - sa,
+    })
+
+    macro('vd', {
+      id: 'waistRise',
+      to: points.sbTop,
+      from: points.sbWaist,
+      x: points.sbTop.x + paperlessOffset + sa,
+    })
+
+    macro('ld', {
+      id: 'cb2insideDart',
+      from: points.cbTop,
+      to: points.backInsideDartLeft,
+      d: sa + paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'insideDart2outsideDart',
+      from: points.backInsideDartRight,
+      to: points.backOutsideDartLeft,
+      d: sa + paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'outsideDart2side',
+      from: points.backOutsideDartRight,
+      to: points.sbTop,
+      d: sa + paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'insideDartLength',
+      from: points.backInsideDartCenter,
+      to: points.backInsideDartBottom,
+      d: paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'insideDart',
+      to: points.backInsideDartRight,
+      from: points.backInsideDartLeft,
+      d: sa + paperlessOffset * 2,
+      noStartMarker: true,
+      noEndMarker: true,
+    })
+
+    macro('ld', {
+      id: 'outsideDart',
+      to: points.backOutsideDartRight,
+      from: points.backOutsideDartLeft,
+      d: sa + paperlessOffset * 2,
+      noStartMarker: true,
+      noEndMarker: true,
+    })
+
+    macro('ld', {
+      id: 'outsideDartLength',
+      from: points.backOutsideDartCenter,
+      to: points.backOutsideDartBottom,
+      d: paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'waist',
+      from: points.cbTop,
+      to: points.sbWaist,
+      y: points.sbWaist.y + paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'hem',
+      from: points.cbBottom,
+      to: points.sideBottom,
+      y: points.sideBottom.y + paperlessOffset,
+    })
+
+    points.title = points.cbSeat.shiftFractionTowards(points.sideSeat, 0.5)
 
     /*
      * Add the title
      */
-    points.title = points.text.shift(0, 100)
     macro('title', {
       at: points.title,
       nr: 1,
-      title: 'box',
+      title: 'Back',
       align: 'center',
       scale: 0.8,
     })
