@@ -61,7 +61,9 @@ function draftBase({
   const frontDartLength = options.frontDartLength * measurements.waistToSeat
   const sLength = options.length * measurements.waistToFloor
   const seatCurveOffset = options.seatCurveOffset * seatWaistDiff
+  const hem = options.hem * (sa ? sa : 10)
 
+  store.set('sarah.hem', hem)
   const qWaistBack = measurements.waist / 4 + waistEaseBack
   const qWaistFront = measurements.waist / 4 + waistEaseFront
 
@@ -182,16 +184,16 @@ export const base = {
       menu: 'advanced',
     },
     hem: {
-      pct: 10,
+      pct: 300,
       min: 100,
-      max: 500,
+      max: 900,
       fromAbs: function (mm, settings) {
         return mm / (settings.sa ? settings.sa : 10)
       },
       toAbs: function (pct, settings) {
         return pct * (settings.sa ? settings.sa : 10)
       },
-      menu: 'style',
+      menu: (sa) => (sa ? 'style' : null),
     },
   },
 }
