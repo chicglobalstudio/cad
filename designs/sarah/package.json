@@ -1,7 +1,7 @@
 {
   "name": "@freesewing/sarah",
   "version": "4.0.3",
-  "description": "Basic skirt block pattern based on Aldrich",
+  "description": "A FreeSewing pattern for a basic skirt block pattern (natural waist) based on Aldrich",
   "author": "Joost De Cock <joost@joost.at> (https://github.com/joostdecock)",
   "homepage": "https://freesewing.org/",
   "repository": "github:freesewing/freesewing",
