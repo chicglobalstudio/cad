@@ -3,7 +3,7 @@ import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const front = {
   name: 'sarah.front',
-  measurements: [],
+  measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor'],
   optionalMeasurements: [],
   options: {},
   plugins: [pathUtilsPlugin],

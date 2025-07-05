@@ -33,22 +33,7 @@ Point.prototype.shiftTowardsA = function (that, dist, theta) {
   return this.shift(theta, dist)
 }
 
-function draftBase({
-  utils,
-  Path,
-  Point,
-  paths,
-  points,
-  measurements,
-  options,
-  part,
-  store,
-  sa,
-  macro,
-  snippets,
-  Snippet,
-  scale,
-}) {
+function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa }) {
   const seatWaistDiff = measurements.seat - measurements.waist
   const seatEase = seatWaistDiff * options.seatEase
   const waistEaseFront = options.waistEaseFront * seatWaistDiff

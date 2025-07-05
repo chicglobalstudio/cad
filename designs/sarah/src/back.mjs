@@ -3,12 +3,12 @@ import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const back = {
   name: 'sarah.back',
-  measurements: [],
+  measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor'],
   optionalMeasurements: [],
   options: {},
   plugins: [pathUtilsPlugin],
   from: base,
-  draft: ({ Point, points, Path, paths, options, sa, macro, part, store }) => {
+  draft: ({ points, Path, paths, options, sa, macro, part, store }) => {
     const paperlessOffset = options.paperlessOffset
 
     paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
