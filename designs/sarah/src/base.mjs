@@ -53,6 +53,7 @@ function draftBase({
   const seatEase = seatWaistDiff * options.seatEase
   const waistEaseFront = options.waistEaseFront * seatWaistDiff
   const frontDartWidth = waistEaseFront
+  const frontDartHalf = frontDartWidth / 2
   const waistEaseBack = options.waistEaseBack * seatWaistDiff
   const waistRise = options.waistRise * seatWaistDiff
   const backDartHalf = waistEaseBack / 4
@@ -139,6 +140,46 @@ function draftBase({
     90
   )
 
+  points.cfTop = points.cbTop.shift(0, measurements.seat / 2 + seatEase)
+  points.cfSeat = points.cfTop.shift(-90, measurements.waistToSeat)
+  points.cfBottom = points.cfTop.shift(-90, sLength)
+  points.sfWaist = points.cfTop.shiftTowards(points.cbTop, qWaistFront)
+  points.sfTop = points.sfWaist.shift(90, waistRise)
+
+  points.frontDartCenter = points.sfTop.shiftFractionTowards(points.cfTop, 1 / 3)
+  points.frontDartBottom = points.frontDartCenter.shiftTowardsA(points.cfTop, frontDartLength, -90)
+
+  points.frontDartRight = points.frontDartCenter.shiftTowards(points.cfTop, frontDartHalf)
+  points.frontDartLeft = points.frontDartCenter.shiftTowards(points.sfTop, frontDartHalf)
+
+  const sft2fdl = points.sfTop.dist(points.frontDartLeft)
+  const cft2fdr = points.cfTop.dist(points.frontDartRight)
+
+  points.fdrCp = points.frontDartRight.shiftTowardsA(
+    points.frontDartBottom,
+    cft2fdr * 0.5 * cbqc,
+    90
+  )
+  points.sftCp = points.sfTop.shiftTowardsA(points.sideSeat, sft2fdl * 0.5 * cbqc, 90)
+  points.fdlCp = points.frontDartLeft.shiftTowardsA(
+    points.frontDartBottom,
+    sft2fdl * 0.5 * cbqc,
+    -90
+  )
+  points.cftCp = points.cfTop.shiftTowards(points.sfWaist, cft2fdr * 0.5 * cbqc)
+
+  points.sfh = points.sideSeat.shiftFractionTowards(points.sfTop, 0.5)
+  points.sfhCpC = points.sfh.shiftTowardsA(points.sideSeat, seatCurveOffset, -90)
+  points.sfhTCp = points.sfhCpC.shiftTowardsA(
+    points.sfh,
+    points.sfh.dist(points.sfTop) * 0.5 * cbqc,
+    90
+  )
+  points.sfhBCp = points.sfhCpC.shiftTowardsA(
+    points.sfh,
+    points.sfh.dist(points.sideSeat) * 0.5 * cbqc,
+    -90
+  )
   return part
 }
 

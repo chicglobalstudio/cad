@@ -1,10 +1,13 @@
 import { base } from './base.mjs'
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const front = {
   name: 'sarah.front',
   measurements: [],
   optionalMeasurements: [],
   options: {},
+  plugins: [pathUtilsPlugin],
+  from: base,
   draft: (params) => {
     const {
       store,
@@ -21,39 +24,112 @@ export const front = {
       part,
     } = params
 
-    /*
-     * Create the points
-     */
-    points.tl = new Point(0, 0)
-    points.bl = new Point(0, 100)
-    points.br = new Point(200, 100)
-    points.tr = new Point(200, 0)
+    const paperlessOffset = options.paperlessOffset
+    paths.sideFront = new Path()
+      .move(points.sfTop)
+      .curve(points.sfhTCp, points.sfhTCp, points.sfhCpC)
+      .curve(points.sfhBCp, points.sfhBCp, points.sideSeat)
+      .line(points.sideBottom)
+      .hide()
 
-    /*
-     * Construct the path
-     */
-    paths.box = new Path()
-      .move(points.tl)
-      .line(points.bl)
-      .line(points.br)
-      .line(points.tr)
-      .line(points.tl)
-      .close()
-      .addClass('fabric')
+    paths.centerFront = new Path().move(points.cfBottom).line(points.cfTop).hide()
 
-    /*
-     * Add the text
-     */
-    points.text = new Point(25, 50).addText('Hello World')
+    paths.frontTop = new Path()
+      .move(points.cfTop)
+      .curve(points.cftCp, points.fdrCp, points.frontDartRight)
+      .line(points.frontDartBottom)
+      .line(points.frontDartLeft)
+      .curve(points.fdlCp, points.sftCp, points.sfTop)
+      .hide()
 
-    /*
-     * Add the title
-     */
-    points.title = points.text.shift(0, 100)
+    paths.frontTopSa = new Path().move(points.cfTop).line(points.sfTop).hide()
+
+    paths.fabric = paths.sideFront.clone().join(paths.centerFront).join(paths.frontTop)
+
+    macro('cutOnFold', {
+      from: points.cfTop,
+      to: points.cfBottom,
+      grainline: true,
+      offset: -paperlessOffset,
+    })
+
+    macro('vd', {
+      id: 'centerFront',
+      from: points.cfTop,
+      to: points.cfBottom,
+      x: points.cfTop.x + paperlessOffset + sa,
+    })
+
+    macro('vd', {
+      id: 'waistRise',
+      to: points.sfTop,
+      from: points.sfWaist,
+      x: points.sbTop.x + paperlessOffset + sa,
+    })
+
+    macro('ld', {
+      id: 'sf2frontDart',
+      from: points.sfTop,
+      to: points.frontDartLeft,
+      d: sa + paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'frontDart2centerFront',
+      from: points.frontDartRight,
+      to: points.cfTop,
+      d: sa + paperlessOffset,
+    })
+
+    macro('ld', {
+      id: 'frontDart',
+      to: points.frontDartRight,
+      from: points.frontDartLeft,
+      d: sa + paperlessOffset * 2,
+      noStartMarker: true,
+      noEndMarker: true,
+    })
+
+    macro('ld', {
+      id: 'frontDartLength',
+      from: points.frontDartCenter,
+      to: points.frontDartBottom,
+      d: paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'waist',
+      from: points.cfTop,
+      to: points.sfWaist,
+      y: points.sfWaist.y + paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'hem',
+      to: points.cfBottom,
+      from: points.sideBottom,
+      y: points.sideBottom.y + paperlessOffset,
+    })
+
+    if (sa) {
+      const hem = store.get('sarah.hem')
+      paths.hem = macro('hem', {
+        class: 'fabric',
+        path2: 'centerFront',
+        path1: 'sideFront',
+        hemWidth: hem,
+      }).hide()
+      paths.sa = macro('sa', {
+        paths: ['sideFront', { p: 'hem', offset: 0 }, 'centerFront', 'frontTopSa'],
+      })
+    }
+
+    points.title = points.cfSeat.shiftFractionTowards(points.sideSeat, 0.5)
+
     macro('title', {
       at: points.title,
-      nr: 1,
-      title: 'box',
+      nr: 2,
+      title: 'Front',
       align: 'center',
       scale: 0.8,
     })
