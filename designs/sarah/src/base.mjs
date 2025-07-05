@@ -46,7 +46,7 @@ function draftBase({ Path, Point, paths, points, measurements, options, part, st
   const backInsideDartLength = options.backInsideDartLength * measurements.waistToSeat
   const frontDartLength = options.frontDartLength * measurements.waistToSeat
   const sLength = options.length * measurements.waistToFloor
-  const seatCurveOffset = options.seatCurveOffset * seatWaistDiff
+  const sideSeamCurveOffset = options.sideSeamCurveOffset * seatWaistDiff
   const hem = options.hem * (sa ? sa : 10)
 
   store.set('sarah.hem', hem)
@@ -113,7 +113,7 @@ function draftBase({ Path, Point, paths, points, measurements, options, part, st
 
   points.ssh = points.sbTop.shiftFractionTowards(points.sideSeat, 0.5)
   const sbt2ssh = points.sbTop.dist(points.ssh)
-  points.sshCpC = points.ssh.shiftTowardsA(points.sbTop, seatCurveOffset, 270)
+  points.sshCpC = points.ssh.shiftTowardsA(points.sbTop, sideSeamCurveOffset, 270)
   points.sshTCp = points.sshCpC.shiftTowardsA(
     points.ssh,
     points.sbTop.dist(points.ssh) * 0.5 * cbqc,
@@ -154,7 +154,7 @@ function draftBase({ Path, Point, paths, points, measurements, options, part, st
   points.cftCp = points.cfTop.shiftTowards(points.sfWaist, cft2fdr * 0.5 * cbqc)
 
   points.sfh = points.sideSeat.shiftFractionTowards(points.sfTop, 0.5)
-  points.sfhCpC = points.sfh.shiftTowardsA(points.sideSeat, seatCurveOffset, -90)
+  points.sfhCpC = points.sfh.shiftTowardsA(points.sideSeat, sideSeamCurveOffset, -90)
   points.sfhTCp = points.sfhCpC.shiftTowardsA(
     points.sfh,
     points.sfh.dist(points.sfTop) * 0.5 * cbqc,
@@ -179,7 +179,7 @@ export const base = {
     waistEaseFront: { pct: 10, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
     waistEaseBack: { pct: 17, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
     waistRise: { pct: 6, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'advanced' },
-    seatCurveOffset: {
+    sideSeamCurveOffset: {
       pct: 2.5,
       min: 0,
       max: 5,
@@ -202,13 +202,6 @@ export const base = {
     },
     frontDartLength: { pct: 58, min: 40, max: 80, ...pctBasedOn('waistToSeat'), menu: 'advanced' },
     length: { pct: 100, min: 20, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
-    sideSeamCurve: {
-      pct: 2.5,
-      min: 0,
-      max: 5,
-      ...pctBasedOnDiff('waist', 'seat'),
-      menu: 'advanced',
-    },
     hem: {
       pct: 300,
       min: 100,

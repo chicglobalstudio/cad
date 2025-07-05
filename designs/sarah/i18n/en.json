@@ -1,9 +1,51 @@
 {
   "t": "Sarah",
-  "d": "A description for Sarah",
+  "d": "A FreeSewing pattern for a basic skirt block pattern (natural waist) based on Aldrich",
   "p": {
-    "box": "Box"
+    "back": "Back",
+    "front": "Front"
   },
   "s": { },
-  "o": { }
+  "o": {
+    "seatEase": {
+      "t": "Seat Ease",
+      "d": "Ease added to seat measurement"
+    },
+    "waistEaseFront": {
+      "t": "Front Waist Ease",
+      "d": "Ease added to front waistline"
+    },
+    "waistEaseBack": {
+      "t": "Back Waist Ease",
+      "d": "Ease added to back waistline"
+    },
+    "waistRise": {
+      "t": "Waist Rise",
+      "d": "Rise of waistline between front/back center and sides"
+    },
+    "sideSeamCurveOffset": {
+      "t": "Side Seam Curve Offset",
+      "d": "Offset from line between side seat and front/back side top to shape hip/seat curve"
+    },
+    "backOutsideDartLength": {
+      "t": "Back Outside Dart Length",
+      "d": "Length of the outside darts on the back"
+    },
+    "backInsideDartLength": {
+      "t": "Back Inside Dart Length",
+      "d": "Length of inside darts on back"
+    },
+    "frontDartLength": {
+      "t": "Front Dart Length",
+      "d": "Length of darts on front"
+    },
+    "length": {
+      "t": "Length",
+      "d": "Skirt length"
+    },
+    "hem": {
+      "t": "Hem",
+      "d": "Hem width"
+    },
+  }
 }
