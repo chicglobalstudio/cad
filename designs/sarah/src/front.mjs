@@ -118,9 +118,16 @@ export const front = {
         path2: 'centerFront',
         path1: 'sideFront',
         hemWidth: hem,
+        offset2: 0,
       }).hide()
+
       paths.sa = macro('sa', {
-        paths: ['sideFront', { p: 'hem', offset: 0 }, 'centerFront', 'frontTopSa'],
+        paths: [
+          'sideFront',
+          { p: 'hem', offset: 0 },
+          { p: 'centerFront', offset: 0 },
+          'frontTopSa',
+        ],
       })
     }
 
