@@ -176,8 +176,8 @@ export const base = {
   options: {
     paperlessOffset: 15,
     seatEase: { pct: 6.25, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
-    waistEaseFront: { pct: 10, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
-    waistEaseBack: { pct: 17, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
+    waistEaseFront: { pct: 10, min: 0, max: 20, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
+    waistEaseBack: { pct: 17, min: 0, max: 30, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
     waistRise: { pct: 6, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'advanced' },
     sideSeamCurveOffset: {
       pct: 2.5,

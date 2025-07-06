@@ -1,0 +1,122 @@
+---
+title: "Sarah Skirt Block: Design Options"
+sidebar_label: Design Options
+sidebar_position: 10
+toc_max_heading_level: 5
+---
+
+import SeatEase from '@site/docs/docs/designs/sarah/options/seatease/readme.mdx'
+import WaistEaseFront from '@site/docs/docs/designs/sarah/options/waisteasefront/readme.mdx'
+import WaistEaseBack from '@site/docs/docs/designs/sarah/options/waisteaseback/readme.mdx'
+import WaistRise from '@site/docs/docs/designs/sarah/options/waistrise/readme.mdx'
+import SideSeamCurveOffset from '@site/docs/docs/designs/sarah/options/sideseamcurveoffset/readme.mdx'
+import BackOutsideDartLength from '@site/docs/docs/designs/sarah/options/backoutsidedartlength/readme.mdx'
+import BackInsideDartLength from '@site/docs/docs/designs/sarah/options/backinsidedartlength/readme.mdx'
+import FrontDartLength from '@site/docs/docs/designs/sarah/options/frontdartlength/readme.mdx'
+import Length from '@site/docs/docs/designs/sarah/options/length/readme.mdx'
+import Hem from '@site/docs/docs/designs/sarah/options/hem/readme.mdx'
+
+These are based on the static values used in the book with some guesswork as to what they should vary with.
+
+## Fit {#fit}
+### Seat ease {#seatease}
+
+**Amount of ease at the seat level. Percentage of the difference between the waist and seat measurements**
+- Type: **Percentage**
+- Default: **6.25%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<SeatEase />
+
+### Waist ease {#waisteasefront}
+
+**Amount of ease at the waist level in the front. Percentage of the difference between the waist and seat measurements. Also determines front dart width.**
+- Type: **Percentage**
+- Default: **10%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<WaistEaseFront />
+
+### Waist ease {#waisteaseback}
+
+**Amount of ease at the waist level in the back. Percentage of the difference between the waist and seat measurements. Also determines back dart width.**
+- Type: **Percentage**
+- Default: **17%**
+- Minimum: **0%**
+- Maximum: **30%**
+
+<WaistEaseBack />
+
+## Style {#style}
+### Size of the hem {#hem}
+
+**The size of the hem. Pacentage of seam allowance.**
+- Type: **Percentage**
+- Default: **300%**
+- Minimum: **100%**
+- Maximum: **900%**
+
+<Hem />
+
+### Length {#length}
+
+**This sets the length of the skirt. Percentage of the Waist to Floor measurement.**
+- Type: **Percentage**
+- Default: **100%**
+- Minimum: **20%**
+- Maximum: **100%**
+
+<Length />
+
+## Advanced {#advanced}
+### Waist rise {#waistrise}
+
+**Height difference between the centers and sides at the waist. Percentage of the difference between the waist and seat measurements.**
+- Type: **Percentage**
+- Default: **6%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<WaistRise />
+
+### Side seam curve offset {#sideseamcurveoffset}
+
+**Offset from the line between the waist and seat used to generate a curve. Percentage of the difference between the waist and seat measurements.**
+- Type: **Percentage**
+- Default: **2.5%**
+- Minimum: **0%**
+- Maximum: **5%**
+
+<SideSeamCurveOffset />
+
+### Back inside dart length {#backinsidedartlength}
+
+**How far down the back inside pair of darts go from the waist. This is a factor of the Waist To Seat measurement.**
+- Type: **Percentage**
+- Default: **50%**
+- Minimum: **68%**
+- Maximum: **75%**
+
+<BackInsideDartLength />
+
+### Back outside dart length {#backoutsidedartlength}
+
+**How far down the back outside pair of darts go from the waist. This is a factor of the Waist To Seat measurement.**
+- Type: **Percentage**
+- Default: **50%**
+- Minimum: **63%**
+- Maximum: **75%**
+
+<BackOutsideDartLength />
+
+### Front dart length {#frontdartlength}
+
+**How far down the front pair of darts go from the waist. This is a factor of the Waist To Seat measurement.**
+- Type: **Percentage**
+- Default: **40%**
+- Minimum: **58%**
+- Maximum: **80%**
+
+<FrontDartLength />
