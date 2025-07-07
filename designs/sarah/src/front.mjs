@@ -22,6 +22,7 @@ export const front = {
       snippets,
       macro,
       part,
+      complete,
     } = params
 
     const paperlessOffset = options.paperlessOffset
@@ -34,24 +35,42 @@ export const front = {
 
     paths.centerFront = new Path().move(points.cfBottom).line(points.cfTop).hide()
 
-    paths.frontTop = new Path()
+    paths.frontTopNoDart = new Path()
       .move(points.cfTop)
       .curve(points.cftCp, points.fdrCp, points.frontDartRight)
-      .line(points.frontDartBottom)
-      .line(points.frontDartLeft)
+      .noop('frontDart')
       .curve(points.fdlCp, points.sftCp, points.sfTop)
       .hide()
+
+    if (complete) {
+      paths.frontTop = paths.frontTopNoDart
+        .clone()
+        .insop(
+          'frontDart',
+          new Path()
+            .move(points.frontDartRight)
+            .line(points.frontDartBottom)
+            .line(points.frontDartLeft)
+        )
+    } else {
+      paths.frontTop = paths.frontTopNoDart.clone()
+    }
 
     paths.frontTopSa = new Path().move(points.cfTop).line(points.sfTop).hide()
 
     paths.fabric = paths.sideFront.clone().join(paths.centerFront).join(paths.frontTop)
 
-    macro('cutOnFold', {
-      from: points.cfTop,
-      to: points.cfBottom,
-      grainline: true,
-      offset: -paperlessOffset,
-    })
+    if (options.cutFrontOnFold) {
+      store.cutlist.addCut({ cut: 1, onFold: true })
+      macro('cutOnFold', {
+        from: points.cfTop,
+        to: points.cfBottom,
+        grainline: true,
+        offset: -paperlessOffset,
+      })
+    } else {
+      store.cutlist.addCut({ cut: 2, onFold: false })
+    }
 
     macro('vd', {
       id: 'centerFront',
@@ -113,27 +132,43 @@ export const front = {
 
     if (sa) {
       const hem = store.get('sarah.hem')
-      paths.hem = macro('hem', {
-        class: 'fabric',
-        path2: 'centerFront',
-        path1: 'sideFront',
-        hemWidth: hem,
-        offset2: 0,
-      }).hide()
+      if (options.cutFrontOnFold) {
+        paths.hem = macro('hem', {
+          class: 'fabric',
+          path2: 'centerFront',
+          path1: 'sideFront',
+          hemWidth: hem,
+          offset2: 0,
+        }).hide()
 
-      paths.sa = macro('sa', {
-        paths: [
-          'sideFront',
-          { p: 'hem', offset: 0 },
-          { p: 'centerFront', offset: 0 },
-          'frontTopSa',
-        ],
-      })
+        paths.sa = macro('sa', {
+          paths: [
+            'sideFront',
+            { p: 'hem', offset: 0 },
+            { p: 'centerFront', offset: 0 },
+            'frontTopSa',
+          ],
+        })
+      } else {
+        paths.hem = macro('hem', {
+          class: 'fabric',
+          path2: 'centerFront',
+          path1: 'sideFront',
+          hemWidth: hem,
+        }).hide()
+
+        paths.sa = macro('sa', {
+          paths: ['sideFront', { p: 'hem', offset: 0 }, 'centerFront', 'frontTopSa'],
+        })
+      }
     }
 
     points.title = points.cfSeat
       .shiftFractionTowards(points.sideSeat, 0.5)
       .shift(270, points.cfSeat.dist(points.cfBottom) / 2)
+
+    points.logo = points.title.shift(90, 100)
+    snippets.logo = new Snippet('logo', points.logo)
 
     macro('title', {
       at: points.title,

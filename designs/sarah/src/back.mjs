@@ -8,7 +8,19 @@ export const back = {
   options: {},
   plugins: [pathUtilsPlugin],
   from: base,
-  draft: ({ points, Path, paths, options, sa, macro, part, store }) => {
+  draft: ({
+    points,
+    Path,
+    paths,
+    options,
+    sa,
+    macro,
+    part,
+    store,
+    snippets,
+    Snippet,
+    complete,
+  }) => {
     const paperlessOffset = options.paperlessOffset
 
     paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
@@ -29,16 +41,20 @@ export const back = {
       .curve(points.bidLCp, points.cbTopCp, points.cbTop)
       .hide()
 
-    paths.backTop = paths.backTopNoDarts
-      .clone()
-      .insop(
-        'backOutsideDart',
-        new Path().line(points.backOutsideDartBottom).line(points.backOutsideDartLeft)
-      )
-      .insop(
-        'backInsideDart',
-        new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
-      )
+    if (complete) {
+      paths.backTop = paths.backTopNoDarts
+        .clone()
+        .insop(
+          'backOutsideDart',
+          new Path().line(points.backOutsideDartBottom).line(points.backOutsideDartLeft)
+        )
+        .insop(
+          'backInsideDart',
+          new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
+        )
+    } else {
+      paths.backTop = paths.backTopNoDarts.clone()
+    }
 
     paths.fabric = paths.centerBack
       .clone()
@@ -48,28 +64,47 @@ export const back = {
 
     if (sa) {
       const hem = store.get('sarah.hem')
-      paths.hem = macro('hem', {
-        class: 'fabric',
-        path1: 'centerBack',
-        path2: 'sideBack',
-        hemWidth: hem,
-        offset1: 0,
-      }).hide()
-      paths.sa = macro('sa', {
-        paths: [
-          { p: 'centerBack', offset: 0 },
-          { p: 'hem', offset: 0 },
-          'sideBack',
-          'backTopNoDarts',
-        ],
-      })
+      if (options.cutBackOnFold) {
+        paths.hem = macro('hem', {
+          class: 'fabric',
+          path1: 'centerBack',
+          path2: 'sideBack',
+          hemWidth: hem,
+          offset1: 0,
+        }).hide()
+
+        paths.sa = macro('sa', {
+          paths: [
+            { p: 'centerBack', offset: 0 },
+            { p: 'hem', offset: 0 },
+            'sideBack',
+            'backTopNoDarts',
+          ],
+        })
+      } else {
+        paths.hem = macro('hem', {
+          class: 'fabric',
+          path1: 'centerBack',
+          path2: 'sideBack',
+          hemWidth: hem,
+        }).hide()
+
+        paths.sa = macro('sa', {
+          paths: ['centerBack', { p: 'hem', offset: 0 }, 'sideBack', 'backTopNoDarts'],
+        })
+      }
     }
 
-    macro('cutOnFold', {
-      from: points.cbTop,
-      to: points.cbBottom,
-      grainline: true,
-    })
+    if (options.cutBackOnFold) {
+      store.cutlist.addCut({ cut: 1, onFold: true })
+      macro('cutOnFold', {
+        from: points.cbTop,
+        to: points.cbBottom,
+        grainline: true,
+      })
+    } else {
+      store.cutlist.addCut({ cut: 2, onFold: false })
+    }
 
     macro('vd', {
       id: 'centerBack',
@@ -155,6 +190,9 @@ export const back = {
     points.title = points.cbSeat
       .shiftFractionTowards(points.sideSeat, 0.5)
       .shift(270, points.cbSeat.dist(points.cbBottom) / 2)
+
+    points.logo = points.title.shift(90, 100)
+    snippets.logo = new Snippet('logo', points.logo)
 
     /*
      * Add the title
