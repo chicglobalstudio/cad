@@ -19,6 +19,7 @@ import { i18n as devon } from '@freesewing/devon'
 import { i18n as diana } from '@freesewing/diana'
 import { i18n as florence } from '@freesewing/florence'
 import { i18n as florent } from '@freesewing/florent'
+import { i18n as gale } from '@freesewing/gale'
 import { i18n as gozer } from '@freesewing/gozer'
 import { i18n as hi } from '@freesewing/hi'
 import { i18n as holmes } from '@freesewing/holmes'
@@ -88,6 +89,7 @@ export const i18n = {
   diana,
   florence,
   florent,
+  gale,
   gozer,
   hi,
   holmes,
