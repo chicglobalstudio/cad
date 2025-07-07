@@ -20,18 +20,25 @@ export const back = {
       .curve(points.sshTCp, points.sshTCp, points.sbTop)
       .hide()
 
-    paths.backTop = new Path()
+    paths.backTopNoDarts = new Path()
       .move(points.sbTop)
       .curve(points.sbtCp, points.bodRCp, points.backOutsideDartRight)
-      .line(points.backOutsideDartBottom)
-      .line(points.backOutsideDartLeft)
+      .noop('backOutsideDart')
       .curve(points.bodLCp, points.bidRCp, points.backInsideDartRight)
-      .line(points.backInsideDartBottom)
-      .line(points.backInsideDartLeft)
+      .noop('backInsideDart')
       .curve(points.bidLCp, points.cbTopCp, points.cbTop)
       .hide()
 
-    paths.backTopSa = new Path().move(points.sbTop).line(points.cbTop).hide()
+    paths.backTop = paths.backTopNoDarts
+      .clone()
+      .insop(
+        'backOutsideDart',
+        new Path().line(points.backOutsideDartBottom).line(points.backOutsideDartLeft)
+      )
+      .insop(
+        'backInsideDart',
+        new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
+      )
 
     paths.fabric = paths.centerBack
       .clone()
@@ -49,7 +56,12 @@ export const back = {
         offset1: 0,
       }).hide()
       paths.sa = macro('sa', {
-        paths: [{ p: 'centerBack', offset: 0 }, { p: 'hem', offset: 0 }, 'sideBack', 'backTopSa'],
+        paths: [
+          { p: 'centerBack', offset: 0 },
+          { p: 'hem', offset: 0 },
+          'sideBack',
+          'backTopNoDarts',
+        ],
       })
     }
 
