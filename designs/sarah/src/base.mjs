@@ -5,14 +5,41 @@ import { Point, pctBasedOn, cbqc } from '@freesewing/core'
  *
  * @param {string} measurement1 - The first measurement to base the calculation on
  * @param {string} measurement2 - The second measurement to base the calculation on
+ * @param {string} measurement3 - The third measurement to base the calculation on instead of measurement2(if defined)
  * @return {object} result - An object with the toAbs() and fromAbs() methods based on (measurement1 - measurement2)
  */
-export function pctBasedOnDiff(measurement1, measurement2) {
+export function pctBasedOnDiff(measurement1, measurement2, measurement3) {
   return {
-    toAbs: (val, { measurements }) =>
-      (measurements[measurement1] - measurements[measurement2]) * val,
-    fromAbs: (val, { measurements }) =>
-      Math.round((10000 * val) / (measurements[measurement1] - measurements[measurement2])) / 10000,
+    toAbs: (val, { measurements, options }) => {
+      ;(options.topAtHips && measurements[measurement3]
+        ? measurements[measurement1] - measurements[measurement3]
+        : measurements[measurement1] - measurements[measurement2]) * val
+    },
+    fromAbs: (val, { measurements, options }) => {
+      Math.round(
+        (10000 * val) /
+          (options.topAtHips && measurements[measurement3]
+            ? measurements[measurement1] - measurements[measurement3]
+            : measurements[measurement1] - measurements[measurement2])
+      ) / 10000
+    },
+  }
+}
+
+export function pctWaistToSeat() {
+  return {
+    toAbs: (val, { measurements, options }) => {
+      ;(options.topAtHips && measurements.hips && measurements.waistToHips
+        ? measurements.waistToSeat - measurements.waistToHips
+        : measurements.waistToSeat) * val
+    },
+    fromAbs: (val, { measurements, options }) => {
+      Math.round(10000 * val) /
+        (options.topAtHips && measurements.hips && measurements.waistToHips
+          ? measurements.waistToSeat - measurements.waistToHips
+          : measurements.waistToSeat) /
+        10000
+    },
   }
 }
 
@@ -34,7 +61,11 @@ Point.prototype.shiftTowardsA = function (that, dist, theta) {
 }
 
 function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa }) {
-  const seatWaistDiff = measurements.seat - measurements.waist
+  const waist =
+    options.topAtHips && measurements.hips && measurements.waistToHips
+      ? measurements.hips
+      : measurements.waist
+  const seatWaistDiff = measurements.seat - waist
   const seatEase = seatWaistDiff * options.seatEase
   const waistEaseFront = options.waistEaseFront * seatWaistDiff
   const frontDartWidth = waistEaseFront
@@ -48,13 +79,17 @@ function draftBase({ Path, Point, paths, points, measurements, options, part, st
   const sLength = options.length * measurements.waistToFloor
   const sideSeamCurveOffset = options.sideSeamCurveOffset * seatWaistDiff
   const hem = options.hem * (sa ? sa : 10)
+  const waistToSeat =
+    options.topAtHips && measurements.hips && measurements.waistToHips
+      ? measurements.waistToSeat - measurements.waistToHips
+      : measurements.waistToSeat
 
   store.set('sarah.hem', hem)
-  const qWaistBack = measurements.waist / 4 + waistEaseBack
-  const qWaistFront = measurements.waist / 4 + waistEaseFront
+  const qWaistBack = waist / 4 + waistEaseBack
+  const qWaistFront = waist / 4 + waistEaseFront
 
   points.cbTop = new Point(0, 0)
-  points.cbSeat = points.cbTop.shift(270, measurements.waistToSeat)
+  points.cbSeat = points.cbTop.shift(270, waistToSeat)
   points.cbBottom = points.cbTop.shift(270, sLength)
 
   points.sideBottom = points.cbBottom.shift(0, measurements.seat / 4 + seatEase)
@@ -126,7 +161,7 @@ function draftBase({ Path, Point, paths, points, measurements, options, part, st
   )
 
   points.cfTop = points.cbTop.shift(0, measurements.seat / 2 + seatEase)
-  points.cfSeat = points.cfTop.shift(-90, measurements.waistToSeat)
+  points.cfSeat = points.cfTop.shift(-90, waistToSeat)
   points.cfBottom = points.cfTop.shift(-90, sLength)
   points.sfWaist = points.cfTop.shiftTowards(points.cbTop, qWaistFront)
   points.sfTop = points.sfWaist.shift(90, waistRise)
@@ -173,35 +208,60 @@ export const base = {
   draft: draftBase,
   hide: { self: true },
   measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor'],
+  optionalMeasurements: ['hips', 'waistToHips'],
   options: {
     paperlessOffset: 15,
-    seatEase: { pct: 6.25, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
-    waistEaseFront: { pct: 10, min: 0, max: 20, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
-    waistEaseBack: { pct: 17, min: 0, max: 30, ...pctBasedOnDiff('seat', 'waist'), menu: 'fit' },
-    waistRise: { pct: 6, min: 0, max: 10, ...pctBasedOnDiff('seat', 'waist'), menu: 'advanced' },
+    seatEase: {
+      pct: 6.25,
+      min: 0,
+      max: 10,
+      ...pctBasedOnDiff('seat', 'waist', 'hips'),
+      menu: 'fit',
+    },
+    waistEaseFront: {
+      pct: 10,
+      min: 0,
+      max: 20,
+      ...pctBasedOnDiff('seat', 'waist', 'hips'),
+      menu: 'fit',
+    },
+    waistEaseBack: {
+      pct: 17,
+      min: 0,
+      max: 30,
+      ...pctBasedOnDiff('seat', 'waist', 'hips'),
+      menu: 'fit',
+    },
+    waistRise: {
+      pct: 6,
+      min: 0,
+      max: 10,
+      ...pctBasedOnDiff('seat', 'waist', 'hips'),
+      menu: 'advanced',
+    },
     sideSeamCurveOffset: {
       pct: 2.5,
       min: 0,
       max: 5,
-      ...pctBasedOnDiff('seat', 'waist'),
+      ...pctBasedOnDiff('seat', 'waist', 'hips'),
       menu: 'advanced',
     },
     backOutsideDartLength: {
       pct: 63,
       min: 50,
       max: 75,
-      ...pctBasedOn('waistToSeat'),
+      ...pctWaistToSeat(),
       menu: 'advanced',
     },
     backInsideDartLength: {
       pct: 68,
       min: 50,
       max: 75,
-      ...pctBasedOn('waistToSeat'),
+      ...pctWaistToSeat(),
       menu: 'advanced',
     },
-    frontDartLength: { pct: 58, min: 40, max: 80, ...pctBasedOn('waistToSeat'), menu: 'advanced' },
-    length: { pct: 100, min: 20, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
+    frontDartLength: { pct: 58, min: 40, max: 80, ...pctWaistToSeat(), menu: 'advanced' },
+    length: { pct: 100, min: 20, max: 100, ...pctWaistToSeat(), menu: 'style' },
     hem: {
       pct: 300,
       min: 100,
@@ -214,5 +274,6 @@ export const base = {
       },
       menu: (sa) => (sa ? 'style' : null),
     },
+    topAtHips: { bool: false, menu: 'style' },
   },
 }

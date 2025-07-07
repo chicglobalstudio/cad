@@ -140,7 +140,9 @@ export const back = {
       y: points.sideBottom.y + paperlessOffset,
     })
 
-    points.title = points.cbSeat.shiftFractionTowards(points.sideSeat, 0.5)
+    points.title = points.cbSeat
+      .shiftFractionTowards(points.sideSeat, 0.5)
+      .shift(270, points.cbSeat.dist(points.cbBottom) / 2)
 
     /*
      * Add the title

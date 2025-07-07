@@ -131,7 +131,9 @@ export const front = {
       })
     }
 
-    points.title = points.cfSeat.shiftFractionTowards(points.sideSeat, 0.5)
+    points.title = points.cfSeat
+      .shiftFractionTowards(points.sideSeat, 0.5)
+      .shift(270, points.cfSeat.dist(points.cfBottom) / 2)
 
     macro('title', {
       at: points.title,
