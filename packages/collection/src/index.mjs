@@ -21,6 +21,7 @@ import { Devon as devon } from '@freesewing/devon'
 import { Diana as diana } from '@freesewing/diana'
 import { Florence as florence } from '@freesewing/florence'
 import { Florent as florent } from '@freesewing/florent'
+import { Gale as gale } from '@freesewing/gale'
 import { Gozer as gozer } from '@freesewing/gozer'
 import { Hannah as hannah } from '@freesewing/hannah'
 import { Hi as hi } from '@freesewing/hi'
@@ -102,6 +103,7 @@ export const designs = {
   diana,
   florence,
   florent,
+  gale,
   gozer,
   hannah,
   hi,
