@@ -53,7 +53,15 @@ export const back = {
           new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
         )
     } else {
-      paths.backTop = paths.backTopNoDarts.clone()
+      paths.backTop = paths.backTopNoDarts
+        .insop(
+          'backOutsideDart',
+          new Path().move(points.backOutsideDartRight).line(points.backOutsideDartLeft)
+        )
+        .insop(
+          'backInsideDart',
+          new Path().move(points.backInsideDartRight).line(points.backInsideDartLeft)
+        )
     }
 
     paths.fabric = paths.centerBack

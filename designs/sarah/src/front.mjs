@@ -53,7 +53,9 @@ export const front = {
             .line(points.frontDartLeft)
         )
     } else {
-      paths.frontTop = paths.frontTopNoDart.clone()
+      paths.frontTop = paths.frontTopNoDart
+        .clone()
+        .insop('frontDart', new Path().move(points.frontDartRight).line(points.frontDartLeft))
     }
 
     paths.frontTopSa = new Path().move(points.cfTop).line(points.sfTop).hide()
