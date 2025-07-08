@@ -20,6 +20,7 @@ export const back = {
     snippets,
     Snippet,
     complete,
+    paperless,
   }) => {
     const paperlessOffset = options.paperlessOffset
 
@@ -212,6 +213,12 @@ export const back = {
       align: 'center',
       scale: 0.8,
     })
+
+    if (!paperless && complete) {
+      points.miniscale = points.__macro_title_title_notes.shift(-90, options.paperlessOffset)
+
+      macro('miniscale', { at: points.miniscale })
+    }
 
     return part
   },

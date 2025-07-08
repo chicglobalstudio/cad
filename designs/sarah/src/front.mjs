@@ -23,6 +23,7 @@ export const front = {
       macro,
       part,
       complete,
+      paperless,
     } = params
 
     const paperlessOffset = options.paperlessOffset
@@ -179,6 +180,12 @@ export const front = {
       align: 'center',
       scale: 0.8,
     })
+
+    if (!paperless && complete) {
+      points.miniscale = points.__macro_title_title_notes.shift(-90, options.paperlessOffset)
+
+      macro('miniscale', { at: points.miniscale })
+    }
 
     return part
   },
