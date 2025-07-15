@@ -1,0 +1,22 @@
+{
+  "t": "Sunny",
+  "d": "An 18th century split-side skirt",
+  "p": {
+    "front": "Front",
+    "back": "Back",
+    "waistband": "Waistband"
+  },
+  "s": {
+    "cutFrontPanel.t": "The skirt front panel is not shown",
+    "cutFrontPanel.d": "The **skirt front panel** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
+    "cutBackPanel.t": "The skirt back panel is not shown",
+    "cutBackPanel.d": "The **skirt back panel** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
+    "ribbonLength.t": "A ribbon is selected for waistband ties",
+    "ribbonLength.d": "This will require two lengths of ribbon approximately {{{ waistbandLength }}} long",
+    "cutWaistband.t": "The waistband is not shown",
+    "cutWaistband.d": "The **waistband** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
+    "fabricWaistbandSelected.t": "A fabric waistband is selected",
+    "fabricWaistbandSelected.d": "Extra waistband length may be required depending on fabric used and waistband width"
+  },
+  "o": { }
+}
