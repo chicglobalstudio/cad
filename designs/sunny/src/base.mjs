@@ -2,7 +2,7 @@ import { pctBasedOn } from '@freesewing/core'
 
 export const base = {
   name: 'sunny.base',
-  measurements: ['waist', 'waistToSeat', 'waistToHips'],
+  measurements: ['waist', 'waistToSeat'],
   optionalMeasurements: [],
   options: {
     centerBoxPleat: true,
@@ -10,7 +10,7 @@ export const base = {
       pct: 20,
       min: -30,
       max: 30,
-      ...pctBasedOn('waistToHips'),
+      ...pctBasedOn('waistToSeat'),
       menu: 'fit',
     },
     pleatOverlap: {
@@ -23,7 +23,7 @@ export const base = {
       pct: 75,
       min: 0,
       max: 100,
-      ...pctBasedOn('waistToHips'),
+      ...pctBasedOn('waistToSeat'),
       menu: 'fit',
     },
     length: {
@@ -37,7 +37,7 @@ export const base = {
       pct: 25,
       min: 0,
       max: 100,
-      ...pctBasedOn('waistToHips'),
+      ...pctBasedOn('waistToSeat'),
       menu: (mergedOptions) => (mergedOptions.fabricWaistband ? 'style' : false),
     },
     fabricWaistband: {
@@ -50,6 +50,18 @@ export const base = {
       max: 500,
       ...pctBasedOn('waist'),
       menu: 'style',
+    },
+    hem: {
+      pct: 300,
+      min: 100,
+      max: 900,
+      fromAbs: function (mm, settings) {
+        return mm / (settings.sa ? settings.sa : 10)
+      },
+      toAbs: function (pct, settings) {
+        return pct * (settings.sa ? settings.sa : 10)
+      },
+      menu: (sa) => (sa ? 'style' : null),
     },
   },
   draft: ({
@@ -64,25 +76,32 @@ export const base = {
     store,
     expand,
     units,
+    sa,
   }) => {
     const waist = measurements.waist
     const hWaist = waist / 2
     const waistEase = measurements.waistToSeat * options.waistEase
     const l = options.length * measurements.waist
     store.set('length', l)
-    const w = (hWaist * 3) / (1 - options.pleatOverlap) + waistEase
+    const w = (hWaist / (1 - options.pleatOverlap) + waistEase) * 3
     store.set('width', w)
 
     const b = options.waistbandLength * measurements.waist
     store.set('waistbandLength', b)
 
+    const o = options.sideOpeningLength * measurements.waistToSeat
+    const h = hWaist + waistEase / 2
+
     if (expand) {
       store.flag.preset('expandIsOn')
     }
 
+    const hem = options.hem * (sa ? sa : 10)
+    store.set('hem', hem)
+    const waistbandWidth = options.waistbandWidth * 4 * measurements.waistToSeat
+    store.set('waistbandWidth', waistbandWidth)
+
     if (options.fabricWaistband) {
-      const waistbandWidth = options.waistbandWidth * 4 * measurements.waistToHips
-      store.set('waistbandWidth', waistbandWidth)
       store.flag.note({
         msg: 'sunny:fabricWaistbandSelected',
       })
@@ -93,7 +112,7 @@ export const base = {
       store.flag.note({
         msg: 'sunny:ribbonLength',
         replace: {
-          waistbandLength: units(l),
+          waistbandLength: units(b),
         },
       })
     }
@@ -105,10 +124,19 @@ export const base = {
     points.bl = new Point(0, l)
     points.br = new Point(w, l)
     points.tr = new Point(w, 0)
+
+    points.lNotch = new Point(0, o)
+    points.rNotch = new Point(w, o)
+
+    points.wtlNotch = new Point(b / 2 - h, waistbandWidth / 4)
+    points.wtrNotch = new Point(b / 2 + h, waistbandWidth / 4)
+    points.wblNotch = new Point(b / 2 - h, (waistbandWidth / 4) * 3)
+    points.wbrNotch = new Point(b / 2 + h, (waistbandWidth / 4) * 3)
+
     points.text = new Point(25, 50)
-
     points.title = points.text.shift(0, 100)
+    points.logo = points.title.shift(0, 100)
 
-    return part
+    return part.hide()
   },
 }

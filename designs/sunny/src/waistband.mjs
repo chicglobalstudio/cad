@@ -5,7 +5,20 @@ export const waistband = {
   measurements: [],
   optionalMeasurements: [],
   from: base,
-  draft: ({ Point, points, Path, paths, macro, part, options, expand, store, units }) => {
+  draft: ({
+    Point,
+    points,
+    Path,
+    paths,
+    macro,
+    part,
+    options,
+    expand,
+    store,
+    units,
+    snippets,
+    Snippet,
+  }) => {
     const l = store.get('waistbandLength')
     const w = store.get('waistbandWidth')
 
@@ -40,6 +53,27 @@ export const waistband = {
       .line(points.wtr)
       .line(points.tl)
       .close()
+
+    macro('hd', {
+      id: 'length',
+      from: points.tl,
+      to: points.wtr,
+      y: 10,
+    })
+
+    macro('vd', {
+      id: 'width',
+      from: points.tl,
+      to: points.wbl,
+      x: 10,
+    })
+
+    macro('sprinkle', {
+      snippet: 'notch',
+      on: ['wtlNotch', 'wtrNotch', 'wblNotch', 'wbrNotch'],
+    })
+
+    snippets.logo = new Snippet('logo', points.logo)
 
     macro('title', {
       at: points.title,
