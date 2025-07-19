@@ -5,8 +5,13 @@
   "description": "A FreeSewing pattern for an 18th century split side skirt",
   "name": "Sunny Split-side Skirt",
   "difficulty": 1,
-  "tags": ["skirt", "bottoms"],
-  "techniques": ["hem"],
+  "tags": [
+    "skirt",
+    "bottoms"
+  ],
+  "techniques": [
+    "hem"
+  ],
   "version": "4.1.0",
   "pkg": "@freesewing/sunny",
   "collection": true

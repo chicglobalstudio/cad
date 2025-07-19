@@ -20,6 +20,7 @@ export const back = {
     sa,
     snippets,
     Snippet,
+    complete,
   }) => {
     const hem = store.get('hem')
 
@@ -52,6 +53,11 @@ export const back = {
     paths.top = new Path().move(points.tr).line(points.tl).hide()
 
     paths.fabric = paths.left.join(paths.right).join(paths.top)
+
+    if (complete) {
+      paths.upFolds.unhide()
+      paths.downFolds.unhide()
+    }
 
     if (sa) {
       paths.hem = macro('hem', {

@@ -18,6 +18,7 @@ export const waistband = {
     units,
     snippets,
     Snippet,
+    complete,
   }) => {
     const l = store.get('waistbandLength')
     const w = store.get('waistbandWidth')
@@ -46,6 +47,20 @@ export const waistband = {
       return part.hide()
     }
 
+    if (complete) {
+      paths.fold1 = new Path()
+        .move(points.wfold1tr)
+        .line(points.wfold1tl)
+        .move(points.wfold1br)
+        .line(points.wfold1bl)
+        .addClass('fabric dashed stroke-sm')
+
+      paths.fold2 = new Path()
+        .move(points.wfold2r)
+        .line(points.wfold2l)
+        .addClass('fabric lashed stroke-sm')
+    }
+
     paths.waistband = new Path()
       .move(points.tl)
       .line(points.wbl)
@@ -67,6 +82,8 @@ export const waistband = {
       to: points.wbl,
       x: 10,
     })
+
+    store.cutlist.addCut({ cut: 2, identical: true })
 
     macro('sprinkle', {
       snippet: 'notch',

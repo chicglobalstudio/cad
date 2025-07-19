@@ -32,7 +32,7 @@
 
 # @freesewing/sunny
 
-A FreeSewing pattern that needs a description
+A FreeSewing pattern for an 18th century split side skirt
 
 
 

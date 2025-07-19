@@ -5,7 +5,6 @@ export const base = {
   measurements: ['waist', 'waistToSeat'],
   optionalMeasurements: [],
   options: {
-    centerBoxPleat: true,
     waistEase: {
       pct: 20,
       min: -30,
@@ -16,7 +15,7 @@ export const base = {
     pleatOverlap: {
       pct: 0,
       min: 0,
-      max: 99,
+      max: 50,
       menu: 'style',
     },
     sideOpeningLength: {
@@ -42,6 +41,12 @@ export const base = {
     },
     fabricWaistband: {
       bool: false,
+      menu: 'style',
+    },
+    numPleats: {
+      count: 10,
+      min: 5,
+      max: 25,
       menu: 'style',
     },
     waistbandLength: {
@@ -77,13 +82,16 @@ export const base = {
     expand,
     units,
     sa,
+    complete,
+    snippets,
+    Snippet,
   }) => {
     const waist = measurements.waist
-    const hWaist = waist / 2
     const waistEase = measurements.waistToSeat * options.waistEase
+    const hWaist = (waistEase + waist) / 2
     const l = options.length * measurements.waist
     store.set('length', l)
-    const w = (hWaist / (1 - options.pleatOverlap) + waistEase) * 3
+    const w = (hWaist / (1 - options.pleatOverlap)) * 3
     store.set('width', w)
 
     const b = options.waistbandLength * measurements.waist
@@ -127,6 +135,41 @@ export const base = {
 
     points.lNotch = new Point(0, o)
     points.rNotch = new Point(w, o)
+
+    if (complete) {
+      points.wfold1tr = points.wtr.shift(-90, waistbandWidth / 4)
+      points.wfold1tl = points.tl.shift(-90, waistbandWidth / 4)
+      points.wfold1br = points.wbr.shift(90, waistbandWidth / 4)
+      points.wfold1bl = points.wbl.shift(90, waistbandWidth / 4)
+
+      points.wfold2r = points.wtr.shift(-90, waistbandWidth / 2)
+      points.wfold2l = points.tl.shift(-90, waistbandWidth / 2)
+
+      const pps = options.numPleats
+      const ws = (measurements.waist + waistEase) / 2
+      const pleatWidth = ws / options.numPleats
+      const pleatInterval = pleatWidth * (3 - options.pleatOverlap)
+
+      for (let i = 0; i < pps; i++) {
+        // pleat
+        for (let j = 0; j < 2; j++) {
+          // up/down
+          for (let k = 0; k < 2; k++) {
+            // top/bottom
+            points[`pleat${i + 1}_${k ? 'top' : 'bottom'}_${j ? 'up' : 'down'}`] = points[
+              k ? 'tl' : 'bl'
+            ].shift(0, pleatWidth * (2 - j) + pleatInterval * i)
+          }
+        }
+      }
+
+      paths.upFolds = new Path().hide().addClass('lashed')
+      paths.downFolds = new Path().hide().addClass('dashed')
+      for (let i = pps; i > 0; i--) {
+        paths.upFolds.move(points[`pleat${i}_top_up`]).line(points[`pleat${i}_bottom_up`])
+        paths.downFolds.move(points[`pleat${i}_top_down`]).line(points[`pleat${i}_bottom_down`])
+      }
+    }
 
     points.wtlNotch = new Point(b / 2 - h, waistbandWidth / 4)
     points.wtrNotch = new Point(b / 2 + h, waistbandWidth / 4)

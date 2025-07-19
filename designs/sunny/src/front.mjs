@@ -21,6 +21,7 @@ export const front = {
     sa,
     snippets,
     Snippet,
+    complete,
   }) => {
     const hem = store.get('hem')
 
@@ -57,6 +58,11 @@ export const front = {
 
     paths.fabric = paths.left.join(paths.right).join(paths.top)
 
+    if (complete) {
+      paths.upFolds.unhide()
+      paths.downFolds.unhide()
+    }
+
     if (sa) {
       paths.hem = macro('hem', {
         class: 'fabric',
@@ -75,14 +81,14 @@ export const front = {
     })
 
     macro('hd', {
-      id: 'length',
+      id: 'width',
       from: points.tl,
       to: points.tr,
       y: 10,
     })
 
     macro('vd', {
-      id: 'width',
+      id: 'length',
       from: points.tl,
       to: points.bl,
       x: 10,
