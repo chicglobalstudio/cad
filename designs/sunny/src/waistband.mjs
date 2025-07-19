@@ -94,7 +94,7 @@ export const waistband = {
 
     macro('title', {
       at: points.title,
-      nr: 3,
+      nr: 2,
       title: 'waistband',
       align: 'center',
       scale: 0.8,

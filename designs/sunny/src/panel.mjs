@@ -1,8 +1,8 @@
 import { base } from './base.mjs'
 import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
-export const back = {
-  name: 'sunny.back',
+export const panel = {
+  name: 'sunny.panel',
   measurements: [],
   optionalMeasurements: [],
   from: base,
@@ -95,7 +95,7 @@ export const back = {
     macro('title', {
       at: points.title,
       nr: 1,
-      title: 'back',
+      title: 'panel',
       align: 'center',
       scale: 0.8,
     })

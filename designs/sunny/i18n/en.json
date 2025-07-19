@@ -2,8 +2,7 @@
   "t": "Sunny",
   "d": "An 18th century split-side skirt",
   "p": {
-    "front": "Front",
-    "back": "Back",
+    "panel": "Front/back skirt panels",
     "waistband": "Waistband"
   },
   "s": {
