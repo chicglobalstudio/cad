@@ -1,15 +1,26 @@
 import { pctBasedOn } from '@freesewing/core'
 
+function pctWaistSeatDiff() {
+  return {
+    toAbs: (val, { measurements }, mergeOptions) => {
+      return val * (measurements.waist - measurements.seat)
+    },
+    fromAbs: (val, { measurements }, mergeOptions) => {
+      return Math.round(10000 * val) / (measurements.waist - measurements.seat) / 10000
+    },
+  }
+}
+
 export const base = {
   name: 'sunny.base',
-  measurements: ['waist', 'waistToSeat'],
+  measurements: ['waist', 'waistToSeat', 'seat'],
   optionalMeasurements: [],
   options: {
     waistEase: {
       pct: 20,
       min: -30,
       max: 30,
-      ...pctBasedOn('waistToSeat'),
+      ...pctWaistSeatDiff(),
       menu: 'fit',
     },
     pleatOverlap: {
@@ -150,12 +161,12 @@ export const base = {
       const pleatWidth = ws / options.numPleats
       const pleatInterval = pleatWidth * (3 - options.pleatOverlap)
 
+      // pleat
       for (let i = 0; i < pps; i++) {
-        // pleat
+        // up/down
         for (let j = 0; j < 2; j++) {
-          // up/down
+          // top/bottom
           for (let k = 0; k < 2; k++) {
-            // top/bottom
             points[`pleat${i + 1}_${k ? 'top' : 'bottom'}_${j ? 'up' : 'down'}`] = points[
               k ? 'tl' : 'bl'
             ].shift(0, pleatWidth * (2 - j) + pleatInterval * i)
