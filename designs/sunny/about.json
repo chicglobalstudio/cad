@@ -10,7 +10,8 @@
     "bottoms"
   ],
   "techniques": [
-    "hem"
+    "hem",
+    "pleat"
   ],
   "version": "4.1.0",
   "pkg": "@freesewing/sunny",
