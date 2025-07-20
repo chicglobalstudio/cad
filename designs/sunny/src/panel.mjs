@@ -5,6 +5,7 @@ export const panel = {
   name: 'sunny.panel',
   measurements: [],
   optionalMeasurements: [],
+  plugins: [pathUtilsPlugin],
   from: base,
   options: {},
   draft: ({
@@ -21,7 +22,9 @@ export const panel = {
     snippets,
     Snippet,
     complete,
+    options,
   }) => {
+    const paperlessOffset = options.paperlessOffset
     const hem = store.get('hem')
 
     if (!expand) {
@@ -29,7 +32,7 @@ export const panel = {
       const l = store.get('length') + sa + (sa ? hem : 0)
 
       store.flag.note({
-        msg: `sunny:cutBackPanel`,
+        msg: `sunny:cutPanel`,
         notes: ['flag:partHiddenByExpand'],
         replace: {
           width: units(w),
@@ -59,6 +62,11 @@ export const panel = {
       paths.downFolds.unhide()
     }
 
+    macro('sprinkle', {
+      snippet: 'notch',
+      on: ['tl', 'tr'],
+    })
+
     if (sa) {
       paths.hem = macro('hem', {
         class: 'fabric',
@@ -80,14 +88,28 @@ export const panel = {
       id: 'length',
       from: points.tl,
       to: points.tr,
-      y: 10,
+      y: paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'pleatA',
+      to: points.pleat3_top_down,
+      from: points.pleat3_top_up,
+      y: paperlessOffset * 2,
+    })
+
+    macro('hd', {
+      id: 'pleatB',
+      from: points.pleat3_top_down,
+      to: points.pleat4_top_up,
+      y: paperlessOffset * 2,
     })
 
     macro('vd', {
       id: 'width',
       from: points.tl,
       to: points.bl,
-      x: 10,
+      x: paperlessOffset,
     })
 
     snippets.logo = new Snippet('logo', points.logo)
@@ -97,7 +119,6 @@ export const panel = {
       nr: 1,
       title: 'panel',
       align: 'center',
-      scale: 0.8,
     })
 
     return part

@@ -3,17 +3,18 @@
   "d": "An 18th century split-side skirt",
   "p": {
     "panel": "Front/back skirt panels",
+    "binding": "Binding",
     "waistband": "Waistband"
   },
   "s": {
-    "cutFrontPanel.t": "The skirt front panel is not shown",
-    "cutFrontPanel.d": "The **skirt front panel** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
-    "cutBackPanel.t": "The skirt back panel is not shown",
-    "cutBackPanel.d": "The **skirt back panel** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
+    "cutPanel.t": "The skirt front/back panels are not shown",
+    "cutPanel.d": "Each **panel** is a rectangles of fabric {{{ width }}} wide and {{{ length }}} long",
     "ribbonLength.t": "A ribbon is selected for waistband ties",
     "ribbonLength.d": "This will require two lengths of ribbon approximately {{{ waistbandLength }}} long",
     "cutWaistband.t": "The waistband is not shown",
-    "cutWaistband.d": "The **waistband** is one rectangle of fabric {{{ width }}} wide and {{{ length }}}",
+    "cutWaistband.d": "The **waistband** is two rectangles of fabric {{{ width }}} wide and {{{ length }}} long",
+    "cutBinding.t": "The binding is not shown",
+    "cutBinding.d": "Each **binding** is two rectangles of fabric {{{ width }}} wide and {{{ length }}} long",
     "fabricWaistbandSelected.t": "A fabric waistband is selected",
     "fabricWaistbandSelected.d": "Extra waistband length may be required depending on fabric used and waistband width"
   },
@@ -37,6 +38,14 @@
     "waistbandWidth": {
       "t": "Waistband Width",
       "d": "Width of the fabric waistband."
+    },
+    "bindingWidth": {
+      "t": "Waistband Width",
+      "d": "Width of the fabric waistband."
+    },
+    "fabricBinding": {
+      "t": "Fabric Binding",
+      "d": "Use a fabric binding to secure and finish the pleats."
     },
     "fabricWaistband": {
       "t": "Fabric Waistband",

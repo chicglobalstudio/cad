@@ -19,7 +19,9 @@ export const waistband = {
     snippets,
     Snippet,
     complete,
+    paperless,
   }) => {
+    const paperlessOffset = options.paperlessOffset
     const l = store.get('waistbandLength')
     const w = store.get('waistbandWidth')
 
@@ -47,20 +49,6 @@ export const waistband = {
       return part.hide()
     }
 
-    if (complete) {
-      paths.fold1 = new Path()
-        .move(points.wfold1tr)
-        .line(points.wfold1tl)
-        .move(points.wfold1br)
-        .line(points.wfold1bl)
-        .addClass('fabric dashed stroke-sm')
-
-      paths.fold2 = new Path()
-        .move(points.wfold2r)
-        .line(points.wfold2l)
-        .addClass('fabric lashed stroke-sm')
-    }
-
     paths.waistband = new Path()
       .move(points.tl)
       .line(points.wbl)
@@ -69,18 +57,55 @@ export const waistband = {
       .line(points.tl)
       .close()
 
+    if (!complete) {
+      return part
+    }
+
+    paths.fold1 = new Path()
+      .move(points.wfold1tr)
+      .line(points.wfold1tl)
+      .move(points.wfold1br)
+      .line(points.wfold1bl)
+      .addClass('fabric dashed stroke-sm')
+
+    paths.fold2 = new Path()
+      .move(points.wfold2r)
+      .line(points.wfold2l)
+      .addClass('fabric lashed stroke-sm')
+
     macro('hd', {
       id: 'length',
       from: points.tl,
       to: points.wtr,
-      y: 10,
+      y: paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'waistNotch1',
+      from: points.wfold1tl,
+      to: points.wtlNotch,
+      y: points.wfold1tl.y + paperlessOffset,
+    })
+
+    macro('hd', {
+      id: 'waistNotch2',
+      to: points.wfold1tr,
+      from: points.wtrNotch,
+      y: points.wfold1tr.y + paperlessOffset,
     })
 
     macro('vd', {
       id: 'width',
       from: points.tl,
       to: points.wbl,
-      x: 10,
+      x: paperlessOffset,
+    })
+
+    macro('vd', {
+      id: 'wfold',
+      from: points.wtr,
+      to: points.wfold1tr,
+      x: points.wtr.x - paperlessOffset,
     })
 
     store.cutlist.addCut({ cut: 2, identical: true })
@@ -90,14 +115,11 @@ export const waistband = {
       on: ['wtlNotch', 'wtrNotch', 'wblNotch', 'wbrNotch'],
     })
 
-    snippets.logo = new Snippet('logo', points.logo)
-
     macro('title', {
       at: points.title,
-      nr: 2,
+      nr: options.fabricBinding ? 3 : 2,
       title: 'waistband',
       align: 'center',
-      scale: 0.8,
     })
 
     return part
