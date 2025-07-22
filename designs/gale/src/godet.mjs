@@ -1,26 +1,12 @@
 import { base as sarahBase } from '@freesewing/sarah'
-
-function draftBase({
-  points,
-  Path,
-  paths,
-  options,
-  sa,
-  macro,
-  part,
-  store,
-  snippets,
-  Snippet,
-  complete,
-}) {
-  return part
-}
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const godet = {
   name: 'gale.godet',
   from: sarahBase,
-  hide: { from: true },
+  // hide: { from: true },
   measurements: [],
+  plugins: [pathUtilsPlugin],
   options: {
     godetRadius: {
       pct: 50,
@@ -31,9 +17,10 @@ export const godet = {
       },
       fromAbs: (val, { measurements }, mergeOptions) => {
         return (
-          Math.round(10000 * val) /
-          (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) /
-          10000
+          Math.round(
+            (10000 * val) /
+              (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat)
+          ) / 10000
         )
       },
       menu: 'style',
@@ -62,6 +49,7 @@ export const godet = {
     Snippet,
     complete,
     measurements,
+    paperless,
   }) => {
     const length = options.length * measurements.waistToFloor
     const godetRadius = options.godetRadius * (length - measurements.waistToSeat)
@@ -73,15 +61,24 @@ export const godet = {
     paths.godetSegment = new Path()
       .move(points.godetLeft)
       .circleSegment(godetSweep, points.godetCenter)
+      .hide()
 
     points.godetRight = paths.godetSegment.end()
-    paths.godetAngle = new Path()
-      .move(points.godetRight)
-      .line(points.godetCenter)
-      .line(points.godetLeft)
+
+    paths.gright = new Path().move(points.godetRight).line(points.godetCenter).hide()
+    paths.gleft = new Path().move(points.godetCenter).line(points.godetLeft).hide()
+
+    paths.godet = paths.gleft.join(paths.godetSegment).join(paths.gright).close()
+
+    macro('ld ', {
+      id: 'godetRadius',
+      from: 'godetCenter',
+      to: 'godetLeft',
+      d: options.paperlessOffset,
+    })
 
     if (sa) {
-      paths.sa = macro('sa', { paths: ['godetAngle', { p: paths.godetSegment, offset: hem }] })
+      paths.sa = macro('sa', { paths: ['gleft', { p: paths.godetSegment, offset: hem }, 'gright'] })
     }
 
     points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
