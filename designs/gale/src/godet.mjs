@@ -70,10 +70,9 @@ export const godet = {
 
     paths.godet = paths.gleft.join(paths.godetSegment).join(paths.gright).close()
 
-    macro('ld ', {
-      id: 'godetRadius',
-      from: 'godetCenter',
-      to: 'godetLeft',
+    macro('ld', {
+      from: points.godetCenter,
+      to: points.godetLeft,
       d: options.paperlessOffset,
     })
 
@@ -81,14 +80,16 @@ export const godet = {
       paths.sa = macro('sa', { paths: ['gleft', { p: paths.godetSegment, offset: hem }, 'gright'] })
     }
 
+    macro('grainline', {
+      from: points.godetCenter,
+      to: points.cbBottom,
+    })
+
     points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
 
     points.glogo = points.gtitle.shift(90, 100)
     snippets.logo = new Snippet('logo', points.glogo)
 
-    /*
-     * Add the title
-     */
     macro('title', {
       at: points.gtitle,
       nr: 3,
@@ -96,6 +97,12 @@ export const godet = {
       align: 'center',
       scale: 0.8,
     })
+
+    if (!paperless && complete) {
+      points.miniscale = points.__macro_title_title_notes.shift(-90, options.paperlessOffset)
+
+      macro('miniscale', { at: points.miniscale })
+    }
 
     return part
   },
