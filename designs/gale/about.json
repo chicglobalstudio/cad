@@ -1,12 +1,22 @@
 {
   "id": "gale",
-  "code": "Your name here",
-  "design": "Your name here",
+  "code": "Timur Duehr",
+  "design": "Timur Duehr",
   "description": "A FreeSewing pattern that needs a description",
-  "name": "Gale Something",
+  "name": "Gale Skirt With Godet",
   "difficulty": 2,
-  "tags": [],
-  "techniques": [],
+  "tags": [
+    "skirts",
+    "bottoms"
+  ],
+  "techniques": [
+    "hem",
+    "lining",
+    "curved-seam",
+    "godet",
+    "dart",
+    "zipper"
+  ],
   "version": "4.1.0",
   "pkg": "@freesewing/gale",
   "collection": true

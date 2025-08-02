@@ -8,7 +8,14 @@ export const front = {
   after: [godet],
   measurements: [],
   options: {},
-  draft: ({ part }) => {
+  draft: ({ options, part, store, points, Point, snippets, Snippet }) => {
+    if (!options.cutFrontOnFold) {
+      const godetRadius = store.get('gale.godetRadius')
+
+      points.godetNotch = points.cfBottom.shift(90, godetRadius)
+      snippets.godetNotch = new Snippet('notch', points.godetNotch)
+    }
+
     return part
   },
 }
