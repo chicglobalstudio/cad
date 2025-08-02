@@ -7,7 +7,14 @@ export const back = {
   name: 'gale.back',
   hide: { from: true },
   options: {},
-  draft: ({ part }) => {
+  draft: ({ options, part, store, points, Point, snippets, Snippet }) => {
+    if (!options.cutBackOnFold) {
+      const godetRadius = store.get('gale.godetRadius')
+
+      points.godetNotch = points.cbBottom.shift(90, godetRadius)
+      snippets.godetNotch = new Snippet('notch', points.godetNotch)
+    }
+
     return part
   },
 }

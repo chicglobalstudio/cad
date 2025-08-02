@@ -4,10 +4,14 @@ import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 export const godet = {
   name: 'gale.godet',
   from: sarahBase,
-  // hide: { from: true },
   measurements: [],
   plugins: [pathUtilsPlugin],
   options: {
+    godetShape: {
+      dflt: 'arc',
+      list: ['arc', 'squared', 'triangle', 'kite'],
+      menu: 'style',
+    },
     godetRadius: {
       pct: 50,
       min: 0,
@@ -28,8 +32,30 @@ export const godet = {
     godetSweep: {
       deg: 45,
       min: 0,
-      max: 360,
+      max: 180,
       menu: 'style',
+    },
+    godetExtraLength: {
+      pct: 50,
+      min: 0,
+      max: 200,
+      toAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          val *
+          (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) *
+          mergeOptions.godetRadius
+        )
+      },
+      fromAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          Math.round(
+            (10000 * val) /
+              ((mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) *
+                margeOptions.godetRadius)
+          ) / 10000
+        )
+      },
+      menu: (settings, mergedOptions) => (mergedOptions.godetShape === 'kite' ? 'style' : false),
     },
     cutBackOnFold: {
       bool: false,
@@ -53,22 +79,47 @@ export const godet = {
   }) => {
     const length = options.length * measurements.waistToFloor
     const godetRadius = options.godetRadius * (length - measurements.waistToSeat)
+    store.set('gale.godetRadius', godetRadius)
     const godetSweep = options.godetSweep
     const hem = store.get('sarah.hem')
     points.godetCenter = points.cbBottom.shift(90, godetRadius)
     points.godetLeft = points.godetCenter.shift(-90 - godetSweep / 2, godetRadius)
+    points.godetRight = points.godetCenter.shift(-90 + godetSweep / 2, godetRadius)
+    points.godetLRM = points.godetLeft.shiftFractionTowards(points.godetRight, 0.5)
 
-    paths.godetSegment = new Path()
-      .move(points.godetLeft)
-      .circleSegment(godetSweep, points.godetCenter)
-      .hide()
-
-    points.godetRight = paths.godetSegment.end()
+    switch (options.godetShape) {
+      case 'arc':
+        paths.godetBottom = new Path()
+          .move(points.godetLeft)
+          .circleSegment(godetSweep, points.godetCenter)
+          .hide()
+        break
+      case 'squared':
+        points.godetBottom = points.godetLRM.shift(-90, points.godetLRM.dist(points.godetRight))
+        paths.godetBottom = new Path()
+          .move(points.godetLeft)
+          .line(points.godetBottom)
+          .line(points.godetRight)
+          .hide()
+        break
+      case 'triangle':
+        paths.godetBottom = new Path().move(points.godetLeft).line(points.godetRight).hide()
+        break
+      case 'kite':
+        const godetLength = options.godetExtraLength * godetRadius
+        points.godetBottom = points.godetLRM.shift(-90, godetLength)
+        paths.godetBottom = new Path()
+          .move(points.godetLeft)
+          .line(points.godetBottom)
+          .line(points.godetRight)
+          .hide()
+        break
+    }
 
     paths.gright = new Path().move(points.godetRight).line(points.godetCenter).hide()
     paths.gleft = new Path().move(points.godetCenter).line(points.godetLeft).hide()
 
-    paths.godet = paths.gleft.join(paths.godetSegment).join(paths.gright).close()
+    paths.godet = paths.gleft.join(paths.godetBottom).join(paths.gright).close()
 
     macro('ld', {
       from: points.godetCenter,
@@ -76,19 +127,31 @@ export const godet = {
       d: options.paperlessOffset,
     })
 
+    if (complete) {
+      macro('hd', {
+        from: points.godetLeft,
+        to: points.godetRight,
+        y: points.godetLeft.y + options.paperlessOffset,
+        force: true,
+      })
+    }
+
     if (sa) {
-      paths.sa = macro('sa', { paths: ['gleft', { p: paths.godetSegment, offset: hem }, 'gright'] })
+      paths.sa = macro('sa', {
+        paths: ['gleft', { p: paths.godetBottom, offset: hem }, 'gright'],
+        mode: options.godetShape === 'arc' ? 'corner' : 'cut',
+      })
     }
 
     macro('grainline', {
       from: points.godetCenter,
-      to: points.cbBottom,
+      to: points.godetLRM,
     })
 
     points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
 
-    points.glogo = points.gtitle.shift(90, 100)
-    snippets.logo = new Snippet('logo', points.glogo)
+    points.glogo = points.gtitle.shiftFractionTowards(points.godetCenter, 0.6)
+    snippets.logo = new Snippet('logo', points.glogo).scale(0.5)
 
     macro('title', {
       at: points.gtitle,
@@ -99,7 +162,7 @@ export const godet = {
     })
 
     if (!paperless && complete) {
-      points.miniscale = points.__macro_title_title_notes.shift(-90, options.paperlessOffset)
+      points.miniscale = points.godetCenter.shift(0, options.paperlessOffset * 2)
 
       macro('miniscale', { at: points.miniscale })
     }
