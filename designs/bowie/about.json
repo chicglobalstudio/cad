@@ -1,0 +1,20 @@
+{
+  "id": "bowie",
+  "code": "Timur Duehr",
+  "design": "Timur Duehr",
+  "description": "A FreeSewing pattern for a six godet skirt",
+  "name": "Bowie Skirt",
+  "difficulty": 3,
+  "tags": [
+    "skirts",
+    "bottoms"
+  ],
+  "techniques": [
+    "elastic",
+    "hem",
+    "curved-seam"
+  ],
+  "version": "4.1.0",
+  "pkg": "@freesewing/bowie",
+  "collection": true
+}
