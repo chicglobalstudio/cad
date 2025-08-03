@@ -183,7 +183,7 @@ export const front = {
     macro('title', {
       at: points.title,
       nr: 2,
-      title: 'Front',
+      title: 'front',
       align: 'center',
       scale: 0.8,
     })

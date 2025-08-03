@@ -217,7 +217,7 @@ export const back = {
     macro('title', {
       at: points.title,
       nr: 1,
-      title: 'Back',
+      title: 'back',
       align: 'center',
       scale: 0.8,
     })
