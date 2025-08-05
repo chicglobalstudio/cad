@@ -14,6 +14,7 @@ function draftUmbraBase({
   units,
   macro,
   part,
+  log,
 }) {
   /*
    * Helper Functions
@@ -63,6 +64,7 @@ function draftUmbraBase({
     y: utils.stretchToScale(options.yStretch),
     elastic: utils.stretchToScale(options.elasticStretch),
   }
+  store.set('stretch', stretch)
 
   let minFabricWidth = options.minFabricWidth * measurements.seat
 
@@ -445,6 +447,41 @@ function draftUmbraBase({
     .hide()
 
   /*
+   * Construct lining if desired
+   */
+  if (!options.frontLining) {
+    /*
+     * Determine Lining front location
+     */
+    // rescale option
+    const lfFactor = (1 + options.liningFrontPosition) / 2
+    const lbFactor = (1 + options.liningBackPosition) / 2
+
+    //calculate front and back
+    const miny = Math.min(
+      points.cfWaistbandDipFront.y,
+      points.cfWaistband.y,
+      points.sideWaistbandFront.y
+    )
+    const maxy = Math.max(
+      points.cfWaistbandDipBack.y,
+      points.cfWaistbandBack.y,
+      points.sideWaistbandBack.y
+    )
+    const cfFrontY = interpolateValue(miny, points.cfMiddle.y, maxy, lfFactor)
+    store.set('cfFrontY', cfFrontY)
+    const cfBackY = interpolateValue(miny, points.cfMiddle.y, maxy, lbFactor)
+    store.set('cfBackY', cfBackY)
+
+    // verify some amount of validity
+    if (cfFrontY <= cfBackY) log.error('Front of lining is behind back of lining.')
+
+    //
+    if (options.liningFrontPosition != 1) {
+    }
+  }
+
+  /*
    * Construct pockets if desired
    */
   if (options.pockets !== 'none') {
@@ -675,6 +712,18 @@ export const base = {
      * gussetPosition allows you to shift the gusset towards the front or back
      */
     gussetPosition: { pct: 50, min: 20, max: 100, menu: 'fit' },
+
+    /*
+     * liningFrontPosition allows you to select the position of the gusset lining in the front.
+     * Must be greater than liningBackPosition.
+     */
+    liningFrontPosition: { pct: 100, min: -50, max: 100, menu: 'fit' },
+
+    /*
+     * liningBackPosition allows you to select the position of the gusset lining in the back.
+     * Must be less than liningFrontPosition.
+     */
+    liningBackPosition: { pct: 0, min: -100, max: 50, menu: 'fit' },
 
     /*
      * The gusset width, based on the crossSeam measurement

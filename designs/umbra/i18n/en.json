@@ -5,6 +5,7 @@
     "back": "Back",
     "elastic": "Elastic",
     "front": "Front",
+    "gusset": "Gusset Lining",
     "base": "Base"
   },
   "s": {
@@ -20,6 +21,10 @@
     "flipBackYes.d": "Flips the back part, which is constructed upside down, to an upright orientation",
     "flipBackNo.t": "Keep upside down",
     "flipBackNo.d": "Keeps the back part in its original orientation, which might help in the pattern inspector view",
+    "frontLiningYes.t": "Lining in front piece only.",
+    "frontLiningYes.d": "Disable to control lining location",
+    "frontLiningNo.t": "Customize lining location.",
+    "frontLiningNo.d": "Select front and back positions of lining.",
     "pockets.none.t": "No Pockets",
     "pockets.none.d": "Create the design without any pockets (default)",
     "pockets.inside.t": "Inside Pockets",
@@ -31,6 +36,10 @@
     "zipper": "Zipper"
   },
   "o": {
+    "frontLining": {
+      "t": "Front Lining",
+      "d": "Line front piece only."
+    },
     "bulge": {
       "t": "Bulge",
       "d": "Increase the bugle angle to create more room in the front pouch. Doesn't kick in below 2 degrees."
