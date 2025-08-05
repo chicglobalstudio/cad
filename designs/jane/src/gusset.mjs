@@ -34,7 +34,7 @@ export const gusset = {
       .addClass('fabric')
       .close()
 
-    store.cutlist.setCut({ cut: 2, from: 'fabric' })
+    store.cutlist.setCut({ cut: 2, from: 'fabric', identical: 'true'})
 
     points.title = points.gussetLeft.shift(300, gussetMeasure / 2)
     macro('title', {
