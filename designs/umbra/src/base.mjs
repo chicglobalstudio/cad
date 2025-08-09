@@ -1,5 +1,27 @@
 import { stretchToScale } from '@freesewing/core'
 
+/*
+ * Helper Functions
+ */
+/**
+ * Interpolates between 3 given values.
+ * A factor of 0 will return `v1`, a factor of 0.5 will return `v2` and a factor of 1 will return `v3`.
+ * In between factors will interpolate linearly between the neighbouring values.
+ * Factors outside the range 0..1 are unsupported.
+ *
+ * @param v1 {number} First value
+ * @param v2 {number} Second value
+ * @param v3 {number} Third value
+ * @param factor {number} factor
+ * @return {number}
+ */
+export function interpolateValue(v1, v2, v3, factor) {
+  if (factor < 0.5) {
+    return 2 * (v2 * factor + v1 * (0.5 - factor))
+  }
+  return 2 * (v3 * (factor - 0.5) + v2 * (1 - factor))
+}
+
 function draftUmbraBase({
   options,
   Point,
@@ -37,7 +59,6 @@ function draftUmbraBase({
     }
     return 2 * (v3 * (factor - 0.5) + v2 * (1 - factor))
   }
-
   /**
    * Interpolates between 3 given points.
    * A factor of 0 will return `p1`, a factor of 0.5 will return `p2` and a factor of 1 will return `p3`.
@@ -447,41 +468,6 @@ function draftUmbraBase({
     .hide()
 
   /*
-   * Construct lining if desired
-   */
-  if (!options.frontLining) {
-    /*
-     * Determine Lining front location
-     */
-    // rescale option
-    const lfFactor = (1 + options.liningFrontPosition) / 2
-    const lbFactor = (1 + options.liningBackPosition) / 2
-
-    //calculate front and back
-    const miny = Math.min(
-      points.cfWaistbandDipFront.y,
-      points.cfWaistband.y,
-      points.sideWaistbandFront.y
-    )
-    const maxy = Math.max(
-      points.cfWaistbandDipBack.y,
-      points.cfWaistbandBack.y,
-      points.sideWaistbandBack.y
-    )
-    const cfFrontY = interpolateValue(miny, points.cfMiddle.y, maxy, lfFactor)
-    store.set('cfFrontY', cfFrontY)
-    const cfBackY = interpolateValue(miny, points.cfMiddle.y, maxy, lbFactor)
-    store.set('cfBackY', cfBackY)
-
-    // verify some amount of validity
-    if (cfFrontY <= cfBackY) log.error('Front of lining is behind back of lining.')
-
-    //
-    if (options.liningFrontPosition != 1) {
-    }
-  }
-
-  /*
    * Construct pockets if desired
    */
   if (options.pockets !== 'none') {
@@ -714,16 +700,33 @@ export const base = {
     gussetPosition: { pct: 50, min: 20, max: 100, menu: 'fit' },
 
     /*
+     * use front part as lining (default/original behavior)
+     */
+    frontLining: {
+      bool: true,
+      menu: (settings, mergedOptions) => (mergedOptions?.bulge < 2 ? 'style' : false),
+    },
+
+    /*
      * liningFrontPosition allows you to select the position of the gusset lining in the front.
      * Must be greater than liningBackPosition.
      */
-    liningFrontPosition: { pct: 100, min: -50, max: 100, menu: 'fit' },
+    liningFrontPosition: {
+      pct: 50,
+      min: 0,
+      max: 100,
+      menu: (settings, mergedOptions) => (mergedOptions?.frontLining ? false : 'fit'),
+    },
 
     /*
      * liningBackPosition allows you to select the position of the gusset lining in the back.
-     * Must be less than liningFrontPosition.
      */
-    liningBackPosition: { pct: 0, min: -100, max: 50, menu: 'fit' },
+    liningBackPosition: {
+      pct: 20,
+      min: 0,
+      max: 100,
+      menu: (settings, mergedOptions) => (mergedOptions?.frontLining ? false : 'fit'),
+    },
 
     /*
      * The gusset width, based on the crossSeam measurement

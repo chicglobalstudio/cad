@@ -90,8 +90,10 @@ function draftUmbraFront({
         .unhide()
     }
   }
-  store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: !expand })
-  store.cutlist.addCut({ cut: 1, from: 'lining', onFold: !expand })
+  store.cutlist.addCut({ cut: 1, from: 'fabric', onFold: !expand })
+  if (options.frontLining || options.bulge >= 2)
+    store.cutlist.addCut({ cut: 1, from: 'lining', onFold: !expand })
+
   points.title = points.cfWaistbandDipFront.shift(-45, 20).shift(-90, 40)
   if (expand) {
     macro('grainline', {
@@ -204,13 +206,6 @@ function draftUmbraFront({
       )
     }
   }
-
-  /*
-   * Clean up paths from base
-   */
-  delete paths.back
-  delete paths.front
-  delete paths.saBase
 
   /*
    * Title

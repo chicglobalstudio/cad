@@ -31,11 +31,20 @@
     "pockets.inside.d": "Create two secret pockets on the insides and a center front pouch",
     "pockets.zipper.t": "Front pockets with zippers",
     "pockets.zipper.d": "Create two front pockets with zippers",
+    "usingFront": "Front of lining starts above waistband dip or leg holes. Using front waistband",
     "foldLining": "Fold lining",
     "pocketSeam": "Pocket seam",
     "zipper": "Zipper"
   },
   "o": {
+    "liningFrontPosition": {
+      "t": "Lining Front Position",
+      "d": "Location of the front of the gusset lining on the front piece."
+    },
+    "liningBackPosition": {
+      "t": "Lining Back Position",
+      "d": "Location of the back of the gusset lining on the back piece."
+    },
     "frontLining": {
       "t": "Front Lining",
       "d": "Line front piece only."

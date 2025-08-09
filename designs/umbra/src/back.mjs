@@ -194,21 +194,6 @@ function draftUmbraBack({
   }
 
   /*
-   * Clean up paths from base
-   */
-  delete paths.back
-  delete paths.front
-  delete paths.gusset
-  delete paths.frontAndGusset
-  delete paths.bulge
-  delete paths.pocketHeight
-  delete paths.saBase
-  delete paths.pocketShape
-  delete paths.zipper
-  delete paths.mirroredZipper
-  delete paths.zipperCut
-
-  /*
    * Title
    */
   if (options.flipBack) {
