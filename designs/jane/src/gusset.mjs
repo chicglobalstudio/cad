@@ -18,7 +18,7 @@ export const gusset = {
     part,
     store,
   }) {
-    const gussetMeasure = measurements.biceps * (0.5 + 0.85) * options.gussetSize
+   const gussetMeasure = measurements.biceps * 0.675 * options.gussetSize
 
     points.gussetLeft = new Point(0, 0)
     points.gussetRight = new Point(gussetMeasure, 0)
