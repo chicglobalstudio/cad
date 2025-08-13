@@ -1,68 +1,11 @@
-import { base as sarahBase } from '@freesewing/sarah'
+import { base } from './base.mjs'
 import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { godetPlugin } from '@freesewing/plugin-godet'
 
 export const godet = {
   name: 'gale.godet',
-  from: sarahBase,
-  measurements: [],
+  from: base,
   plugins: [pathUtilsPlugin, godetPlugin],
-  options: {
-    godetShape: {
-      dflt: 'arc',
-      list: ['arc', 'squared', 'triangle', 'kite'],
-      menu: 'style',
-    },
-    godetRadius: {
-      pct: 50,
-      min: 0,
-      max: 100,
-      toAbs: (val, { measurements }, mergeOptions) => {
-        return val * (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat)
-      },
-      fromAbs: (val, { measurements }, mergeOptions) => {
-        return (
-          Math.round(
-            (10000 * val) /
-              (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat)
-          ) / 10000
-        )
-      },
-      menu: 'style',
-    },
-    godetSweep: {
-      deg: 45,
-      min: 0,
-      max: 180,
-      menu: 'style',
-    },
-    godetExtraLength: {
-      pct: 50,
-      min: 0,
-      max: 200,
-      toAbs: (val, { measurements }, mergeOptions) => {
-        return (
-          val *
-          (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) *
-          mergeOptions.godetRadius
-        )
-      },
-      fromAbs: (val, { measurements }, mergeOptions) => {
-        return (
-          Math.round(
-            (10000 * val) /
-              ((mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) *
-                margeOptions.godetRadius)
-          ) / 10000
-        )
-      },
-      menu: (settings, mergedOptions) => (mergedOptions.godetShape === 'kite' ? 'style' : false),
-    },
-    cutBackOnFold: {
-      bool: false,
-      menu: 'style',
-    },
-  },
   draft: ({
     points,
     Path,
@@ -78,24 +21,21 @@ export const godet = {
     measurements,
     paperless,
   }) => {
-    const length = options.length * measurements.waistToFloor
-    const godetRadius = options.godetRadius * (length - measurements.waistToSeat)
-    store.set('gale.godetRadius', godetRadius)
+    const godetRadius = store.get('gale.godetRadius')
     const godetSweep = options.godetSweep
+    console.log(options)
     const hem = store.get('sarah.hem')
     points.godetCenter = points.cbBottom.shift(90, godetRadius)
     const godetLength = options.godetExtraLength ? options.godetExtraLength * godetRadius : 0
 
-    console.log(
-      macro('godet', {
-        from: points.godetCenter,
-        sweep: godetSweep,
-        hem: hem,
-        shape: options.godetShape,
-        radius: godetRadius,
-        extraLength: godetLength,
-      })
-    )
+    macro('godet', {
+      from: points.godetCenter,
+      sweep: godetSweep,
+      hem: hem,
+      shape: options.godetShape,
+      radius: godetRadius,
+      extraLength: godetLength,
+    })
 
     points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
 

@@ -1,12 +1,11 @@
 import { back as sarahBack } from '@freesewing/sarah'
-import { godet } from './godet.mjs'
+import { base } from './base.mjs'
 
 export const back = {
   from: sarahBack,
-  after: [godet],
   name: 'gale.back',
   hide: { from: true },
-  options: {},
+  after: [base],
   draft: ({ options, part, store, points, Point, snippets, Snippet }) => {
     if (!options.cutBackOnFold) {
       const godetRadius = store.get('gale.godetRadius')
