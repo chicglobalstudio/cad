@@ -134,7 +134,7 @@ export const legband = {
 
     points.gridAnchor = (traditional ? points.pF : points.pG).clone()
 
-    store.cutlist.addCut({ cut: 2, from: 'fabric' })
+    store.cutlist.addCut({ cut: 4, from: 'fabric' })
 
     points.logo = points.pA.shiftFractionTowards(points.pE, 0.5) //.shift(180,70).shift(270,30);
     snippets.logo = new Snippet('logo', points.logo)
