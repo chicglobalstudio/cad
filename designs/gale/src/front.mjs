@@ -1,13 +1,11 @@
 import { front as sarahFront } from '@freesewing/sarah'
-import { godet } from './godet.mjs'
+import { base } from './base.mjs'
 
 export const front = {
   from: sarahFront,
   name: 'gale.front',
   hide: { from: true },
-  after: [godet],
-  measurements: [],
-  options: {},
+  after: [base],
   draft: ({ options, part, store, points, Point, snippets, Snippet }) => {
     if (!options.cutFrontOnFold) {
       const godetRadius = store.get('gale.godetRadius')
