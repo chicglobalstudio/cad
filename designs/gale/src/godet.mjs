@@ -96,71 +96,7 @@ export const godet = {
         extraLength: godetLength,
       })
     )
-    // points.godetLeft = points.godetCenter.shift(-90 - godetSweep / 2, godetRadius)
-    // points.godetRight = points.godetCenter.shift(-90 + godetSweep / 2, godetRadius)
-    // points.godetLRM = points.godetLeft.shiftFractionTowards(points.godetRight, 0.5)
-    //
-    // switch (options.godetShape) {
-    //   case 'arc':
-    //     paths.godetBottom = new Path()
-    //       .move(points.godetLeft)
-    //       .circleSegment(godetSweep, points.godetCenter)
-    //       .hide()
-    //     break
-    //   case 'squared':
-    //     points.godetBottom = points.godetLRM.shift(-90, points.godetLRM.dist(points.godetRight))
-    //     paths.godetBottom = new Path()
-    //       .move(points.godetLeft)
-    //       .line(points.godetBottom)
-    //       .line(points.godetRight)
-    //       .hide()
-    //     break
-    //   case 'triangle':
-    //     paths.godetBottom = new Path().move(points.godetLeft).line(points.godetRight).hide()
-    //     break
-    //   case 'kite':
-    //     const godetLength = options.godetExtraLength * godetRadius
-    //     points.godetBottom = points.godetLRM.shift(-90, godetLength)
-    //     paths.godetBottom = new Path()
-    //       .move(points.godetLeft)
-    //       .line(points.godetBottom)
-    //       .line(points.godetRight)
-    //       .hide()
-    //     break
-    // }
-    //
-    // paths.gright = new Path().move(points.godetRight).line(points.godetCenter).hide()
-    // paths.gleft = new Path().move(points.godetCenter).line(points.godetLeft).hide()
-    //
-    // paths.godet = paths.gleft.join(paths.godetBottom).join(paths.gright).close()
-    //
-    // macro('ld', {
-    //   from: points.godetCenter,
-    //   to: points.godetLeft,
-    //   d: options.paperlessOffset,
-    // })
-    //
-    // if (complete) {
-    //   macro('hd', {
-    //     from: points.godetLeft,
-    //     to: points.godetRight,
-    //     y: points.godetLeft.y + options.paperlessOffset,
-    //     force: true,
-    //   })
-    // }
-    //
-    // if (sa) {
-    //   paths.sa = macro('sa', {
-    //     paths: ['gleft', { p: paths.godetBottom, offset: hem }, 'gright'],
-    //     mode: options.godetShape === 'arc' ? 'corner' : 'cut',
-    //   })
-    // }
-    //
-    // macro('grainline', {
-    //   from: points.godetCenter,
-    //   to: points.godetLRM,
-    // })
-    //
+
     points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
 
     points.glogo = points.gtitle.shiftFractionTowards(points.godetCenter, 0.6)
