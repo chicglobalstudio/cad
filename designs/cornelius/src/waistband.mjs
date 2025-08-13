@@ -74,7 +74,7 @@ export const waistband = {
       to: points.pB,
     })
 
-    store.cutlist.addCut({ cut: 1, from: 'fabric' })
+    store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
     points.gridAnchor = points.pA.clone()
 
