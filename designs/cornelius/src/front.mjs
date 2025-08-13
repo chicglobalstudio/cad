@@ -75,7 +75,7 @@ export const front = {
       .curve(points.pFBcpZ, points.pZcpFB, points.pZ)
       .hide()
 
-    paths.flyFold = new Path().move(points.pW).line(points.pZ).attr('class', 'fabric dashed')
+    paths.flyFold = new Path().move(points.pW).line(points.pZ).attr('class', 'fabric dashed').addText('basteHere')
     store.set('flyLength', paths.flyFold.length())
 
     store.set('frontWaistLength', paths.waistSeam.line(points.flyTop).length())
