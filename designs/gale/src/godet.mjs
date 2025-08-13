@@ -23,7 +23,6 @@ export const godet = {
   }) => {
     const godetRadius = store.get('gale.godetRadius')
     const godetSweep = options.godetSweep
-    console.log(options)
     const hem = store.get('sarah.hem')
     points.godetCenter = points.cbBottom.shift(90, godetRadius)
     const godetLength = options.godetExtraLength ? options.godetExtraLength * godetRadius : 0
