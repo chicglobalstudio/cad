@@ -94,7 +94,7 @@ export const plugin = {
             paths: [
               paths[left],
               { p: paths[bottom], offset: hemL },
-              { p: paths[right], offset: 0 },
+              { p: paths[right], offset: expand ? sa : 0 },
             ],
             mode: so.shape === 'arc' ? 'corner' : 'cut',
           },
