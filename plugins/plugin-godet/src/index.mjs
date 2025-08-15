@@ -22,7 +22,8 @@ export const plugin = {
   name: about.id,
   version: about.version,
   macros: {
-    godet: function (so, { store, points, paths, Path, sa, complete, macro, expand }) {
+    godet: function (so, props) {
+      const { store, points, paths, Path, sa, complete, macro, expand } = props
       so = { ...macroDefaults, ...so }
       const ids = store.generateMacroIds(
         ['from', 'left', 'right', 'bottom', 'hem', 'lrm', 'seam', 'allowance'],
@@ -62,6 +63,7 @@ export const plugin = {
           break
       }
 
+      // console.log(paths)
       paths[right] = new Path()
         .move(expand ? points[right] : points[bottom])
         .line(points[from])
@@ -79,7 +81,7 @@ export const plugin = {
       if (complete) {
         macro('hd', {
           from: points[left],
-          to: expand ? points[right] : points[lrm],
+          to: points[expand ? right : lrm],
           y: points[left].y + paperlessOffset,
           force: true,
           id: so.id,
@@ -87,14 +89,17 @@ export const plugin = {
       }
 
       if (sa) {
-        paths[allowance] = macro('sa', {
-          paths: [
-            paths[left],
-            { p: paths[bottom], offset: hemL },
-            { p: paths[right], offset: expand ? sa : 0 },
-          ],
-          mode: so.shape === 'arc' ? 'corner' : 'cut',
-        })
+        paths[allowance] = pathUtilsPlugin.macros.sa(
+          {
+            paths: [
+              paths[left],
+              { p: paths[bottom], offset: hemL },
+              { p: paths[right], offset: 0 },
+            ],
+            mode: so.shape === 'arc' ? 'corner' : 'cut',
+          },
+          props
+        )
       }
 
       macro(expand ? 'grainline' : 'cutOnFold', {
