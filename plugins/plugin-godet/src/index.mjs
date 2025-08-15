@@ -103,8 +103,8 @@ export const plugin = {
       }
 
       macro(expand ? 'grainline' : 'cutOnFold', {
-        from: points[from],
-        to: points[lrm],
+        to: points[from],
+        from: points[lrm],
         id: so.id,
         grainline: true,
       })
