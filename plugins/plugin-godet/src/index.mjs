@@ -22,7 +22,7 @@ export const plugin = {
   name: about.id,
   version: about.version,
   macros: {
-    godet: function (so, { store, points, paths, Path, sa, complete, macro }) {
+    godet: function (so, { store, points, paths, Path, sa, complete, macro, expand }) {
       so = { ...macroDefaults, ...so }
       const ids = store.generateMacroIds(
         ['from', 'left', 'right', 'bottom', 'hem', 'lrm', 'seam', 'allowance'],
@@ -42,24 +42,30 @@ export const plugin = {
       switch (so.shape) {
         default:
         case 'arc':
+          const sweep = expand ? godetSweep : godetSweep / 2
           points[bottom] = points[from].shift(-90, godetRadius)
-          paths[bottom] = paths[bottom].circleSegment(godetSweep, points[from]).hide()
+          paths[bottom] = paths[bottom].circleSegment(sweep, points[from]).hide()
           break
         case 'squared':
           points[bottom] = points[lrm].shift(-90, points[lrm].dist(points[right]))
-          paths[bottom] = paths[bottom].line(points[bottom]).line(points[right]).hide()
+          paths[bottom] = paths[bottom].line(points[bottom]).hide()
+          if (expand) paths[bottom] = paths[bottom].line(points[right]).hide()
           break
         case 'triangle':
           points[bottom] = points[lrm].clone()
-          paths[bottom] = paths[bottom].line(points[right]).hide()
+          paths[bottom] = paths[bottom].line(points[expand ? right : lrm]).hide()
           break
         case 'kite':
           points[bottom] = points[lrm].shift(-90, so.extraLength)
-          paths[bottom] = paths[bottom].line(points[bottom]).line(points[right]).hide()
+          paths[bottom] = paths[bottom].line(points[bottom]).hide()
+          if (expand) paths[bottom] = paths[bottom].line(points[right]).hide()
           break
       }
 
-      paths[right] = new Path().move(points[right]).line(points[from]).hide()
+      paths[right] = new Path()
+        .move(expand ? points[right] : points[bottom])
+        .line(points[from])
+        .hide()
       paths[left] = new Path().move(points[from]).line(points[left]).hide()
 
       paths[seam] = paths[left].join(paths[bottom]).join(paths[right]).close()
@@ -73,7 +79,7 @@ export const plugin = {
       if (complete) {
         macro('hd', {
           from: points[left],
-          to: points[right],
+          to: expand ? points[right] : points[lrm],
           y: points[left].y + paperlessOffset,
           force: true,
           id: so.id,
@@ -82,15 +88,20 @@ export const plugin = {
 
       if (sa) {
         paths[allowance] = macro('sa', {
-          paths: [paths[left], { p: paths[bottom], offset: hemL }, paths[right]],
+          paths: [
+            paths[left],
+            { p: paths[bottom], offset: hemL },
+            { p: paths[right], offset: expand ? sa : 0 },
+          ],
           mode: so.shape === 'arc' ? 'corner' : 'cut',
         })
       }
 
-      macro('grainline', {
+      macro(expand ? 'grainline' : 'cutOnFold', {
         from: points[from],
         to: points[lrm],
         id: so.id,
+        grainline: true,
       })
 
       return ids
