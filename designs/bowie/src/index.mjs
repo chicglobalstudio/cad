@@ -1,5 +1,6 @@
 import { Design, mergeI18n } from '@freesewing/core'
 import { i18n as sarahI18n } from '@freesewing/sarah'
+import { i18n as galeI18n } from '@freesewing/sarah'
 import { i18n as bowieI18n } from '../i18n/index.mjs'
 import { front } from './front.mjs'
 import { frontGodet } from './frontgodet.mjs'
@@ -29,7 +30,7 @@ const Bowie = new Design({
 })
 
 // Merge translations
-const i18n = mergeI18n([sarahI18n, bowieI18n])
+const i18n = mergeI18n([sarahI18n, galeI18n, bowieI18n])
 
 // Named exports
 export { front, back, frontWaistband, backWaistband, sideFront, sideBack, Bowie, i18n, about }

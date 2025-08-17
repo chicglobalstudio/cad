@@ -5,12 +5,17 @@
     "front": "Front",
     "back": "Back",
     "base": "Base",
-    "godet": "Godet",
+    "side": "Side",
     "sideGodet": "Side Godet",
     "backGodet": "Back Godet",
-    "frontGodet": "Front Godet"
+    "frontGodet": "Front Godet",
+    "backWaistband": "Back Waistband",
+    "frontWaistband": "Front Waistband"
   },
-  "s": { },
+  "s": {
+    "waistbandElasticLength.t": "Elastic: {{{ length }}}",
+    "waistbandElasticLength.d": "You need {{{ length }}} of elastic to finish the waistband opening."
+  },
   "o": {
     "cutFrontOnFold": {
       "t": "Cut Front On Fold",
