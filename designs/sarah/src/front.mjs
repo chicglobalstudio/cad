@@ -3,28 +3,33 @@ import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const front = {
   name: 'sarah.front',
-  measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor'],
-  optionalMeasurements: [],
-  options: {},
   plugins: [pathUtilsPlugin],
   from: base,
-  draft: (params) => {
-    const {
-      store,
-      sa,
-      measurements,
-      options,
-      Point,
-      points,
-      Path,
-      paths,
-      Snippet,
-      snippets,
-      macro,
-      part,
-      complete,
-      paperless,
-    } = params
+  draft: ({
+    points,
+    Point,
+    Path,
+    paths,
+    options,
+    sa,
+    macro,
+    part,
+    store,
+    snippets,
+    Snippet,
+    complete,
+    paperless,
+    expand,
+    hidden,
+  }) => {
+    // since this is a block, only notify about expand if this is the current part
+    if (!(hidden || options.centerFrontSeam)) {
+      if (expand) {
+        store.flag.preset('expandIsOn')
+      } else {
+        store.flag.preset('expandIsOff')
+      }
+    }
 
     const paperlessOffset = options.paperlessOffset
     paths.sideFront = new Path()
@@ -43,35 +48,33 @@ export const front = {
       .curve(points.fdlCp, points.sftCp, points.sfTop)
       .hide()
 
+    paths.frontTopSa = paths.frontTopNoDart
+      .clone()
+      .insop('frontDart', new Path().move(points.frontDartRight).line(points.frontDartLeft))
+
     if (complete) {
-      paths.frontTop = paths.frontTopNoDart
-        .clone()
-        .insop(
-          'frontDart',
-          new Path()
-            .move(points.frontDartRight)
-            .line(points.frontDartBottom)
-            .line(points.frontDartLeft)
-        )
+      paths.frontTop = paths.frontTopNoDart.insop(
+        'frontDart',
+        new Path()
+          .move(points.frontDartRight)
+          .line(points.frontDartBottom)
+          .line(points.frontDartLeft)
+      )
+      paths.helpers = new Path()
+        .move(points.frontDartRight)
+        .line(points.frontDartLeft)
+        .setClass('mark dashed')
     } else {
-      paths.frontTop = paths.frontTopNoDart
-        .clone()
-        .insop('frontDart', new Path().move(points.frontDartRight).line(points.frontDartLeft))
+      paths.frontTop = paths.frontTopSa
     }
 
-    paths.frontTopSa = new Path().move(points.cfTop).line(points.sfTop).hide()
+    paths.sarahFront = new Path()
+      .move(points.cfTop)
+      .join(paths.frontTop)
+      .join(paths.sideFront)
+      .line(points.cfBottom)
 
-    paths.fabric = paths.sideFront.clone().join(paths.centerFront).join(paths.frontTop)
-
-    if (options.cutFrontOnFold) {
-      store.cutlist.addCut({ cut: 1, onFold: true })
-      macro('cutOnFold', {
-        from: points.cfTop,
-        to: points.cfBottom,
-        grainline: true,
-        offset: -paperlessOffset,
-      })
-    } else {
+    if (options.centerFrontSeam) {
       points.gftop = points.cfTop.shift(0, -options.paperlessOffset)
       points.gfbottom = points.cfBottom.shift(0, -options.paperlessOffset)
       macro('grainline', {
@@ -80,6 +83,14 @@ export const front = {
         grainline: true,
       })
       store.cutlist.addCut({ cut: 2, onFold: false })
+    } else {
+      store.cutlist.addCut({ cut: 1, onFold: !expand })
+      macro(expand ? 'grainline' : 'cutOnFold', {
+        from: points.cfTop,
+        to: points.cfBottom,
+        grainline: true,
+        offset: -paperlessOffset,
+      })
     }
 
     macro('vd', {
@@ -142,8 +153,19 @@ export const front = {
 
     if (sa) {
       const hem = store.get('sarah.hem')
-      if (options.cutFrontOnFold) {
-        paths.hem = macro('hem', {
+      if (options.centerFrontSeam) {
+        paths.frontHem = macro('hem', {
+          class: 'fabric',
+          path2: 'centerFront',
+          path1: 'sideFront',
+          hemWidth: hem,
+        }).hide()
+
+        paths.frontSa = macro('sa', {
+          paths: ['sideFront', { p: 'frontHem', offset: 0 }, 'centerFront', 'frontTopSa'],
+        })
+      } else {
+        paths.frontHem = macro('hem', {
           class: 'fabric',
           path2: 'centerFront',
           path1: 'sideFront',
@@ -151,26 +173,20 @@ export const front = {
           offset2: 0,
         }).hide()
 
-        paths.sa = macro('sa', {
-          paths: [
-            'sideFront',
-            { p: 'hem', offset: 0 },
-            { p: 'centerFront', offset: 0 },
-            'frontTopSa',
-          ],
-        })
-      } else {
-        paths.hem = macro('hem', {
-          class: 'fabric',
-          path2: 'centerFront',
-          path1: 'sideFront',
-          hemWidth: hem,
-        }).hide()
-
-        paths.sa = macro('sa', {
-          paths: ['sideFront', { p: 'hem', offset: 0 }, 'centerFront', 'frontTopSa'],
+        paths.frontSa = macro('sa', {
+          paths: ['sideFront', { p: 'frontHem', offset: 0 }, null, 'frontTopSa'],
         })
       }
+    }
+
+    if (expand && !options.centerFrontSeam) {
+      macro('mirror', {
+        mirror: [paths.centerFront.start(), paths.centerFront.end()],
+        clone: true,
+        paths: ['sarahFront', 'helpers', 'frontHem', 'frontSa', 'hemMacroFold1'],
+      })
+    } else {
+      paths.sarahFront = paths.sarahFront.join(paths.centerFront)
     }
 
     points.title = points.cfSeat

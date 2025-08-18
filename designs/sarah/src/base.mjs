@@ -10,9 +10,10 @@ export function pctWaistline() {
     },
     fromAbs: (val, { measurements }, mergeOptions) => {
       return (
-        Math.round(10000 * val) /
-        (measurements.waist + mergeOptions.waistDrop * (measurements.hips - measurements.waist)) /
-        10000
+        Math.round(
+          (10000 * val) /
+            (measurements.waist + mergeOptions.waistDrop * (measurements.hips - measurements.waist))
+        ) / 10000
       )
     },
   }
@@ -30,11 +31,12 @@ export function pctWaistlineSeatDiff() {
     },
     fromAbs: (val, { measurements }, mergeOptions) => {
       return (
-        Math.round(10000 * val) /
-        (measurements.waist +
-          mergeOptions.waistDrop * (measurements.hips - measurements.waist) -
-          measurements.seat) /
-        10000
+        Math.round(
+          (10000 * val) /
+            (measurements.waist +
+              mergeOptions.waistDrop * (measurements.hips - measurements.waist) -
+              measurements.seat)
+        ) / 10000
       )
     },
   }
@@ -47,9 +49,10 @@ export function pctWaistlineToSeat() {
     },
     fromAbs: (val, { measurements }, mergeOptions) => {
       return (
-        Math.round(10000 * val) /
-        (measurements.waistToSeat - mergeOptions.waistDrop * measurements.waistToHips) /
-        10000
+        Math.round(
+          (10000 * val) /
+            (measurements.waistToSeat - mergeOptions.waistDrop * measurements.waistToHips)
+        ) / 10000
       )
     },
   }
@@ -64,15 +67,12 @@ export function pctWaistlineToSeat() {
  * @return {Point} shifted - The new shifted Point instance
  */
 Point.prototype.shiftTowardsA = function (that, dist, theta) {
-  // dist = __asNumber(dist, 'dist', 'Point.shiftTowards', this.log)
-  // if (that instanceof Point !== true)
-  //   this.log.warn('Called `Point.shiftTowards(that, distance)` but `that` is not a `Point` object')
   theta += this.angle(that)
 
   return this.shift(theta, dist)
 }
 
-function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa }) {
+function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa, expand }) {
   const waistline =
     measurements.waist - options.waistDrop * (measurements.hips - measurements.waist)
   const waist = (1 + options.extraWaistEase) * waistline
@@ -220,12 +220,12 @@ export const base = {
   measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor', 'hips', 'waistToHips'],
   options: {
     paperlessOffset: 15,
-    cutFrontOnFold: {
-      bool: true,
+    centerFrontSeam: {
+      bool: false,
       menu: 'style',
     },
-    cutBackOnFold: {
-      bool: true,
+    centerBackSeam: {
+      bool: false,
       menu: 'style',
     },
     waistDrop: {

@@ -3,9 +3,6 @@ import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 export const back = {
   name: 'sarah.back',
-  measurements: ['waist', 'seat', 'waistToSeat', 'waistToFloor'],
-  optionalMeasurements: [],
-  options: {},
   plugins: [pathUtilsPlugin],
   from: base,
   draft: ({
@@ -22,10 +19,22 @@ export const back = {
     Snippet,
     complete,
     paperless,
+    expand,
+    hidden,
   }) => {
+    // since this is a block, only notify about expand if this is the current part
+    if (!(hidden || options.centerBackSeam)) {
+      if (expand) {
+        store.flag.preset('expandIsOn')
+      } else {
+        store.flag.preset('expandIsOff')
+      }
+    }
+
     const paperlessOffset = options.paperlessOffset
 
     paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
+    paths.backBottom = new Path().move(points.cbBottom).line(points.sideBottom)
 
     paths.sideBack = new Path()
       .move(points.sideBottom)
@@ -45,7 +54,6 @@ export const back = {
 
     if (complete) {
       paths.backTop = paths.backTopNoDarts
-        .clone()
         .insop(
           'backOutsideDart',
           new Path().line(points.backOutsideDartBottom).line(points.backOutsideDartLeft)
@@ -54,6 +62,12 @@ export const back = {
           'backInsideDart',
           new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
         )
+      paths.helpers = new Path()
+        .move(points.backOutsideDartRight)
+        .line(points.backOutsideDartLeft)
+        .move(points.backInsideDartRight)
+        .line(points.backInsideDartLeft)
+        .setClass('mark dashed')
     } else {
       paths.backTop = paths.backTopNoDarts
         .insop(
@@ -66,16 +80,27 @@ export const back = {
         )
     }
 
-    paths.fabric = paths.centerBack
-      .clone()
+    paths.sarahBack = new Path()
+      .move(points.cbBottom)
+      .join(paths.backBottom)
       .join(paths.sideBack)
       .join(paths.backTop)
-      .addClass('fabric')
 
     if (sa) {
       const hem = store.get('sarah.hem')
-      if (options.cutBackOnFold) {
-        paths.hem = macro('hem', {
+      if (options.centerBackSeam) {
+        paths.backHem = macro('hem', {
+          class: 'fabric',
+          path1: 'centerBack',
+          path2: 'sideBack',
+          hemWidth: hem,
+        }).hide()
+
+        paths.backSa = macro('sa', {
+          paths: ['centerBack', { p: 'backHem', offset: 0 }, 'sideBack', 'backTopNoDarts'],
+        })
+      } else {
+        paths.backHem = macro('hem', {
           class: 'fabric',
           path1: 'centerBack',
           path2: 'sideBack',
@@ -83,42 +108,36 @@ export const back = {
           offset1: 0,
         }).hide()
 
-        paths.sa = macro('sa', {
-          paths: [
-            { p: 'centerBack', offset: 0 },
-            { p: 'hem', offset: 0 },
-            'sideBack',
-            'backTopNoDarts',
-          ],
-        })
-      } else {
-        paths.hem = macro('hem', {
-          class: 'fabric',
-          path1: 'centerBack',
-          path2: 'sideBack',
-          hemWidth: hem,
-        }).hide()
-
-        paths.sa = macro('sa', {
-          paths: ['centerBack', { p: 'hem', offset: 0 }, 'sideBack', 'backTopNoDarts'],
+        paths.backSa = macro('sa', {
+          paths: [{ p: 'backHem', offset: 0 }, 'sideBack', 'backTopNoDarts', null],
         })
       }
     }
 
-    if (options.cutBackOnFold) {
-      store.cutlist.addCut({ cut: 1, onFold: true })
-      macro('cutOnFold', {
-        from: points.cbTop,
-        to: points.cbBottom,
-        grainline: true,
+    if (expand && !options.centerBackSeam) {
+      macro('mirror', {
+        mirror: [paths.centerBack.start(), paths.centerBack.end()],
+        clone: true,
+        paths: ['sarahBack', 'helpers', 'backHem', 'backSa', 'hemMacroFold1'],
       })
     } else {
+      paths.sarahBack = paths.sarahBack.join(paths.centerBack)
+    }
+
+    if (options.centerBackSeam) {
       store.cutlist.addCut({ cut: 2, onFold: false })
       points.gtop = points.cbTop.shift(0, options.paperlessOffset)
       points.gbottom = points.cbBottom.shift(0, options.paperlessOffset)
       macro('grainline', {
         from: points.gtop,
         to: points.gbottom,
+        grainline: true,
+      })
+    } else {
+      store.cutlist.addCut({ cut: 1, onFold: !expand })
+      macro(expand ? 'grainline' : 'cutOnFold', {
+        from: points.cbTop,
+        to: points.cbBottom,
         grainline: true,
       })
     }
