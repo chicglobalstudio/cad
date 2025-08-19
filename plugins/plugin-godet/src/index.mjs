@@ -16,6 +16,7 @@ const macroDefaults = {
   sweep: 30,
   id: 'godet',
   hem: 30,
+  grainline: true,
 }
 
 export const plugin = {
@@ -63,7 +64,6 @@ export const plugin = {
           break
       }
 
-      // console.log(paths)
       paths[right] = new Path()
         .move(expand ? points[right] : points[bottom])
         .line(points[from])
@@ -72,21 +72,20 @@ export const plugin = {
 
       paths[seam] = paths[left].join(paths[bottom]).join(paths[right]).close()
 
-      macro('ld', {
-        from: points[from],
-        to: points[left],
-        d: paperlessOffset,
+      macro('vd', {
+        to: points[from],
+        from: points[bottom],
+        id: so.id,
+        x: points[from].x + paperlessOffset,
       })
 
-      if (complete) {
-        macro('hd', {
-          from: points[left],
-          to: points[expand ? right : lrm],
-          y: points[left].y + paperlessOffset,
-          force: true,
-          id: so.id,
-        })
-      }
+      macro('hd', {
+        from: points[left],
+        to: points[expand ? right : lrm],
+        y: points[bottom].y + paperlessOffset,
+        force: complete,
+        id: so.id,
+      })
 
       if (sa) {
         paths[allowance] = pathUtilsPlugin.macros.sa(
@@ -106,7 +105,7 @@ export const plugin = {
         to: points[from],
         from: points[lrm],
         id: so.id,
-        grainline: true,
+        grainline: so.grainline,
       })
 
       return ids
