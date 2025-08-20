@@ -260,14 +260,14 @@ export const base = {
       min: -20,
       max: 20,
       ...pctBasedOn('seat'),
-      menu: 'advanced',
+      menu: 'fit',
     },
     extraWaistEase: {
       pct: 0,
       min: -20,
       max: 20,
       ...pctWaistline(),
-      menu: 'advanced',
+      menu: 'fit',
     },
     waistRise: {
       pct: 6,
