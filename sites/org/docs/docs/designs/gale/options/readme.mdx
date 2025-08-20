@@ -7,8 +7,8 @@ toc_max_heading_level: 5
 
 import Backinsidedartlength from '@site/docs/docs/designs/sarah/options/backinsidedartlength/readme.mdx'
 import Backoutsidedartlength from '@site/docs/docs/designs/sarah/options/backoutsidedartlength/readme.mdx'
-import Cutbackonfold from '@site/docs/docs/designs/sarah/options/cutbackonfold/readme.mdx'
-import Cutfrontonfold from '@site/docs/docs/designs/sarah/options/cutfrontonfold/readme.mdx'
+import Centerbackseam from '@site/docs/docs/designs/sarah/options/centerbackseam/readme.mdx'
+import Centerfrontseam from '@site/docs/docs/designs/sarah/options/centerfrontseam/readme.mdx'
 import Extraseatease from '@site/docs/docs/designs/sarah/options/extraseatease/readme.mdx'
 import Extrawaistease from '@site/docs/docs/designs/sarah/options/extrawaistease/readme.mdx'
 import Frontdartlength from '@site/docs/docs/designs/sarah/options/frontdartlength/readme.mdx'
@@ -46,53 +46,22 @@ import Waistrise from '@site/docs/docs/designs/sarah/options/waistrise/readme.md
 
 <Godetextralength />
 
-## Fit {#fit}
-### Seat Ease {#seatease}
-
-**Ease added to seat measurement**
-- Type: **Percentage**
-- Default: **6.25%**
-- Minimum: **0%**
-- Maximum: **20%**
-
-<Seatease />
-
-### Back Waist Ease {#waisteaseback}
-
-**Ease added to back waistline.**
-- Type: **Percentage**
-- Default: **17%**
-- Minimum: **0%**
-- Maximum: **30%**
-
-<Waisteaseback />
-
-### Front Waist Ease {#waisteasefront}
-
-**Ease added to front waistline**
-- Type: **Percentage**
-- Default: **10%**
-- Minimum: **0%**
-- Maximum: **20%**
-
-<Waisteasefront />
-
 ## Style {#style}
-### Cut Back On Fold {#cutbackonfold}
+### Center Back Seam {#centerbackseam}
 
-**Disable to add seam at center back.**
-- Type: **Boolean**
-- Default: **false**
-
-<Cutbackonfold />
-
-### Cut Front On Fold {#cutfrontonfold}
-
-**Disable to add seam at center front.**
+**Disable for single center back piece.**
 - Type: **Boolean**
 - Default: **true**
 
-<Cutfrontonfold />
+<Centerbackseam />
+
+### Center Front Seam {#centerfrontseam}
+
+**Create seam in center front (e.g., for zipper).**
+- Type: **Boolean**
+- Default: **false**
+
+<Centerfrontseam />
 
 ### Godet Radius {#godetradius}
 
@@ -198,6 +167,16 @@ import Waistrise from '@site/docs/docs/designs/sarah/options/waistrise/readme.md
 
 <Frontdartlength />
 
+### Seat Ease {#seatease}
+
+**Ease added to seat measurement**
+- Type: **Percentage**
+- Default: **6.25%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<Seatease />
+
 ### Side Seam Curve Offset {#sideseamcurveoffset}
 
 **Offset from line between side seat and front/back side top to shape hip/seat curve**
@@ -207,6 +186,26 @@ import Waistrise from '@site/docs/docs/designs/sarah/options/waistrise/readme.md
 - Maximum: **5%**
 
 <Sideseamcurveoffset />
+
+### Back Waist Ease {#waisteaseback}
+
+**Ease added to back waistline.**
+- Type: **Percentage**
+- Default: **17%**
+- Minimum: **0%**
+- Maximum: **30%**
+
+<Waisteaseback />
+
+### Front Waist Ease {#waisteasefront}
+
+**Ease added to front waistline**
+- Type: **Percentage**
+- Default: **10%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<Waisteasefront />
 
 ### Waist Rise {#waistrise}
 
