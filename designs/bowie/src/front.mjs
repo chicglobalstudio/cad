@@ -6,36 +6,87 @@ export const front = {
   name: 'bowie.front',
   hide: { from: true },
   plugins: [pathUtilsPlugin],
-  draft: ({ part, paths, Path, expand, store, sa, points, macro }) => {
-    paths.front = new Path()
-      .move(points.fsTop)
-      .join(paths.ffWaistband.reverse())
-      .line(points.cfBottom)
-      .line(points.sfBottom)
+  draft: ({
+    part,
+    paths,
+    Path,
+    expand,
+    store,
+    sa,
+    points,
+    macro,
+    paperless,
+    snippets,
+    Snippet,
+    complete,
+  }) => {
+    const hem = store.get('sarah.hem')
+
+    paths.frontTop = new Path().move(points.cfwBottom).join(paths.frontFrontWaistband)
+    paths.frontBottom = new Path().move(points.sfBottom).line(points.cfBottom)
+    paths.frontFront = new Path().move(points.cfBottom).line(points.cfwBottom)
+    paths.frontSide = new Path().move(points.fsTop).line(points.sfBottom)
+
+    paths.frontSeam = new Path()
+      .move(points.cfwBottom)
+      .join(paths.frontTop)
+      .join(paths.frontSide)
+      .join(paths.frontBottom)
 
     if (sa) {
+      paths.fHem = macro('hem', {
+        class: 'fabric',
+        path1: 'frontSide',
+        path2: 'frontFront',
+        hemWidth: hem,
+        offset2: 0,
+      }).hide()
       paths.frontSa = macro('sa', {
-        paths: [paths.front, null],
-      }).unhide()
+        paths: ['frontTop', 'frontSide', { p: 'fHem', offset: 0 }, null],
+      })
     }
 
     if (expand) {
       macro('grainline', {
-        to: paths.front.start(),
-        from: paths.front.end(),
+        to: paths.frontSeam.start(),
+        from: paths.frontSeam.end(),
         grainline: true,
       })
       macro('mirror', {
-        mirror: [paths.front.start(), paths.front.end()],
-        paths: sa ? ['front', 'frontSa'] : ['front'],
+        mirror: [paths.frontSeam.start(), paths.frontSeam.end()],
+        paths: ['frontSeam', 'frontSa', 'fHem', 'hemMacroFold1'],
         clone: true,
       })
     } else {
-      macro('cutOnFold', { from: paths.front.start(), to: paths.front.end() })
-      paths.front = paths.front.line(paths.front.start())
+      macro('cutOnFold', {
+        to: paths.frontSeam.start(),
+        from: paths.frontSeam.end(),
+        grainline: true,
+      })
+      paths.front = paths.frontSeam.close()
     }
 
-    store.cutlist.addCut({ cut: 1, onfold: !expand })
+    store.cutlist.addCut({ cut: 1, onFold: !expand })
+
+    const fd = points.sfBottom.dist(points.cfBottom)
+    points.fTitle = points.sfBottom.translate(fd / 2, -(fd * 2) / 3)
+
+    points.fLogo = points.fTitle.shift(90, fd / 2)
+    snippets.logo = new Snippet('logo', points.fLogo).scale(0.7)
+
+    macro('title', {
+      at: points.fTitle,
+      nr: 3,
+      title: 'front',
+      align: 'center',
+      scale: 0.7,
+    })
+
+    if (!paperless && complete) {
+      points.fMiniscale = points.fLogo.shift(90, fd)
+
+      macro('miniscale', { at: points.fMiniscale })
+    }
     return part
   },
 }

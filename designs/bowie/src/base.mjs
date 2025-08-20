@@ -1,67 +1,6 @@
-import { base as galeBase, back as galeBack, front as galeFront } from '@freesewing/gale'
+import { base as galeBase } from '@freesewing/gale'
+import { pctWaistline, pctWaistlineToSeat } from '@freesewing/sarah'
 import { pctBasedOn, cbqc } from '@freesewing/core'
-
-export function pctWaistline() {
-  return {
-    toAbs: (val, { measurements }, mergeOptions) => {
-      return (
-        val *
-        (measurements.waist + mergeOptions.waistDrop * (measurements.hips - measurements.waist))
-      )
-    },
-    fromAbs: (val, { measurements }, mergeOptions) => {
-      return (
-        Math.round(
-          (10000 * val) /
-            (measurements.waist + mergeOptions.waistDrop * (measurements.hips - measurements.waist))
-        ) / 10000
-      )
-    },
-  }
-}
-
-export function pctWaistlineSeatDiff() {
-  return {
-    toAbs: (val, { measurements }, mergeOptions) => {
-      return (
-        val *
-        (measurements.waist +
-          mergeOptions.waistDrop * (measurements.hips - measurements.waist) -
-          measurements.seat)
-      )
-    },
-    fromAbs: (val, { measurements }, mergeOptions) => {
-      return (
-        Math.round(
-          (10000 * val) /
-            (measurements.waist +
-              mergeOptions.waistDrop * (measurements.hips - measurements.waist) -
-              measurements.seat)
-        ) / 10000
-      )
-    },
-  }
-}
-
-export function pctWaistlineToSeat() {
-  return {
-    toAbs: (val, { measurements }, mergeOptions) => {
-      return val * (measurements.waistToSeat - mergeOptions.waistDrop * measurements.waistToHips)
-    },
-    fromAbs: (val, { measurements }, mergeOptions) => {
-      return (
-        Math.round(
-          (10000 * val) /
-            (measurements.waistToSeat - mergeOptions.waistDrop * measurements.waistToHips)
-        ) / 10000
-      )
-    },
-  }
-}
-
-const cbRotations = ['cbTop', 'cbTopCp', 'cbwBottom', 'cbwbCp', 'bidLCp', 'backInsideDartLeft']
-
-const sbRotations = ['backOutsideDartRight', 'bodRCp', 'sbtCp', 'sbTop', 'sbwBottom', 'sbwbCp']
 
 const insideDartRotations = ['backInsideDartRight', 'bidRCp', 'bodLCp', 'backOutsideDartLeft']
 
@@ -81,9 +20,13 @@ export const base = {
   name: 'bowie.base',
   hide: { from: true },
   options: {
-    cutFrontOnFold: {
-      bool: true,
-      menu: 'style',
+    centerFrontSeam: {
+      bool: false,
+      menu: false,
+    },
+    centerBackSeam: {
+      bool: false,
+      menu: false,
     },
     waistbandWidth: {
       pct: 75,
@@ -103,14 +46,10 @@ export const base = {
       bool: true,
       menu: 'fit',
     },
-    debug: {
-      bool: true,
-      menu: 'advanced',
-    },
     length: { pct: 50, min: 25, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
     godetRadius: { pct: 100, min: 25, max: 100, menu: 'style' },
   },
-  draft: ({ part, store, points, Point, options, paths, Path, log, units, expand }) => {
+  draft: ({ part, store, points, options, paths, Path, log, units, expand }) => {
     if (!expand) {
       store.flag.preset('expandIsOff')
     } else {
@@ -121,7 +60,6 @@ export const base = {
       replace: { length: units(store.get('sarah.waistlineEased')) },
     })
 
-    const debug = options.debug
     const waistToSeat = store.get('sarah.waistToSeat')
     const waistbandWidth = waistToSeat * options.waistbandWidth
     store.set('bowie.waistbandWidth', waistbandWidth)
@@ -216,18 +154,22 @@ export const base = {
     points.sfBottom = points.cfBottom.shiftFractionTowards(points.sideBottom, 1 / 3)
     points.fsTop = paths.frontWaistbandBottom.intersectsX(points.sfBottom.x)[0]
     store.set('bowie.frontRadius', points.fsTop.dist(points.sfBottom) * options.godetRadius)
-    const [ffWaistband, fsWaistband] = paths.frontWaistbandBottom.split(points.fsTop)
-    paths.ffWaistband = ffWaistband.hide()
-    paths.fsWaistband = fsWaistband.hide()
+    const [frontFrontWaistband, frontSideWaistband] = paths.frontWaistbandBottom.split(points.fsTop)
+    paths.frontFrontWaistband = frontFrontWaistband.hide()
+    paths.frontSideWaistband = frontSideWaistband.hide()
 
-    const [frontSideTop, sideFrontBottom] = paths.sideFront.split(points.sfwBottom)
-    paths.sideFrontTop = frontSideTop.hide()
-    paths.sideFrontBottom = sideFrontBottom.hide()
+    const [frontSideTop, frontSideBottom] = paths.sideFront.split(points.sfwBottom)
+    paths.frontSideTop = frontSideTop.hide()
+    paths.frontSideBottom = frontSideBottom.hide()
 
     const [sideBack, sideBackWaistband] = paths.sideBack.split(points.sbwBottom)
     store.set('bowie.sideRadius', sideBack.length() * options.godetRadius)
     paths.sideBack = sideBack.hide()
     paths.sideBackWaistband = sideBackWaistband.hide()
+
+    const [backSideWaistband, backBackWaistband] = paths.backWaistbandBottom.split(points.bsTop)
+    paths.backBackWaistband = backBackWaistband.hide()
+    paths.backSideWaistband = backSideWaistband.hide()
 
     if (options.closeDarts) {
       // back outside darts
@@ -241,7 +183,7 @@ export const base = {
         .rotate(sbAngle, points.backOutsideDartBottom)
         .hide()
 
-      // bask inside darts
+      // back inside darts
       const cbAngle =
         points.backInsideDartBottom.angle(points.backInsideDartLeft) -
         points.backInsideDartBottom.angle(points.backInsideDartRight)
@@ -256,17 +198,13 @@ export const base = {
         .rotate(cbAngle, points.backInsideDartBottom)
         .hide()
 
-      const [backSideWaistband, backBackWaistband] = paths.backWaistbandBottom.split(points.bsTop)
-      paths.backBackWaistband = backBackWaistband.hide()
-      paths.backSideWaistband = backSideWaistband.hide()
-
       const fAngle =
         points.frontDartBottom.angle(points.frontDartRight) -
         points.frontDartBottom.angle(points.frontDartLeft)
       for (const pid of fRotations) {
         points[`${pid}Closed`] = points[pid].rotate(fAngle, points.frontDartBottom)
       }
-      paths.sideFrontTopClosed = paths.sideFrontTop
+      paths.frontSideTopClosed = paths.frontSideTop
         .rotate(fAngle, points.frontDartBottom, true)
         .hide()
     }

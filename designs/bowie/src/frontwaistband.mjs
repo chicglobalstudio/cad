@@ -19,24 +19,26 @@ export const frontWaistband = {
     paperless,
     snippets,
     Snippet,
+    store,
   }) => {
-    const debug = options.debug
     const closeDarts = options.closeDarts
-    const [sfTop, sftCp, sfwbCp, sfwBottom, frontDartLeft, fdlCp, sideFrontTop] = [
+    const pOffset = options.paperlessOffset
+    const [sfTop, sftCp, sfwbCp, sfwBottom, frontDartLeft, fdlCp, frontSideTop] = [
       'sfTop',
       'sftCp',
       'sfwbCp',
       'sfwBottom',
       'frontDartLeft',
       'fdlCp',
-      'sideFrontTop',
+      'frontSideTop',
     ].map((key) => `${key}${closeDarts ? 'Closed' : ''}`)
 
     paths.frontWaistband = new Path()
       .move(points.cfTop)
       .curve(points.cftCp, points.fdrCp, points.frontDartRight)
       .noop('frontDart')
-      .join(paths[sideFrontTop])
+      .curve(points[fdlCp], points[sftCp], points[sfTop])
+      .join(paths[frontSideTop])
       .curve(points[sfwbCp], points.cfwbCp, points.cfwBottom)
 
     if (closeDarts)
@@ -59,39 +61,66 @@ export const frontWaistband = {
       }).unhide()
     }
 
-    const cfd = points.cfTop.dist(points.cfwBottom)
-    points.fwtitle = points.cfTop.translate(-cfd, (cfd * 2) / 3)
+    store.cutlist.addCut({ cut: 1, onFold: !expand })
+    store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
-    points.fwlogo = points.fwtitle.shift(90, cfd / 3)
-    snippets.logo = new Snippet('logo', points.fwlogo).scale(0.5)
+    const cfd = points.sfTop.dist(points.cfTop)
+    points.fwTitle = points.cfTop.translate(-cfd / 2, cfd / 2)
+
+    points.fwLogo = points.fwTitle.shift(90, cfd / 4)
+    snippets.logo = new Snippet('logo', points.fwLogo).scale(0.8)
 
     macro('title', {
-      at: points.fwtitle,
-      nr: 2,
+      at: points.fwTitle,
+      nr: 1,
       title: 'frontWaistband',
       align: 'center',
       scale: 0.8,
     })
 
     if (!paperless && complete) {
-      points.miniscale = points.fwtitle.shift(0, cfd / 2)
+      points.fwMiniscale = points.fwTitle.shift(0, cfd / 3)
 
-      macro('miniscale', { at: points.miniscale })
+      macro('miniscale', { at: points.fwMiniscale })
     }
+
+    macro('vd', {
+      to: points.cfwBottom,
+      from: points.cfTop,
+      id: 'centerFrontWaistband',
+      x: points.cfTop.x + pOffset,
+    })
+
+    macro('hd', {
+      from: points[sfTop],
+      to: points.cfTop,
+      id: 'frontWaistbandTop',
+      y: points[sfTop].y - pOffset,
+    })
+
+    macro('hd', {
+      from: points[sfwBottom],
+      to: points.cfwBottom,
+      id: 'frontWaistbandBottom',
+      y: points.cfwBottom.y + pOffset,
+    })
 
     if (expand) {
       macro('grainline', {
         to: paths.frontWaistband.start(),
         from: paths.frontWaistband.end(),
-        grainline: true,
       })
       macro('mirror', {
         mirror: [paths.frontWaistband.start(), paths.frontWaistband.end()],
-        paths: sa ? ['frontWaistband', 'fwSa'] : ['frontWaistband'],
+        paths: ['frontWaistband', 'fwSa'],
         clone: true,
       })
     } else {
-      macro('cutOnFold', { to: paths.frontWaistband.start(), from: paths.frontWaistband.end() })
+      macro('cutOnFold', {
+        to: paths.frontWaistband.start(),
+        from: paths.frontWaistband.end(),
+        grainline: true,
+      })
       paths.frontWaistband = paths.frontWaistband.line(paths.frontWaistband.start())
     }
     return part

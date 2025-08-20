@@ -1,16 +1,27 @@
 import { base } from './base.mjs'
-// import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
-// import { godetPlugin } from '@freesewing/plugin-godet'
+import { godetPlugin } from '@freesewing/plugin-godet'
 
 export const backGodet = {
   from: base,
   name: 'bowie.backGodet',
   hide: { from: true },
-  draft: ({ part, points, options, store, macro, expand }) => {
+  plugins: [godetPlugin],
+  draft: ({
+    part,
+    points,
+    options,
+    store,
+    macro,
+    expand,
+    paperless,
+    complete,
+    snippets,
+    Snippet,
+  }) => {
     const radius = store.get('bowie.backRadius')
     const hem = store.get('sarah.hem')
     const godetLength = options.godetExtraLength ? options.godetExtraLength * radius : 0
-    macro('godet', {
+    const { bottom, left } = macro('godet', {
       from: points.bsTop,
       radius: radius,
       hem: hem,
@@ -19,7 +30,28 @@ export const backGodet = {
       extraLength: godetLength,
       id: 'back',
     })
-    store.cutlist.addCut({ cut: 2, onfold: !expand })
+    store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'contrast' })
+
+    const bgd = points[bottom].dx(points[left])
+    points.bgTitle = points[bottom].translate((bgd * 2) / 5, bgd / 2)
+
+    points.bgLogo = points.bgTitle.shift(90, (-bgd * 2) / 5)
+    snippets.logo = new Snippet('logo', points.bgLogo).scale(0.5)
+
+    macro('title', {
+      at: points.bgTitle,
+      nr: 8,
+      title: 'backGodet',
+      align: 'center',
+      scale: 0.5,
+    })
+
+    if (expand && !paperless && complete) {
+      points.bgMiniscale = points.bgTitle.shift(180, (bgd / 3) * 2)
+
+      macro('miniscale', { at: points.bgMiniscale })
+    }
+
     return part
   },
 }

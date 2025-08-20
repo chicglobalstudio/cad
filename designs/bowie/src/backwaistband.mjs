@@ -20,23 +20,12 @@ export const backWaistband = {
     complete,
   }) => {
     const closeDarts = options.closeDarts
-    const debug = options.debug
-    const insideDartRotations = ['backInsideDartRight', 'bidRCp', 'bodLCp', 'backOutsideDartLeft']
-
-    const outsideDartRotations = [
-      'backOutsideDartRight',
-      'bodRCp',
-      'sbtCp',
-      'sbTop',
-      'sbwBottom',
-      'sbwbCp',
-    ]
+    const pOffset = options.paperlessOffset
 
     const [
       backInsideDartRight,
       bidRCp,
       bodLCp,
-      backOutsideDartLeft,
       backOutsideDartRight,
       bodRCp,
       sbtCp,
@@ -48,7 +37,6 @@ export const backWaistband = {
       'backInsideDartRight',
       'bidRCp',
       'bodLCp',
-      'backOutsideDartLeft',
       'backOutsideDartRight',
       'bodRCp',
       'sbtCp',
@@ -57,6 +45,7 @@ export const backWaistband = {
       'sbwbCp',
       'sideBackWaistband',
     ].map((key) => `${key}${closeDarts ? 'Closed' : ''}`)
+
     paths.backWaistband = new Path()
       .move(points.cbwBottom)
       .curve(points.cbwbCp, points[sbwbCp], points[sbwBottom])
@@ -84,6 +73,7 @@ export const backWaistband = {
           .line(points.backInsideDartBottom)
           .line(points.backInsideDartLeft)
       )
+
       paths.backWaistband = paths.backWaistband.insop(
         'backOutsideDart',
         new Path()
@@ -99,32 +89,27 @@ export const backWaistband = {
       }).unhide()
     }
 
-    if (paperless) {
-      macro('vd', {
-        from: points.cbwBottom,
-        to: points.cbTop,
-        id: 'centerBack',
-      })
-    }
+    store.cutlist.addCut({ cut: 1, onFold: !expand })
+    store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
-    const cbd = points.cbTop.dist(points.cbwBottom)
-    points.bwtitle = points.cbTop.translate(cbd / 2, (cbd * 2) / 3)
+    const cbd = points.cbTop.dist(points.sbTop)
+    points.bwTitle = points.cbTop.translate(cbd / 2, (cbd * 2) / 5)
 
-    points.bwlogo = points.bwtitle.shift(90, cbd / 3)
-    snippets.logo = new Snippet('logo', points.bwlogo).scale(0.5)
+    points.bwLogo = points.bwTitle.shift(90, cbd / 4)
+    snippets.logo = new Snippet('logo', points.bwLogo).scale(0.8)
 
     macro('title', {
-      at: points.bwtitle,
-      nr: 1,
+      at: points.bwTitle,
+      nr: 2,
       title: 'backWaistband',
       align: 'center',
       scale: 0.8,
     })
 
     if (!paperless && complete) {
-      points.miniscale = points.bwtitle.shift(0, cbd / 2)
+      points.bwMiniscale = points.bwTitle.shift(0, cbd / 3)
 
-      macro('miniscale', { at: points.miniscale })
+      macro('miniscale', { at: points.bwMiniscale })
     }
 
     if (expand) {
@@ -135,15 +120,39 @@ export const backWaistband = {
       })
       macro('mirror', {
         mirror: [paths.backWaistband.start(), paths.backWaistband.end()],
-        paths: sa ? ['backWaistband', 'bwSa'] : ['backWaistband'],
+        paths: ['backWaistband', 'bwSa'],
         clone: true,
       })
     } else {
-      macro('cutOnFold', { to: paths.backWaistband.start(), from: paths.backWaistband.end() })
+      macro('cutOnFold', {
+        to: paths.backWaistband.start(),
+        from: paths.backWaistband.end(),
+        grainline: true,
+      })
       paths.backWaistband = paths.backWaistband.line(paths.backWaistband.start())
     }
 
-    store.cutlist.addCut({ cut: 2, onfold: !expand })
+    macro('vd', {
+      from: points.cbwBottom,
+      to: points.cbTop,
+      id: 'centerBackWaistband',
+      x: points.cbTop.x - pOffset,
+    })
+
+    macro('hd', {
+      to: points[sbTop],
+      from: points.cbTop,
+      id: 'backWaistbandTop',
+      y: points[sbTop].y - pOffset,
+    })
+
+    macro('hd', {
+      to: points[sbwBottom],
+      from: points.cbwBottom,
+      id: 'backWaistbandBottom',
+      y: points.cfwBottom.y + pOffset,
+    })
+
     return part
   },
 }
