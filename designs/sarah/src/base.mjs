@@ -75,21 +75,36 @@ Point.prototype.shiftTowardsA = function (that, dist, theta) {
 function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa, expand }) {
   const waistline =
     measurements.waist - options.waistDrop * (measurements.hips - measurements.waist)
+  store.set('sarah.waistline', waistline)
   const waist = (1 + options.extraWaistEase) * waistline
+  store.set('sarah.waistlineEased', waist)
   const seat = (1 + options.extraSeatEase) * measurements.seat
+  store.set('sarah.seatEased', seat)
   const seatWaistDiff = measurements.seat - waistline
+  store.set('sarah.seatWaistDiff', seatWaistDiff)
   const seatEase = seatWaistDiff * options.seatEase
+  store.set('sarah.seatEase', seatEase)
   const waistEaseFront = options.waistEaseFront * seatWaistDiff
+  store.set('sarah.waistEaseFront', waistEaseFront)
   const waistToSeat = measurements.waistToSeat - options.waistDrop * measurements.waistToHips
+  store.set('sarah.waistToSeat', waistToSeat)
   const frontDartWidth = waistEaseFront
+  store.set('sarah.frontDartWidth', frontDartWidth)
   const frontDartHalf = frontDartWidth / 2
   const waistEaseBack = options.waistEaseBack * seatWaistDiff
+  store.set('sarah.waistEaseBack', waistEaseBack)
   const waistRise = options.waistRise * seatWaistDiff
+  store.set('sarah.waistRise', waistRise)
   const backDartHalf = waistEaseBack / 4
   const backOutsideDartLength = options.backOutsideDartLength * waistToSeat
+  store.set('sarah.backOutsideDartLength', backOutsideDartLength)
   const backInsideDartLength = options.backInsideDartLength * waistToSeat
+  store.set('sarah.backInsideDartLength', backInsideDartLength)
   const frontDartLength = options.frontDartLength * waistToSeat
-  const sLength = options.length * measurements.waistToFloor
+  store.set('sarah.frontDartLength', frontDartLength)
+  const sLength =
+    options.length * (measurements.waistToFloor - -options.waistDrop * measurements.waistToHips)
+  store.set('sarah.length', sLength)
   const sideSeamCurveOffset = options.sideSeamCurveOffset * seatWaistDiff
   const hem = options.hem * (sa ? sa : 10)
 
