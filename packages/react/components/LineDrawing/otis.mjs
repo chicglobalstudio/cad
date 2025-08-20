@@ -17,7 +17,7 @@ const strokeScale = 0.7
  * @returns {JSX.Element}
  */
 export const Otis = ({ className, stroke = 1 }) => (
-  <LineDrawingWrapper viewBox="80 270 260 390" {...{ className }}>
+  <LineDrawingWrapper viewBox="80 270 260 300" {...{ className }}>
     <Front stroke={stroke * strokeScale} />
     <Back stroke={stroke * strokeScale} />
   </LineDrawingWrapper>
@@ -33,7 +33,7 @@ export const Otis = ({ className, stroke = 1 }) => (
  * @returns {JSX.Element}
  */
 export const OtisFront = ({ className, stroke = 1 }) => (
-  <LineDrawingWrapper viewBox="80 270 260 390" {...{ className }}>
+  <LineDrawingWrapper viewBox="80 270 260 300" {...{ className }}>
     <Front stroke={stroke * strokeScale} />
   </LineDrawingWrapper>
 )
