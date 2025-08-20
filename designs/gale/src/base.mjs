@@ -54,8 +54,8 @@ export const base = {
       },
       menu: (settings, mergedOptions) => (mergedOptions.godetShape === 'kite' ? 'style' : false),
     },
-    cutBackOnFold: {
-      bool: false,
+    centerBackSeam: {
+      bool: true,
       menu: 'style',
     },
   },
