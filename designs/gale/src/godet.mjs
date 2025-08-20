@@ -20,6 +20,7 @@ export const godet = {
     complete,
     measurements,
     paperless,
+    expand,
   }) => {
     const godetRadius = store.get('gale.godetRadius')
     const godetSweep = options.godetSweep
@@ -27,7 +28,7 @@ export const godet = {
     points.godetCenter = points.cbBottom.shift(90, godetRadius)
     const godetLength = options.godetExtraLength ? options.godetExtraLength * godetRadius : 0
 
-    macro('godet', {
+    const { bottom, left } = macro('godet', {
       from: points.godetCenter,
       sweep: godetSweep,
       hem: hem,
@@ -36,23 +37,24 @@ export const godet = {
       extraLength: godetLength,
     })
 
-    points.gtitle = points.godetCenter.shift(-90, (godetRadius * 2) / 3)
+    const gd = points[bottom].dx(points[left])
+    points.gTitle = points[bottom].translate((gd * 2) / 5, gd / 2)
 
-    points.glogo = points.gtitle.shiftFractionTowards(points.godetCenter, 0.6)
-    snippets.logo = new Snippet('logo', points.glogo).scale(0.5)
+    points.gLogo = points.gTitle.shift(90, (-gd * 2) / 5)
+    snippets.logo = new Snippet('logo', points.gLogo).scale(0.5)
 
     macro('title', {
-      at: points.gtitle,
+      at: points.gTitle,
       nr: 3,
-      title: 'godet',
+      title: 'backGodet',
       align: 'center',
-      scale: 0.8,
+      scale: 0.5,
     })
 
-    if (!paperless && complete) {
-      points.miniscale = points.godetCenter.shift(0, options.paperlessOffset * 2)
+    if (expand && !paperless && complete) {
+      points.gMiniscale = points.gTitle.shift(180, (bgd / 3) * 2)
 
-      macro('miniscale', { at: points.miniscale })
+      macro('miniscale', { at: points.gMiniscale })
     }
 
     return part
