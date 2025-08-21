@@ -58,6 +58,22 @@ export function pctWaistlineToSeat() {
   }
 }
 
+export function pctWaistlineToFloor() {
+  return {
+    toAbs: (val, { measurements }, mergeOptions) => {
+      return val * (measurements.waistToFloor - mergeOptions.waistDrop * measurements.waistToHips)
+    },
+    fromAbs: (val, { measurements }, mergeOptions) => {
+      return (
+        Math.round(
+          (10000 * val) /
+            (measurements.waistToFloor - mergeOptions.waistDrop * measurements.waistToHips)
+        ) / 10000
+      )
+    },
+  }
+}
+
 /**
  * Shifts this Point distance in the direction of that Point
  *
@@ -313,7 +329,7 @@ export const base = {
       menu: 'advanced',
     },
     frontDartLength: { pct: 58, min: 40, max: 80, ...pctWaistlineToSeat(), menu: 'advanced' },
-    length: { pct: 100, min: 25, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
+    length: { pct: 100, min: 25, max: 100, ...pctWaistlineToFloor(), menu: 'style' },
     hem: {
       pct: 300,
       min: 100,

@@ -2,7 +2,13 @@ import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
 import { front } from './front.mjs'
 import { back } from './back.mjs'
-import { base, pctWaistline, pctWaistlineSeatDiff, pctWaistlineToSeat } from './base.mjs'
+import {
+  base,
+  pctWaistline,
+  pctWaistlineSeatDiff,
+  pctWaistlineToSeat,
+  pctWaistlineToFloor,
+} from './base.mjs'
 import { i18n } from '../i18n/index.mjs'
 
 // Setup our new design
@@ -22,4 +28,5 @@ export {
   pctWaistline,
   pctWaistlineSeatDiff,
   pctWaistlineToSeat,
+  pctWaistlineToFloor,
 }
