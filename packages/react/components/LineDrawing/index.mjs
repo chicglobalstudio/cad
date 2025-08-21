@@ -33,6 +33,7 @@ import { Lunetius, LunetiusFront } from './lunetius.mjs'
 import { Noble, NobleFront, NobleBack } from './noble.mjs'
 import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.mjs'
 import { Otis, OtisFront /*, OtisBack*/ } from './otis.mjs'
+import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
 import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
@@ -84,6 +85,7 @@ export const lineDrawingsFront = {
   noble: NobleFront,
   octoplushy: OctoplushyFront,
   otis: OtisFront,
+  penelope: PenelopeFront,
 
   sabrina: SabrinaFront,
   simon: SimonFront,
@@ -127,7 +129,8 @@ export const lineDrawingsBack = {
   lumira: LumiraBack,
   noble: NobleBack,
   /*octoplushy: OctoplushyBack,*/
-  /*Otis: OtisBack,*/
+  /*otis: OtisBack,*/
+  /*penelope: PenelopeBack,*/
   sabrina: SabrinaBack,
   simon: SimonBack,
   teagan: TeaganBack,
@@ -179,6 +182,7 @@ export const lineDrawings = {
   noble: Noble,
   octoplushy: Octoplushy,
   otis: Otis,
+  penelope: Penelope,
   sabrina: Sabrina,
   simon: Simon,
   teagan: Teagan,
@@ -322,6 +326,10 @@ export {
   Otis,
   OtisFront,
   /*OtisBack,*/
+  // Penelope
+  Penelope,
+  PenelopeFront,
+  /*PenelopeBack,*/
   // Simon
   Simon,
   SimonFront,
