@@ -33,6 +33,20 @@ export const frontWaistband = {
       'frontSideTop',
     ].map((key) => `${key}${closeDarts ? 'Closed' : ''}`)
 
+    paths.frontWaistbandTop = new Path()
+      .move(points.cfTop)
+      .curve(points.cftCp, points.fdrCp, points.frontDartRight)
+      .line(points[frontDartLeft])
+      .curve(points[fdlCp], points[sftCp], points[sfTop])
+      .hide()
+
+    paths.frontWaistbandSide = paths[frontSideTop].clone()
+
+    paths.frontWaistbandBottom = new Path()
+      .move(points[sfwBottom])
+      .curve(points[sfwbCp], points.cfwbCp, points.cfwBottom)
+      .hide()
+
     paths.frontWaistband = new Path()
       .move(points.cfTop)
       .curve(points.cftCp, points.fdrCp, points.frontDartRight)
@@ -57,8 +71,8 @@ export const frontWaistband = {
 
     if (sa) {
       paths.fwSa = macro('sa', {
-        paths: [paths.frontWaistband, null],
-      }).unhide()
+        paths: ['frontWaistbandTop', 'frontWaistbandSide', 'frontWaistbandBottom', null],
+      })
     }
 
     store.cutlist.addCut({ cut: 1, onFold: !expand })

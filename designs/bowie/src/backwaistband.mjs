@@ -27,6 +27,7 @@ export const backWaistband = {
       bidRCp,
       bodLCp,
       backOutsideDartRight,
+      backOutsideDartLeft,
       bodRCp,
       sbtCp,
       sbTop,
@@ -38,6 +39,7 @@ export const backWaistband = {
       'bidRCp',
       'bodLCp',
       'backOutsideDartRight',
+      'backOutsideDartLeft',
       'bodRCp',
       'sbtCp',
       'sbTop',
@@ -46,9 +48,25 @@ export const backWaistband = {
       'sideBackWaistband',
     ].map((key) => `${key}${closeDarts ? 'Closed' : ''}`)
 
-    paths.backWaistband = new Path()
+    paths.backWaistbandTop = new Path()
+      .move(points[sbTop])
+      .curve(points[sbtCp], points[bodRCp], points[backOutsideDartRight])
+      .line(points[backOutsideDartLeft])
+      .curve(points[bodLCp], points[bidRCp], points[backInsideDartRight])
+      .line(points.backInsideDartLeft)
+      .curve(points.bidLCp, points.cbTopCp, points.cbTop)
+      .hide()
+
+    paths.backWaistbandBottom = new Path()
       .move(points.cbwBottom)
       .curve(points.cbwbCp, points[sbwbCp], points[sbwBottom])
+      .hide()
+
+    paths.backWaistbandSide = paths[sideBackWaistband].clone().hide()
+
+    paths.backWaistbandSeam = new Path()
+      .move(points.cbwBottom)
+      .join(paths.backWaistbandBottom)
       .join(paths[sideBackWaistband])
       .curve(points[sbtCp], points[bodRCp], points[backOutsideDartRight])
       .noop('backOutsideDart')
@@ -57,36 +75,35 @@ export const backWaistband = {
       .curve(points.bidLCp, points.cbTopCp, points.cbTop)
 
     if (closeDarts) {
-      paths.backWaistband = paths.backWaistband.insop(
+      paths.backWaistbandSeam = paths.backWaistbandSeam.insop(
         'backInsideDart',
         new Path().move(points.backInsideDartLeft)
       )
-      paths.backWaistband = paths.backWaistband.insop(
+      paths.backWaistbandSeam = paths.backWaistbandSeam.insop(
         'backOutsideDart',
         new Path().move(points.backOutsideDartLeftClosed)
       )
     } else {
-      paths.backWaistband = paths.backWaistband.insop(
-        'backInsideDart',
-        new Path()
-          .move(points.backInsideDartRight)
-          .line(points.backInsideDartBottom)
-          .line(points.backInsideDartLeft)
-      )
-
-      paths.backWaistband = paths.backWaistband.insop(
+      paths.backWaistbandSeam = paths.backWaistbandSeam.insop(
         'backOutsideDart',
         new Path()
           .move(points.backOutsideDartRight)
           .line(points.backOutsideDartBottom)
           .line(points.backOutsideDartLeft)
       )
+      paths.backWaistbandSeam = paths.backWaistbandSeam.insop(
+        'backInsideDart',
+        new Path()
+          .move(points.backInsideDartRight)
+          .line(points.backInsideDartBottom)
+          .line(points.backInsideDartLeft)
+      )
     }
 
     if (sa) {
       paths.bwSa = macro('sa', {
-        paths: [paths.backWaistband, null],
-      }).unhide()
+        paths: ['backWaistbandBottom', 'backWaistbandSide', 'backWaistbandTop', null],
+      })
     }
 
     store.cutlist.addCut({ cut: 1, onFold: !expand })
@@ -114,22 +131,22 @@ export const backWaistband = {
 
     if (expand) {
       macro('grainline', {
-        to: paths.backWaistband.start(),
-        from: paths.backWaistband.end(),
+        to: paths.backWaistbandSeam.start(),
+        from: paths.backWaistbandSeam.end(),
         grainline: true,
       })
       macro('mirror', {
-        mirror: [paths.backWaistband.start(), paths.backWaistband.end()],
-        paths: ['backWaistband', 'bwSa'],
+        mirror: [paths.backWaistbandSeam.start(), paths.backWaistbandSeam.end()],
+        paths: ['backWaistbandSeam', 'bwSa'],
         clone: true,
       })
     } else {
       macro('cutOnFold', {
-        to: paths.backWaistband.start(),
-        from: paths.backWaistband.end(),
+        to: paths.backWaistbandSeam.start(),
+        from: paths.backWaistbandSeam.end(),
         grainline: true,
       })
-      paths.backWaistband = paths.backWaistband.line(paths.backWaistband.start())
+      paths.backWaistbandSeam = paths.backWaistbandSeam.line(paths.backWaistbandSeam.start())
     }
 
     macro('vd', {

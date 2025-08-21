@@ -1,5 +1,5 @@
 import { base as galeBase } from '@freesewing/gale'
-import { pctWaistline, pctWaistlineToSeat } from '@freesewing/sarah'
+import { pctWaistline, pctWaistlineToSeat, pctWaistlineToFloor } from '@freesewing/sarah'
 import { pctBasedOn, cbqc } from '@freesewing/core'
 
 const insideDartRotations = ['backInsideDartRight', 'bidRCp', 'bodLCp', 'backOutsideDartLeft']
@@ -31,7 +31,7 @@ export const base = {
     waistbandWidth: {
       pct: 75,
       min: 25,
-      max: 100,
+      max: 200,
       ...pctWaistlineToSeat(),
       menu: 'style',
     },
@@ -46,7 +46,7 @@ export const base = {
       bool: true,
       menu: 'fit',
     },
-    length: { pct: 50, min: 25, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
+    length: { pct: 50, min: 25, max: 100, ...pctWaistlineToFloor(), menu: 'style' },
     godetRadius: { pct: 100, min: 25, max: 100, menu: 'style' },
   },
   draft: ({ part, store, points, options, paths, Path, log, units, expand }) => {
