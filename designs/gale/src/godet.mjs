@@ -8,17 +8,13 @@ export const godet = {
   plugins: [pathUtilsPlugin, godetPlugin],
   draft: ({
     points,
-    Path,
-    paths,
     options,
-    sa,
     macro,
     part,
     store,
     snippets,
     Snippet,
     complete,
-    measurements,
     paperless,
     expand,
   }) => {
@@ -52,7 +48,7 @@ export const godet = {
     })
 
     if (expand && !paperless && complete) {
-      points.gMiniscale = points.gTitle.shift(180, (bgd / 3) * 2)
+      points.gMiniscale = points.gTitle.shift(180, (gd / 3) * 2)
 
       macro('miniscale', { at: points.gMiniscale })
     }

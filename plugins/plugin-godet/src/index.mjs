@@ -42,10 +42,10 @@ export const plugin = {
       points[lrm] = points[left].shiftFractionTowards(points[right], 0.5)
 
       paths[bottom] = new Path().move(points[left])
+      const sweep = expand ? godetSweep : godetSweep / 2
       switch (so.shape) {
         default:
         case 'arc':
-          const sweep = expand ? godetSweep : godetSweep / 2
           points[bottom] = points[from].shift(-90, godetRadius)
           paths[bottom] = paths[bottom].circleSegment(sweep, points[from]).hide()
           break
