@@ -48,7 +48,7 @@ export const base = {
           Math.round(
             (10000 * val) /
               ((mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat) *
-                margeOptions.godetRadius)
+                mergeOptions.godetRadius)
           ) / 10000
         )
       },

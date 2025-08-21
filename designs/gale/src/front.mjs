@@ -6,8 +6,8 @@ export const front = {
   name: 'gale.front',
   hide: { from: true },
   after: [base],
-  draft: ({ options, part, store, points, Point, snippets, Snippet }) => {
-    if (!options.cutFrontOnFold) {
+  draft: ({ options, part, store, points, snippets, Snippet }) => {
+    if (options.centerFrontSeam) {
       const godetRadius = store.get('gale.godetRadius')
 
       points.godetNotch = points.cfBottom.shift(90, godetRadius)
