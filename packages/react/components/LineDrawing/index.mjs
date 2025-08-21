@@ -41,6 +41,7 @@ import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
 import { Uma, UmaFront, UmaBack } from './uma.mjs'
 import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
 import { Wahid, WahidFront, WahidBack } from './wahid.mjs'
+import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.mjs'
 
 /**
  * An object where the key is the design name and the value the front LineDrawing component
@@ -96,6 +97,7 @@ export const lineDrawingsFront = {
   uma: UmaFront,
   umbra: UmbraFront,
   wahid: WahidFront,
+  waralee: WaraleeFront,
 }
 
 /**
@@ -138,6 +140,7 @@ export const lineDrawingsBack = {
   uma: UmaBack,
   umbra: UmbraBack,
   wahid: WahidBack,
+  /*waralee: WaraleeBack,*/
 }
 
 /**
@@ -190,6 +193,7 @@ export const lineDrawings = {
   uma: Uma,
   umbra: Umbra,
   wahid: Wahid,
+  waralee: Waralee,
 }
 
 /*
@@ -354,4 +358,8 @@ export {
   Wahid,
   WahidFront,
   WahidBack,
+  // Waralee
+  Waralee,
+  WaraleeFront,
+  /*WaraleeBack,*/
 }
