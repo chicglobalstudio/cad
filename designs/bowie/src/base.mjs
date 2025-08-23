@@ -48,6 +48,18 @@ export const base = {
     },
     length: { pct: 50, min: 25, max: 100, ...pctWaistlineToFloor(), menu: 'style' },
     godetRadius: { pct: 100, min: 25, max: 100, menu: 'style' },
+    hem: {
+      pct: 100,
+      min: 100,
+      max: 900,
+      fromAbs: function (mm, settings) {
+        return mm / (settings.sa ? settings.sa : 10)
+      },
+      toAbs: function (pct, settings) {
+        return pct * (settings.sa ? settings.sa : 10)
+      },
+      menu: (sa) => (sa ? 'style' : null),
+    },
   },
   draft: ({ part, store, points, options, paths, Path, log, units, expand }) => {
     if (!expand) {
