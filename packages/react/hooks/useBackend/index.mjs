@@ -711,3 +711,13 @@ Backend.prototype.updateSet = async function (id, data) {
 Backend.prototype.uploadImage = async function (data) {
   return await this.post('/images/jwt', data)
 }
+
+/*
+ * Check whether a slug is available
+ */
+Backend.prototype.isSlugAvailable = async function ({ slug, type }) {
+  const result = await this.get(`/slugs/${type}/${slug}/jwt`, {}, true)
+
+  // 404 means slug is available, which is success in this case
+  return result[0] === 404
+}

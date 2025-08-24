@@ -4,8 +4,18 @@ import _get from 'lodash/get.js'
 import _set from 'lodash/set.js'
 import _unset from 'lodash/unset.js'
 import _orderBy from 'lodash/orderBy.js'
+import _slugify from 'slugify'
 import { loadingMessages } from './loading-messages.mjs'
 import { Path, Point } from '@freesewing/core'
+
+const slugifyConfig = {
+  replacement: '-', // replace spaces with replacement character, defaults to `-`
+  remove: undefined, // remove characters that match regex, defaults to `undefined`
+  lower: true, // convert to lower case, defaults to `false`
+  strict: true, // strip special characters except replacement, defaults to `false`
+  locale: 'en', // language code of the locale to use
+  trim: true, // trim leading and trailing replacement chars, defaults to `true`
+}
 
 /*
  * Re-export lodash utils
@@ -39,6 +49,25 @@ export const linkClasses = 'tw:text-secondary tw:hover:underline tw:hover:cursor
 /*
  * FUNCTIONS
  */
+
+/*
+ * Slugify a string
+ *
+ * @param {string} input - The input to slugify
+ * @return {string} slug - The slugified input
+ */
+export const slugify = (input) => _slugify(input, slugifyConfig)
+
+/*
+ * Slugify a string, but don't trim it
+ *
+ * This is useful when slugifying user input as you don't want to
+ * remove spaces while the user is typing.
+ *
+ * @param {string} input - The input to slugify
+ * @return {string} slug - The slugified input
+ */
+export const slugifyNoTrim = (input) => _slugify(input, { ...slugifyConfig, trim: false })
 
 /**
  * A method to capitalize a string

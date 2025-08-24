@@ -980,9 +980,6 @@ export const FileInput = ({
   )
 }
 
-/*
- * Input for booleans
- */
 /**
  * A component to handle input of booleans (yes/no or on/off)
  *
@@ -1037,3 +1034,115 @@ export const ToggleInput = ({
     </label>
   </Fieldset>
 )
+
+/**
+ * A component to handle input of FreeSewing user IDs
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {boolean} [props.box = false] - Set this to true to render a boxed fieldset
+ * @param {number} props.current - The current value, to manage the state of this input
+ * @param {boolean} [props.disabled = false] - Set this to true to render a disabled input
+ * @param {string|function} [props.help = false] - An optional URL/method to link/show help or docs
+ * @param {string} [props.id = ''] - Id of the HTML element to link the fieldset labels
+ * @param {string} [props.label = false] - The label
+ * @param {string} [props.labelBL = false] - The bottom-left) label
+ * @param {string} [props.labelBR = false] - The bottom-right) label
+ * @param {string} [props.labelTR = false] - The top-right label
+ * @param {array} [props.labels = ['Yes', 'No'] - An array of labels for the values
+ * @param {string} [props.legend = false] - The fieldset legend
+ * @param {array} [props.list = [true, false] - An array of values to choose between
+ * @param {function} props.update - The onChange handler
+ * @param {any} [props.on = true] - The value that should show the toggle in the 'on' state
+ * @returns {JSX.Element}
+ */
+export const UserIdInput = ({
+  box = false,
+  current,
+  disabled = false,
+  help = false,
+  id = '',
+  label = false,
+  labelBL = false,
+  labelBR = false,
+  labelTR = false,
+  labels = ['Yes', 'No'],
+  legend = false,
+  list = [true, false],
+  update,
+  placeholder = 'Enter the user ID here',
+  on = true,
+  original = '',
+  valid = () => true,
+}) => {
+  const [userInfo, setUserInfo] = useState({})
+  const [notUsers, setNotUsers] = useState({})
+  const backend = useBackend()
+
+  const storeUser = (uid, name, ihash) => {
+    const newUserInfo = { ...userInfo }
+    newUserInfo[uid] = { name, ihash }
+    setUserInfo(newUserInfo)
+  }
+
+  const addNotUser = (uid) => {
+    const newNotUsers = { ...notUsers }
+    newNotUsers[uid] = true
+    setNotUsers(newNotUsers)
+  }
+
+  const handleUpdate = async (evt) => {
+    const uid = evt.target.value
+    if (uid && !userInfo[uid]) {
+      let info
+      try {
+        info = await backend.getUserProfile(uid)
+        if (info[0] === 200 && info[1].profile?.username) {
+          storeUser(info[1].profile.id, info[1].profile.username, info[1].profile.ihash)
+          update(info[1].profile.id)
+        } else {
+          addNotUser(uid)
+          update(uid)
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    } else update(uid)
+  }
+
+  const userDetail =
+    current && userInfo[current] ? (
+      <div className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2">
+        <img
+          alt="img"
+          src={cloudflareImageUrl({ id: `uid-${userInfo[current].ihash}`, variant: 'sq200' })}
+          className="tw:shadow tw:rounded-full tw:w-10 tw:h-10"
+        />
+        <span className="tw:text-base tw:font-bold">{userInfo[current].name}</span>
+      </div>
+    ) : null
+
+  return (
+    <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-4">
+      <div className="tw:max-w-36">
+        <Fieldset {...{ box, help, label, labelBR, labelBL, labelTR, legend }} forId={id}>
+          <input
+            id={id}
+            type="text"
+            placeholder={placeholder}
+            value={current}
+            onChange={handleUpdate}
+            className={`tw:daisy-input tw:w-full tw:daisy-input-bordered tw:text-current ${
+              current === original
+                ? 'tw:daisy-input-secondary'
+                : valid(current)
+                  ? 'tw:daisy-input-success'
+                  : 'tw:daisy-input-error'
+            }`}
+          />
+        </Fieldset>
+      </div>
+      {userDetail}
+    </div>
+  )
+}
