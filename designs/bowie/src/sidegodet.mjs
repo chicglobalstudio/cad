@@ -4,19 +4,18 @@ import { godetPlugin } from '@freesewing/plugin-godet'
 export const sideGodet = {
   from: base,
   name: 'bowie.sideGodet',
-  hide: { from: true },
   plugins: [godetPlugin],
   draft: ({
+    complete,
+    expand,
+    macro,
+    options,
+    paperless,
     part,
     points,
-    options,
-    store,
-    macro,
-    expand,
-    snippets,
     Snippet,
-    paperless,
-    complete,
+    snippets,
+    store,
   }) => {
     const radius = store.get('bowie.sideRadius')
     const hem = store.get('sarah.hem')

@@ -6,16 +6,16 @@ export const frontGodet = {
   name: 'bowie.frontGodet',
   plugins: [godetPlugin],
   draft: ({
+    complete,
+    expand,
+    macro,
+    options,
+    paperless,
     part,
     points,
-    store,
-    options,
-    macro,
-    expand,
-    snippets,
     Snippet,
-    paperless,
-    complete,
+    snippets,
+    store,
   }) => {
     const radius = store.get('bowie.frontRadius')
     const hem = store.get('sarah.hem')
