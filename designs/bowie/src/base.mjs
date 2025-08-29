@@ -20,6 +20,18 @@ export const base = {
   name: 'bowie.base',
   hide: { from: true },
   options: {
+    topSeamAllowance: {
+      pct: 100,
+      min: 100,
+      max: 500,
+      menu: (sa) => (sa ? 'style' : null),
+      fromAbs: function (mm, settings) {
+        return mm / (settings.sa ? settings.sa : 10)
+      },
+      toAbs: function (pct, settings) {
+        return pct * (settings.sa ? settings.sa : 10)
+      },
+    },
     centerFrontSeam: {
       bool: false,
       menu: false,
@@ -61,7 +73,7 @@ export const base = {
       menu: (sa) => (sa ? 'style' : null),
     },
   },
-  draft: ({ part, store, points, options, paths, Path, log, units, expand }) => {
+  draft: ({ part, store, points, options, paths, Path, log, units, expand, sa }) => {
     if (!expand) {
       store.flag.preset('expandIsOff')
     } else {
@@ -72,6 +84,7 @@ export const base = {
       replace: { length: units(store.get('sarah.waistlineEased')) },
     })
 
+    store.set('bowie.topSA', sa * options.topSeamAllowance)
     const waistToSeat = store.get('sarah.waistToSeat')
     const waistbandWidth = waistToSeat * options.waistbandWidth
     store.set('bowie.waistbandWidth', waistbandWidth)

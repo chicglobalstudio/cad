@@ -21,6 +21,7 @@ import Hem from '@site/docs/docs/designs/sarah/options/hem/readme.mdx'
 import Length from '@site/docs/docs/designs/sarah/options/length/readme.mdx'
 import Seatease from '@site/docs/docs/designs/sarah/options/seatease/readme.mdx'
 import Sideseamcurveoffset from '@site/docs/docs/designs/sarah/options/sideseamcurveoffset/readme.mdx'
+import Topseamallowance from '@site/docs/docs/designs/bowie/options/topseamallowance/readme.mdx'
 import Waistdrop from '@site/docs/docs/designs/sarah/options/waistdrop/readme.mdx'
 import Waisteaseback from '@site/docs/docs/designs/sarah/options/waisteaseback/readme.mdx'
 import Waisteasefront from '@site/docs/docs/designs/sarah/options/waisteasefront/readme.mdx'
@@ -38,9 +39,19 @@ import Waistbandwidth from '@site/docs/docs/designs/bowie/options/waistbandwidth
 
 <Hem />
 
-### Godet {#godetextralength}
+### Top Seam Allowance {#topseamallowance}
 
-**Godet Extra Length**
+**Space to attach elastic at the top seam**
+- Type: **Percentage**
+- Default: **100%**
+- Minimum: **100%**
+- Maximum: **500%**
+
+<Topseamallowance />
+
+### Godet Extra Length {#godetextralength}
+
+**Length of bottom half of godet kite**
 - Type: **Percentage**
 - Default: **50%**
 - Minimum: **0%**
@@ -69,7 +80,7 @@ import Waistbandwidth from '@site/docs/docs/designs/bowie/options/waistbandwidth
 
 ### Extra Waist Ease {#extrawaistease}
 
-**Ease added to waistline. Negative for knit fabrics**
+**Ease added to waistline**
 - Type: **Percentage**
 - Default: **-5%**
 - Minimum: **-20%**
@@ -78,9 +89,9 @@ import Waistbandwidth from '@site/docs/docs/designs/bowie/options/waistbandwidth
 <Extrawaistease />
 
 ## Style {#style}
-### undefined {#godetradius}
+### Godet Radius {#godetradius}
 
-**undefined**
+**Length of godet at seam with back panel**
 - Type: **Percentage**
 - Default: **100%**
 - Minimum: **25%**
@@ -88,9 +99,9 @@ import Waistbandwidth from '@site/docs/docs/designs/bowie/options/waistbandwidth
 
 <Godetradius />
 
-### undefined {#godetshape}
+### Godet Shape {#godetshape}
 
-**undefined**
+**Shape of godet at bottom**
 - Type: **List**
 - Default: **arc**
 - options:
@@ -101,9 +112,9 @@ import Waistbandwidth from '@site/docs/docs/designs/bowie/options/waistbandwidth
 
 <Godetshape />
 
-### undefined {#godetsweep}
+### Godet Sweep {#godetsweep}
 
-**undefined**
+**Angle between godet sides at top**
 - Type: **Degrees**
 - Default: **45°**
 - Minimum: **0°**

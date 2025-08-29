@@ -102,7 +102,12 @@ export const backWaistband = {
 
     if (sa) {
       paths.bwSa = macro('sa', {
-        paths: ['backWaistbandBottom', 'backWaistbandSide', 'backWaistbandTop', null],
+        paths: [
+          'backWaistbandBottom',
+          'backWaistbandSide',
+          { p: 'backWaistbandTop', offset: store.get('bowie.topSA') },
+          null,
+        ],
       })
     }
 

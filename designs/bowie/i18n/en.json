@@ -18,9 +18,9 @@
     "waistbandElasticLength.d": "You need {{{ length }}} of elastic to finish the waistband opening."
   },
   "o": {
-    "extraWaistEase": {
-      "t": "Extra Waist Ease",
-      "d": "Ease added to waistline. Negative for knit fabrics"
+    "topSeamAllowance": {
+      "t": "Top Seam Allowance",
+      "d": "Space to attach elastic at the top seam"
     },
     "closeDarts": {
       "t": "Close Darts",
