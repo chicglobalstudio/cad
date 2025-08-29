@@ -1,6 +1,6 @@
 import { Design, mergeI18n } from '@freesewing/core'
 import { i18n as sarahI18n } from '@freesewing/sarah'
-import { i18n as galeI18n } from '@freesewing/sarah'
+import { i18n as galeI18n } from '@freesewing/gale'
 import { i18n as bowieI18n } from '../i18n/index.mjs'
 import { front } from './front.mjs'
 import { frontGodet } from './frontgodet.mjs'
