@@ -9,6 +9,7 @@ import {
   getFileList,
   createDiscussion,
 } from '../utils/github.mjs'
+import { sluglist } from '../../sluglist.mjs'
 
 /*
  * This model handles all flows (typically that involves sending out emails)
@@ -150,8 +151,7 @@ FlowModel.prototype.uploadImage = async function ({ body, user }, anon = false) 
    * Is type set and valid?
    */
   if (!body.type) return this.setResponse(400, 'typeMissing')
-  if (!['blog', 'showcase'].includes(body.type))
-    return this.setResponse(400, 'typeInvalid')
+  if (!['blog', 'showcase'].includes(body.type)) return this.setResponse(400, 'typeInvalid')
 
   /*
    * Is subId set and valid?
@@ -380,12 +380,7 @@ FlowModel.prototype.isSlugAvailable = async function ({ params }, type) {
   if (!params.slug) return this.setResponse(400, `slugMissing`)
 
   /*
-   * Load the list of folders from github
+   * Is the slug available
    */
-  const folders = (await getFileList(`markdown/org/${type}`)).map((folder) => folder.name)
-
-  /*
-   * Return  whether or not params.slug is already included in the list of slugs
-   */
-  return !folders.includes(params.slug)
+  return sluglist[type] && sluglist[type].includes(params.slug) ? false : true
 }

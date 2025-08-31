@@ -7,6 +7,7 @@ import {
   distanceAsMm,
   validateEmail,
 } from '@freesewing/utils'
+import { cloudflare } from '@freesewing/config'
 import { collection } from '@freesewing/collection'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Context
@@ -1056,27 +1057,29 @@ export const ToggleInput = ({
  * @param {any} [props.on = true] - The value that should show the toggle in the 'on' state
  * @returns {JSX.Element}
  */
-export const UserIdInput = ({
+export const UserInput = ({
   box = false,
   current,
   disabled = false,
   help = false,
   id = '',
   label = false,
-  labelBL = false,
+  labelBL = 'Enter a (part of a ) username or ID',
   labelBR = false,
   labelTR = false,
   labels = ['Yes', 'No'],
   legend = false,
   list = [true, false],
   update,
-  placeholder = 'Enter the user ID here',
+  placeholder = 'Username or ID',
   on = true,
   original = '',
   valid = () => true,
 }) => {
   const [userInfo, setUserInfo] = useState({})
   const [notUsers, setNotUsers] = useState({})
+  const [suggestions, setSuggestions] = useState(false)
+  const [user, setUser] = useState(false)
   const backend = useBackend()
 
   const storeUser = (uid, name, ihash) => {
@@ -1091,41 +1094,67 @@ export const UserIdInput = ({
     setNotUsers(newNotUsers)
   }
 
+  const confirmUser = (uid) => {
+    if (suggestions[uid]) {
+      setUser({ ...suggestions[uid], uid })
+      update(uid)
+      setSuggestions(false)
+    }
+  }
+
+  const removeUser = () => {
+    setUser(false)
+    update('')
+    setSuggestions(false)
+  }
+
   const handleUpdate = async (evt) => {
     const uid = evt.target.value
-    if (uid && !userInfo[uid]) {
-      let info
+    update(uid)
+    if (uid) {
+      let users
       try {
-        info = await backend.getUserProfile(uid)
-        if (info[0] === 200 && info[1].profile?.username) {
-          storeUser(info[1].profile.id, info[1].profile.username, info[1].profile.ihash)
-          update(info[1].profile.id)
-        } else {
-          addNotUser(uid)
-          update(uid)
+        users = await backend.findUserProfiles(uid)
+        if (users[0] === 200 && users[1]?.profiles && Object.keys(users[1].profiles).length > 0) {
+          setSuggestions(users[1].profiles)
         }
       } catch (err) {
         console.log(err)
       }
-    } else update(uid)
+    }
   }
 
-  const userDetail =
-    current && userInfo[current] ? (
-      <div className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2">
-        <img
-          alt="img"
-          src={cloudflareImageUrl({ id: `uid-${userInfo[current].ihash}`, variant: 'sq200' })}
-          className="tw:shadow tw:rounded-full tw:w-10 tw:h-10"
-        />
-        <span className="tw:text-base tw:font-bold">{userInfo[current].name}</span>
-      </div>
-    ) : null
+  if (suggestions)
+    labelBL = (
+      <>
+        Did you mean:
+        <ul>
+          {Object.entries(suggestions).map(([id, user]) => (
+            <li key={id}>
+              <SuggestedUser
+                id={id}
+                q={current}
+                username={user.username}
+                avatar={user.avatar}
+                confirmUser={confirmUser}
+              />
+            </li>
+          ))}
+        </ul>
+      </>
+    )
 
   return (
     <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-4">
-      <div className="tw:max-w-36">
-        <Fieldset {...{ box, help, label, labelBR, labelBL, labelTR, legend }} forId={id}>
+      {user ? (
+        <button
+          className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-error/20 tw:rounded-lg tw:p-2"
+          onClick={removeUser}
+        >
+          <SuggestedUserInner {...user} id={user.uid} />
+        </button>
+      ) : (
+        <Fieldset {...{ box, help, label, labelBL, labelBR, labelTR, legend }} forId={id}>
           <input
             id={id}
             type="text"
@@ -1141,8 +1170,54 @@ export const UserIdInput = ({
             }`}
           />
         </Fieldset>
-      </div>
-      {userDetail}
+      )}
     </div>
+  )
+}
+
+const SuggestedUser = ({ id, username, avatar, q, confirmUser }) => {
+  return (
+    <button
+      className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-secondary/20 tw:rounded-lg tw:p-2"
+      onClick={() => confirmUser(id)}
+    >
+      <SuggestedUserInner {...{ id, username, avatar, q }} />
+    </button>
+  )
+}
+
+const SuggestedUserInner = ({ id, username, avatar, q }) => (
+  <>
+    <object
+      data={cloudflareImageUrl({ id: `uid-${avatar}`, variant: 'sq500' })}
+      type="image/jpeg"
+      className="tw:shadow tw:rounded-full tw:w-10 tw:h-10 tw:bg-base-300"
+    >
+      <img
+        src="https://freesewing.eu/img/logo.svg"
+        className="tw:shadow tw:rounded-full tw:w-10 tw:h-10 tw:bg-base-300 tw:p-1"
+      />
+    </object>
+    <span className="tw:text-base tw:font-bold">
+      {q ? <Highlight string={username} q={q} /> : username}
+    </span>
+    <span className="tw:text-base">#{q ? <Highlight string={id} q={q} /> : id}</span>
+  </>
+)
+
+const Highlight = ({ string, q }) => {
+  const s = `${string}`.toLowerCase()
+  q = `${q}`.toLowerCase()
+  if (!s.includes(q)) return string
+
+  const start = s.indexOf(q)
+  const end = start + q.length
+
+  return (
+    <span>
+      {string.slice(0, start)}
+      <mark>{string.slice(start, end)}</mark>
+      {string.slice(end)}
+    </span>
   )
 }

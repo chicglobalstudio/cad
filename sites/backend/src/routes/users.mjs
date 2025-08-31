@@ -112,6 +112,11 @@ export function usersRoutes(tools) {
     Users.removeAccount(req, res, tools)
   )
 
+  // Find users (regular user search, UID & username only)
+  app.post('/find/users', passport.authenticate(...jwt), (req, res) =>
+    Users.searchProfiles(req, res, tools)
+  )
+
   /*
 
   // Remove account

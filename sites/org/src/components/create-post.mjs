@@ -44,7 +44,7 @@ import {
   MarkdownInput,
   StringInput,
   TextInput,
-  UserIdInput,
+  UserInput,
 } from '@freesewing/react/components/Input'
 
 // Using style here to override docusaurus classes
@@ -289,18 +289,6 @@ export const CreatePost = ({ type = 'showcase' }) => {
         >
           Submit {type} Post
         </button>
-        {!account.data?.githubUser && !account.data?.githubEmail && (
-          <Popout tip>
-            <h5 className="tw:text-left">
-              <small>Optional:</small> Are you on GitHub?
-            </h5>
-            <p className="tw:text-left">
-              If you configure your GitHub username{' '}
-              <PageLink href="/account/github" txt="in your account" />, we will credit these
-              changes to you.
-            </p>
-          </Popout>
-        )}
       </div>
     </>
   )
@@ -342,16 +330,9 @@ const PostEditor = ({
     {type === 'showcase' && (
       <Item title="Maker / Author" ok={author}>
         <Tip>Enter the User ID of the person who made this (if you know it).</Tip>
-        <UserIdInput
+        <UserInput
           legend="Maker / Author"
-          labelBL={
-            author ? (
-              `Author is user #${author}`
-            ) : (
-              <span className="tw:text-error">FreeSewing user ID</span>
-            )
-          }
-          placeholder="1"
+          labelBL={author ? `Author is user #${author}` : undefined}
           update={setAuthor}
           current={author}
           valid={(val) => val !== ''}

@@ -415,6 +415,16 @@ Backend.prototype.getUserProfile = async function (uid) {
   return await this.get(`/users/${uid}`)
 }
 
+/**
+ * Find user profile
+ *
+ * @param {number} query - The query input
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Backend.prototype.findUserProfiles = async function (match) {
+  return await this.post(`/find/users`, { match })
+}
+
 /*
  * Check whether a slug for a blog or showcase post is available
  *
