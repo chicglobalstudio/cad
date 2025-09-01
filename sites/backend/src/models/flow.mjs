@@ -1,14 +1,15 @@
 import { i18nUrl } from '../utils/index.mjs'
 import { decorateModel } from '../utils/model-decorator.mjs'
 import { ensureImage, replaceImage, removeImage } from '../utils/cloudflare-images.mjs'
+import { codeberg } from '../config.mjs'
 import {
-  createIssue,
+  //  createIssue,
   createFile,
   createBranch,
   createPullRequest,
-  getFileList,
-  createDiscussion,
-} from '../utils/github.mjs'
+  //  getFileList,
+  //  createDiscussion,
+} from '../utils/codeberg.mjs'
 import { sluglist } from '../../sluglist.mjs'
 
 /*
@@ -312,9 +313,10 @@ to English prior to merging.
  */
 FlowModel.prototype.createPostPr = async function ({ body, user }, type) {
   /*
-   * Is markdown set?
+   * Check for required data
    */
-  for (const field of ['markdown', 'slug', 'language']) {
+
+  for (const field of ['markdown', 'slug', 'img']) {
     if (!body[field]) return this.setResponse(400, `${field}Missing`)
   }
 
@@ -332,20 +334,26 @@ FlowModel.prototype.createPostPr = async function ({ body, user }, type) {
   /*
    * Create the file
    */
-  const file = await createFile({
-    path: `markdown/org/${type}/${body.slug}/en.md`,
-    body: {
-      message: `feat: New ${type} post ${body.slug} by ${this.User.record.username}${
-        body.language !== 'en' ? nonEnWarning : ''
-      }`,
-      content: new Buffer.from(body.markdown).toString('base64'),
-      branch: branchName,
-      author: {
-        name: this.User.clear.data?.githubUsername || this.config.github.bot.name,
-        email: this.User.clear.data?.githubEmail || this.config.github.bot.email,
-      },
+  const content = new Buffer.from(body.markdown).toString('base64')
+  const data = {
+    author: {
+      email: codeberg.bot.email,
+      name: this.User.record.username,
     },
+    branch: branchName,
+    committer: {
+      email: codeberg.bot.email,
+      name: codeberg.bot.name,
+    },
+    content: new Buffer.from(body.markdown).toString('base64'),
+    message: `[org] feat: New ${type} post ${body.slug} by ${this.User.record.username}`,
+  }
+  const file = await createFile({
+    body: data,
+    path: `sites/org/${type}/${body.slug}/index.mdx`,
   })
+  console.log('in createPostPr', { branchName, branch, file, data })
+  return this.setResponse(400)
 
   /*
    * New create the pull request

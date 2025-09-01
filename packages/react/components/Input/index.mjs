@@ -534,7 +534,7 @@ export const ImageInput = ({
     }
     if (fromUrl) data.url = img
     else data.img = img
-    const [status, body] = await backend.uploadImageAnon(data)
+    const [status, body] = await backend.uploadImage(data)
     setLoadingStatus([true, 'allDone', true, true])
     if (status === 200 && body.result === 'success') {
       update(body.imgId)
@@ -736,6 +736,7 @@ export const ListInput = ({
 export const MarkdownInput = ({
   box = false,
   current,
+  previewCurrent = false,
   help = false,
   id = '',
   label = false,
@@ -745,6 +746,7 @@ export const MarkdownInput = ({
   legend = false,
   update,
   placeholder = '',
+  markdownOptions = {},
 }) => (
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
     <Tabs tabs={['edit', 'preview']}>
@@ -762,7 +764,7 @@ export const MarkdownInput = ({
       </Tab>
       <Tab key="preview">
         <div className="mdx markdown">
-          <Markdown>{current}</Markdown>
+          <Markdown {...markdownOptions}>{previewCurrent || current}</Markdown>
         </div>
       </Tab>
     </Tabs>
@@ -1178,7 +1180,7 @@ export const UserInput = ({
 const SuggestedUser = ({ id, username, avatar, q, confirmUser }) => {
   return (
     <button
-      className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-secondary/20 tw:rounded-lg tw:p-2"
+      className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-1 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-secondary/20 tw:rounded-lg tw:p-1"
       onClick={() => confirmUser(id)}
     >
       <SuggestedUserInner {...{ id, username, avatar, q }} />

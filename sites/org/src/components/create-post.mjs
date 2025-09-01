@@ -26,7 +26,7 @@
 //import { Mdx } from 'shared/components/mdx/dynamic.mjs'
 
 // Dependencies
-import { capitalize, slugifyNoTrim } from '@freesewing/utils'
+import { capitalize, linkClasses, slugifyTitle, slugifyNoTrim, yyyymmdd } from '@freesewing/utils'
 // Hooks
 import React, { useState, useContext, Fragment } from 'react'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
@@ -36,11 +36,19 @@ import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 // Components
 import Markdown from 'react-markdown'
 import { Popout } from '@freesewing/react/components/Popout'
+import { Highlight } from '@freesewing/react/components/Highlight'
 import { Tabs, Tab } from '@freesewing/react/components/Tab'
-import { BoolYesIcon, BoolNoIcon, OkIcon, NoIcon } from '@freesewing/react/components/Icon'
+import {
+  BoolYesIcon,
+  BoolNoIcon,
+  OkIcon,
+  NoIcon,
+  PlusIcon,
+  TrashIcon,
+} from '@freesewing/react/components/Icon'
 import {
   DesignInput,
-  ActiveImageInput,
+  PassiveImageInput,
   MarkdownInput,
   StringInput,
   TextInput,
@@ -112,7 +120,7 @@ export const CreatePost = ({ type = 'showcase' }) => {
   // Method that submits the post to the backend
   const submitPost = async () => {
     setLoadingStatus([true, `Creating ${type} post & pull request`])
-    const result = await backend.createPost(type, {
+    const result = await backend.createPostPr(type, {
       markdown: dataAsMd(
         {
           title,
@@ -125,7 +133,8 @@ export const CreatePost = ({ type = 'showcase' }) => {
         type
       ),
       slug,
-      language: 'en',
+      img,
+      extraImages,
     })
     if (result.success) setPr(result.data)
     setLoadingStatus([false])
@@ -135,19 +144,26 @@ export const CreatePost = ({ type = 'showcase' }) => {
   const tabProps = { activeTab, setActiveTab }
 
   const addImage = () => {
-    const id = Object.keys(extraImages).length + 1
+    const key = Date.now()
     const newImages = { ...extraImages }
-    newImages[id] = null
+    newImages[key] = null
+    setExtraImages(newImages)
+  }
+  const removeImage = (key) => {
+    const newImages = { ...extraImages }
+    delete newImages[key]
     setExtraImages(newImages)
   }
 
-  const verifySlug = async (newSlug) => {
-    setSlug(newSlug)
-    const available = await backend.isSlugAvailable({ slug: newSlug, type })
-    setSlugAvailable(available)
+  const verifySlug = async (newSlug = false) => {
+    if (newSlug) {
+      setSlug(newSlug)
+      const available = await backend.isSlugAvailable({ slug: newSlug, type })
+      setSlugAvailable(available)
+    }
   }
 
-  const setExtraImg = (key, img) => {
+  const setExtraImage = (key, img) => {
     const newImages = { ...extraImages }
     newImages[key] = img
     setExtraImages(newImages)
@@ -184,11 +200,12 @@ export const CreatePost = ({ type = 'showcase' }) => {
     extraImages,
     setExtraImages,
     addImage,
-    setExtraImg,
+    setExtraImage,
     account,
     verifySlug,
     slugAvailable,
     updateDesigns,
+    removeImage,
   }
 
   if (pr)
@@ -294,11 +311,12 @@ export const CreatePost = ({ type = 'showcase' }) => {
   )
 }
 
-const PostPreview = ({ title, img, caption, body }) => (
+const PostPreview = ({ title, img, caption, body, extraImages }) => (
   <>
     <h1>{title}</h1>
-    <p>PostImage imgId=img frontmatter=caption </p>
-    <Markdown>{body}</Markdown>
+    <img src={img} />
+    <div className="tw:text-sm tw:text-center tw:mb-4">{caption}</div>
+    <Markdown>{imgPreviewMarkdown(body, extraImages)}</Markdown>
   </>
 )
 
@@ -323,13 +341,14 @@ const PostEditor = ({
   setBody,
   extraImages,
   addImage,
-  setExtraImg,
+  setExtraImage,
   updateDesigns,
+  removeImage,
 }) => (
   <>
     {type === 'showcase' && (
       <Item title="Maker / Author" ok={author}>
-        <Tip>Enter the User ID of the person who made this (if you know it).</Tip>
+        <Tip>Enter the Username or User ID of the person who made this (if you know it).</Tip>
         <UserInput
           legend="Maker / Author"
           labelBL={author ? `Author is user #${author}` : undefined}
@@ -356,7 +375,11 @@ const PostEditor = ({
         ) : (
           <Tip>Pick one or more designs that are featured in this post.</Tip>
         )}
-        <DesignInput legend="Design(s)" update={(val) => updateDesigns(val, 'add')} />
+        <DesignInput
+          legend="Design(s)"
+          update={(val) => updateDesigns(val, 'add')}
+          firstOption="Please choose a design"
+        />
       </Item>
     )}
     <Item title="Post Title" ok={title.length > 10}>
@@ -369,8 +392,15 @@ const PostEditor = ({
     </Item>
     <Item title="Slug" ok={slugAvailable && slug.length > 3}>
       <Tip>
-        The slug is the part of the URL that uniquely identifies the post. We can generate one based
-        on the title, but you can also customize it.
+        The slug is the part of the URL that uniquely identifies the post.
+        <br />
+        <small>
+          We can{' '}
+          <button className={linkClasses} onClick={() => verifySlug(slugifyTitle(title))}>
+            generate a slug based on your title
+          </button>
+          , but a hand-crafted one can yield a prettier URL.
+        </small>
       </Tip>
       <StringInput
         legend="Slug"
@@ -396,73 +426,117 @@ const PostEditor = ({
         }
       />
     </Item>
-    <Item title="Main Image" ok={img.length > 3}>
+    <Item title="Main Image" ok={img?.length > 3}>
       <Tip>
         The main image will be shown at the top of the post, and as the only image on the {type}{' '}
         index page.
       </Tip>
-      <ActiveImageInput imgType={type} imgSlug={slug} legend="image" />
+      {img ? (
+        <div className="tw:my-2 tw:relative">
+          <img src={img} className="tw:rounded-lg tw:shadow" style={{ maxHeight: '220px' }} />
+          <button
+            onClick={() => setImg(undefined)}
+            className="tw:daisy-btn tw:daisy-btn-error tw:absolute tw:bottom-4 tw:left-4"
+            title="Remove this image"
+          >
+            <TrashIcon />
+          </button>
+        </div>
+      ) : (
+        <PassiveImageInput imgType={type} imgSlug={slug} legend="image" update={setImg} />
+      )}
     </Item>
     <Item title="Main Image Caption" ok={caption.length > 3}>
       <Tip>
         The caption is the text that goes under the main image. Can include copyrights/credits.
         Markdown is allowed.
       </Tip>
-      <MarkdownInput {...{ caption, setCaption }} />
+      <MarkdownInput current={caption} update={setCaption} />
     </Item>
     <Item title="Intro" ok={intro.length > 3}>
       <Tip>A brief paragraph that will be shown on post previews on social media and so on.</Tip>
-      <StringInput {...{ intro, setIntro }} />
+      <StringInput current={intro} update={setIntro} />
     </Item>
     <Item title="Additional Images" ok={1}>
-      {img ? (
-        <>
-          <Tip>Here you can add any images you want to include in the post body.</Tip>
-          {Object.keys(extraImages).map((key) => {
-            const markup =
-              '![The image alt goes here](' +
-              cloudflareImageUrl({ id: extraImages[key], variant: 'public' }) +
-              ' "The image caption/title goes here")'
-            return (
-              <Fragment key={key}>
-                <ActiveImageInput
-                  key={key}
-                  setImg={(img) => setExtraImg(key, img)}
-                  type={type}
-                  subId={key}
-                  img={extraImages[key]}
-                  slug={slug}
+      <Tip>Here you can optionally add additional images to include in the post body.</Tip>
+      {Object.keys(extraImages).map((key) => {
+        const markup = `![The image alt goes here](__EXTRA_IMAGE_${key}__ "The image caption/title goes here")`
+        return (
+          <Fragment key={key}>
+            {extraImages[key] ? (
+              <div className="tw:my-2 tw:relative">
+                <img
+                  src={extraImages[key]}
+                  className="tw:rounded-lg tw:shadow"
+                  style={{ maxHeight: '220px' }}
                 />
-                {extraImages[key] && (
-                  <>
-                    <p>To include this image in your post, use this markdown snippet:</p>
-                    <CodeBox code={markup} title="MarkDown" />
-                    <p className="tw:text-right tw:-mt-5">
-                      <button
-                        className="tw:btn tw:btn-sm tw:btn-secondary tw:btn-outline"
-                        onClick={() => setBody(body + '\n\n' + markup)}
-                      >
-                        Add to post body
-                      </button>
-                    </p>
-                  </>
-                )}
-              </Fragment>
-            )
-          })}
-          <button className="tw:daisy-btn tw:daisy-btn-secondary tw:mt-2" onClick={addImage}>
-            Add Image
-          </button>
-        </>
-      ) : (
-        <Popout note compact>
-          Please add a main image first
-        </Popout>
-      )}
+                <button
+                  onClick={() => removeImage(key)}
+                  className="tw:daisy-btn tw:daisy-btn-error tw:absolute tw:bottom-4 tw:left-4"
+                  title="Remove this image"
+                >
+                  <TrashIcon />
+                </button>
+              </div>
+            ) : (
+              <PassiveImageInput
+                imgType={type}
+                imgSlug={slug}
+                legend="image"
+                update={(img) => setExtraImage(key, img)}
+              />
+            )}
+            {extraImages[key] && (
+              <>
+                <p className="tw:text-sm">
+                  To include this image in your post, use this markdown snippet below:
+                  <br />
+                  <small>
+                    (the <code>__EXTRA_IMAGE_{key}__</code> part will automatically be replaced)
+                  </small>
+                </p>
+                <Highlight language="md" title="MarkDown">
+                  {markup}
+                </Highlight>
+                <p className="tw:text-right tw:-mt-5">
+                  <button
+                    className="tw:daisy-btn tw:daisy-btn-sm tw:daisy-btn-secondary tw:daisy-btn-outline"
+                    onClick={() => setBody(body + '\n\n' + markup)}
+                  >
+                    Add to post body
+                  </button>
+                </p>
+              </>
+            )}
+          </Fragment>
+        )
+      })}
+      <button className="tw:daisy-btn tw:daisy-btn-secondary tw:mt-2" onClick={addImage}>
+        <PlusIcon /> Add Image
+      </button>
     </Item>
     <Item title="Post Body" ok={body.length > 3}>
       <Tip>The actual post body. Supports Markdown.</Tip>
-      <MarkdownInput {...{ body, setBody }} />
+      <MarkdownInput
+        current={body}
+        previewCurrent={imgPreviewMarkdown(body, extraImages)}
+        update={setBody}
+        markdownOptions={{
+          urlTransform: (url) => {
+            console.log({ url })
+            return url
+          },
+        }}
+      />
     </Item>
   </>
 )
+
+const imgPreviewMarkdown = (markdown, imgs) => {
+  let md = markdown
+  for (const [key, img] of Object.entries(imgs)) {
+    md = md.replaceAll(`__EXTRA_IMAGE_${key}__`, img)
+  }
+
+  return md
+}

@@ -11,12 +11,6 @@ export function usersRoutes(tools) {
   // Sign Up
   app.post('/signup', (req, res) => Users.signup(req, res, tools))
 
-  // Init Oauth with GitHub or Google
-  app.post('/signin/oauth/init', (req, res) => Users.oauthInit(req, res, tools))
-
-  // Sign in (or sign up) with Oauth via GitHub or Google
-  app.post('/signin/oauth', (req, res) => Users.oauthSignIn(req, res, tools))
-
   // Confirm account
   app.post('/confirm/signup/:id', (req, res) => Users.confirm(req, res, tools))
 
