@@ -8,9 +8,7 @@ import {
   cuffLength,
   cuffStyle,
   sleeveLengthBonus,
-  sleeveLengthShort,
   sleevePlacketLength,
-  sleeveStyle,
 } from './options.mjs'
 
 function simonSleeve({
@@ -312,9 +310,7 @@ export const sleeve = {
     cuffLength,
     cuffStyle,
     sleeveLengthBonus,
-    sleeveLengthShort,
     sleevePlacketLength,
-    sleeveStyle,
   },
   draft: simonSleeve,
 }
