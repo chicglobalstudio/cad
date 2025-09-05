@@ -78,18 +78,6 @@ function simonSleeve({
     points.foldShortRight = points.foldShortRight.flipY(points.wristRight)
 
     points.cuffMid = points.foldShortLeft.shiftFractionTowards(points.foldShortRight, 0.5)
-    paths.sleeveShort = paths.sleevecap
-      .line(points.wristLeft)
-      .line(points.foldShortLeft)
-      .line(points.foldShortRight)
-      .line(points.wristRight)
-      .line(points.bicepsRight)
-      .close()
-      .unhide()
-
-    if (sa) {
-      paths.sa = paths.sleeveShort.offset(sa).attr('class', 'fabric sa')
-    }
   } else {
     const len = measurements.shoulderToWrist * (1 + options.sleeveLengthBonus)
     points.bottom = points.top.shift(-90, len)
@@ -151,54 +139,6 @@ function simonSleeve({
         points.cuffPleat2Top = points.cuffRightCusp.shift(90, pleatLength)
       }
     }
-
-    paths.frenchBase = new Path()
-      .move(points.wristRight)
-      .line(points.bicepsRight)
-      ._curve(points.capQ1Cp1, points.capQ1)
-      .curve(points.capQ1Cp2, points.capQ2Cp1, points.capQ2)
-      .curve(points.capQ2Cp2, points.capQ3Cp1, points.capQ3)
-      .curve(points.capQ3Cp2, points.capQ4Cp1, points.capQ4)
-      .curve_(points.capQ4Cp2, points.bicepsLeft)
-    paths.frenchBase.hide()
-
-    paths.saBase = new Path().move(points.bicepsLeft).line(points.wristLeft)
-    paths.saBase.hide()
-
-    paths.cuffBase = new Path()
-      .move(points.wristLeft)
-      ._curve(points.cuffLeftCuspCp1, points.cuffLeftCusp)
-    if (pleats > 0) {
-      paths.cuffBase.curve_(points.cuffLeftCuspCp2, points.cuffMid).line(points.cuffPleat1Edge)
-    }
-    paths.cuffBase._curve(points.cuffRightCuspCp1, points.cuffRightCusp)
-    if (pleats === 2) paths.cuffBase.line(points.cuffPleat2Edge)
-    paths.cuffBase.curve_(points.cuffRightCuspCp2, points.wristRight)
-    paths.cuffBase.hide()
-
-    paths.seam = paths.frenchBase
-      .clone()
-      .line(points.wristLeft)
-      .join(paths.cuffBase)
-      .attr('class', 'fabric')
-
-    if (sa) {
-      paths.sa = paths.frenchBase.offset(sa * options.ffsa)
-      paths.frenchSa = paths.sa.clone().attr('class', 'hidden')
-      paths.sa = paths.sa
-        .join(paths.saBase.offset(sa))
-        .join(paths.cuffBase.offset(sa))
-        .close()
-        .attr('class', 'fabric sa')
-      macro('banner', {
-        path: paths.frenchSa.reverse(),
-        text: 'simon:flatFelledSeamAllowance',
-        repeat: 30,
-        classes: 'text-sm fill-note center',
-        dy: 7,
-      })
-    }
-
     if (complete) {
       points.placketEnd = points.cuffLeftCusp.shift(
         90,
@@ -228,6 +168,60 @@ function simonSleeve({
         paths.pleats.attr('class', 'dotted')
       }
     }
+  }
+
+  paths.frenchBase = new Path()
+    .move(points.wristRight)
+    .line(points.bicepsRight)
+    ._curve(points.capQ1Cp1, points.capQ1)
+    .curve(points.capQ1Cp2, points.capQ2Cp1, points.capQ2)
+    .curve(points.capQ2Cp2, points.capQ3Cp1, points.capQ3)
+    .curve(points.capQ3Cp2, points.capQ4Cp1, points.capQ4)
+    .curve_(points.capQ4Cp2, points.bicepsLeft)
+  paths.frenchBase.hide()
+
+  paths.saBase = new Path().move(points.bicepsLeft).line(points.wristLeft)
+  paths.saBase.hide()
+
+  if (options.sleeveStyle === 'short') {
+    paths.cuffBase = new Path()
+      .move(points.wristLeft)
+      .line(points.foldShortLeft)
+      .line(points.foldShortRight)
+    paths.frenchBase = new Path().move(points.foldShortRight).join(paths.frenchBase)
+  } else {
+    paths.cuffBase = new Path()
+      .move(points.wristLeft)
+      ._curve(points.cuffLeftCuspCp1, points.cuffLeftCusp)
+    if (pleats > 0) {
+      paths.cuffBase.curve_(points.cuffLeftCuspCp2, points.cuffMid).line(points.cuffPleat1Edge)
+    }
+    paths.cuffBase._curve(points.cuffRightCuspCp1, points.cuffRightCusp)
+    if (pleats === 2) paths.cuffBase.line(points.cuffPleat2Edge)
+    paths.cuffBase.curve_(points.cuffRightCuspCp2, points.wristRight)
+    paths.cuffBase.hide()
+  }
+  paths.seam = paths.frenchBase
+    .clone()
+    .line(points.wristLeft)
+    .join(paths.cuffBase)
+    .attr('class', 'fabric')
+
+  if (sa) {
+    paths.sa = paths.frenchBase.offset(sa * options.ffsa)
+    paths.frenchSa = paths.sa.clone().attr('class', 'hidden')
+    paths.sa = paths.sa
+      .join(paths.saBase.offset(sa))
+      .join(paths.cuffBase.offset(sa))
+      .close()
+      .attr('class', 'fabric sa')
+    macro('banner', {
+      path: paths.frenchSa.reverse(),
+      text: 'simon:flatFelledSeamAllowance',
+      repeat: 30,
+      classes: 'text-sm fill-note center',
+      dy: 7,
+    })
   }
 
   /*
