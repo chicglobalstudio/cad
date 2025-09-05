@@ -191,9 +191,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2"
-     inkscape:cx="191"
-     inkscape:cy="227.25"
+     inkscape:zoom="1"
+     inkscape:cx="-126"
+     inkscape:cy="420.5"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -383,7 +383,7 @@
     </g>
     <path
        style="fill:none;fill-rule:evenodd;stroke:#020000;stroke-width:1.265;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:1.6784;stroke-opacity:1;paint-order:markers fill stroke"
-       d="m 84.57061,53.873735 c -0.65481,0.65481 -4.30304,34.330769 0.93544,38.540264 l 0.817236,10.172081 15.859094,-1.23212 c 0,0 -2.73822,-46.170605 -17.61177,-47.480225 z"
+       d="m 84.57061,53.873735 c -0.65481,0.65481 -4.30304,34.330769 0.93544,38.540264 l 2.3386,20.953921 15.52836,-1.49671 c 0,0 -3.92885,-56.687855 -18.8024,-57.997475 z"
        id="path19"
        sodipodi:nodetypes="ccccc" />
     <path
@@ -420,7 +420,7 @@
        clip-path="url(#clipPath44)" />
     <path
        style="fill:none;fill-rule:evenodd;stroke:#020000;stroke-width:1.265;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:1.6784;stroke-opacity:1;paint-order:markers fill stroke"
-       d="m 86.200975,99.675191 15.434815,-1.21607 0.18709,-0.0935"
+       d="m 86.862438,104.10699 15.434812,-1.21607 0.18709,-0.0935"
        id="path26" />
     <path
        style="fill:none;fill-rule:evenodd;stroke:#020000;stroke-width:1.265;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:1.6784;stroke-opacity:1;paint-order:markers fill stroke"
