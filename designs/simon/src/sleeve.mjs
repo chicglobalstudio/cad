@@ -77,11 +77,6 @@ function simonSleeve({
     points.foldShortLeft = points.foldShortLeft.flipY(points.wristLeft)
     points.foldShortRight = points.foldShortRight.flipY(points.wristRight)
 
-    // macro('mirror', {
-    //   clone: true,
-    //   mirror: [points.wristLeft, points.wristRight],
-    //   points: ['foldShortLeft', 'foldShortRight'],
-    // })
     points.cuffMid = points.foldShortLeft.shiftFractionTowards(points.foldShortRight, 0.5)
     paths.sleeveShort = paths.sleevecap
       .line(points.wristLeft)
@@ -91,8 +86,6 @@ function simonSleeve({
       .line(points.bicepsRight)
       .close()
       .unhide()
-
-    // macro('title', { at: points.centerBiceps, nr: 5, title: 'sleeve' })
 
     if (sa) {
       paths.sa = paths.sleeveShort.offset(sa).attr('class', 'fabric sa')
