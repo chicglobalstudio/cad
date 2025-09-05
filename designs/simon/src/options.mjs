@@ -109,7 +109,7 @@ export const sleeveLengthBonus = {
   menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? false : 'fit'),
 }
 export const sleeveLengthShort = {
-  pct: 40,
+  pct: 33,
   min: 20,
   max: 100,
   ...pctBasedOn('shoulderToWrist'),

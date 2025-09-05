@@ -78,6 +78,13 @@ function simonSleeve({
     points.foldShortRight = points.foldShortRight.flipY(points.wristRight)
 
     points.cuffMid = points.foldShortLeft.shiftFractionTowards(points.foldShortRight, 0.5)
+
+    if (complete) {
+      paths.shortSleeveHemFold = new Path()
+        .move(points.wristLeft)
+        .line(points.wristRight)
+        .addClass('note help')
+    }
   } else {
     const len = measurements.shoulderToWrist * (1 + options.sleeveLengthBonus)
     points.bottom = points.top.shift(-90, len)
