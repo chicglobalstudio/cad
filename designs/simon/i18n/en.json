@@ -274,6 +274,10 @@
       "t": "Separate the button placket",
       "d": "Draft a pattern where the button placket is separated from the front, allowing one to use a different fabric or grain for the button placket"
     },
+    "sleeveHemShort": {
+      "t": "Sleeve hem length",
+      "d": "Length of the hem"
+    },
     "sleeveLengthShort": {
       "t": "Sleeve length",
       "d": "Length of the short sleeves"

@@ -1,4 +1,6 @@
 // Static
+import { pctBasedOn } from '@freesewing/core'
+
 export const collarFactor = 5
 export const cuffOverlap = 0.15
 // Back
@@ -107,11 +109,18 @@ export const sleeveLengthBonus = {
   menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? false : 'fit'),
 }
 export const sleeveLengthShort = {
-  pct: 60,
+  pct: 40,
   min: 20,
   max: 100,
-  // ...pctBasedOn('shoulderToElbow'),
-  menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? 'fit' : false),
+  ...pctBasedOn('shoulderToWrist'),
+  menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? 'style' : false),
+}
+export const sleeveHemShort = {
+  pct: 4,
+  min: 1,
+  max: 20,
+  ...pctBasedOn('shoulderToWrist'),
+  menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? 'style' : false),
 }
 export const sleevePlacketLength = {
   pct: 25,
