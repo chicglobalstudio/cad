@@ -73,24 +73,20 @@ function simonSleeve({
       points.bicepsLeft,
       hemY - measurements.shoulderToWrist * options.sleeveHemShort
     )
-    points.foldShortRight = utils.beamIntersectsY(
-      points.wristRightShort,
-      points.bicepsRight,
-      hemY - measurements.shoulderToWrist * options.sleeveHemShort
-    )
-    macro('mirror', {
-      clone: true,
-      mirror: [points.wristLeft, points.wristRight],
-      points: ['foldShortLeft', 'foldShortRight'],
-    })
-    points.cuffMid = points.mirroredFoldShortLeft.shiftFractionTowards(
-      points.mirroredFoldShortRight,
-      0.5
-    )
+    points.foldShortRight = points.foldShortLeft.flipX()
+    points.foldShortLeft = points.foldShortLeft.flipY(points.wristLeft)
+    points.foldShortRight = points.foldShortRight.flipY(points.wristRight)
+
+    // macro('mirror', {
+    //   clone: true,
+    //   mirror: [points.wristLeft, points.wristRight],
+    //   points: ['foldShortLeft', 'foldShortRight'],
+    // })
+    points.cuffMid = points.foldShortLeft.shiftFractionTowards(points.foldShortRight, 0.5)
     paths.sleeveShort = paths.sleevecap
       .line(points.wristLeft)
-      .line(points.mirroredFoldShortLeft)
-      .line(points.mirroredFoldShortRight)
+      .line(points.foldShortLeft)
+      .line(points.foldShortRight)
       .line(points.wristRight)
       .line(points.bicepsRight)
       .close()
@@ -333,10 +329,16 @@ function simonSleeve({
   })
   if (options.sleeveStyle === 'short') {
     macro('hd', {
-      id: 'wFold',
-      from: points.mirroredFoldShortLeft,
-      to: points.mirroredFoldShortRight,
-      y: points.mirroredFoldShortLeft.y + 15 + sa,
+      id: 'hFold',
+      from: points.foldShortLeft,
+      to: points.foldShortRight,
+      y: points.foldShortLeft.y + 15 + sa,
+    })
+    macro('vd', {
+      id: 'vFold',
+      from: points.foldShortLeft,
+      to: points.wristLeft,
+      x: points.foldShortLeft.x - 15 - sa,
     })
   } else {
     if (complete)
