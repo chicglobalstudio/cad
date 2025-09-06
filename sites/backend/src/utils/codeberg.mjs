@@ -47,17 +47,15 @@ const apiRequest = async (method, url, body = false, success = 200) => {
       'Content-Type': 'application/json',
     },
   }
-  console.log({ data })
   if (body) data.body = JSON.stringify(body)
 
   let response
   try {
     response = await fetch(config.api + url, data)
-    console.log({ response })
     if (true || response.status === success) response = await response.json()
     else response = false
   } catch (error) {
-    console.error('An error occurred while creating a GitHub issue:', error.message)
+    console.error('An error occurred while talking to the Codeberg API:', error.message)
     response = false
   }
 
@@ -103,14 +101,15 @@ export const createBranch = async ({ name, from = 'develop' }) =>
 /*
  * Creates a pull request.
  */
-export const createPullRequest = async ({ title, body, from, to = 'develop' }) =>
+export const createPullRequest = async ({ title, body, head, base = 'develop' }) =>
   await apiRequest(
     'POST',
-    `/pulls`,
+    `/repos/${config.owner}/${config.repo}/pulls`,
     {
+      assignee: 'joostdecock',
+      base,
+      head,
       title,
-      head: from,
-      base: to,
       body,
     },
     201

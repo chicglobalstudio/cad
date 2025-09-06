@@ -200,6 +200,8 @@ if (baseConfig.use.cloudflareImages) {
     token: process.env.BACKEND_CLOUDFLARE_IMAGES_TOKEN || 'fixmeSetCloudflareToken',
     import: envToBool(process.env.BACKEND_IMPORT_CLOUDFLARE_IMAGES),
     useInTests: baseConfig.use.tests.cloudflareImages,
+    url: 'https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/',
+    variants: ['public', 'sq100', 'sq200', 'sq500', 'w200', 'w500', 'w1000', 'w2000'],
   }
 }
 

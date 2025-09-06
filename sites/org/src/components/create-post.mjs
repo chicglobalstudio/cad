@@ -1,31 +1,4 @@
 // Dependencies
-//import { nsMerge, capitalize, cloudflareImageUrl, yyyymmdd } from 'shared/utils.mjs'
-//import { useAccount } from 'shared/hooks/use-account.mjs'
-//import { useBackend } from 'shared/hooks/use-backend.mjs'
-//import { useTranslation } from 'next-i18next'
-// Context
-//import { LoadingStatusContext } from 'shared/context/loading-status-context.mjs'
-// Components
-//import { Popout } from 'shared/components/popout/index.mjs'
-//import { AuthWrapper, ns as authNs } from 'shared/components/wrappers/auth/index.mjs'
-//import { DesignPicker } from './design-picker.mjs'
-//import {
-//  AuthorInput,
-//  TitleInput,
-//  SlugInput,
-//  ImageInput,
-//  CaptionInput,
-//  IntroInput,
-//  BodyInput,
-//} from './inputs.mjs'
-//import { Tab } from 'shared/components/account/bio.mjs'
-//import { CodeBox } from 'shared/components/code-box.mjs'
-//import { PageLink, WebLink } from 'shared/components/link.mjs'
-//import { OkIcon, WarningIcon as KoIcon } from 'shared/components/icons.mjs'
-//import { PostImage } from 'site/components/layouts/post.mjs'
-//import { Mdx } from 'shared/components/mdx/dynamic.mjs'
-
-// Dependencies
 import { capitalize, linkClasses, slugifyTitle, slugifyNoTrim, yyyymmdd } from '@freesewing/utils'
 // Hooks
 import React, { useState, useContext, Fragment } from 'react'
@@ -115,11 +88,12 @@ export const CreatePost = ({ type = 'showcase' }) => {
   const [extraImages, setExtraImages] = useState({})
   const [activeTab, setActiveTab] = useState('create')
   const [pr, setPr] = useState(false)
+  const [error, setError] = useState(false)
   const [preview, setPreview] = useState(false)
 
   // Method that submits the post to the backend
   const submitPost = async () => {
-    setLoadingStatus([true, `Creating ${type} post & pull request`])
+    setLoadingStatus([true, `One moment please (processing images can take a while)`])
     const result = await backend.createPostPr(type, {
       markdown: dataAsMd(
         {
@@ -136,8 +110,13 @@ export const CreatePost = ({ type = 'showcase' }) => {
       img,
       extraImages,
     })
-    if (result.success) setPr(result.data)
-    setLoadingStatus([false])
+    if (Array.isArray(result) && result[0] === 201 && result[1]?.result === 'created') {
+      setPr(result[1])
+      setLoadingStatus([true, `All done`, true, true])
+    } else {
+      setError(result)
+      setLoadingStatus([true, `Something went wrong`, true, true])
+    }
   }
 
   // Shared props for tabs
@@ -211,63 +190,29 @@ export const CreatePost = ({ type = 'showcase' }) => {
   if (pr)
     return (
       <div className="tw:w-full tw:m-auto tw:p-4">
-        <h1>Thank you for submitting this {type} post</h1>
-        <p>Here is what happened while you were waiting:</p>
-        <ul className="tw:list tw:list-inside tw:list-disc tw:ml-4">
-          <li>
-            We created a new branch:{' '}
-            <b>
-              <WebLink
-                href={`https://github.com/freesewing/freesewing/tree/${type}-${slug}`}
-                txt={`${type}-${slug}`}
-              />
-            </b>
-          </li>
-          <li>
-            We committed your work:{' '}
-            <b>
-              <WebLink href={pr.file.commit.html_url} txt={pr.file.commit.sha} />
-            </b>
-          </li>
-          <li>
-            We created a pull request:{' '}
-            <b>
-              <WebLink
-                href={pr.pr.html_url}
-                txt={`github.com/freesewing/freesewing/pull/${pr.pr.number}`}
-              />
-            </b>
-          </li>
-        </ul>
-        <p>Next steps:</p>
-        <ul className="tw:list tw:list-inside tw:list-disc tw:ml-4">
-          <li>
-            <b>Joost will review</b> the pull request to make sure everything is ok
-          </li>
-          <li>
-            If everything looks fine, <b>they will merge it</b>.
-          </li>
-          <li>
-            This will trigger a <b>preview build of the website</b>
-          </li>
-          <li>
-            If that goes without any hiccups, this preview build will be{' '}
-            <b>deployed in production</b>.
-          </li>
-          <li>
-            When that happens, <b>your post will go live</b> at:{' '}
-            <WebLink
-              href={`https://freesewing.org/${type}/${slug}/`}
-              txt={`freesewing.org/${type}/${slug}`}
-            />
-          </li>
-        </ul>
+        <h2>Thank you for submitting this {type} post</h2>
+        <p className="tw:text-base">
+          We have{' '}
+          <a className={linkClasses} href={pr.url}>
+            Created a new pull request
+          </a>{' '}
+          to add this post to our website. It will be reviewed, and if all is OK, merged after which
+          your post will appear on the website next time we deploy the latest updates.
+        </p>
+        <p className="tw:text-base">
+          It is not too late to add comments, additional images, and anything you want to add. To do
+          so, you can comment on{' '}
+          <a className={linkClasses} href={pr.url}>
+            the pull request
+          </a>
+          . You need a Codeberg account to do so, but they are free.
+        </p>
         <p className="tw:text-xl tw:font-bold tw:mt-6">
           To summarize: You did great <span role="img">💜</span> and we&apos;ll take it from here{' '}
           <span role="img">🙌</span>
         </p>
         <button
-          className="tw:btn tw:btn-primary tw:btn-outline tw:mt-4"
+          className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:mt-4"
           onClick={() => setPr(false)}
         >
           Back
@@ -292,16 +237,21 @@ export const CreatePost = ({ type = 'showcase' }) => {
           <Popout note>
             <h5 className="tw:text-left">You are missing the following:</h5>
             <ul className="tw:text-left tw:list tw:list-inside tw:list-disc ml-4">
+              {type === 'showcase' && !author && <li>Maker</li>}
+              {type === 'blog' && !author && <li>Author</li>}
               {type === 'showcase' && designs.length < 1 && <li>Design</li>}
-              {!title && <li>Title</li>}
+              {!title && <li>Post Title</li>}
               {!slug && <li>Slug</li>}
               {!img && <li>Main Image</li>}
+              {!intro && <li>Intro</li>}
             </ul>
           </Popout>
         )}
         <button
           className="tw:daisy-btn tw:daisy-btn-lg tw:daisy-btn-primary tw:capitalize"
-          disabled={loading || !(title && slug && img && (type === 'blog' || designs.length > 0))}
+          disabled={
+            loading || !(title && slug && img && intro && (type === 'blog' || designs.length > 0))
+          }
           onClick={submitPost}
         >
           Submit {type} Post
@@ -316,7 +266,13 @@ const PostPreview = ({ title, img, caption, body, extraImages }) => (
     <h1>{title}</h1>
     <img src={img} />
     <div className="tw:text-sm tw:text-center tw:mb-4">{caption}</div>
-    <Markdown>{imgPreviewMarkdown(body, extraImages)}</Markdown>
+    <Markdown
+      markdownOptions={{
+        urlTransform: (url) => url,
+      }}
+    >
+      {imgPreviewMarkdown(body, extraImages)}
+    </Markdown>
   </>
 )
 
@@ -359,7 +315,7 @@ const PostEditor = ({
       </Item>
     )}
     {type === 'showcase' && (
-      <Item title="Design(s)" ok={designs.length > 0}>
+      <Item title="Featured Designs" ok={designs.length > 0}>
         {designs.length > 0 ? (
           <div className="tw:text-base tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-2">
             {designs.map((d) => (
@@ -373,12 +329,13 @@ const PostEditor = ({
             ))}
           </div>
         ) : (
-          <Tip>Pick one or more designs that are featured in this post.</Tip>
+          <Tip>Select one or more designs that are featured in this post.</Tip>
         )}
         <DesignInput
-          legend="Design(s)"
+          legend="Available Designs"
           update={(val) => updateDesigns(val, 'add')}
           firstOption="Please choose a design"
+          buttons
         />
       </Item>
     )}
@@ -390,7 +347,7 @@ const PostEditor = ({
         placeholder="A Simon shirt in watermelon print by Jaco"
       />
     </Item>
-    <Item title="Slug" ok={slugAvailable && slug.length > 3}>
+    <Item title="Post Slug" ok={slugAvailable && slug.length > 3}>
       <Tip>
         The slug is the part of the URL that uniquely identifies the post.
         <br />
@@ -522,10 +479,7 @@ const PostEditor = ({
         previewCurrent={imgPreviewMarkdown(body, extraImages)}
         update={setBody}
         markdownOptions={{
-          urlTransform: (url) => {
-            console.log({ url })
-            return url
-          },
+          urlTransform: (url) => url,
         }}
       />
     </Item>

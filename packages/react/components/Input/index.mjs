@@ -462,22 +462,37 @@ export const DesignInput = ({
   labelBR = false,
   labelTR = false,
   legend = false,
+  buttons = false,
   update,
 }) => (
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
-    <select
-      id={id}
-      className="tw:daisy-select tw:w-full"
-      onChange={(evt) => update(evt.target.value)}
-      value={current}
-    >
-      {firstOption ? <option disabled={true}>{firstOption}</option> : null}
-      {collection.map((design) => (
-        <option key={design} value={design}>
-          {capitalize(design)}
-        </option>
-      ))}
-    </select>
+    {buttons ? (
+      <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-0.5">
+        {collection.map((design) => (
+          <button
+            key={design}
+            onClick={() => update(design)}
+            className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:daisy-btn-xs tw:p-1"
+          >
+            {capitalize(design)}
+          </button>
+        ))}
+      </div>
+    ) : (
+      <select
+        id={id}
+        className="tw:daisy-select tw:w-full"
+        onChange={(evt) => update(evt.target.value)}
+        value={current}
+      >
+        {firstOption ? <option disabled={true}>{firstOption}</option> : null}
+        {collection.map((design) => (
+          <option key={design} value={design}>
+            {capitalize(design)}
+          </option>
+        ))}
+      </select>
+    )}
   </Fieldset>
 )
 
