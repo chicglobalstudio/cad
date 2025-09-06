@@ -193,4 +193,10 @@ export const sleeveStyle = {
 export const buttons = { count: 7, min: 4, max: 12, menu: 'style.closure' }
 export const waistEase = { pct: 15, min: 10, max: 35, ...pctBasedOn('waist'), menu: 'fit' }
 // Flat-felled seam allowance
-export const ffsa = { pct: 150, min: 100, max: 200, menu: 'advanced' }
+export const ffsa = {
+  pct: 150,
+  min: 100,
+  max: 200,
+  toAbs: (val, settings) => settings.sa * val,
+  menu: 'advanced',
+}
