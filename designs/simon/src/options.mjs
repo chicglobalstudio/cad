@@ -7,8 +7,21 @@ export const cuffOverlap = 0.15
 export const backDarts = { list: ['auto', 'never', 'always'], dflt: 'auto', menu: 'style' }
 export const backDartShaping = { pct: 25, min: 5, max: 75, menu: 'advanced' }
 export const boxPleat = { bool: false, menu: 'style' }
-export const boxPleatFold = { pct: 15, min: 10, max: 20, menu: 'advanced' }
-export const boxPleatWidth = { pct: 7, min: 4, max: 10, menu: 'advanced' }
+export const boxPleatFold = {
+  pct: 15,
+  min: 10,
+  max: 20,
+  toAbs: (val, { measurements }, mergedOptions) =>
+    measurements.shoulderToShoulder * mergedOptions.boxPleatWidth * val,
+  menu: 'advanced',
+}
+export const boxPleatWidth = {
+  pct: 7,
+  min: 4,
+  max: 10,
+  ...pctBasedOn('shoulderToShoulder'),
+  menu: 'advanced',
+}
 export const roundBack = { pct: 0, min: 0, max: 10, menu: 'fit' }
 // Front
 export const buttonFreeLength = { pct: 2, min: -10, max: 15, menu: 'style.closure' }
@@ -18,15 +31,34 @@ export const buttonholePlacketStyle = {
   menu: (_settings, mergedOptions) =>
     mergedOptions?.separateButtonholePlacket ? false : 'style.closure',
 }
-export const buttonholePlacketWidth = { pct: 8, min: 4, max: 12, menu: 'style.closure' }
-export const buttonholePlacketFoldWidth = { pct: 16, min: 8, max: 24, menu: 'style.closure' }
+export const buttonholePlacketWidth = {
+  pct: 8,
+  min: 4,
+  max: 12,
+  ...pctBasedOn('neck'),
+  menu: 'style.closure',
+}
+export const buttonholePlacketFoldWidth = {
+  pct: 16,
+  min: 8,
+  max: 24,
+  toAbs: (val, { measurements }, mergedOptions) =>
+    measurements.neck * mergedOptions.buttonholePlacketWidth * val,
+  menu: 'style.closure',
+}
 export const buttonPlacketStyle = {
   list: ['classic', 'seamless'],
   dflt: 'classic',
   menu: (_settings, mergedOptions) =>
     mergedOptions?.separateButtonPlacket ? false : 'style.closure',
 }
-export const buttonPlacketWidth = { pct: 5, min: 2, max: 8, menu: 'style.closure' }
+export const buttonPlacketWidth = {
+  pct: 5,
+  min: 2,
+  max: 8,
+  ...pctBasedOn('neck'),
+  menu: 'style.closure',
+}
 export const extraTopButton = { bool: true, menu: 'style.closure' }
 export const separateButtonPlacket = { bool: false, menu: 'style.closure' }
 export const separateButtonholePlacket = { bool: false, menu: 'style.closure' }
@@ -41,7 +73,13 @@ export const collarWidth = { pct: 120, min: 90, max: 200, menu: 'style.collar' }
 // Collar stand
 export const collarStandBend = { deg: 3, min: 0, max: 5, menu: 'style.collar' }
 export const collarStandCurve = { deg: 2, min: 0, max: 5, menu: 'style.collar' }
-export const collarStandWidth = { pct: 8, min: 3, max: 13, menu: 'style.collar' }
+export const collarStandWidth = {
+  pct: 8,
+  min: 3,
+  max: 13,
+  ...pctBasedOn('neck'),
+  menu: 'style.collar',
+}
 // Cuffs
 export const barrelCuffNarrowButton = {
   bool: true,
@@ -95,10 +133,16 @@ export const hemStyle = {
   dflt: 'straight',
   menu: 'style',
 }
-export const hipsEase = { pct: 15, min: 10, max: 35, menu: 'fit' }
+export const hipsEase = { pct: 15, min: 10, max: 35, ...pctBasedOn('hips'), menu: 'fit' }
 export const lengthBonus = { pct: 25, min: -4, max: 60, menu: 'fit' }
 // Shoulders
-export const shoulderEase = { pct: 2, min: 0, max: 15, menu: 'fit' }
+export const shoulderEase = {
+  pct: 2,
+  min: 0,
+  max: 15,
+  ...pctBasedOn('shoulderToShoulder'),
+  menu: 'fit',
+}
 export const splitYoke = { bool: false, menu: 'style' }
 export const yokeHeight = { pct: 70, min: 40, max: 90, menu: 'style' }
 // Sleeve
@@ -106,10 +150,11 @@ export const sleeveLengthBonus = {
   pct: 3.5,
   min: -40,
   max: 10,
+  ...pctBasedOn('shoulderToWrist'),
   menu: (_settings, mergedOptions) => (mergedOptions?.sleeveStyle === 'short' ? false : 'fit'),
 }
 export const sleeveLengthShort = {
-  pct: 33,
+  pct: 40,
   min: 20,
   max: 100,
   ...pctBasedOn('shoulderToWrist'),
@@ -126,6 +171,7 @@ export const sleevePlacketLength = {
   pct: 25,
   min: 15,
   max: 35,
+  ...pctBasedOn('shoulderToWrist'),
   menu: (_settings, mergedOptions) =>
     mergedOptions?.sleeveStyle === 'short' ? false : 'style.cuffs',
 }
@@ -133,6 +179,7 @@ export const sleevePlacketWidth = {
   pct: 13,
   min: 8,
   max: 18,
+  ...pctBasedOn('wrist'),
   menu: (_settings, mergedOptions) =>
     mergedOptions?.sleeveStyle === 'short' ? false : 'style.cuffs',
 }
@@ -144,6 +191,6 @@ export const sleeveStyle = {
 
 // Waist
 export const buttons = { count: 7, min: 4, max: 12, menu: 'style.closure' }
-export const waistEase = { pct: 15, min: 10, max: 35, menu: 'fit' }
+export const waistEase = { pct: 15, min: 10, max: 35, ...pctBasedOn('waist'), menu: 'fit' }
 // Flat-felled seam allowance
 export const ffsa = { pct: 150, min: 100, max: 200, menu: 'advanced' }
