@@ -17,6 +17,7 @@ import { getUndoStepData } from '../../lib/index.mjs'
  * @param {object} update - ViewWrapper state update object
  */
 export const UndosView = ({ Design, update, state, config }) => {
+  const { settings = {} } = state // Guard against undefined settings
   const steps = orderBy(state._.undos, 'time', 'desc')
 
   return (
@@ -26,13 +27,13 @@ export const UndosView = ({ Design, update, state, config }) => {
         <H1>Undo History</H1>
         <p className="tw:mb-4">Time-travel through your recent pattern changes.</p>
         {steps.length < 1 ? (
-          <Popout note>
+          <Popout type="note">
             <h4>Your undo history is currently empty</h4>
             <p>When you make changes to your pattern, they will show up here.</p>
             <p>For example, you can click the button below to change the pattern rotation:</p>
             <button
               className="tw:daisy-btn tw:daisy-btn-primary tw:capitalize"
-              onClick={() => update.settings('ui.rotate', state.settings?.ui?.rotate ? 0 : 1)}
+              onClick={() => update.settings('ui.rotate', settings.ui?.rotate ? 0 : 1)}
             >
               Example: Rotate pattern
             </button>
@@ -71,6 +72,7 @@ export const UndoStepTimeAgo = ({ step }) => {
 }
 
 export const UndoStep = ({ update, state, step, Design, compact = false, index = 0 }) => {
+  const { settings = {} } = state // Guard against undefined settings
   /*
    * Ensure path is always an array
    */
@@ -79,7 +81,7 @@ export const UndoStep = ({ update, state, step, Design, compact = false, index =
   /*
    * Figure this out once
    */
-  const imperial = state.settings?.units === 'imperial' ? true : false
+  const imperial = settings.units === 'imperial' ? true : false
 
   /*
    * Metadata can be ignored
@@ -106,33 +108,33 @@ export const UndoStep = ({ update, state, step, Design, compact = false, index =
 
   return (
     <>
-      <p className="tw:text-sm tw:italic tw:font-medium tw:opacity-70 tw:text-right tw:p-0 tw:tw:m-0 tw:-mb-2 tw:pr-2">
-        <UndoStepTimeAgo step={step} />
-      </p>
       <ButtonFrame onClick={() => update.restore(index, state._)}>
-        <div className="tw:flex tw:flex-row tw:items-center tw:justify-between tw:gap-2 tw:w-full tw:m-0 tw:p-0 tw:-mt-2 tw:text-lg">
-          <span className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
-            {data.fieldIcon || null}
-            {data.title}
-          </span>
-          <span className="tw:opacity-70 tw:flex tw:flex-row tw:gap-1 tw:items-center tw:text-base">
-            {data.icon || null} {data.menu}
-          </span>
-        </div>
-        <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center tw:align-start tw:w-full">
-          {data.msg ? (
-            data.msg
-          ) : (
-            <>
-              <span className="">
-                {Array.isArray(data.newVal) ? data.newVal.join(', ') : data.newVal}
-              </span>
-              <LeftIcon className="tw:w-4 tw:h-4 tw:text-secondary tw:shrink-0" stroke={4} />
-              <span className="tw:line-through tw:decoration-1 tw:opacity-70">
-                {Array.isArray(data.oldVal) ? data.oldVal.join(', ') : data.oldVal}
-              </span>
-            </>
-          )}
+        <div className="tw:flex tw:flex-col tw:font-medium tw:items-end tw:w-full tw:-mb-2">
+          <div className="tw:text-sm tw:-mt-2 tw:italic">
+            <UndoStepTimeAgo step={step} />
+          </div>
+          <div className="tw:flex tw:flex-row tw:items-center tw:justify-start tw:gap-2 tw:w-full tw:text-lg tw:-mt-2">
+            <span className="tw:opacity-70 tw:flex tw:flex-row tw:gap-1 tw:items-center tw:text-base">
+              {data.menu}
+            </span>
+            <span>&raquo;</span>
+            <span className="tw:flex tw:flex-row tw:gap-2 tw:items-center">{data.title}</span>
+          </div>
+          <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center tw:align-start tw:w-full">
+            {data.msg ? (
+              data.msg
+            ) : (
+              <>
+                <span className="">
+                  {Array.isArray(data.newVal) ? data.newVal.join(', ') : data.newVal}
+                </span>
+                <LeftIcon className="tw:w-4 tw:h-4 tw:text-secondary tw:shrink-0" stroke={4} />
+                <span className="tw:line-through tw:decoration-1 tw:opacity-70">
+                  {Array.isArray(data.oldVal) ? data.oldVal.join(', ') : data.oldVal}
+                </span>
+              </>
+            )}
+          </div>
         </div>
       </ButtonFrame>
     </>

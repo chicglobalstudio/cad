@@ -47,7 +47,7 @@ html[data-theme='dark'] {
   --ifm-sidebar-item-spacing: 8px;
 
   /* Navbar Customizations */
-  --ifm-navbar-background-color: oklch(0.985 0 0);
+  --ifm-navbar-background-color: oklch(0.205 0 0);
   --ifm-navbar-link-color: oklch(0.97 0 0);
   --ifm-navbar-link-hover-color: oklch(0.685 0.169 237.323);
 
@@ -116,7 +116,7 @@ html[data-theme='dark'] {
 @plugin "daisyui/theme" {
   name: 'dark';
   default: false;
-  prefersdark: true;
+  /*prefersdark: true;*/
   color-scheme: dark;
 
   --color-base-100: oklch(0.205 0 0);
@@ -129,9 +129,9 @@ html[data-theme='dark'] {
   --color-secondary-content: oklch(0.145 0 0);
   --color-accent: oklch(0.833 0.145 321.434);
   --color-accent-content: oklch(0.145 0 0);
-  --color-neutral: oklch(0.87 0 0);
+  --color-neutral: oklch(0.708 0 0);
   --color-neutral-content: oklch(0.145 0 0);
-  --color-info: oklch(0.945 0.129 101.54);
+  --color-info: oklch(0.777 0.152 181.912);
   --color-info-content: oklch(0.145 0 0);
   --color-success: oklch(0.792 0.209 151.711);
   --color-success-content: oklch(0.145 0 0);

@@ -73,6 +73,10 @@ jaeger:
     '@freesewing/brian': *freesewing
     '@freesewing/bent': *freesewing
     '@freesewing/plugin-bust': *freesewing
+jett:
+  peer:
+    '@freesewing/brian': *freesewing
+    '@freesewing/plugin-bust': *freesewing
 lily:
   peer:
     '@freesewing/titan': *freesewing
@@ -97,6 +101,9 @@ plugintest:
     '@freesewing/plugin-sprinkle': *freesewing
     '@freesewing/plugin-svgattr': *freesewing
     '@freesewing/plugin-theme': *freesewing
+sabrina:
+  peer:
+    '@freesewing/snapseries': *freesewing
 sandy:
   _:
     '@freesewing/plugin-ringsector': *freesewing
@@ -252,6 +259,7 @@ react:
   _:
     "@codemirror/lang-yaml": "^6.1.2"
     "@uiw/react-codemirror": "^4.23.8"
+    "@uiw/codemirror-themes-all": "^4.23.12"
     d3-drag: "3.0.0"
     d3-selection: "3.0.0"
     diff: "^7.0.0"
@@ -277,4 +285,5 @@ react:
 utils:
   _:
     lodash: "^4.17.21"
+    slugify: "^1.6.6"
     tlds: "^1.255.0"

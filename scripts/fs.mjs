@@ -268,7 +268,7 @@ export async function copyFolderRecursively(srcDir, dstDir) {
    * Copy files, create folders
    */
   for (const op of files) {
-    console.log(op)
+    //console.log(op)
     const stat = fs.statSync(path.join(root, ...op.from))
     if (stat.isDirectory()) await mkdir(op.to)
     else await cp(op.from, op.to)

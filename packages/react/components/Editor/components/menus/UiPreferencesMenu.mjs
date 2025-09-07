@@ -10,6 +10,7 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
   const structure = menuUiPreferencesStructure()
 
   const drillProps = { Design, state, update }
+  const { settings = {} } = state // Guard against undefined settings
   const inputs = {
     aside: (props) => <MenuListInput {...drillProps} {...props} />,
     ux: (props) => <MenuUxSettingInput {...drillProps} {...props} />,
@@ -18,7 +19,7 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
   }
   const values = {
     aside: MenuListValue,
-    ux: (props) => <span>{state.ui.ux}/5</span>,
+    ux: () => <span>{state.ui.ux}/5</span>,
     rotate: MenuListValue,
     renderer: MenuListValue,
   }
@@ -37,7 +38,7 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
         language: state.locale,
         passProps: {
           ux: state.ui?.ux,
-          settings: state.settings,
+          settings,
           patternConfig: Design.patternConfig,
         },
         updateHandler: update.ui,
@@ -52,5 +53,11 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
 }
 
 export const UiPreference = ({ name, ux, ...rest }) => (
-  <MenuItem {...rest} name={name} allowToggle={!['ux', 'view'].includes(name) && ux > 3} ux={ux} />
+  <MenuItem
+    type="uiPreference"
+    {...rest}
+    name={name}
+    allowToggle={!['ux', 'view'].includes(name) && ux > 3}
+    ux={ux}
+  />
 )

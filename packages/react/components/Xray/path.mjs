@@ -24,6 +24,10 @@ export const PathXray = ({
   strings,
   drillProps = {},
 }) => {
+  if (path.hidden) {
+    return null
+  }
+
   /*
    * We use the Path component from Pattern here
    * If we would extract Path from the components passed down,
@@ -76,8 +80,8 @@ export const PathXray = ({
     >
       <animate
         attributeName="stroke-dashoffset"
-        from="0"
-        to="30"
+        from="30"
+        to="0"
         dur="2s"
         repeatCount="indefinite"
       />
@@ -92,9 +96,8 @@ export const PathXray = ({
   )
 }
 
-const PathXrayInfo = ({ path, pathName, stackName, part }) => {
+const PathXrayInfo = ({ path, pathName, stackName }) => {
   const [rounded, setRounded] = useState(true)
-  const log = (val) => console.log(val)
   const rounder = rounded ? round : (val) => val
 
   return (
@@ -215,12 +218,13 @@ const PathXrayInfo = ({ path, pathName, stackName, part }) => {
                   </div>
                 </td>
               ) : null}
+              {op.type === 'noop' ? <td>{op.id}</td> : null}
             </tr>
           ))}
         </tbody>
       </table>
       <H6>Pathstring</H6>
-      <Highlight>{path.d}</Highlight>
+      <Highlight language="SVG">{path.d}</Highlight>
     </div>
   )
 }

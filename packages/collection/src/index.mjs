@@ -15,6 +15,7 @@ import { Carlton as carlton } from '@freesewing/carlton'
 import { Cathrin as cathrin } from '@freesewing/cathrin'
 import { Charlie as charlie } from '@freesewing/charlie'
 import { Cornelius as cornelius } from '@freesewing/cornelius'
+import { Devon as devon } from '@freesewing/devon'
 import { Diana as diana } from '@freesewing/diana'
 import { Florence as florence } from '@freesewing/florence'
 import { Florent as florent } from '@freesewing/florent'
@@ -26,6 +27,7 @@ import { Huey as huey } from '@freesewing/huey'
 import { Hugo as hugo } from '@freesewing/hugo'
 import { Jaeger as jaeger } from '@freesewing/jaeger'
 import { Jane as jane } from '@freesewing/jane'
+import { Jett as jett } from '@freesewing/jett'
 import { Lily as lily } from '@freesewing/lily'
 import { Lucy as lucy } from '@freesewing/lucy'
 import { Lumina as lumina } from '@freesewing/lumina'
@@ -38,13 +40,16 @@ import { Opal as opal } from '@freesewing/opal'
 import { Otis as otis } from '@freesewing/otis'
 import { Paco as paco } from '@freesewing/paco'
 import { Penelope as penelope } from '@freesewing/penelope'
+import { Sabrina as sabrina } from '@freesewing/sabrina'
 import { Sandy as sandy } from '@freesewing/sandy'
+import { Sarah as sarah } from '@freesewing/sarah'
 import { Sasha as sasha } from '@freesewing/sasha'
 import { Shelly as shelly } from '@freesewing/shelly'
 import { Shin as shin } from '@freesewing/shin'
 import { Simon as simon } from '@freesewing/simon'
 import { Simone as simone } from '@freesewing/simone'
 import { Skully as skully } from '@freesewing/skully'
+import { Sunny as sunny } from '@freesewing/sunny'
 import { Sven as sven } from '@freesewing/sven'
 import { Tamiko as tamiko } from '@freesewing/tamiko'
 import { Teagan as teagan } from '@freesewing/teagan'
@@ -83,6 +88,7 @@ export const designs = {
   cathrin,
   charlie,
   cornelius,
+  devon,
   diana,
   florence,
   florent,
@@ -94,6 +100,7 @@ export const designs = {
   hugo,
   jaeger,
   jane,
+  jett,
   lily,
   lucy,
   lumina,
@@ -106,13 +113,16 @@ export const designs = {
   otis,
   paco,
   penelope,
+  sabrina,
   sandy,
+  sarah,
   sasha,
   shelly,
   shin,
   simon,
   simone,
   skully,
+  sunny,
   sven,
   tamiko,
   teagan,
@@ -125,7 +135,7 @@ export const designs = {
   wahid,
   walburga,
   waralee,
-  yuri,
+  yuri
 }
 
 /*
@@ -154,11 +164,13 @@ for (const design in designs) {
     ...designs[design].patternConfig.optionalMeasurements,
   ]
   about[design] = { ...designs[design].designConfig.data }
-  if (about[design].tags) _tags.add(...about[design].tags)
-  if (about[design].techniques) _techniques.add(...about[design].techniques)
-  if (Array.isArray(about[design].code)) _devs.add(...about[design].code)
+  if (about[design].tags) about[design].tags.forEach((tag) => _tags.add(tag))
+  if (about[design].techniques)
+    about[design].techniques.forEach((technique) => _techniques.add(technique))
+  if (Array.isArray(about[design].code)) about[design].code.forEach((code) => _devs.add(code))
   else _devs.add(about[design].code)
-  if (Array.isArray(about[design].design)) _dess.add(...about[design].design)
+  if (Array.isArray(about[design].design))
+    about[design].design.forEach((design) => _dess.add(design))
   else _dess.add(about[design].design)
 }
 export const tags = Array.from(_tags)

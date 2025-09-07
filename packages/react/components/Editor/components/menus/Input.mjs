@@ -16,12 +16,7 @@ import { mergeOptions } from '@freesewing/core'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
 
 /** A boolean version of {@see MenuListInput} that sets up the necessary configuration */
-export const MenuBoolInput = (props) => {
-  const { name, config } = props
-  //const boolConfig = useBoolConfig(name, config)
-
-  return <MenuListInput {...props} />
-}
+export const MenuBoolInput = (props) => <MenuListInput {...props} />
 
 /** A placeholder for an input to handle constant values */
 export const MenuConstantInput = ({
@@ -59,41 +54,6 @@ export const MenuDegInput = (props) => {
   )
 }
 
-const getTitleAndDesc = (config = {}, i18n = {}, isDesignOption = false) => {
-  if (config.choiceTitles && config.choiceDescriptions) {
-    const current = typeof config.current === 'undefined' ? config.dflt : config.current
-    return {
-      title: config.choiceTitles[current],
-      desc: config.choiceDescriptions[current],
-    }
-  }
-
-  let titleKey = config.choiceTitles
-    ? 'fixme' //config.choiceTitles[entry]
-    : isDesignOption
-      ? i18n?.en?.o?.[name] || name
-      : `${name}.o.${entry}`
-  if (!config.choiceTitles && i18n && i18n.en.o[`${name}.${entry}`])
-    titleKey = i18n.en.o[`${name}.${entry}`]
-  const title = config.title
-    ? config.title
-    : config.titleMethod
-      ? config.titleMethod(entry)
-      : typeof titleKey === 'string'
-        ? i18n.en.o[titleKey]?.t
-        : titleKey.t
-  const desc = config.valueMethod
-    ? config.valueMethod(entry)
-    : typeof titleKey === 'string'
-      ? i18n.en.o[titleKey]?.d
-      : titleKey.d
-
-  return {
-    title: 'fixmeTitle',
-    desc: 'fixmeDesc',
-  }
-}
-
 /**
  * An input for selecting and item from a list
  * @param  {String}  options.name       the name of the property this input changes
@@ -111,11 +71,9 @@ export const MenuListInput = ({
   current,
   updateHandler,
   compact = false,
-  t,
   changed,
   design,
   isDesignOption = false,
-  i18n,
 }) => {
   const handleChange = useSharedHandlers({
     dflt: config.dflt,
@@ -125,7 +83,7 @@ export const MenuListInput = ({
   })
 
   return config.list.map((entry) => {
-    const { title = false, about = false } = config //getTitleAndDesc(config, i18n, isDesignOption)
+    const { title = false, about = false } = config
     if (!title || !about) console.log('No title or about in', { name, config, design })
     const sideBySide = config.sideBySide || about.length + title.length < 42
 
@@ -149,7 +107,9 @@ export const MenuListInput = ({
               : 'tw:flex-col tw:items-start'
           }`}
         >
-          <div className="tw:font-semibold">{config.choiceTitles[entry]}</div>
+          <div className="tw:font-semibold">
+            {config.doNotTranslate ? entry : config.choiceTitles[entry]}
+          </div>
           {compact || !config.choiceDescriptions ? null : (
             <div
               className={`${config.dense ? 'tw:text-sm tw:leading-5 tw:py-1' : 'tw:text-base'} tw:font-normal`}
@@ -203,12 +163,18 @@ export const MenuMmInput = (props) => {
   /*
    * Set a default step that matches the unit.
    *
-   * Note that we could try to use something like 1.5875 for imperial to move in steps of 1/16 inches,
-   * but we round the mm values to two digits in the options, which would accumulate rounding errors.
-   *
-   * Because of this, we use 10ths of inches instead of 16ths of inches.
+   * Imperial:
+   *   mm, inch, decimal digits precision needed:
+   *   1.27 mm, 0.1 in, 2 digits
+   *   3.175 mm, 1/8 in, 3 digits
+   *   1.5875 mm, 1/16 in, 4 digits
+   *   0.79375 mm, 1/32 in, 5 digits
+   * We previously rounded mm values to 2 digits in the options and used
+   *   a 1.27 mm (1/10 in) step because precision didn't support 1/16 in
+   *   or 1/32 in steps.
+   * We now round mm values to 4 digits and use a 1.5875 mm (1/16 in.) step.
    */
-  const defaultStep = imperial ? 1.27 : 1 // mm
+  const defaultStep = imperial ? 1.5875 : 1 // mm
 
   return (
     <MenuSliderInput
@@ -278,10 +244,10 @@ export const MenuSliderInput = ({
   setReset,
   children,
   changed,
-  i18n,
   state,
   Design,
 }) => {
+  const { settings = {} } = state // Guard against undefined settings
   const { max, min } = config
   const handleChange = useSharedHandlers({
     current,
@@ -325,15 +291,18 @@ export const MenuSliderInput = ({
           {typeof config.toAbs === 'function' ? (
             <span>
               <span className="tw:px-2">|</span>
+              {typeof config.snap !== 'undefined' ? (
+                <span className="tw:pr-1">Snapped to</span>
+              ) : null}
               <span
                 dangerouslySetInnerHTML={{
                   __html: formatMm(
                     config.toAbs(
                       val / 100,
-                      state.settings,
-                      mergeOptions(state.settings, Design.patternConfig.options)
+                      settings,
+                      mergeOptions(settings, Design.patternConfig.options)
                     ),
-                    state.settings?.units
+                    settings.units
                   ),
                 }}
               />
@@ -360,25 +329,22 @@ export const MenuSliderInput = ({
 
 export const MenuEditOption = (props) => {
   const { config, handleChange } = props
+  const { settings = {} } = props.state // Guard against undefined settings
   const type = designOptionType(config)
 
   const [manualEdit, setManualEdit] = useState(props.current)
   const [abs, setAbs] = useState(false)
   const [units, setUnits] = useState(
-    abs
-      ? props.state.settings?.units === 'imperial'
-        ? 'inch'
-        : 'cm'
-      : defaultConfig.menuOptionEditLabels[type]
+    abs ? (settings.units === 'imperial' ? 'inch' : 'cm') : defaultConfig.menuOptionEditLabels[type]
   )
 
   const onUpdate = useCallback(
     (validVal, units) => {
       if (validVal !== null && validVal !== false) {
         if (type === 'pct' && units === 'cm')
-          return handleChange(config.fromAbs(Number(validVal) * 1000, props.state.settings))
+          return handleChange(config.fromAbs(Number(validVal) * 1000, settings))
         if (type === 'pct' && units === 'inch')
-          return handleChange(config.fromAbs(Number(validVal) * 2540, props.state.settings))
+          return handleChange(config.fromAbs(Number(validVal) * 2540, settings))
         return handleChange(validVal)
       }
     },
@@ -387,7 +353,7 @@ export const MenuEditOption = (props) => {
 
   const toggleInputUnits = () => {
     if (abs) setUnits(defaultConfig.menuOptionEditLabels[type])
-    else setUnits(props.state.settings?.units === 'imperial' ? 'inch' : 'cm')
+    else setUnits(settings.units === 'imperial' ? 'inch' : 'cm')
     setAbs(!abs)
     console.log('in toogg;e')
   }
@@ -472,7 +438,7 @@ export const MenuOnlySettingInput = (props) => {
       <span>
         <span className="tw:font-medium tw:opacity-80 tw:capitalize">{design}</span>
         <span className="tw:font-medium tw:opacity-80 tw:capitalize tw:px-2">&raquo;</span>
-        {i18n[design].en.p[name]}
+        {i18n[design]?.en?.p[name]}
       </span>
     )
   }

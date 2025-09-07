@@ -13,26 +13,24 @@ import { AsideViewMenu } from './components/AsideViewMenu.mjs'
 import { LoadingStatus } from './components/LoadingStatus.mjs'
 import { ModalContextProvider } from '@freesewing/react/context/Modal'
 import { LoadingStatusContextProvider } from '@freesewing/react/context/LoadingStatus'
-
-/**
- * Default setting values for the editor
- */
-const defaultSettings = { sa: false, paperless: false, expand: false, complete: true }
+import { useAccount } from '../../hooks/useAccount/index.mjs'
 
 /**
  * FreeSewing's pattern editor
  *
  * Editor is the high-level FreeSewing component
- * that provides the entire pattern editing environment
+ * that provides the entire pattern editing environment.
  * This is a high-level wrapper that figures out what view to load initially,
- * and handles state for the pattern, including the view
+ * and handles state for the pattern, including the view.
  *
+ * @component
  * @param {object} props - All React props
- * @param {object} props.config - A configuration object for the editor
- * @param {object} props.design - A design name to force the editor to use this design
- * @param {object} props.preload - Any state to preload
- * @param {function} props.setTitle - A way to set the page title (optional)
- * @param {object} props.localDesigns - A way to add local designs to the editor (optional)
+ * @param {object} [props.config = {}] - A configuration object for the editor
+ * @param {object} [props.design = false] - A design name to preset the editor to use this design
+ * @param {object} [props.preload = {}] - Any state to preload
+ * @param {function} [props.setTitle = false] - A way to set the page title
+ * @param {object} [props.localDesigns = {}] - A way to add local designs to the editor
+ * @param {function} [props.measurementsHelpProvider = false] - A function that should return to a URL for measurements help
  */
 export const Editor = ({
   config = {},
@@ -117,15 +115,26 @@ export const Editor = ({
    */
   const passDownState = {
     ...state,
-    // Preset the default value of the pattern settings if not given.
-    // Otherwise, we would later need to be very careful
-    // when handling undefined/unset settings (including in the pattern code).
-    settings: { ...defaultSettings, ...state.settings },
     _: { ...ephemeralState, missingMeasurements },
   }
 
+  const { account } = useAccount()
+
+  // this should be just account.control, but there was a bug where a non-logged-in user had an
+  // object stored in account.control in localStorage instead of an integer
+  const ux = Number.isInteger(account.control) ? account.control : 3
+
+  /*
+   * Ensure we respect the units in the user's account
+   * But only if not units are set
+   */
+  if (!state.settings?.units && account.imperial) {
+    if (passDownState.settings) passDownState.settings.units = 'imperial'
+    else passDownState.settings = { units: 'imperial' }
+  }
+
   if (state.ui?.ux === undefined) {
-    passDownState.ui = { ...(state.ui || {}), ux: editorConfig.defaultUx }
+    passDownState.ui = { ...(state.ui || {}), ux: ux }
   }
 
   return (
@@ -154,7 +163,7 @@ export const Editor = ({
   )
 }
 
-/**
+/*
  * Helper method to figure out what view to load
  * based on the props passed in, and destructure
  * the props we need for it.
@@ -166,6 +175,7 @@ export const Editor = ({
  * @param (object) props.config - The editor config
  */
 const viewfinder = ({ design, designs, state, config }) => {
+  const { settings = {} } = state // Guard against undefined settings
   /*
    * Grab Design from props or state and make them extra props
    */
@@ -183,7 +193,7 @@ const viewfinder = ({ design, designs, state, config }) => {
    */
   const [measurementsOk, missingMeasurements] = hasRequiredMeasurements(
     designs[design],
-    state.settings?.measurements
+    settings.measurements
   )
   if (missingMeasurements) extraProps.missingMeasurements = missingMeasurements
 

@@ -14,6 +14,7 @@ import { Carlton, CarltonFront, CarltonBack } from './carlton.mjs'
 import { Cathrin, CathrinFront, CathrinBack } from './cathrin.mjs'
 import { Charlie, CharlieFront, CharlieBack } from './charlie.mjs'
 import { Cornelius, CorneliusFront, CorneliusBack } from './cornelius.mjs'
+import { Devon, DevonFront /*, DevonBack*/ } from './devon.mjs'
 import { Diana, DianaFront, DianaBack } from './diana.mjs'
 import { Florence, FlorenceFront } from './florence.mjs'
 import { Florent, FlorentFront } from './florent.mjs'
@@ -24,22 +25,31 @@ import { Hortensia, HortensiaFront } from './hortensia.mjs'
 import { Huey, HueyFront, HueyBack } from './huey.mjs'
 import { Hugo, HugoFront, HugoBack } from './hugo.mjs'
 import { Jane, JaneFront, JaneBack } from './jane.mjs'
+import { Jett, JettFront, JettBack } from './jett.mjs'
 import { Lucy, LucyFront } from './lucy.mjs'
 import { Lumina, LuminaFront, LuminaBack } from './lumina.mjs'
 import { Lumira, LumiraFront, LumiraBack } from './lumira.mjs'
 import { Lunetius, LunetiusFront } from './lunetius.mjs'
 import { Noble, NobleFront, NobleBack } from './noble.mjs'
+import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.mjs'
+import { Otis, OtisFront /*, OtisBack*/ } from './otis.mjs'
+import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
+import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
 import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
 import { Uma, UmaFront, UmaBack } from './uma.mjs'
 import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
 import { Wahid, WahidFront, WahidBack } from './wahid.mjs'
+import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.mjs'
 
-/*
- * Bundle all fronts
+/**
+ * An object where the key is the design name and the value the front LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawingsFront = {
+export const lineDrawingsFront = {
   aaron: AaronFront,
   albert: AlbertFront,
   bee: BeeFront,
@@ -56,6 +66,7 @@ const lineDrawingsFront = {
   cathrin: CathrinFront,
   charlie: CharlieFront,
   cornelius: CorneliusFront,
+  devon: DevonFront,
   diana: DianaFront,
   florence: FlorenceFront,
   florent: FlorentFront,
@@ -66,13 +77,18 @@ const lineDrawingsFront = {
   huey: HueyFront,
   hugo: HugoFront,
   jane: JaneFront,
+  jett: JettFront,
 
   lucy: LucyFront,
   lumina: LuminaFront,
   lumira: LumiraFront,
   lunetius: LunetiusFront,
   noble: NobleFront,
+  octoplushy: OctoplushyFront,
+  otis: OtisFront,
+  penelope: PenelopeFront,
 
+  sabrina: SabrinaFront,
   simon: SimonFront,
 
   teagan: TeaganFront,
@@ -81,12 +97,16 @@ const lineDrawingsFront = {
   uma: UmaFront,
   umbra: UmbraFront,
   wahid: WahidFront,
+  waralee: WaraleeFront,
 }
 
-/*
- * Bundle all backs
+/**
+ * An object where the key is the design name and the value the back LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawingsBack = {
+export const lineDrawingsBack = {
   aaron: AaronBack,
   bella: BellaBack,
   bent: BentBack,
@@ -100,26 +120,36 @@ const lineDrawingsBack = {
   cathrin: CathrinBack,
   charlie: CharlieBack,
   cornelius: CorneliusBack,
+  /*devon: DevonBack,*/
   diana: DianaBack,
   gozer: GozerBack,
   huey: HueyBack,
   hugo: HugoBack,
   jane: JaneBack,
+  jett: JettBack,
   lumina: LuminaBack,
   lumira: LumiraBack,
   noble: NobleBack,
+  /*octoplushy: OctoplushyBack,*/
+  /*otis: OtisBack,*/
+  /*penelope: PenelopeBack,*/
+  sabrina: SabrinaBack,
   simon: SimonBack,
   teagan: TeaganBack,
   tristan: TristanBack,
   uma: UmaBack,
   umbra: UmbraBack,
   wahid: WahidBack,
+  /*waralee: WaraleeBack,*/
 }
 
-/*
- * Bundle all linedrawings
+/**
+ * An object where the key is the design name and the value the full LineDrawing component
+ *
+ * @constant
+ * @public
  */
-const lineDrawings = {
+export const lineDrawings = {
   aaron: Aaron,
   albert: Albert,
   bee: Bee,
@@ -136,6 +166,7 @@ const lineDrawings = {
   cathrin: Cathrin,
   charlie: Charlie,
   cornelius: Cornelius,
+  devon: Devon,
   diana: Diana,
   florence: Florence,
   florent: Florent,
@@ -146,31 +177,29 @@ const lineDrawings = {
   huey: Huey,
   hugo: Hugo,
   jane: Jane,
-
+  jett: Jett,
   lucy: Lucy,
   lumina: Lumina,
   lumira: Lumira,
   lunetius: Lunetius,
   noble: Noble,
-
+  octoplushy: Octoplushy,
+  otis: Otis,
+  penelope: Penelope,
+  sabrina: Sabrina,
   simon: Simon,
-
   teagan: Teagan,
-
   tristan: Tristan,
   uma: Uma,
   umbra: Umbra,
   wahid: Wahid,
+  waralee: Waralee,
 }
 
 /*
  * Named exports
  */
 export {
-  // Bundles
-  lineDrawings,
-  lineDrawingsBack,
-  lineDrawingsFront,
   // Aaron
   Aaron,
   AaronFront,
@@ -232,6 +261,10 @@ export {
   Cornelius,
   CorneliusFront,
   CorneliusBack,
+  // Devon
+  Devon,
+  DevonFront,
+  /*DevonBack,*/
   // Diana
   Diana,
   DianaFront,
@@ -267,6 +300,10 @@ export {
   Jane,
   JaneFront,
   JaneBack,
+  // Jett
+  Jett,
+  JettFront,
+  JettBack,
   // Lucy
   Lucy,
   LucyFront,
@@ -285,6 +322,18 @@ export {
   Noble,
   NobleFront,
   NobleBack,
+  // Octoplushy
+  Octoplushy,
+  OctoplushyFront,
+  /*OctoplushyBack,*/
+  // Otis
+  Otis,
+  OtisFront,
+  /*OtisBack,*/
+  // Penelope
+  Penelope,
+  PenelopeFront,
+  /*PenelopeBack,*/
   // Simon
   Simon,
   SimonFront,
@@ -309,4 +358,8 @@ export {
   Wahid,
   WahidFront,
   WahidBack,
+  // Waralee
+  Waralee,
+  WaraleeFront,
+  /*WaraleeBack,*/
 }

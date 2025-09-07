@@ -1,11 +1,5 @@
 // Utils
-import {
-  linkClasses,
-  horFlexClasses,
-  horFlexClassesNoSm,
-  capitalize,
-  getSearchParam,
-} from '@freesewing/utils'
+import { horFlexClasses, horFlexClassesNoSm, getSearchParam, navigate } from '@freesewing/utils'
 // Context
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 // Hooks
@@ -21,23 +15,28 @@ import {
   KeyIcon,
   LockIcon,
   WarningIcon,
-  GoogleIcon,
-  GitHubIcon,
   FreeSewingIcon,
   UserIcon,
 } from '@freesewing/react/components/Icon'
 import { MfaInput, StringInput, PasswordInput } from '@freesewing/react/components/Input'
-import { H1, H2, H3, H4 } from '@freesewing/react/components/Heading'
+import { H1 } from '@freesewing/react/components/Heading'
 
 /*
- * This SignIn component holds the entire sign-in form
  *
  * @param {object} props - All React props
- * @param {function} props.onSuccess - Optional: A method to run when the sign in is successful
- * @param {function} props.silent - Optional: Silently login the user if we have a valid session
+ */
+
+/**
+ * The SignIn component holds the entire sign-in form
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {function} [props.onSuccess = false] - A method to run when the sign in is successful
+ * @param {boolean} [props.silent] - Silently login the user if we have a valid session
+ * @returns {JSX.Element}
  */
 export const SignIn = ({ onSuccess = false, silent = false }) => {
-  const { account, setAccount, setToken, seenUser, setSeenUser } = useAccount()
+  const { setAccount, setToken, seenUser, setSeenUser } = useAccount()
   const backend = useBackend()
   const { setLoadingStatus } = useContext(LoadingStatusContext)
 
@@ -142,15 +141,6 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
     }
   }
 
-  const initOauth = async (provider) => {
-    setLoadingStatus([true, 'Contacting the FreeSewing backend'])
-    const [status, body] = await backend.oauthInit(provider.toLowerCase())
-    if (status === 200 && body.result === 'success') {
-      setLoadingStatus([true, `Contacting ${capitalize(provider)}`])
-      window.location.href = body.authUrl
-    }
-  }
-
   const btnClasses = `tw:daisy-btn tw:capitalize tw:w-full tw:mt-4 ${
     signInFailed ? 'tw:daisy-btn-warning' : 'tw:daisy-btn-primary'
   } tw:transition-colors tw:ease-in-out tw:duration-300 ${horFlexClassesNoSm}`
@@ -210,84 +200,73 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
   return (
     <WrapForm>
       <H1>{seenBefore ? `Welcome back ${seenUser}` : 'Welcome'}</H1>
-      <H4>Sign in to FreeSewing</H4>
-      {!seenBefore && (
-        <StringInput
-          label="Your Email address, Username, or User #"
-          update={setUsername}
-          placeholder="Your Email address, Username, or User #"
-          value={username}
-          valid={(val) => val.length > 1}
-        />
-      )}
-      {magicLink ? (
-        <button
-          className={`${btnClasses} tw:daisy-btn-lg`}
-          tabIndex="-1"
-          role="button"
-          onClick={signinHandler}
-        >
-          {signInFailed ? (
-            noBueno
-          ) : (
-            <>
-              <span className="tw:hidden tw:lg:block">
-                <EmailIcon />
-              </span>
-              <span className="tw:pl-2">Email me a sign-in link</span>
-              <span className="tw:hidden tw:lg:block">
-                <EmailIcon />
-              </span>
-            </>
-          )}
-        </button>
-      ) : (
-        <>
-          <PasswordInput
-            label="Your Password"
-            update={setPassword}
-            current={password}
-            valid={(val) => val.length > 0}
-            onKeyDown={triggerSubmit}
+      <fieldset className="tw:daisy-fieldset tw:border-base-300 tw:border tw:rounded-box tw:p-4 tw:mb-4">
+        <legend className="tw:daisy-fieldset-legend">Sign in to FreeSewing</legend>
+        {!seenBefore && (
+          <StringInput
+            label="Your Email address, Username, or User #"
+            update={setUsername}
+            placeholder="Your Email address, Username, or User #"
+            value={username}
+            valid={(val) => val.length > 1}
           />
-          <button className={btnClasses} tabIndex="-1" role="button" onClick={signinHandler}>
+        )}
+        {magicLink ? (
+          <button
+            className={`${btnClasses} tw:daisy-btn-lg`}
+            tabIndex="-1"
+            role="button"
+            onClick={signinHandler}
+          >
             {signInFailed ? (
               noBueno
             ) : (
               <>
                 <span className="tw:hidden tw:lg:block">
-                  <KeyIcon />
+                  <EmailIcon />
                 </span>
-                <span className="tw:pl-2">Sign in</span>
+                <span className="tw:pl-2">Email me a sign-in link</span>
                 <span className="tw:hidden tw:lg:block">
-                  <LockIcon />
+                  <EmailIcon />
                 </span>
               </>
             )}
           </button>
-        </>
-      )}
-      <button
-        className={`tw:block tw:md:flex tw:md:flex-row tw:md:justify-between tw:md:items-center tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:w-full tw:mt-8`}
-        onClick={() => setMagicLink(!magicLink)}
-      >
-        <span className="tw:hidden tw:lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>
-        {magicLink ? 'Use your password' : 'Email me a sign-in link'}
-        <span className="tw:hidden tw:lg:block">{magicLink ? <KeyIcon /> : <EmailIcon />}</span>
-      </button>
-      <div className="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:gap-2 tw:items-center tw:mt-2">
-        {['Google', 'Github'].map((provider) => (
-          <button
-            key={provider}
-            id={provider}
-            className={`${horFlexClasses} tw:daisy-btn tw:daisy-btn-secondary`}
-            onClick={() => initOauth(provider)}
-          >
-            {provider === 'Google' ? <GoogleIcon stroke={0} /> : <GitHubIcon />}
-            <span>Sign in with {provider}</span>
-          </button>
-        ))}
-      </div>
+        ) : (
+          <>
+            <PasswordInput
+              label="Your Password"
+              update={setPassword}
+              current={password}
+              valid={(val) => val.length > 0}
+              onKeyDown={triggerSubmit}
+            />
+            <button className={btnClasses} tabIndex="-1" role="button" onClick={signinHandler}>
+              {signInFailed ? (
+                noBueno
+              ) : (
+                <>
+                  <span className="tw:hidden tw:lg:block">
+                    <KeyIcon />
+                  </span>
+                  <span className="tw:pl-2">Sign in</span>
+                  <span className="tw:hidden tw:lg:block">
+                    <LockIcon />
+                  </span>
+                </>
+              )}
+            </button>
+          </>
+        )}
+        <button
+          className={`tw:block tw:md:flex tw:md:flex-row tw:md:justify-between tw:md:items-center tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:w-full tw:mt-1`}
+          onClick={() => setMagicLink(!magicLink)}
+        >
+          <span className="tw:hidden tw:lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>
+          {magicLink ? 'Use your password' : 'Email me a sign-in link'}
+          <span className="tw:hidden tw:lg:block">{magicLink ? <KeyIcon /> : <EmailIcon />}</span>
+        </button>
+      </fieldset>
       {seenBefore ? (
         <button
           className={`${horFlexClasses} tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-outline tw:mt-2 tw:w-full`}
@@ -301,8 +280,10 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
           className={`${horFlexClasses} tw:daisy-btn tw:daisy-btn-lg tw:daisy-btn-neutral tw:mt-2 tw:hover:text-neutral-content tw:hover:no-underline`}
           href="/signup"
         >
-          <FreeSewingIcon className="tw:h-10 tw:w-10" />
-          Sign up here
+          <span className="tw:text-neutral-content">
+            <FreeSewingIcon className="tw:h-8 tw:w-8" />
+          </span>
+          <span className="tw:text-neutral-content">Sign up here</span>
         </Link>
       )}
     </WrapForm>
@@ -340,6 +321,14 @@ const MfaForm = ({ mfaCode, setMfaCode, onSubmit, post = [] }) => (
   </WrapForm>
 )
 
+/**
+ * A component to handle the confirmation URL for a passwordless login link (aka magic link).
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {function} [props.onSuccess = false] - A method to run when the sign in is successful
+ * @returns {JSX.Element}
+ */
 export const SignInConfirmation = ({ onSuccess = false }) => {
   // State
   const [error, setError] = useState(false)
@@ -358,6 +347,7 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
   // Effects
   useEffect(() => {
     const newId = getSearchParam('id')
+    if (!newId) setError('noId')
     const newCheck = getSearchParam('check')
     if (newId !== id) setId(newId)
     if (newCheck !== check) setCheck(newCheck)
@@ -405,11 +395,17 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
   }
 
   // Short-circuit errors
+  if (error === 'noId')
+    return (
+      <Popout type="error" title="Invalid Sign In URL">
+        You seem to have arrived on this page in a way that is not supported
+      </Popout>
+    )
   if (error && mfa)
     return error === 'signInFailed' ? (
       <>
         <MfaForm {...{ mfaCode, setMfaCode }} onSubmit={getConfirmation} />
-        <Popout warning title="Sign In Failed">
+        <Popout type="warning" title="Sign In Failed">
           <p>Your one-time token is either invalid of expired.</p>
         </Popout>
       </>
@@ -433,48 +429,4 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
     )
 
   return <p>fixme</p>
-}
-
-/*
- * This is the generic component that will handle the Oauth callback
- */
-export const OauthCallback = ({ provider = false }) => {
-  const [error, setError] = useState(false)
-  const backend = useBackend()
-  const { setAccount, setToken, setSeenUser } = useAccount()
-
-  // Handle callback
-  useEffect(() => {
-    const oauthFlow = async () => {
-      const state = getSearchParam('state')
-      const code = getSearchParam('state')
-      const [status, body] = await backend.oauthSignIn({ state, code, provider })
-      if (status === 200 && body.account && body.token) {
-        setAccount(body.account)
-        setToken(body.token)
-        setSeenUser(body.data.account.username)
-        navigate('/welcome', true)
-      } else setError(true)
-    }
-    oauthFlow()
-  }, [])
-
-  if (!provider) return <p>You must provide a provider prop to this component</p>
-
-  return error ? (
-    <>
-      <h2>Oh no, something went wrong</h2>
-      <p>
-        Please{' '}
-        <Link className={linkClasses} href="/support">
-          escalate this to support
-        </Link>
-      </p>
-    </>
-  ) : (
-    <>
-      <h2>One moment please</h2>
-      <Spinner className="tw:w-8 tw:h-8 tw:m-auto tw:animate-spin" />
-    </>
-  )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import mustache from 'mustache'
-import { flattenFlags, stripNamespace, bundlePatternTranslations } from '../lib/index.mjs'
+import { flattenFlags } from '../lib/index.mjs'
 import {
   ChatIcon,
   ErrorIcon,
@@ -12,6 +12,7 @@ import {
   TipIcon,
   WarningIcon,
   WrenchIcon,
+  CompactIcon,
 } from '@freesewing/react/components/Icon'
 import { SubAccordion } from './Accordion.mjs'
 import { MiniTip, MiniNote } from '@freesewing/react/components/Mini'
@@ -23,6 +24,7 @@ import Markdown from 'react-markdown'
 const flagIcons = {
   error: ErrorIcon,
   expand: ExpandIcon,
+  compact: CompactIcon,
   fixme: WrenchIcon,
   info: DocsIcon,
   note: ChatIcon,
@@ -115,7 +117,7 @@ export const FlagsAccordionTitle = ({ flags }) => {
   )
 }
 
-export const FlagsAccordionEntries = ({ flags, update, pattern, strings }) => {
+export const FlagsAccordionEntries = ({ flags, update, strings }) => {
   const flagList = flattenFlags(flags)
 
   if (Object.keys(flagList).length < 1) return null
