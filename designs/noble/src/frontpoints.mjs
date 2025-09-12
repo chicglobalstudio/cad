@@ -138,55 +138,27 @@ export const frontPoints = {
     macro('rmtitle')
     macro('rmscalebox')
 
-    const waistDartSize = points.waistDartLeft.dist(points.waistDartRight)
-    const waistDartMove = (waistDartSize / 2) * options.waistdartposition
+    console.log({ p: JSON.parse(JSON.stringify(points)) })
 
-    points.waistDartLeft = points.waistDartLeft.shiftTowards(points.cfHem, waistDartMove * -1)
-    points.waistDartLeftCp = points.waistDartLeftCp.shift(0, waistDartMove)
-    points.waistDartRight = points.waistDartRight.shiftTowards(points.sideHemInitial, waistDartMove)
+    points.bust.addCircle(3)
 
-    points.shoulderDartInside = points.hps.shiftFractionTowards(
-      points.shoulder,
-      options.dartPosition == 'shoulder' ? options.shoulderDartPosition : 0.5
-    )
-    points.orgShoulder = points.shoulder.clone()
-    points.orgArmhole = points.armhole.clone()
-    points.orgArmholeCp2 = points.armholeCp2.clone()
-    points.orgArmholePitch = points.armholePitch.clone()
-    points.orgArmholePitchCp1 = points.armholePitchCp1.clone()
-    points.orgArmholePitchCp2 = points.armholePitchCp2.clone()
     const armholePath = new Path()
       .move(points.shoulder)
       ._curve(points.armholePitchCp2, points.armholePitch)
       .curve(points.armholePitchCp1, points.armholeCp2, points.armhole)
 
-    points.armholeDartInside = armholePath.shiftFractionAlong(options.armholeDartPosition)
+    points.armholeDartInside = armholePath.shiftFractionAlong(
+      options.dartPosition == 'shoulder' ? 0.5 : options.armholeDartPosition
+    )
     points.armholeDartOutside = points.armholeDartInside.clone()
 
     const armholePaths = armholePath.split(points.armholeDartInside)
 
     const armholePathInside = armholePaths[0].clone().hide()
     const armholePathOutside = armholePaths[1].clone().hide()
-    const armholeDartAngle =
-      armholePathInside.reverse().shiftAlong(1).angle(armholePathOutside.shiftAlong(1)) - 90
-
-    points.armholeDartArmhole = points.armholeDartInside.shiftFractionTowards(
-      points.armholeDartOutside,
-      0.5
-    )
-    points.armholeDartTip = points.armholeDartArmhole.shiftFractionTowards(
-      points.bust,
-      options.upperDartLength
-    )
-    points.armholeCircleInsideCp1 = points.armholeDartInside.shift(
-      armholeDartAngle,
-      cbqc * points.armholeDartInside.dist(points.armholeDartTip)
-    )
-    points.armholeCircleOutsideCp1 = points.armholeCircleInsideCp1.clone()
-
-    points.shoulderCp1 = armholePathInside.ops[1].cp1.clone()
     points.armholeInsidePitch = armholePathInside.ops[1].to.clone()
     points.armholeInsidePitchCp2 = armholePathInside.ops[1].cp2.clone()
+    points.shoulderCp1 = armholePathInside.ops[1].cp1.clone()
     if (armholePathInside.ops.length == 2) {
       points.armholeInsidePitchCp1 = points.armholeDartInside.clone()
       points.armholeDartInsideCp2 = points.armholeDartInside.clone()
@@ -217,6 +189,55 @@ export const frontPoints = {
         .curve(points.armholeInsidePitchCp2, points.shoulderCp1, points.shoulder)
         .hide()
     }
+    if (options.armholeDartCurved) {
+      const armholeDartAngle =
+        armholePathInside.reverse().shiftAlong(1).angle(armholePathOutside.shiftAlong(1)) - 90
+
+      points.armholeDartArmhole = points.armholeDartInside.shiftFractionTowards(
+        points.armholeDartOutside,
+        0.5
+      )
+      points.armholeDartTip = points.armholeDartArmhole.shiftFractionTowards(
+        points.bust,
+        options.upperDartLength
+      )
+      points.armholeCircleInsideCp1 = points.armholeDartInside.shift(
+        armholeDartAngle,
+        cbqc * points.armholeDartInside.dist(points.armholeDartTip)
+      )
+      points.armholeCircleOutsideCp1 = points.armholeCircleInsideCp1.clone()
+    } else {
+      points.aboveBustPoint = points.bust.shiftFractionTowards(
+        points.waistDartLeft,
+        -1 * options.armholeDartCurvePoint
+      )
+      points.armholeToBust = points.armholeDartInside.shiftFractionTowards(
+        points.aboveBustPoint,
+        options.armholeDartCurveWidth
+      )
+      points.waistToBust = points.waistDartLeft.shiftFractionTowards(
+        points.bust,
+        1 + options.armholeDartCurveHeigth
+      )
+    }
+
+    const waistDartSize = points.waistDartLeft.dist(points.waistDartRight)
+    const waistDartMove = (waistDartSize / 2) * options.waistdartposition
+
+    points.waistDartLeft = points.waistDartLeft.shiftTowards(points.cfHem, waistDartMove * -1)
+    points.waistDartLeftCp = points.waistDartLeftCp.shift(0, waistDartMove)
+    points.waistDartRight = points.waistDartRight.shiftTowards(points.sideHemInitial, waistDartMove)
+
+    points.shoulderDartInside = points.hps.shiftFractionTowards(
+      points.shoulder,
+      options.dartPosition == 'shoulder' ? options.shoulderDartPosition : 0.5
+    )
+    // points.orgShoulder = points.shoulder.clone()
+    // points.orgArmhole = points.armhole.clone()
+    // points.orgArmholeCp2 = points.armholeCp2.clone()
+    // points.orgArmholePitch = points.armholePitch.clone()
+    // points.orgArmholePitchCp1 = points.armholePitchCp1.clone()
+    // points.orgArmholePitchCp2 = points.armholePitchCp2.clone()
 
     let rotateAngle =
       points.shoulderDartInside.angle(points.bustA) - points.bustDartTop.angle(points.bustA)
@@ -226,7 +247,6 @@ export const frontPoints = {
     if (rotateAngle > 360) {
       rotateAngle -= 360
     }
-
     points.shoulderDartCpTop = points.bustDartCpTop.rotate(rotateAngle, points.bustA)
     points.shoulderDartCpBottom = points.bustDartCpBottom.rotate(rotateAngle, points.bustA)
 
@@ -265,31 +285,43 @@ export const frontPoints = {
     points.armholePitch = points.armholePitch.rotate(spreadAngle, points.bustA)
     points.armholePitchCp1 = points.armholePitchCp1.rotate(spreadAngle, points.bustA)
     points.armholePitchCp2 = points.armholePitchCp2.rotate(spreadAngle, points.bustA)
-    points.armholeCircleOutsideCp1 = points.armholeCircleOutsideCp1.rotate(
-      spreadAngle,
-      points.bustA
-    )
-    points.armholeDartOutside = points.armholeDartOutside.rotate(spreadAngle, points.bustA)
-    points.armholeDartOutsideCp1 = points.armholeDartOutsideCp1.rotate(spreadAngle, points.bustA)
-    points.armholeOutsidePitchCp2 = points.armholeOutsidePitchCp2.rotate(spreadAngle, points.bustA)
-    points.armholeOutsidePitch = points.armholeOutsidePitch.rotate(spreadAngle, points.bustA)
-    points.armholeOutsidePitchCp1 = points.armholeOutsidePitchCp1.rotate(spreadAngle, points.bustA)
+    if (options.armholeDartCurved) {
+      points.armholeCircleOutsideCp1 = points.armholeCircleOutsideCp1.rotate(
+        spreadAngle,
+        points.bustA
+      )
+      points.armholeDartOutside = points.armholeDartOutside.rotate(spreadAngle, points.bustA)
+      points.armholeDartOutsideCp1 = points.armholeDartOutsideCp1.rotate(spreadAngle, points.bustA)
+      points.armholeOutsidePitchCp2 = points.armholeOutsidePitchCp2.rotate(
+        spreadAngle,
+        points.bustA
+      )
+      points.armholeOutsidePitch = points.armholeOutsidePitch.rotate(spreadAngle, points.bustA)
+      points.armholeOutsidePitchCp1 = points.armholeOutsidePitchCp1.rotate(
+        spreadAngle,
+        points.bustA
+      )
 
-    if (points.armhole.sitsRoughlyOn(points.armholeOutsidePitch)) {
-      paths.armholeOutside = new Path()
-        .move(points.armholeDartOutside)
-        .curve(points.armholeDartOutsideCp1, points.armholeOutsidePitchCp2, points.armhole)
-        .hide()
-    } else {
-      paths.armholeOutside = new Path()
-        .move(points.armholeDartOutside)
-        .curve(
-          points.armholeDartOutsideCp1,
-          points.armholeOutsidePitchCp2,
-          points.armholeOutsidePitch
-        )
-        .curve(points.armholeOutsidePitchCp1, points.armholeCp2, points.armhole)
-        .hide()
+      if (points.armhole.sitsRoughlyOn(points.armholeOutsidePitch)) {
+        paths.armholeOutside = new Path()
+          .move(points.armholeDartOutside)
+          .curve(points.armholeDartOutsideCp1, points.armholeOutsidePitchCp2, points.armhole)
+          .hide()
+      } else {
+        paths.armholeOutside = new Path()
+          .move(points.armholeDartOutside)
+          .curve(
+            points.armholeDartOutsideCp1,
+            points.armholeOutsidePitchCp2,
+            points.armholeOutsidePitch
+          )
+          .curve(points.armholeOutsidePitchCp1, points.armholeCp2, points.armhole)
+          .hide()
+      }
+      points.armholeDartTipCpDownInside = points.armholeDartTip.shiftFractionTowards(
+        points.waistDartLeft,
+        1 - options.upperDartLength + (1 - options.waistDartLength) * dartRatio
+      )
     }
 
     paths.armholeTempDart = new Path()
@@ -306,10 +338,6 @@ export const frontPoints = {
     points.shoulderDartTipCpDownInside = points.shoulderDartInside.shiftFractionTowards(
       points.shoulderDartTip,
       1 + (1 - options.upperDartLength) + (1 - options.waistDartLength) * dartRatio
-    )
-    points.armholeDartTipCpDownInside = points.armholeDartTip.shiftFractionTowards(
-      points.waistDartLeft,
-      1 - options.upperDartLength + (1 - options.waistDartLength) * dartRatio
     )
 
     points.bustAcp = points.waistDartRight.shiftOutwards(points.bustA, 10)
@@ -338,51 +366,130 @@ export const frontPoints = {
       .line(points.shoulderDartInside)
       .hide()
 
-    points.waistUpDartLeft = paths.armholeInsideSeam.shiftAlong(
-      points.waistDartLeft.dist(points.armholeDartTip) * 0.5
-    )
-    points.waistCircleInsideCp1 = points.waistUpDartLeft.shiftTowards(
-      points.waistDartLeft,
-      -0.5 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
-    )
-    points.shoulderDartTipCpDownOutside = points.shoulderDartTipCpDownOutside
-      .rotate(2.5, points.shoulderDartOutside)
-      .shiftFractionTowards(points.shoulderDartOutside, 0.2)
+    if (options.armholeDartCurved) {
+      points.waistUpDartLeft = paths.armholeInsideSeam.shiftAlong(
+        points.waistDartLeft.dist(points.armholeDartTip) * 0.5
+      )
+      points.waistCircleInsideCp1 = points.waistUpDartLeft.shiftTowards(
+        points.waistDartLeft,
+        -0.5 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
+      )
+      points.shoulderDartTipCpDownOutside = points.shoulderDartTipCpDownOutside
+        .rotate(2.5, points.shoulderDartOutside)
+        .shiftFractionTowards(points.shoulderDartOutside, 0.2)
 
-    let iteration = 1
-    let diff = 0
+      let iteration = 1
+      let diff = 0
 
-    let rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
-    do {
-      rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
+      let rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
+      do {
+        rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
 
-      diff = shoulderInsideSeam.length() - rightDartLength
-      iteration++
-    } while ((diff > 1 || diff < -1) && iteration < 100)
+        diff = shoulderInsideSeam.length() - rightDartLength
+        iteration++
+      } while ((diff > 1 || diff < -1) && iteration < 100)
 
-    if (iteration >= 100) {
-      log.error('Something is not quite right here!')
-    }
-    points.waistDartRightCp = points.bustAcp.clone()
-    points.armholeDartTipInside = points.armholeDartTip.clone()
-    points.waistCircleOutsideCp1 = points.waistUpDartRight.shiftTowards(
-      points.waistDartRight,
-      -1 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
-    )
+      if (iteration >= 100) {
+        log.error('Something is not quite right here!')
+      }
+      points.waistDartRightCp = points.bustAcp.clone()
+      points.armholeDartTipInside = points.armholeDartTip.clone()
+      points.waistCircleOutsideCp1 = points.waistUpDartRight.shiftTowards(
+        points.waistDartRight,
+        -1 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
+      )
 
-    createArmholeDartPoints(points, paths, Path, 0)
-    diff = paths.armholeTempCircleOutside.length() - paths.armholeTempCircleInside.length()
-
-    iteration = 0
-    do {
-      createArmholeDartPoints(points, paths, Path, diff)
-
+      createArmholeDartPoints(points, paths, Path, 0)
       diff = paths.armholeTempCircleOutside.length() - paths.armholeTempCircleInside.length()
-      iteration++
-    } while ((diff < -1 || diff > 1) && iteration < 100)
-    if (iteration >= 100) {
-      log.error('Something is not quite right here too!')
+
+      iteration = 0
+      do {
+        createArmholeDartPoints(points, paths, Path, diff)
+
+        diff = paths.armholeTempCircleOutside.length() - paths.armholeTempCircleInside.length()
+        iteration++
+      } while ((diff < -1 || diff > 1) && iteration < 100)
+      if (iteration >= 100) {
+        log.error('Something is not quite right here too!')
+      }
     }
+    console.log({
+      points: JSON.parse(JSON.stringify(points)),
+      paths: JSON.parse(JSON.stringify(paths)),
+    })
+
+    var x
+    x = paths.armholeInside.clone()
+    console.log('a')
+    x = paths.armholeInsideSeam.clone()
+    x = paths.armholeTempDart.clone()
+    x = paths.sOutsideSeam.clone()
+    x = paths.saBase.clone()
+    x = paths.seam.clone()
+    x = paths.shoulderInsideSeam.clone()
+    x = points.aboveBustPoint.clone()
+    x = points.armhole.clone()
+    x = points.armholeCp2.clone()
+    x = points.armholeCpTarget.clone()
+    x = points.armholeDartCpBottom.clone()
+    x = points.armholeDartCpTop.clone()
+    x = points.armholeDartInside.clone()
+    x = points.armholeDartInsideCp2.clone()
+    x = points.armholeDartOutside.clone()
+    x = points.armholeDartOutsideCp1.clone()
+    x = points.armholeInsidePitch.clone()
+    x = points.armholeInsidePitchCp1.clone()
+    x = points.armholeInsidePitchCp2.clone()
+    x = points.armholeOutsidePitch.clone()
+    x = points.armholeOutsidePitchCp1.clone()
+    x = points.armholeOutsidePitchCp2.clone()
+    x = points.armholePitch.clone()
+    x = points.armholePitchCp1.clone()
+    x = points.armholePitchCp2.clone()
+    x = points.armholeToBust.clone()
+    x = points.bust.clone()
+    x = points.bustA.clone()
+    x = points.bustAcp.clone()
+    x = points.bustB.clone()
+    x = points.bustDartBottom.clone()
+    x = points.bustDartCpBottom.clone()
+    x = points.bustDartCpTop.clone()
+    x = points.bustDartEdge.clone()
+    x = points.bustDartMiddle.clone()
+    x = points.bustDartTip.clone()
+    x = points.bustDartTop.clone()
+    x = points.bustSide.clone()
+    x = points.cfBust.clone()
+    x = points.cfHem.clone()
+    x = points.cfNeck.clone()
+    x = points.cfNeckCp1.clone()
+    x = points.ex.clone()
+    x = points.hps.clone()
+    x = points.hpsCp2.clone()
+    x = points.pitchMax.clone()
+    x = points.scaleboxAnchor.clone()
+    x = points.shoulder.clone()
+    x = points.shoulderCp1.clone()
+    x = points.shoulderDartCpBottom.clone()
+    x = points.shoulderDartCpTop.clone()
+    x = points.shoulderDartInside.clone()
+    x = points.shoulderDartOutside.clone()
+    x = points.shoulderDartShoulder.clone()
+    x = points.shoulderDartTip.clone()
+    x = points.shoulderDartTipCpDownInside.clone()
+    x = points.shoulderDartTipCpDownOutside.clone()
+    x = points.sideHem.clone()
+    x = points.sideHemInitial.clone()
+    x = points.titleAnchor.clone()
+    x = points.waistDartHem.clone()
+    x = points.waistDartLeft.clone()
+    x = points.waistDartLeftCp.clone()
+    x = points.waistDartLeftMid.clone()
+    x = points.waistDartRight.clone()
+    x = points.waistDartRightCp.clone()
+    x = points.waistDartRightMid.clone()
+    x = points.waistDartTip.clone()
+    x = points.waistToBust.clone()
 
     return part
   },

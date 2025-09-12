@@ -33,6 +33,9 @@ export const frontOutside = {
         .close()
         .attr('class', 'fabric')
     } else {
+      if (!options.armholeDartCurved) {
+        return part
+      }
       paths.princessSeam = new Path()
         .move(points.armholeDartOutside)
         .curve(

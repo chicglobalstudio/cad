@@ -30,6 +30,11 @@ export const frontInside = {
     delete points.bustDartMiddle
     delete points.bustDartEdge
 
+    console.log({
+      ipoints: JSON.parse(JSON.stringify(points)),
+      ipaths: JSON.parse(JSON.stringify(paths)),
+    })
+
     if (options.dartPosition == 'shoulder') {
       paths.insideSeam = new Path()
         .move(points.cfHem)
@@ -52,37 +57,52 @@ export const frontInside = {
           .length()
       )
     } else {
-      paths.insideSeam = new Path()
-        .move(points.cfHem)
-        .line(points.waistDartLeft)
-        .curve(
-          points.waistDartLeftCp,
-          points.armholeDartTipCpDownInside,
-          points.armholeDartTipInside
-        )
-        .curve(points.waistCircleInsideCp1, points.armholeCircleInsideCp1, points.armholeDartInside)
-        .join(paths.armholeInside)
-        .line(points.hps)
-        .curve(points.hpsCp2, points.cfNeckCp1, points.cfNeck)
-
-      paths.seam = paths.insideSeam
-        .join(new Path().move(points.cfNeck).line(points.cfHem))
-        .close()
-        .attr('class', 'fabric')
-
-      store.set(
-        'shoulderDartTipNotch',
-        new Path()
-          .move(points.waistDartLeft)
+      if (options.armholeDartCurved) {
+        paths.insideSeam = new Path()
+          .move(points.cfHem)
+          .line(points.waistDartLeft)
           .curve(
             points.waistDartLeftCp,
             points.armholeDartTipCpDownInside,
             points.armholeDartTipInside
           )
-          .length()
-      )
-    }
+          .curve(
+            points.waistCircleInsideCp1,
+            points.armholeCircleInsideCp1,
+            points.armholeDartInside
+          )
+          .join(paths.armholeInside)
+          .line(points.hps)
+          .curve(points.hpsCp2, points.cfNeckCp1, points.cfNeck)
 
+        paths.seam = paths.insideSeam
+          .join(new Path().move(points.cfNeck).line(points.cfHem))
+          .close()
+          .attr('class', 'fabric')
+
+        store.set(
+          'shoulderDartTipNotch',
+          new Path()
+            .move(points.waistDartLeft)
+            .curve(
+              points.waistDartLeftCp,
+              points.armholeDartTipCpDownInside,
+              points.armholeDartTipInside
+            )
+            .length()
+        )
+      } else {
+        paths.insideSeam = new Path()
+          .move(points.cfHem)
+          .line(points.waistDartLeft)
+          .line(points.waistToBust)
+          .curve(points.aboveBustPoint, points.aboveBustPoint, points.armholeToBust)
+          .line(points.armholeDartInside)
+          .join(paths.armholeInside)
+          .line(points.hps)
+          .curve(points.hpsCp2, points.cfNeckCp1, points.cfNeck)
+      }
+    }
     macro('cutonfold', {
       from: points.cfNeck,
       to: points.cfHem,
