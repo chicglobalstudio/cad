@@ -1,5 +1,6 @@
 import { frontInside as sashaFrontInside } from '@freesewing/sasha'
 import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
+import { pocket } from './parts/pocket/pocket.mjs'
 
 /* // method to cut a (closed) path in two pieces using a second path (rest of the path is discarded)
 const chopPath = (pathToCut, pathThatCuts) => {
@@ -15,11 +16,7 @@ const chopPath = (pathToCut, pathThatCuts) => {
 export const frontOutsideAbove = {
   name: 'sasha.frontOutsideAbove',
   from: sashaFrontOutside,
-  measurements: ['waistToHips', 'shoulderToWrist', 'hpsToWaistBack'],
-  options: {
-    pocketCurve: { pct: 54, min: 0, max: 100, menu: 'style' }, //54% just looks good to me
-    pocketOpeningHeight: { pct: 65, min: 0, max: 150, menu: 'style' }, // default is rather arbitrary
-  },
+  after: pocket,
   draft: ({
     store,
     sa,
@@ -40,98 +37,15 @@ export const frontOutsideAbove = {
     // for (const i in snippets) delete snippets[i] // keep the notches etc
 
     // now cut this in half to insert the pocket
-    // base position is wrist height, approximated by assuming shoulder and hps are same height
-    // pocketOpening (as a path) runs from princess seam to side seam, optionally curving down
-    const waistToWrist = measurements.shoulderToWrist - measurements.hpsToWaistBack
-    const pocketHeight = options.pocketOpeningHeight * measurements.waistToHips
-    points.pocketStart = utils.beamsIntersect(
-      points.waistDartRight,
-      points.godetEnd,
-      points.sideHemInitial.shift(0, 1).shift(270, waistToWrist - pocketHeight),
-      points.sideHemInitial.shift(180, 1).shift(270, waistToWrist - pocketHeight)
-    )
 
-    points.pocketEnd = utils.beamsIntersect(
-      points.sideHem,
-      points.sideSkirtHem,
-      points.sideHemInitial.shift(0, 1).shift(270, waistToWrist),
-      points.sideHemInitial.shift(180, 1).shift(270, waistToWrist)
-    )
-
-    const pocketWidth = -points.pocketStart.dx(points.pocketEnd)
-    const pocketOpeningHeight = points.pocketStart.dy(points.pocketEnd)
-    store.set('pocketWidth', pocketWidth)
-    store.set('pocketOpeningHeight', pocketOpeningHeight)
-
-    points.cpPocket = points.pocketEnd.shift(0, options.pocketCurve * pocketWidth)
-
-    paths.pocketOpening = new Path()
-      .move(points.pocketStart)
-      ._curve(points.cpPocket, points.pocketEnd)
-
-    // TODO: turn this into a macro
-    //let pathToCut = new Path().move(points.waistDartRight).line(points.godetEnd)
-    /*     let pathToCut = new Path()
-      .move(points.waistDartRight)
-      .line(points.sideHemInitial)
-      .line(points.sideSkirtHem)
-      .line(points.godetStart)
-      .close()
-      .addClass('lining stroke-xl') */
-    let pathToCut = paths.seam //.translate(0.001,0.001)
-    // let pathThatCuts = new Path()
-    // .move(points.pocketStart.shift(0,pocketWidth/10))
-    // .line(points.pocketEnd.shift(180,pocketWidth/10))
-    let pathThatCuts = paths.pocketOpening //.reverse() //.hide()
-    //paths.pathToCut = pathToCut // make it visible
-    //paths.pathThatCuts = pathThatCuts
+    let pathToCut = paths.seam
+    let pathThatCuts = paths.pocketOpening
 
     let opToCut = pathToCut.ops[1]
     let opThatCuts = pathThatCuts.ops[1]
 
     console.log(opToCut)
 
-    let temp_points
-    /*     if (opToCut.type === 'line') {
-      paths.bound_a = pathToCut
-      paths.bound_b = pathToCut
-    } else {
-      temp_points = [opToCut.cp1, opToCut.cp2, opToCut.to]
-      temp_points.sort((a, b) => a.slope(pathToCut.start) - b.slope(pathToCut.start))
-
-      console.log(temp_points)
-
-      points.A = temp_points[0].clone()
-      points.B = temp_points[2].clone()
-
-      paths.bound_a = new Path()
-        .move(temp_points[0])
-        .line(temp_points[0].shiftTowards(pathToCut.start, 10))
-      paths.bound_b = new Path()
-        .move(temp_points[2])
-        .line(temp_points[2].shiftTowards(pathToCut.start, 10))
-    } */
-    if (opThatCuts.type === 'line') {
-      paths.bound_c = pathThatCuts
-      paths.bound_d = pathThatCuts
-    } else {
-      temp_points = [opThatCuts.cp1, opThatCuts.cp2, opThatCuts.to]
-      //temp_points.sort((a, b) => a.slope(pathThatCuts.start) - b.slope(pathThatCuts.start))
-
-      // TODO: fix this (meant to identify the appropriate path section(s))
-      /*       paths.bound_c = new Path()
-        .move(temp_points[0])
-        .line(temp_points[0].shiftTowards(pathThatCuts.start,10))
-      paths.bound_d = new Path()
-        .move(temp_points[2])
-        .line(temp_points[2].shiftTowards(pathThatCuts.start,10))      
-      paths.bound_e = new Path()
-        .move(temp_points[1])
-        .line(temp_points[1].shiftTowards(pathThatCuts.start,10)) */
-    }
-
-    // TODO: specify path sections and use utils.curvesIntersect
-    //let intersections = pathToCut.intersects(pathThatCuts)
     let intersections = pathThatCuts.intersects(pathToCut)
     let startInd = 0 // index of the intersection
     let pathThatCuts_ext
@@ -143,10 +57,6 @@ export const frontOutsideAbove = {
       intersections = pathThatCuts.reverse().intersects(pathToCut)
       console.log('pathThatCuts after calling reverse before intersects', pathThatCuts)
       startInd = 1
-      /*       // reverse the Array for consistency with the original path
-      console.log('intersections before reversing:',intersections)
-      intersections.reverse() // NOTE: overwrites the original Array
-      console.log('intersections after reversing:',intersections) */
 
       // check which intersection is closer to the start of the path
       // NOTE: this depends on the order of both paths, so difficult to predict
@@ -173,14 +83,13 @@ export const frontOutsideAbove = {
               .shiftOutwards(pathThatCuts.end(), 10)
           )
 
-        //let pathThatCuts_ext = longerHead.combine(pathThatCuts).combine(longerTail).addClass('lining help stroke-xl')
         pathThatCuts_ext = longerHead
           .join(pathThatCuts)
           .join(longerTail)
           .addClass('lining help stroke-xl')
           .clean()
 
-        paths.pathThatCuts = pathThatCuts_ext // just to display the path
+        //paths.pathThatCuts = pathThatCuts_ext // just to display the path
 
         intersections = pathThatCuts_ext.intersects(pathToCut)
         startInd = 0 // pathThatCuts_ext is not reversed
@@ -205,12 +114,10 @@ export const frontOutsideAbove = {
     console.log('pathToCut', pathToCut, 'pathThatCuts_ext', pathThatCuts_ext)
 
     if (!intersections) {
-      // (intersections && intersections.length < 1) { <== remember, use ! for NOT, not ~...
       // no intersections found
       // return pathToCut
       console.log('no intersections found')
       log.info('no intersection found')
-      // NOTE: this is where we're ending up (check the FreeSewing logs, not those in the console)
     } else if (intersections.length < 2) {
       console.log('intersections', intersections)
       console.log('could not chop path; less than two intersections found')
@@ -229,10 +136,10 @@ export const frontOutsideAbove = {
       log.info('attempting to chop path')
 
       // NOTE: intersections are returned in the order of the first path
-      points.firstX = intersections[startInd].addCircle(10, 'lining').addCircle(20, 'lining')
+      /*       points.firstX = intersections[startInd].addCircle(10, 'lining').addCircle(20, 'lining')
       points.lastX = intersections[(startInd + 1) % 2]
         .addCircle(10, 'fabric')
-        .addCircle(20, 'fabric')
+        .addCircle(20, 'fabric') */
 
       // NOTE: attempting to split is the easiest way to find out whether a point sits on the path
       let halvesOfToCut = pathToCut.split(intersections[startInd])
@@ -286,14 +193,14 @@ export const frontOutsideAbove = {
       )
 
       if (halvesOfThatCutsB[0]) {
-        paths.chopper = halvesOfThatCutsB[0].addClass('interface help stroke-xl')
+        paths.chopper = halvesOfThatCutsB[0]
       } else {
         if (!halvesOfThatCutsA) {
           console.log('splitting failed, use full cutting path')
-          paths.chopper = pathThatCuts_ext.addClass('interface help stroke-xl')
+          paths.chopper = pathThatCuts_ext
         } else {
           // use halvesOfThatCutsA together with middle
-          paths.chopper = halvesOfThatCutsA[1].addClass('interface help stroke-xl')
+          paths.chopper = halvesOfThatCutsA[1]
         }
       }
       console.log('chopper', paths.chopper)
@@ -301,21 +208,30 @@ export const frontOutsideAbove = {
       console.log('begin', paths.begin, 'middle', paths.middle, 'end', paths.end)
 
       console.log('parts chopped, about to recombine')
+
+      // instead of the pocket opening, insert the pocket edges
+      let pocketEdges = store.get('pocketEdges')
+      //paths.pocketEdges = pocketEdges.addClass('interface help stroke-xl') // make it visible
+      console.log('pocketEdges', pocketEdges)
       if (sameDirection) {
         //(halvesOfThatCutsB[0]) {
         // use halvesOfThatCutsB together with begin and end
         console.log('using pathThatCuts instead of middle')
 
         paths.chopped = paths.begin
-          .join(paths.chopper)
+          .join(pocketEdges)
           .join(paths.end)
           .addClass('fabric sa stroke-2xl')
         //.hide()
       } else {
         console.log('using middle followed by pathThatCuts')
 
-        paths.chopped = paths.middle.join(paths.chopper).addClass('fabric sa stroke-2xl') //.hide()
+        paths.chopped = paths.middle.join(pocketEdges)
       }
+
+      // mark the above/pocket transition with notches
+      snippets.pocketStart = new Snippet('notch', points.pocketStart)
+      snippets.pocketEnd = new Snippet('notch', points.pocketEnd)
 
       store.set('directionForBelow', !sameDirection) // below part uses the opposite direction
 
@@ -323,15 +239,9 @@ export const frontOutsideAbove = {
       paths.begin.hide()
       paths.middle.hide()
       paths.end.hide()
+      paths.chopper.hide()
 
-      /*       console.log(paths.begin, paths.middle, paths.end)
-       paths.chopped = paths.begin
-        .join(paths.middle)
-        .join(paths.end)
-        .addClass('fabric sa stroke-2xl') 
-
-       // return paths.chopped // <-- once I turn this into a macro, that is
-      log.info('path was chopped') */
+      log.info('path was chopped')
 
       paths.seam = paths.chopped
     }
