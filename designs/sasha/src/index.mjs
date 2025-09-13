@@ -4,6 +4,8 @@ import { i18n } from '../i18n/index.mjs'
 // Parts
 import { frontInside } from './frontinside.mjs'
 import { frontOutside } from './frontoutside.mjs'
+import { frontOutsideAbove } from './frontoutsideabove.mjs'
+import { frontOutsideBelow } from './frontoutsidebelow.mjs'
 import { backInside } from './backinside.mjs'
 import { backOutside } from './backoutside.mjs'
 import { pocket } from './parts/pocket/pocket.mjs'
@@ -18,13 +20,25 @@ import { sleevecap } from './sleevecap.mjs'
 const Sasha = new Design({
   data: about,
   // parts: [frontInside, frontOutside, backInside, backOutside],
-  parts: [frontInside, frontOutside, backInside, backOutside, pocket, sleevecap, sleeve],
+  parts: [
+    frontInside,
+    frontOutside,
+    frontOutsideAbove,
+    frontOutsideBelow,
+    backInside,
+    backOutside,
+    pocket,
+    sleevecap,
+    sleeve,
+  ],
 })
 
 // Named exports
 export {
   frontInside,
   frontOutside,
+  frontOutsideAbove,
+  frontOutsideBelow,
   backInside,
   backOutside,
   pocket,
