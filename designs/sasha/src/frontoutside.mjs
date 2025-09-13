@@ -18,6 +18,21 @@ export const frontOutside = {
   after: sashaFrontInside,
   hide: { from: true },
   measurements: ['waistToHips', 'shoulderToWrist', 'hpsToWaistBack'],
+  options: {
+    withPocket: { bool: true, menu: 'style' },
+    pocketCurve: {
+      pct: 54,
+      min: 0,
+      max: 100,
+      menu: (settings, mergedOptions) => (mergedOptions?.withPocket ? 'style' : false),
+    }, //54% just looks good to me
+    pocketOpeningHeight: {
+      pct: 65,
+      min: 0,
+      max: 150,
+      menu: (settings, mergedOptions) => (mergedOptions?.withPocket ? 'style' : false),
+    }, // default is rather arbitrary
+  },
   draft: ({
     store,
     sa,
@@ -68,6 +83,7 @@ export const frontOutside = {
     )
 
     // start drawing the path at bottom left, which is the 'end' of the godet
+    //  move from there to side seam, so counter-clockwise
     paths.seam = new Path()
       .move(points.godetEnd)
       .curve(
@@ -81,7 +97,42 @@ export const frontOutside = {
       .move(points.sideSkirtHem)
       .join(nobleRest)
       .close()
-    //.addClass('note help')
+
+    if (options.withPocket) {
+      // define the pocket opening
+
+      // base position is wrist height, approximated by assuming shoulder and hps are same height
+      // pocketOpening (as a path) runs from princess seam to side seam, optionally curving down
+      const waistToWrist = measurements.shoulderToWrist - measurements.hpsToWaistBack
+      const pocketHeight = options.pocketOpeningHeight * measurements.waistToHips
+      points.pocketStart = utils.beamsIntersect(
+        points.waistDartRight,
+        points.godetEnd,
+        points.sideHemInitial.shift(0, 1).shift(270, waistToWrist - pocketHeight),
+        points.sideHemInitial.shift(180, 1).shift(270, waistToWrist - pocketHeight)
+      )
+
+      points.pocketEnd = utils.beamsIntersect(
+        points.sideHem,
+        points.sideSkirtHem,
+        points.sideHemInitial.shift(0, 1).shift(270, waistToWrist),
+        points.sideHemInitial.shift(180, 1).shift(270, waistToWrist)
+      )
+
+      const pocketWidth = -points.pocketStart.dx(points.pocketEnd)
+      const pocketOpeningHeight = points.pocketStart.dy(points.pocketEnd)
+      store.set('pocketWidth', pocketWidth)
+      store.set('pocketOpeningHeight', pocketOpeningHeight)
+
+      points.cpPocket = points.pocketEnd.shift(0, options.pocketCurve * pocketWidth)
+
+      paths.pocketOpening = new Path()
+        .move(points.pocketStart)
+        ._curve(points.cpPocket, points.pocketEnd)
+
+      // pocket uses paths.pocketOpening to scale the pocket width
+      // frontOutsideAbove uses paths.pocketOpening to split into above and below
+    }
 
     // mark the waist line with notches
     macro('sprinkle', {

@@ -31,7 +31,7 @@ export const frontOutsideBelow = {
   }) => {
     // Hide frontoutsideabove paths
     for (const key of Object.keys(paths)) paths[key].hide()
-    // for (const i in snippets) delete snippets[i] // keep the notches etc
+    for (const i in snippets) delete snippets[i] // also remove notches (only notches are at waist ==> above pocket)
 
     //reuse paths.begin, .middle, .end and .chopper from frontoutsideabove
 
@@ -40,30 +40,18 @@ export const frontOutsideBelow = {
       // use halvesOfThatCutsB together with begin and end
       console.log('using pathThatCuts instead of middle')
 
-      paths.chopped = paths.begin
-        .join(paths.chopper.reverse())
-        .join(paths.end)
-        .addClass('fabric sa stroke-2xl')
-      //.hide()
+      paths.chopped = paths.begin.join(paths.chopper.reverse()).join(paths.end)
     } else {
       console.log('using middle followed by pathThatCuts')
 
-      paths.chopped = paths.middle.join(paths.chopper.reverse()).addClass('fabric sa stroke-2xl') //.hide()
+      paths.chopped = paths.middle.join(paths.chopper.reverse())
     }
 
-    // hide the parts
+    /*     // hide the parts
     paths.begin.hide()
     paths.middle.hide()
     paths.end.hide()
-
-    /*       console.log(paths.begin, paths.middle, paths.end)
-     paths.chopped = paths.begin
-      .join(paths.middle)
-      .join(paths.end)
-      .addClass('fabric sa stroke-2xl') 
-
-     // return paths.chopped // <-- once I turn this into a macro, that is
-    log.info('path was chopped') */
+    paths.chopper.hide() */
 
     paths.seam = paths.chopped
 
