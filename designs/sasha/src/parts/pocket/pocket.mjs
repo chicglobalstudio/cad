@@ -1,6 +1,6 @@
 import { pctBasedOn } from '@freesewing/core'
 import { draft_path194 } from './paths/draft_path194.mjs'
-import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
+import { frontOutsideAbove as sashaFrontOutsideAbove } from '@freesewing/sasha'
 
 function draftPocket({
   Path,
@@ -41,7 +41,7 @@ function draftPocket({
 
 export const pocket = {
   name: 'test-sasha-pocket.pocket',
-  from: sashaFrontOutside,
+  from: sashaFrontOutsideAbove,
   draft: draftPocket,
   measurements: [
     // Enter the measurements your design needs here. See https://freesewing.dev/reference/measurements .
