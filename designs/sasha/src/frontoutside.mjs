@@ -290,6 +290,11 @@ export const frontOutside = {
       })
     }
 
+    if (options.withPocket) {
+      // hide this part, use frontoutsideabove and frontoutsidebelow instead
+      part.hide()
+    }
+
     return part
   },
 }
