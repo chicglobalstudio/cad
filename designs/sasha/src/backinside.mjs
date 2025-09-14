@@ -19,6 +19,7 @@ export const backInside = {
     const halvesA = paths.insideSeam.split(points.waistCenter)
     const halvesAA = halvesA[1].split(points.dartBottomLeft) // TODO: rename
     const halvesB = halvesAA[1].split(points.dartTip)
+    // TODO: halvesB can be empty if noble fails for this measurement set
     const halvesC = halvesB[1].split(points.armhole)
     const halvesD = halvesC[1].split(points.shoulderPoint)
 
