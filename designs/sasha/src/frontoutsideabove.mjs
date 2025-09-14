@@ -32,6 +32,10 @@ export const frontOutsideAbove = {
     log,
     part,
   }) => {
+    if (!options.withPocket) {
+      return part.hide()
+    }
+
     // Hide frontoutside (=single piece) paths
     for (const key of Object.keys(paths)) paths[key].hide()
     // for (const i in snippets) delete snippets[i] // keep the notches etc
@@ -109,7 +113,8 @@ export const frontOutsideAbove = {
       intersections[startInd].dist(pathThatCuts_ext.start()) >
         intersections[(startInd + 1) % 2].dist(pathThatCuts_ext.start())
     ) {
-      startInd = 0
+      console.warn('intersections found to be in opposite order')
+      startInd = 1
     }
     console.log('pathToCut', pathToCut, 'pathThatCuts_ext', pathThatCuts_ext)
 
@@ -243,7 +248,7 @@ export const frontOutsideAbove = {
 
       log.info('path was chopped')
 
-      paths.seam = paths.chopped
+      paths.seam = paths.chopped //.hide()
     }
     /*    // end of 'chop' macro */
 
