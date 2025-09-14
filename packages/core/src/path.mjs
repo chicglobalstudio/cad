@@ -1367,12 +1367,6 @@ function __addIntersectionsToArray(candidates, intersections) {
   if (typeof candidates === 'object') {
     if (typeof candidates.x === 'number') {
       if (
-        !(
-          intersections.length > 0 &&
-          Math.abs(candidates.x - intersections[intersections.length - 1].x) < 1e-3 &&
-          Math.abs(candidates.y - intersections[intersections.length - 1].y) < 1e-3
-        )
-      ) {
         intersections.push(candidates)
       }
     } else {
@@ -1381,7 +1375,6 @@ function __addIntersectionsToArray(candidates, intersections) {
         Math.abs(candidates[0].x - intersections[intersections.length - 1].x) < 1e-3 &&
         Math.abs(candidates[0].y - intersections[intersections.length - 1].y) < 1e-3
       ) {
-        candidates.shift()
       }
       for (let candidate of candidates) intersections.push(candidate)
     }
