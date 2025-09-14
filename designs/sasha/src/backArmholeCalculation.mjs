@@ -12,6 +12,8 @@ function calculate({
   sa,
   macro,
   store,
+  log,
+  units,
   part,
 }) {
   // NOTE: this part does not draw anything but calculates the length of the back armhole
@@ -22,10 +24,12 @@ function calculate({
       .move(points.armhole)
       .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
       .curve_(points.armholePitchCp2, points.shoulder)
-      .line(points.hps)
       .length()
   )
-  // 'backArmholeToArmholePitch' determines notch placement
+  log.info(`back armhole length: ${units(store.get('backArmholeLength'))}`)
+  log.info(
+    `total armhole length: ${units(store.get('backArmholeLength') + store.get('frontArmholeLength'))}`
+  ) // 'backArmholeToArmholePitch' determines notch placement
   store.set(
     'backArmholeToArmholePitch',
     new Path()
@@ -34,7 +38,7 @@ function calculate({
       .length()
   )
 
-  return part
+  return part.hide()
 }
 
 export const backArmholeCalculation = {
