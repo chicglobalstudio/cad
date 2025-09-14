@@ -15,6 +15,10 @@ function draftPocket({
   store,
   part,
 }) {
+  if (!options.withPocket) {
+    return part.hide()
+  }
+
   // hide all paths inherited from frontOutside
   for (const key of Object.keys(paths)) paths[key].hide()
   for (const i in snippets) delete snippets[i] // also remove notches
@@ -48,7 +52,7 @@ function draftPocket({
 }
 
 export const pocket = {
-  name: 'test-sasha-pocket.pocket',
+  name: 'sasha.pocket',
   from: sashaFrontOutside,
   draft: draftPocket,
 }

@@ -29,6 +29,10 @@ export const frontOutsideBelow = {
     log,
     part,
   }) => {
+    if (!options.withPocket) {
+      return part.hide()
+    }
+
     // Hide frontoutsideabove paths
     for (const key of Object.keys(paths)) paths[key].hide()
     for (const i in snippets) delete snippets[i] // also remove notches (only notches are at waist ==> above pocket)
