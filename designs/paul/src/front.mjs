@@ -73,9 +73,6 @@ function draftPaulFront({
     outseam.line(points.floorOut.translate(0, bonusLength))
   }
 
-  // mark the bottom of the pocket seam
-  points.pocketSeamBottom = outseam.intersectsY(points.fork.y)[0]
-
   // Mark the bottom of the fly J-seam
   points.flyBottom = utils.curveIntersectsY(
     points.crotchSeamCurveStart,
@@ -248,6 +245,19 @@ function draftPaulFront({
     points.pocketLeft,
     options.pocketCurveShape
   )
+
+  // mark the bottom of the pocket seam
+  let pocketSeamBottomY = points.fork.y
+  pocketSeamBottomY = Math.max(
+    points.pocketLeft.y,
+    Math.min(pocketSeamBottomY, points.waistIn.y + measurements.waistToFloor * options.pocketDepth)
+  )
+  let pocketBottom = Math.max(
+    points.pocketLeft.y,
+    points.waistIn.y + measurements.waistToFloor * options.pocketDepth
+  )
+  store.set('pocketBottom', pocketBottom)
+  points.pocketSeamBottom = outseam.intersectsY(pocketSeamBottomY)[0]
 
   paths.pocketCurve = new Path()
     .move(points.pocketTop)
@@ -510,7 +520,7 @@ export const front = {
     },
     pocketDepth: {
       pct: 42,
-      min: 35,
+      min: 15,
       max: 48,
       menu: (_, mergedOptions) => (mergedOptions.frontPockets ? 'style.frontPockets' : false),
       ...pctBasedOn('waistToFloor'),
