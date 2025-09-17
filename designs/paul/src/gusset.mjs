@@ -20,9 +20,9 @@ function draftPaulGusset({
   }
 
   const verticalLength = store.get('innerGussetLegSize')
-  const frontWidth = store.get('gussetFrontWidth')
+  const frontWidth = store.get('gussetFrontWidth') * (1 + options.extraGussetWidth)
   const frontCurveLength = store.get('outerFrontGussetLegSize')
-  const backWidth = store.get('gussetBackWidth')
+  const backWidth = store.get('gussetBackWidth') * (1 + options.extraGussetWidth)
   const backCurveLength = store.get('outerBackGussetLegSize')
 
   points.topCenter = new Point(0, 0)
@@ -117,7 +117,9 @@ function draftPaulGusset({
 export const gusset = {
   name: 'paul.gusset',
   after: [front, back],
-  options: {},
+  options: {
+    extraGussetWidth: { pct: 10, min: 0, max: 100, menu: 'fit' },
+  },
   plugins: [pathUtilsPlugin],
   draft: draftPaulGusset,
 }

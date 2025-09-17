@@ -456,7 +456,7 @@ export const front = {
     kneeEase: { pct: 15, min: 0, max: 30, menu: 'fit' },
 
     // Style (from Titan)
-    waistHeight: { pct: 6, min: -15, max: 110, menu: 'style' },
+    waistHeight: { pct: 6, min: -15, max: 100, menu: 'style' },
     waistbandWidth: {
       pct: 3,
       min: 1,
@@ -509,10 +509,11 @@ export const front = {
       menu: (_, mergedOptions) => (mergedOptions.frontPockets ? 'style.frontPockets' : false),
     },
     pocketDepth: {
-      pct: 70,
-      min: 25,
-      max: 100,
+      pct: 42,
+      min: 35,
+      max: 48,
       menu: (_, mergedOptions) => (mergedOptions.frontPockets ? 'style.frontPockets' : false),
+      ...pctBasedOn('waistToFloor'),
     },
 
     // Gusset

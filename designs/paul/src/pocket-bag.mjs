@@ -25,12 +25,12 @@ function draftPaulPocketBag({
 
   let height = store.get('pocketOpeningHeight')
 
-  let pocketDepth = measurements.waistToUpperLeg * options.pocketDepth
+  let pocketDepth = measurements.waistToFloor * options.pocketDepth
   points.pocketBagTop = points.pocketTop.shiftFractionTowards(points.flyTop, options.pocketBagWidth)
   points.pocketBagLeft = points.pocketSeamBottom
   points.pocketBagBottom = points.pocketBagTop.shift(
     points.styleWaistOut.angle(points.styleWaistIn) - 90,
-    pocketDepth + height
+    pocketDepth - (1 - options.waistHeight) * measurements.waistToHips
   )
   points.pocketBagLeftCp2 = points.pocketBagLeft.shift(
     points.styleWaistOut.angle(points.styleWaistIn) - 25,
