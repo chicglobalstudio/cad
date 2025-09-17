@@ -16,6 +16,11 @@ export const frontOutside = {
 
     macro('rmcutonfold')
 
+    console.log({
+      opoints: JSON.parse(JSON.stringify(points)),
+      ppaths: JSON.parse(JSON.stringify(paths)),
+    })
+
     if (options.dartPosition == 'shoulder') {
       paths.armhole = new Path()
         .move(points.armhole)
@@ -33,28 +38,57 @@ export const frontOutside = {
         .close()
         .attr('class', 'fabric')
     } else {
-      if (!options.armholeDartCurved) {
-        return part
-      }
-      paths.princessSeam = new Path()
-        .move(points.armholeDartOutside)
-        .curve(
-          points.armholeCircleOutsideCp1,
-          points.waistCircleOutsideCp1,
-          points.waistUpDartRight
-        )
-        .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
-        .hide()
+      if (options.armholeDartCurved) {
+        paths.princessSeam = new Path()
+          .move(points.armholeDartOutside)
+          .curve(
+            points.armholeCircleOutsideCp1,
+            points.waistCircleOutsideCp1,
+            points.waistUpDartRight
+          )
+          .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
+          .hide()
 
-      paths.seam = new Path()
-        .move(points.waistDartRight)
-        .line(points.sideHem)
-        .line(points.armhole)
-        .join(paths.armholeOutside.reverse())
-        .join(paths.princessSeam)
-        .close()
-        .attr('class', 'fabric')
+        paths.seam = new Path()
+          .move(points.waistDartRight)
+          .line(points.sideHem)
+          .line(points.armhole)
+          .join(paths.armholeOutside.reverse())
+          .join(paths.princessSeam)
+          .close()
+          .attr('class', 'fabric')
+      } else {
+        paths.princessSeam = new Path()
+          .move(points.armholeDartOutside)
+          .line(points.armholeToBustOutside)
+          .curve(
+            points.aboveBustPointOutside,
+            points.waistCircleOutsideCp1,
+            points.waistUpDartRight
+          )
+          .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
+        // .hide()
+
+        paths.seam = new Path()
+          .move(points.waistDartRight)
+          .line(points.sideHem)
+          .line(points.armhole)
+          .join(paths.armholeOutside.reverse())
+          .join(paths.princessSeam)
+          .close()
+          .attr('class', 'fabric')
+      }
     }
+    macro('pd', {
+      d: -15,
+      path: paths.princessSeam,
+      force: true,
+    })
+
+    console.log({
+      opoints: JSON.parse(JSON.stringify(points)),
+      ppaths: JSON.parse(JSON.stringify(paths)),
+    })
 
     points.grainTop = points.armhole.shift(225, 20)
     points.grainBottom = points.sideHemInitial.shift(135, 20)
