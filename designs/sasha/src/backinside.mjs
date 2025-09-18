@@ -18,8 +18,12 @@ export const backInside = {
     // NOTE: nobleBackInside is drawn from cbNeck to waistCenter to dart to waistSide to armhole etc
     const halvesA = paths.insideSeam.split(points.waistCenter)
     const halvesAA = halvesA[1].split(points.dartBottomLeft) // TODO: rename
-    const halvesB = halvesAA[1].split(points.dartTip)
-    // TODO: halvesB can be empty if noble fails for this measurement set
+    let halvesB = halvesAA[1].split(points.dartTip)
+    // NOTE: halvesB can be empty if noble does not create a dart
+    // when that happens, use dartBottomRight instead
+    if (!halvesB[1]) {
+      halvesB = halvesAA[1].split(points.dartBottomRight)
+    }
     const halvesC = halvesB[1].split(points.armhole)
     const halvesD = halvesC[1].split(points.shoulderPoint)
 
@@ -62,7 +66,7 @@ export const backInside = {
         ),
         points.godetEnd
       )
-      .join(nobleDartLeftHalf)
+      .join(nobleDartLeftHalf || new Path().move(points.dartBottomRight)) // go through dartBottomRight either way
       .join(nobleDartToArmhole)
       .join(nobleRest)
       .join(nobleCb)
@@ -74,6 +78,17 @@ export const backInside = {
       on: ['waistCenter', 'dartBottomLeft'],
     })
 
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
+
+    // grainline
+    macro('grainline', {
+      from: points.cbNeck.shift(0, 20),
+      to: points.cbSkirtHem.shift(0, 20),
+    })
+
+    // title
+    points.titleAnchor = points.titleAnchor.shift(0, points.titleAnchor.dx(points.waistCenter) / 2)
     macro('title', {
       at: points.titleAnchor,
       nr: 3,
