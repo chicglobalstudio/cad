@@ -142,7 +142,7 @@ export const frontPoints = {
 
     console.log({ p: JSON.parse(JSON.stringify(points)) })
 
-    points.bust.addCircle(4)
+    points.bust.addCircle(4, 'lining').addText('bust point')
 
     const armholePath = new Path()
       .move(points.shoulder)
@@ -504,14 +504,14 @@ export const frontPoints = {
           )
           .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
 
-        diff = princessSeam.length() - seamDimOutside.length()
+        diff = seamDimOutside.length() - princessSeam.length()
         iteration++
         console.log({
           i: iteration,
           rightDartLength: rightDartLength,
           diff: diff,
         })
-      } while (false) //((diff > 1 || diff < -1) && iteration < 100)
+      } while ((diff > 1 || diff < -1) && iteration < 3)
 
       if (iteration >= 100) {
         log.error('Something is not quite right here!')
