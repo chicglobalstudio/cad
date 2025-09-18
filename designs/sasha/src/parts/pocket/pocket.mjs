@@ -38,11 +38,31 @@ function draftPocket({
   // reverse the pocketOpening to fit the counterclockwise direction
   paths.seam = shiftedEdges.join(paths.pocketOpening.reverse())
 
-  points.titleAnchor = points.pocketEdges_p1.shiftFractionTowards(points.pocketEdges_p4_ep, 0.5)
+  points.titleAnchor = points.pocketEdges_p1
+    .shiftFractionTowards(points.pocketEdges_p4_ep, 0.5)
+    .translate(
+      points.pocketEdges_p6.dx(points.pocketEnd),
+      points.pocketEdges_p6.dy(points.pocketEnd)
+    )
 
+  // cutlist
+  store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
+
+  // grainline
+  macro('grainline', {
+    from: points.pocketEnd.shift(0, -20).shift(90, -20),
+    to: points.pocketEdges_p5_ep
+      .translate(
+        points.pocketEdges_p6.dx(points.pocketEnd),
+        points.pocketEdges_p6.dy(points.pocketEnd)
+      )
+      .shift(0, -20),
+  })
+
+  // title
   macro('title', {
     at: points.titleAnchor,
-    nr: 5,
+    nr: 6,
     title: 'pocket',
   })
 

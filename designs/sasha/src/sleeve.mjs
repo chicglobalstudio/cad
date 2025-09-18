@@ -11,9 +11,19 @@ export const sleeve = {
   from: sleevecap,
   hide: 'HIDE_TREE',
   draft: (sh) => {
-    const { paths, part } = sh
+    const { paths, points, macro, part } = sh
     //draft
     brianSleeve.draft(sh)
+
+    macro('rmTitle')
+
+    // title
+    points.titleAnchor = points.centerBiceps
+    macro('title', {
+      at: points.titleAnchor,
+      nr: 5,
+      title: 'sleeve',
+    })
 
     return part
   },

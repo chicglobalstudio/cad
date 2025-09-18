@@ -140,6 +140,16 @@ export const frontOutside = {
       on: ['sideHem', 'waistDartRight'],
     })
 
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
+
+    // grainline
+    macro('grainline', {
+      from: points.armhole.shift(0, 20),
+      to: points.sideSkirtHem.shift(0, 20),
+    })
+
+    // title
     macro('title', {
       at: points.titleAnchor,
       nr: 2,

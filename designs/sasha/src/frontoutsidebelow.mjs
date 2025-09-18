@@ -39,14 +39,14 @@ export const frontOutsideBelow = {
 
     //reuse paths.begin, .middle, .end and .chopper from frontoutsideabove
 
-    console.log('reusing chopped parts, about to recombine')
+    log.debug('reusing chopped parts, about to recombine')
     if (store.get('directionForBelow')) {
       // use halvesOfThatCutsB together with begin and end
-      console.log('using pathThatCuts instead of middle')
+      log.debug('using pathThatCuts instead of middle')
 
       paths.chopped = paths.begin.join(paths.chopper.reverse()).join(paths.end)
     } else {
-      console.log('using middle followed by pathThatCuts')
+      log.debug('using middle followed by pathThatCuts')
 
       paths.chopped = paths.middle.join(paths.chopper.reverse())
     }
@@ -59,9 +59,20 @@ export const frontOutsideBelow = {
 
     paths.seam = paths.chopped
 
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
+
+    // grainline
+    macro('grainline', {
+      from: points.pocketEnd.shift(0, -20),
+      to: points.sideSkirtHem.shift(0, -20),
+    })
+
+    // title
+    points.titleAnchor = points.godetEnd.shiftFractionTowards(points.sideHem, 0.5)
     macro('title', {
       at: points.titleAnchor,
-      nr: 2,
+      nr: '2b',
       title: 'frontOutsideBelow',
     })
 
