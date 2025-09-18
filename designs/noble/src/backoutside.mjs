@@ -4,26 +4,37 @@ export const backOutside = {
   name: 'noble.backOutside',
   from: backPoints,
   draft: ({ sa, Point, points, Path, paths, Snippet, snippets, options, macro, store, part }) => {
-    if (options.dartPosition != 'shoulder') {
-      return part
-    }
+    // if (options.dartPosition != 'shoulder') {
+    //   return part
+    // }
 
     paths.dart = new Path()
       .move(points.shoulderDart)
       .curve(points.shoulderDart, points.shoulderDartCpUp, points.dartTip)
       .curve(points.shoulderDartCpDown, points.dartRightCp, points.dartBottomRight)
-      .hide()
+    // .hide()
 
+    macro('pd', {
+      d: -15,
+      path: paths.dart,
+      force: true,
+    })
+
+    if (options.dartPosition !== 'shoulder') {
+      paths.armhole = paths.armhole.split(points.shoulderDart)[0]
+    }
     paths.outsideSeam = new Path()
       .move(points.dartBottomRight)
       .line(points.waistSide)
       .curve_(points.waistSideCp2, points.armhole)
-      .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
-      .curve_(points.armholePitchCp2, points.shoulder)
+      .join(paths.armhole)
+      // .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
+      // .curve_(points.armholePitchCp2, points.shoulder)
       .line(points.shoulderDart)
       .join(paths.dart)
       .close()
       .attr('class', 'fabric')
+    // .hide()
 
     points.grainlineFrom = new Point(
       Math.max(points.shoulderDart.x, points.dartBottomRight.x),

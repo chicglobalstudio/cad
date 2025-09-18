@@ -449,10 +449,6 @@ export const frontPoints = {
       let diff = 0
 
       let rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
-      console.log({
-        zpoints: JSON.parse(JSON.stringify(points)),
-        zpaths: JSON.parse(JSON.stringify(paths)),
-      })
       const rdlp = new Path()
         .move(points.waistDartLeft)
         .line(points.waistToBustInside)

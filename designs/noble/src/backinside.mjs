@@ -4,24 +4,41 @@ export const backInside = {
   name: 'noble.backInside',
   from: backPoints,
   draft: ({ sa, Point, points, Path, paths, Snippet, snippets, options, macro, store, part }) => {
-    if (options.dartPosition != 'shoulder') {
-      paths.insideSeam = paths.seam.clone().unhide()
-    } else {
-      // Hide Bella paths
-      for (let key of Object.keys(paths)) paths[key].hide()
-      for (let i in snippets) delete snippets[i]
+    // if (options.dartPosition != 'shoulder') {
+    //   paths.insideSeam = paths.seam.clone().unhide()
+    // } else {
+    // Hide Bella paths
+    for (let key of Object.keys(paths)) paths[key].hide()
+    for (let i in snippets) delete snippets[i]
 
-      paths.insideSeam = new Path()
-        .move(points.cbNeck)
-        .curve_(points.cbNeckCp2, points.waistCenter)
-        .line(points.dartBottomLeft)
-        .curve(points.dartLeftCp, points.shoulderDartCpDown, points.dartTip)
-        .curve(points.shoulderDartCpUp, points.shoulderDart, points.shoulderDart)
-        .line(points.hps)
-        ._curve(points.cbNeckCp1, points.cbNeck)
-        .close()
-        .attr('class', 'fabric')
+    paths.princess = new Path()
+      .move(points.dartBottomLeft)
+      .curve(points.dartLeftCp, points.shoulderDartCpDown, points.dartTip)
+      .curve(points.shoulderDartCpUp, points.shoulderDart, points.shoulderDart)
+
+    macro('pd', {
+      d: -15,
+      path: paths.princess,
+      force: true,
+    })
+
+    if (options.dartPosition === 'shoulder') {
+      paths.armhole = new Path().move(points.shoulderDart)
+    } else {
+      paths.armhole = paths.armhole.split(points.shoulderDart)[1]
     }
+
+    paths.insideSeam = new Path()
+      .move(points.cbNeck)
+      .curve_(points.cbNeckCp2, points.waistCenter)
+      .line(points.dartBottomLeft)
+      .curve(points.dartLeftCp, points.shoulderDartCpDown, points.dartTip)
+      .curve(points.shoulderDartCpUp, points.shoulderDart, points.shoulderDart)
+      .join(paths.armhole)
+      .line(points.hps)
+      ._curve(points.cbNeckCp1, points.cbNeck)
+      .close()
+      .attr('class', 'fabric')
 
     points.grainlineFrom = new Point(points.hps.x / 2, points.shoulder.y)
     points.grainlineTo = new Point(points.hps.x / 2, points.waistSide.y)
