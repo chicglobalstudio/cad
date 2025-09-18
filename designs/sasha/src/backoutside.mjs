@@ -13,7 +13,12 @@ export const backOutside = {
 
     // take Noble paths, split into convenient pieces
     // NOTE: nobleBackInside is drawn from cbNeck to waistCenter to dart to waistSide to armhole etc
-    const halvesA = paths.insideSeam.split(points.dartTip)
+    // NOTE: halvesA can be empty if noble does not create a dart
+    // when that happens, use dartBottomRight instead
+    let halvesA = paths.insideSeam.split(points.dartTip)
+    if (!halvesA[1]) {
+      halvesA = paths.insideSeam.split(points.dartBottomRight)
+    }
     const halvesB = halvesA[1].split(points.dartBottomRight)
     const halvesC = halvesB[1].split(points.waistSide)
     const halvesD = halvesC[1].split(points.armhole)
@@ -61,7 +66,7 @@ export const backOutside = {
       .join(nobleSide)
       .join(lowerArmholeCurve)
       .join(nobleDartToArmhole.reverse())
-      .join(nobleDartRightHalf)
+      .join(nobleDartRightHalf || new Path().move(points.dartBottomRight)) // go through dartBottomRight either way
       .close()
 
     // mark the waist line with notches
@@ -70,8 +75,17 @@ export const backOutside = {
       on: ['waistSide', 'dartBottomRight'],
     })
 
-    points.titleAnchor = points.dartTip.shiftFractionTowards(points.waistSide, 0.5)
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
 
+    // grainline
+    macro('grainline', {
+      from: points.armhole.shift(0, -20),
+      to: points.sideSkirtHem.shift(0, -20),
+    })
+
+    // title
+    points.titleAnchor = points.dartTip.shiftFractionTowards(points.waistSide, 0.25)
     macro('title', {
       at: points.titleAnchor,
       nr: 4,
