@@ -46,40 +46,33 @@ export const frontInside = {
     // for (const i in snippets) delete snippets[i] // keep the notches etc
 
     // adjust neckline first
-    console.log('new depth', options.necklineDepth * measurements.hpsToWaistFront)
-    //points.cfNeck = new Point(0, options.necklineDepth * measurements.hpsToWaistFront)
-    points.neckBottom = new Point(
-      0,
-      options.necklineDepth * measurements.hpsToWaistFront
-    ).addCircle(10, 'lining')
-    console.log('a')
-    points.neckShoulder = points.hps
-      .shiftFractionTowards(points.shoulderDartInside, options.necklineWidth)
-      .addCircle(10, 'lining')
-    console.log(points.neckShoulder, points.shoulderDartInside, 20)
-    points.neckCorner = utils
-      .beamsIntersect(
-        points.neckBottom,
-        points.neckBottom.shift(0, 20),
-        points.neckShoulder,
-        points.neckShoulder
-          .shiftTowards(points.shoulderDartInside, 20)
-          .rotate(90, points.neckShoulder)
-      )
-      .addCircle(10, 'lining')
+    points.neckBottom = new Point(0, options.necklineDepth * measurements.hpsToWaistFront)
+    points.neckShoulder = points.hps.shiftFractionTowards(
+      points.shoulderDartInside,
+      options.necklineWidth
+    )
+    points.neckCorner = utils.beamsIntersect(
+      points.neckBottom,
+      points.neckBottom.shift(0, 20),
+      points.neckShoulder,
+      points.neckShoulder
+        .shiftTowards(points.shoulderDartInside, 20)
+        .rotate(90, points.neckShoulder)
+    )
 
-    points.neckBottomCp1 = points.neckBottom
-      .shiftFractionTowards(points.neckCorner, options.necklineBend)
-      .addCircle(10, 'lining')
+    points.neckBottomCp1 = points.neckBottom.shiftFractionTowards(
+      points.neckCorner,
+      options.necklineBend
+    )
     // NOTE: points.hps is equivalent of points.neck in teagan, keep name so path continues to work
-    console.log('points.shoulderDartInside', points.shoulderDartInside)
-    points.newhps = points.hps
-      .shiftFractionTowards(points.shoulderDartInside, options.necklineWidth)
-      .addCircle(10, 'lining')
-    console.log('c')
-    points.neckShoulderCp2 = points.neckShoulder
-      .shiftFractionTowards(points.neckCorner, 0.2 + Math.min(options.necklineBend, 0.9))
-      .addCircle(10, 'lining')
+    points.newhps = points.hps.shiftFractionTowards(
+      points.shoulderDartInside,
+      options.necklineWidth
+    )
+    points.neckShoulderCp2 = points.neckShoulder.shiftFractionTowards(
+      points.neckCorner,
+      0.2 + Math.min(options.necklineBend, 0.9)
+    )
     paths.newNeckLine = new Path()
       .move(points.neckBottom)
       .curve(points.neckBottomCp1, points.neckShoulderCp2, points.neckShoulder)
@@ -97,7 +90,6 @@ export const frontInside = {
 
     const halvesC = nobleCfPlus.split(points.neckShoulder) // guaranteed to be before original neckline start
 
-    console.log('halvesC', halvesC, 'newNeckLine', paths.newNeckLine)
     const newCfPlus = halvesC[0]
       .join(paths.newNeckLine.reverse())
       .join(new Path().move(points.cfHem))
@@ -146,11 +138,26 @@ export const frontInside = {
       on: ['cfHem', 'waistDartLeft'],
     })
 
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: true })
+
+    // cutonfold
+    macro('cutonfold', {
+      from: points.neckBottom,
+      to: points.cfSkirtHem,
+      grainline: true,
+    })
+
+    // title
+    points.titleAnchor = points.titleAnchor.shift(0, points.titleAnchor.dx(points.cfHem) / 2)
+    points.titleAnchor = points.titleAnchor.shift(270, points.titleAnchor.dy(points.cfHem) * 0.4)
     macro('title', {
       at: points.titleAnchor,
       nr: 1,
       title: 'frontInside',
     })
+
+    macro('rmscalebox')
 
     if (sa) {
       paths.sa = paths.insideSeam.offset(sa).line(points.cfNeck).attr('class', 'fabric sa')

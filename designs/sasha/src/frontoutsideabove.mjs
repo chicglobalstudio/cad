@@ -48,18 +48,14 @@ export const frontOutsideAbove = {
     let opToCut = pathToCut.ops[1]
     let opThatCuts = pathThatCuts.ops[1]
 
-    console.log(opToCut)
-
     let intersections = pathThatCuts.intersects(pathToCut)
     let startInd = 0 // index of the intersection
     let pathThatCuts_ext
 
     if (intersections.length < 2) {
-      console.log('not enough intersections, trying again with pathThatCuts reversed')
+      log.debug('not enough intersections, trying again with pathThatCuts reversed')
       // first, try reversing the cutting path
-      console.log('pathThatCuts before calling reverse', pathThatCuts)
       intersections = pathThatCuts.reverse().intersects(pathToCut)
-      console.log('pathThatCuts after calling reverse before intersects', pathThatCuts)
       startInd = 1
 
       // check which intersection is closer to the start of the path
@@ -73,7 +69,7 @@ export const frontOutsideAbove = {
       }
 
       if (intersections.length < 2) {
-        console.log('not enough intersections, extending pathThatCuts')
+        log.debug('not enough intersections, extending pathThatCuts')
         // try again with pathThatCuts extended slightly
         let longerHead = new Path()
           .move(pathThatCuts.shiftAlong(10).shiftOutwards(pathThatCuts.start(), 10))
@@ -113,32 +109,20 @@ export const frontOutsideAbove = {
       intersections[startInd].dist(pathThatCuts_ext.start()) >
         intersections[(startInd + 1) % 2].dist(pathThatCuts_ext.start())
     ) {
-      console.warn('intersections found to be in opposite order')
+      log.debug('intersections found to be in opposite order')
       startInd = 1
     }
-    console.log('pathToCut', pathToCut, 'pathThatCuts_ext', pathThatCuts_ext)
 
     if (!intersections) {
       // no intersections found
       // return pathToCut
-      console.log('no intersections found')
-      log.info('no intersection found')
+      log.debug('no intersections found')
     } else if (intersections.length < 2) {
-      console.log('intersections', intersections)
-      console.log('could not chop path; less than two intersections found')
-      log.info('could not chop path; less than two intersections found')
+      log.debug('could not chop path; less than two intersections found')
     } else if (intersections.length > 2) {
-      console.log('intersections', intersections)
-      console.log('could not chop path; more than two intersections found')
-      log.info('could not chop path; more than two intersections found')
+      log.debug('could not chop path; more than two intersections found')
     } else {
-      console.log(
-        'attempting to chop path using intersections',
-        intersections,
-        'and start ind',
-        startInd
-      )
-      log.info('attempting to chop path')
+      log.debug('attempting to chop path')
 
       // NOTE: intersections are returned in the order of the first path
       /*       points.firstX = intersections[startInd].addCircle(10, 'lining').addCircle(20, 'lining')
@@ -151,22 +135,12 @@ export const frontOutsideAbove = {
       let halvesOfToCutA = halvesOfToCut[0].split(intersections[(startInd + 1) % 2])
       let halvesOfToCutB = halvesOfToCut[1].split(intersections[(startInd + 1) % 2])
       let sameDirection // whether order of intersections matches between ToCut and ThatCuts
-      console.log(
-        'halvesOfToCut',
-        halvesOfToCut,
-        'halvesOfToCutA',
-        halvesOfToCutA,
-        'halvesOfToCutB',
-        halvesOfToCutB
-      )
       if (halvesOfToCutA[0]) {
-        console.log('halves2', halvesOfToCutA)
         sameDirection = false
         paths.begin = halvesOfToCutA[0].addClass('lining help stroke-xl')
         paths.middle = halvesOfToCutA[1].addClass('various help stroke-xl')
         paths.end = halvesOfToCut[1].addClass('canvas help stroke-xl')
       } else {
-        console.log('halves2', halvesOfToCutB)
         sameDirection = true
         paths.begin = halvesOfToCut[0].addClass('lining help stroke-xl')
         paths.middle = halvesOfToCutB[0].addClass('various help stroke-xl')
@@ -174,7 +148,6 @@ export const frontOutsideAbove = {
       }
 
       let halvesOfThatCuts = pathThatCuts_ext.split(intersections[startInd])
-      console.log('halvesOfThatCuts', halvesOfThatCuts)
       // other section is found either in the first half or the second
       // whichever split failed will return two null values (in an array)
       let halvesOfThatCutsA = !halvesOfThatCuts[0]
@@ -188,40 +161,25 @@ export const frontOutsideAbove = {
       // - halvesOfThatCuts[1] will be a Path with zero length, halvesOfThatCutsA[0] will be null, halvesOfThatCutsB will be [null, null]
       // - (speculative) halvesOfThatCuts[0] will be a Path with zero length, halvesOfThatCutsB[1] will be null
 
-      console.log(
-        'halvesOfThatCutsA',
-        halvesOfThatCutsA,
-        'halvesOfThatCutsB',
-        halvesOfThatCutsB,
-        'intersections',
-        intersections
-      )
-
       if (halvesOfThatCutsB[0]) {
         paths.chopper = halvesOfThatCutsB[0]
       } else {
         if (!halvesOfThatCutsA) {
-          console.log('splitting failed, use full cutting path')
+          log.debug('splitting failed, use full cutting path')
           paths.chopper = pathThatCuts_ext
         } else {
           // use halvesOfThatCutsA together with middle
           paths.chopper = halvesOfThatCutsA[1]
         }
       }
-      console.log('chopper', paths.chopper)
-
-      console.log('begin', paths.begin, 'middle', paths.middle, 'end', paths.end)
-
-      console.log('parts chopped, about to recombine')
+      log.debug('parts chopped, about to recombine')
 
       // instead of the pocket opening, insert the pocket edges
       let pocketEdges = store.get('pocketEdges')
-      //paths.pocketEdges = pocketEdges.addClass('interface help stroke-xl') // make it visible
-      console.log('pocketEdges', pocketEdges)
       if (sameDirection) {
         //(halvesOfThatCutsB[0]) {
         // use halvesOfThatCutsB together with begin and end
-        console.log('using pathThatCuts instead of middle')
+        log.debug('using pathThatCuts instead of middle')
 
         paths.chopped = paths.begin
           .join(pocketEdges)
@@ -229,7 +187,7 @@ export const frontOutsideAbove = {
           .addClass('fabric sa stroke-2xl')
         //.hide()
       } else {
-        console.log('using middle followed by pathThatCuts')
+        log.debug('using middle followed by pathThatCuts')
 
         paths.chopped = paths.middle.join(pocketEdges)
       }
@@ -252,9 +210,19 @@ export const frontOutsideAbove = {
     }
     /*    // end of 'chop' macro */
 
+    // cutlist
+    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
+
+    // grainline
+    macro('grainline', {
+      from: points.sideHem.shift(0, -20),
+      to: points.pocketEnd.shift(0, -20),
+    })
+
+    // title
     macro('title', {
       at: points.titleAnchor,
-      nr: 2,
+      nr: '2a',
       title: 'frontOutsideAbove',
     })
 
