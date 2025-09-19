@@ -127,10 +127,12 @@ export const frontInside = {
       grainline: true,
     })
 
-    if (options.dartPosition == 'shoulder') {
+    if (options.dartPosition === 'shoulder') {
       snippets.shoulderDartTip = new Snippet('notch', points.shoulderDartTip)
     } else {
-      snippets.shoulderDartTip = new Snippet('notch', points.armholeDartTipInside)
+      if (options.armholeDartCurved) {
+        snippets.shoulderDartTip = new Snippet('notch', points.armholeDartTipInside)
+      }
     }
     points.titleAnchor = new Point(points.hpsCp2.x * 0.75, points.cfNeckCp1.y * 1.5)
     macro('title', {
@@ -196,7 +198,7 @@ export const frontInside = {
       })
       macro('vd', {
         from: points.cfHem,
-        to: points.armholeDartInsideCp2,
+        to: points.armholeDartArmhole,
         x: 0 - 20,
         id: 'hemToDart',
       })
@@ -206,18 +208,20 @@ export const frontInside = {
         x: 0 - 40,
         id: 'hemToShoulder',
       })
-      macro('vd', {
-        from: points.cfHem,
-        to: points.armholeDartTipInside,
-        x: 0 - 10,
-        id: 'hemToDartTip',
-      })
-      macro('hd', {
-        from: points.cfBust,
-        to: points.armholeDartTipInside,
-        y: points.cfHem.y + sa + 25,
-        id: 'middleToDartTip',
-      })
+      if (options.armholeDartCurved) {
+        macro('vd', {
+          from: points.cfHem,
+          to: points.armholeDartTipInside,
+          x: 0 - 10,
+          id: 'hemToDartTip',
+        })
+        macro('hd', {
+          from: points.cfBust,
+          to: points.armholeDartTipInside,
+          y: points.cfHem.y + sa + 25,
+          id: 'middleToDartTip',
+        })
+      }
     }
 
     macro('vd', {

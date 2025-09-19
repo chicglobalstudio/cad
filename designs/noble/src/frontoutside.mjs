@@ -135,7 +135,7 @@ export const frontOutside = {
       id: 'hemToLeft',
     })
 
-    if (options.dartPosition == 'shoulder') {
+    if (options.dartPosition === 'shoulder') {
       macro('hd', {
         from: points.shoulderDartOutside,
         to: points.shoulder,
@@ -212,12 +212,6 @@ export const frontOutside = {
         y: pTop.y - sa - 25,
         id: 'leftToArmholeDart',
       })
-      macro('hd', {
-        from: pLeft,
-        to: pTop,
-        y: pTop.y - sa - 15,
-        id: 'leftToTop',
-      })
       macro('vd', {
         from: points.waistDartRight,
         to: pTop,
@@ -236,12 +230,20 @@ export const frontOutside = {
         x: points.sideHemInitial.x + sa + 25,
         id: 'sideHemToArmholeDart',
       })
-      macro('vd', {
-        from: pTop,
-        to: points.sideHemInitial,
-        x: points.sideHemInitial.x + sa + 35,
-        id: 'sideHemToTop',
-      })
+      if (options.armholeDartCurved) {
+        macro('hd', {
+          from: pLeft,
+          to: pTop,
+          y: pTop.y - sa - 15,
+          id: 'leftToTop',
+        })
+        macro('vd', {
+          from: pTop,
+          to: points.sideHemInitial,
+          x: points.sideHemInitial.x + sa + 35,
+          id: 'sideHemToTop',
+        })
+      }
     }
 
     return part
