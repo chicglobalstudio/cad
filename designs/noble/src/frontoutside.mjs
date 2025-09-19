@@ -16,11 +16,6 @@ export const frontOutside = {
 
     macro('rmcutonfold')
 
-    console.log({
-      opoints: JSON.parse(JSON.stringify(points)),
-      ppaths: JSON.parse(JSON.stringify(paths)),
-    })
-
     if (options.dartPosition == 'shoulder') {
       paths.armhole = new Path()
         .move(points.armhole)
@@ -67,7 +62,7 @@ export const frontOutside = {
             points.waistUpDartRight
           )
           .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
-        // .hide()
+          .hide()
 
         paths.seam = new Path()
           .move(points.waistDartRight)
@@ -79,16 +74,6 @@ export const frontOutside = {
           .attr('class', 'fabric')
       }
     }
-    macro('pd', {
-      d: -15,
-      path: paths.princessSeam,
-      force: true,
-    })
-
-    console.log({
-      opoints: JSON.parse(JSON.stringify(points)),
-      ppaths: JSON.parse(JSON.stringify(paths)),
-    })
 
     points.grainTop = points.armhole.shift(225, 20)
     points.grainBottom = points.sideHemInitial.shift(135, 20)

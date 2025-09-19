@@ -102,7 +102,7 @@ const createRightDartPoints = (points, Path, paths, diff, utils, options) => {
 }
 
 const createArmholeDartPoints = (points, paths, Path, direction) => {
-  console.log({ cadp: JSON.parse(JSON.stringify(points)) })
+  // console.log({ cadp: JSON.parse(JSON.stringify(points)) })
 
   const dist = points.armholeDartTipInside.dist(points.armholeDartTipCpDownInside)
   points.waistCircleOutsideCp1 = points.waistCircleOutsideCp1.shiftTowards(
@@ -139,10 +139,6 @@ export const frontPoints = {
     // Remove macros from Bella
     macro('rmtitle')
     macro('rmscalebox')
-
-    console.log({ p: JSON.parse(JSON.stringify(points)) })
-
-    points.bust.addCircle(4, 'lining').addText('bust point')
 
     const armholePath = new Path()
       .move(points.shoulder)
@@ -316,10 +312,10 @@ export const frontPoints = {
       points.aboveBustPointOutside = points.aboveBustPointOutside.rotate(spreadAngle, points.bustA)
       points.armholeToBustOutside = points.armholeToBustOutside.rotate(spreadAngle, points.bustA)
       points.waistToBustOutside = points.waistToBustOutside.rotate(spreadAngle, points.bustA)
-      console.log({
-        points: JSON.parse(JSON.stringify(points)),
-        paths: JSON.parse(JSON.stringify(paths)),
-      })
+      // console.log({
+      //   points: JSON.parse(JSON.stringify(points)),
+      //   paths: JSON.parse(JSON.stringify(paths)),
+      // })
       points.bustAcp = points.waistDartRight.shiftOutwards(points.bustA, 10)
       let outsideSeam = new Path()
         .move(points.waistDartRight)
@@ -406,7 +402,7 @@ export const frontPoints = {
       points.shoulderDartTipCpDownOutside = points.shoulderDartTipCpDownOutside
         .rotate(2.5, points.shoulderDartOutside)
         .shiftFractionTowards(points.shoulderDartOutside, 0.2)
-      console.log('d')
+      // console.log('d')
 
       let iteration = 1
       let diff = 0
@@ -443,8 +439,6 @@ export const frontPoints = {
         log.error('Something is not quite right here too!')
       }
     } else {
-      macro('pd', { d: 15, path: shoulderInsideSeam, force: true })
-
       let iteration = 1
       let diff = 0
 
@@ -471,22 +465,22 @@ export const frontPoints = {
         .curve(points.aboveBustPointInside, points.aboveBustPointInside, points.armholeToBustInside)
         .line(points.armholeDartInside)
 
-      console.log({ rightDartLength: rightDartLength })
-      console.log({
-        rdlp: rdlp.length(),
-      })
-      console.log({
-        shoulderInsideSeam: shoulderInsideSeam.length(),
-      })
-      console.log({
-        rightDartLengthDiff: rightDartLengthDiff,
-      })
-      console.log({
-        seamDimOutside: seamDimOutside.length(),
-      })
-      console.log({
-        princessSeam: princessSeam.length(),
-      })
+      // console.log({ rightDartLength: rightDartLength })
+      // console.log({
+      //   rdlp: rdlp.length(),
+      // })
+      // console.log({
+      //   shoulderInsideSeam: shoulderInsideSeam.length(),
+      // })
+      // console.log({
+      //   rightDartLengthDiff: rightDartLengthDiff,
+      // })
+      // console.log({
+      //   seamDimOutside: seamDimOutside.length(),
+      // })
+      // console.log({
+      //   princessSeam: princessSeam.length(),
+      // })
       do {
         rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
 
@@ -502,11 +496,11 @@ export const frontPoints = {
 
         diff = seamDimOutside.length() - princessSeam.length()
         iteration++
-        console.log({
-          i: iteration,
-          rightDartLength: rightDartLength,
-          diff: diff,
-        })
+        // console.log({
+        //   i: iteration,
+        //   rightDartLength: rightDartLength,
+        //   diff: diff,
+        // })
       } while ((diff > 1 || diff < -1) && iteration < 3)
 
       if (iteration >= 100) {
@@ -591,10 +585,10 @@ export const frontPoints = {
     // x = points.waistDartRightMid.clone()
     // x = points.waistDartTip.clone()
     // x = points.waistToBust.clone()
-    console.log({
-      points: JSON.parse(JSON.stringify(points)),
-      paths: JSON.parse(JSON.stringify(paths)),
-    })
+    // console.log({
+    //   points: JSON.parse(JSON.stringify(points)),
+    //   paths: JSON.parse(JSON.stringify(paths)),
+    // })
 
     return part
   },

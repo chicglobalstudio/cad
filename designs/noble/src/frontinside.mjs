@@ -30,12 +30,7 @@ export const frontInside = {
     delete points.bustDartMiddle
     delete points.bustDartEdge
 
-    console.log({
-      ipoints: JSON.parse(JSON.stringify(points)),
-      ipaths: JSON.parse(JSON.stringify(paths)),
-    })
-
-    if (options.dartPosition == 'shoulder') {
+    if (options.dartPosition === 'shoulder') {
       paths.insideSeam = new Path()
         .move(points.cfHem)
         .line(points.waistDartLeft)
@@ -91,19 +86,6 @@ export const frontInside = {
             )
             .length()
         )
-
-        paths.seamDimOutside = new Path()
-          .move(points.waistDartLeft)
-          .curve(
-            points.waistDartLeftCp,
-            points.armholeDartTipCpDownInside,
-            points.armholeDartTipInside
-          )
-          .curve(
-            points.waistCircleInsideCp1,
-            points.armholeCircleInsideCp1,
-            points.armholeDartInside
-          )
       } else {
         paths.insideSeam = new Path()
           .move(points.cfHem)
@@ -118,16 +100,6 @@ export const frontInside = {
           .join(paths.armholeInside)
           .line(points.hps)
           .curve(points.hpsCp2, points.cfNeckCp1, points.cfNeck)
-
-        paths.seamDimOutside = new Path()
-          .move(points.waistDartLeft)
-          .line(points.waistToBustInside)
-          .curve(
-            points.aboveBustPointInside,
-            points.aboveBustPointInside,
-            points.armholeToBustInside
-          )
-          .line(points.armholeDartInside)
 
         paths.seam = paths.insideSeam
           .join(new Path().move(points.cfNeck).line(points.cfHem))
@@ -148,11 +120,6 @@ export const frontInside = {
         )
       }
     }
-    macro('pd', {
-      d: -15,
-      path: paths.seamDimOutside,
-      force: true,
-    })
 
     macro('cutonfold', {
       from: points.cfNeck,
@@ -160,11 +127,11 @@ export const frontInside = {
       grainline: true,
     })
 
-    // if (options.dartPosition == 'shoulder') {
-    //   snippets.shoulderDartTip = new Snippet('notch', points.shoulderDartTip)
-    // } else {
-    //   snippets.shoulderDartTip = new Snippet('notch', points.armholeDartTipInside)
-    // }
+    if (options.dartPosition == 'shoulder') {
+      snippets.shoulderDartTip = new Snippet('notch', points.shoulderDartTip)
+    } else {
+      snippets.shoulderDartTip = new Snippet('notch', points.armholeDartTipInside)
+    }
     points.titleAnchor = new Point(points.hpsCp2.x * 0.75, points.cfNeckCp1.y * 1.5)
     macro('title', {
       at: points.titleAnchor,
@@ -182,7 +149,7 @@ export const frontInside = {
     }
 
     let extraOffset = 0
-    if (options.dartPosition == 'shoulder') {
+    if (options.dartPosition === 'shoulder') {
       macro('hd', {
         from: points.cfNeck,
         to: points.shoulderDartInside,
@@ -208,6 +175,12 @@ export const frontInside = {
         id: 'middleToDartTip',
       })
     } else {
+      macro('hd', {
+        from: points.cfBust,
+        to: points.armholeDartArmhole,
+        y: points.cfHem.y + sa + 35,
+        id: 'middleToDartArmhole',
+      })
       extraOffset = 10
       macro('hd', {
         from: points.hps,

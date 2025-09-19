@@ -9,7 +9,7 @@ export const backPoints = {
   options,
   draft: ({ points, Path, paths, options, snippets, log, part }) => {
     // Hide Bella paths
-    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     for (const key of Object.keys(paths)) paths[key].hide()
     for (const i in snippets) delete snippets[i]
@@ -35,7 +35,7 @@ export const backPoints = {
     const aDiff = Math.abs(aUp - aDown)
 
     const dartCpAdjustment = aDiff / (options.dartPosition == 'shoulder' ? 50 : 400)
-    console.log({ aUp: aUp, aDown: aDown, aDiff: aDiff, dartCpAdjustment: dartCpAdjustment })
+    // console.log({ aUp: aUp, aDown: aDown, aDiff: aDiff, dartCpAdjustment: dartCpAdjustment })
 
     if (options.dartPosition == 'shoulder') {
       points.shoulderDartCpUp = points.shoulderDart.shiftFractionTowards(
