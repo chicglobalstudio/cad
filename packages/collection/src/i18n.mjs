@@ -43,6 +43,7 @@ import { i18n as penelope } from '@freesewing/penelope'
 import { i18n as sabrina } from '@freesewing/sabrina'
 import { i18n as sandy } from '@freesewing/sandy'
 import { i18n as sarah } from '@freesewing/sarah'
+import { i18n as sasha } from '@freesewing/sasha'
 import { i18n as shelly } from '@freesewing/shelly'
 import { i18n as shin } from '@freesewing/shin'
 import { i18n as simon } from '@freesewing/simon'
@@ -111,6 +112,7 @@ export const i18n = {
   sabrina,
   sandy,
   sarah,
+  sasha,
   shelly,
   shin,
   simon,
