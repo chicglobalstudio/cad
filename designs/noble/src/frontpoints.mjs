@@ -102,8 +102,6 @@ const createRightDartPoints = (points, Path, paths, diff, utils, options) => {
 }
 
 const createArmholeDartPoints = (points, paths, Path, direction) => {
-  // console.log({ cadp: JSON.parse(JSON.stringify(points)) })
-
   const dist = points.armholeDartTipInside.dist(points.armholeDartTipCpDownInside)
   points.waistCircleOutsideCp1 = points.waistCircleOutsideCp1.shiftTowards(
     points.waistUpDartRight,
@@ -213,10 +211,7 @@ export const frontPoints = {
         points.aboveBustPointInside,
         options.armholeDartCurveWidth
       )
-      points.waistToBustInside = points.waistDartLeft.shiftFractionTowards(
-        points.bust,
-        options.armholeDartCurveHeigth
-      )
+      points.waistToBustInside = points.waistDartLeft.shiftFractionTowards(points.bust, 0.2)
       points.aboveBustPointOutside = points.aboveBustPointInside.clone()
       points.armholeToBustOutside = points.armholeToBustInside.clone()
       points.waistToBustOutside = points.waistToBustInside.clone()
@@ -233,12 +228,6 @@ export const frontPoints = {
       points.shoulder,
       options.dartPosition == 'shoulder' ? options.shoulderDartPosition : 0.5
     )
-    // points.orgShoulder = points.shoulder.clone()
-    // points.orgArmhole = points.armhole.clone()
-    // points.orgArmholeCp2 = points.armholeCp2.clone()
-    // points.orgArmholePitch = points.armholePitch.clone()
-    // points.orgArmholePitchCp1 = points.armholePitchCp1.clone()
-    // points.orgArmholePitchCp2 = points.armholePitchCp2.clone()
 
     let rotateAngle =
       points.shoulderDartInside.angle(points.bustA) - points.bustDartTop.angle(points.bustA)
@@ -312,10 +301,6 @@ export const frontPoints = {
       points.aboveBustPointOutside = points.aboveBustPointOutside.rotate(spreadAngle, points.bustA)
       points.armholeToBustOutside = points.armholeToBustOutside.rotate(spreadAngle, points.bustA)
       points.waistToBustOutside = points.waistToBustOutside.rotate(spreadAngle, points.bustA)
-      // console.log({
-      //   points: JSON.parse(JSON.stringify(points)),
-      //   paths: JSON.parse(JSON.stringify(paths)),
-      // })
       points.bustAcp = points.waistDartRight.shiftOutwards(points.bustA, 10)
       let outsideSeam = new Path()
         .move(points.waistDartRight)
@@ -402,7 +387,6 @@ export const frontPoints = {
       points.shoulderDartTipCpDownOutside = points.shoulderDartTipCpDownOutside
         .rotate(2.5, points.shoulderDartOutside)
         .shiftFractionTowards(points.shoulderDartOutside, 0.2)
-      // console.log('d')
 
       let iteration = 1
       let diff = 0
@@ -443,44 +427,17 @@ export const frontPoints = {
       let diff = 0
 
       let rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
-      const rdlp = new Path()
-        .move(points.waistDartLeft)
-        .line(points.waistToBustInside)
-        .curve(points.aboveBustPointInside, points.aboveBustPointInside, points.armholeToBustInside)
-        .line(points.armholeDartInside)
       points.waistCircleOutsideCp1 = points.waistUpDartRight.shiftTowards(
         points.waistDartRight,
         -1 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
       )
-      const princessSeam = new Path()
-        .move(points.armholeDartOutside)
-        .line(points.armholeToBustOutside)
-        .curve(points.aboveBustPointOutside, points.waistCircleOutsideCp1, points.waistUpDartRight)
-        .curve(points.waistUpDartRightCpDown, points.waistCpUp, points.waistDartRight)
 
-      const rightDartLengthDiff = rdlp.length() - rightDartLength
       const seamDimOutside = new Path()
         .move(points.waistDartLeft)
         .line(points.waistToBustInside)
         .curve(points.aboveBustPointInside, points.aboveBustPointInside, points.armholeToBustInside)
         .line(points.armholeDartInside)
 
-      // console.log({ rightDartLength: rightDartLength })
-      // console.log({
-      //   rdlp: rdlp.length(),
-      // })
-      // console.log({
-      //   shoulderInsideSeam: shoulderInsideSeam.length(),
-      // })
-      // console.log({
-      //   rightDartLengthDiff: rightDartLengthDiff,
-      // })
-      // console.log({
-      //   seamDimOutside: seamDimOutside.length(),
-      // })
-      // console.log({
-      //   princessSeam: princessSeam.length(),
-      // })
       do {
         rightDartLength = createRightDartPoints(points, Path, paths, diff, utils, options)
 
@@ -496,11 +453,6 @@ export const frontPoints = {
 
         diff = seamDimOutside.length() - princessSeam.length()
         iteration++
-        // console.log({
-        //   i: iteration,
-        //   rightDartLength: rightDartLength,
-        //   diff: diff,
-        // })
       } while ((diff > 1 || diff < -1) && iteration < 3)
 
       if (iteration >= 100) {
@@ -512,83 +464,6 @@ export const frontPoints = {
         -1 * cbqc * points.armholeDartOutside.dist(points.armholeDartTip)
       )
     }
-
-    // var x
-    // x = paths.armholeInside.clone()
-    // x = paths.armholeInsideSeam.clone()
-    // console.log('a')
-    // x = paths.armholeTempDart.clone()
-    // x = paths.sOutsideSeam.clone()
-    // x = paths.saBase.clone()
-    // x = paths.seam.clone()
-    // x = paths.shoulderInsideSeam.clone()
-    // x = points.aboveBustPoint.clone()
-    // x = points.armhole.clone()
-    // x = points.armholeCp2.clone()
-    // x = points.armholeCpTarget.clone()
-    // x = points.armholeDartCpBottom.clone()
-    // x = points.armholeDartCpTop.clone()
-    // x = points.armholeDartInside.clone()
-    // x = points.armholeDartInsideCp2.clone()
-    // x = points.armholeDartOutside.clone()
-    // x = points.armholeDartOutsideCp1.clone()
-    // x = points.armholeInsidePitch.clone()
-    // x = points.armholeInsidePitchCp1.clone()
-    // x = points.armholeInsidePitchCp2.clone()
-    // x = points.armholeOutsidePitch.clone()
-    // x = points.armholeOutsidePitchCp1.clone()
-    // x = points.armholeOutsidePitchCp2.clone()
-    // x = points.armholePitch.clone()
-    // x = points.armholePitchCp1.clone()
-    // x = points.armholePitchCp2.clone()
-    // x = points.armholeToBust.clone()
-    // x = points.bust.clone()
-    // x = points.bustA.clone()
-    // x = points.bustAcp.clone()
-    // x = points.bustB.clone()
-    // x = points.bustDartBottom.clone()
-    // x = points.bustDartCpBottom.clone()
-    // x = points.bustDartCpTop.clone()
-    // x = points.bustDartEdge.clone()
-    // x = points.bustDartMiddle.clone()
-    // x = points.bustDartTip.clone()
-    // x = points.bustDartTop.clone()
-    // x = points.bustSide.clone()
-    // x = points.cfBust.clone()
-    // x = points.cfHem.clone()
-    // x = points.cfNeck.clone()
-    // x = points.cfNeckCp1.clone()
-    // x = points.ex.clone()
-    // x = points.hps.clone()
-    // x = points.hpsCp2.clone()
-    // x = points.pitchMax.clone()
-    // x = points.scaleboxAnchor.clone()
-    // x = points.shoulder.clone()
-    // x = points.shoulderCp1.clone()
-    // x = points.shoulderDartCpBottom.clone()
-    // x = points.shoulderDartCpTop.clone()
-    // x = points.shoulderDartInside.clone()
-    // x = points.shoulderDartOutside.clone()
-    // x = points.shoulderDartShoulder.clone()
-    // x = points.shoulderDartTip.clone()
-    // x = points.shoulderDartTipCpDownInside.clone()
-    // x = points.shoulderDartTipCpDownOutside.clone()
-    // x = points.sideHem.clone()
-    // x = points.sideHemInitial.clone()
-    // x = points.titleAnchor.clone()
-    // x = points.waistDartHem.clone()
-    // x = points.waistDartLeft.clone()
-    // x = points.waistDartLeftCp.clone()
-    // x = points.waistDartLeftMid.clone()
-    // x = points.waistDartRight.clone()
-    // x = points.waistDartRightCp.clone()
-    // x = points.waistDartRightMid.clone()
-    // x = points.waistDartTip.clone()
-    // x = points.waistToBust.clone()
-    // console.log({
-    //   points: JSON.parse(JSON.stringify(points)),
-    //   paths: JSON.parse(JSON.stringify(paths)),
-    // })
 
     return part
   },
