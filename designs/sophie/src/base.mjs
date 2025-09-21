@@ -1,0 +1,89 @@
+import { pctBasedOn } from '@freesewing/core'
+
+export const base = {
+  name: 'sophie.base',
+  measurements: [
+    'bustSpan',
+    'hpsToBust',
+    'hpsToWaistBack',
+    'bustPointToUnderbust',
+    'bustFront',
+    'shoulderToShoulder',
+    'shoulderSlope',
+    'underbust',
+    'waist',
+    'hips',
+    'seat',
+    'waistToUnderbust',
+    'waistToHips',
+    'waistToSeat',
+    'waistToKnee',
+    'waistToFloor',
+  ],
+  optionalMeasurements: [],
+  options: {
+    strapWidth: { pct: 30, min: 0, max: 100, menu: 'style' },
+    necklineCoverage: { pct: 50, min: 0, max: 90, menu: 'style' },
+    backCoverage: { pct: 20, min: 0, max: 90, menu: 'style' },
+    lengthBonus: { pct: 0, min: -50, max: 50, ...pctBasedOn('waistToKnee'), menu: 'style' },
+    bottomWidthBonus: { pct: 20, min: 0, max: 100, ...pctBasedOn('seat'), menu: 'style' },
+
+    //armhole fit
+    armholeDepth: { pct: 80, min: 20, max: 90, menu: 'fit' },
+    armholeWidthFront: { pct: 30, min: 20, max: 90, menu: 'fit' },
+    armholeWidthBack: { pct: 30, min: 20, max: 90, menu: 'fit' },
+
+    //body fit
+    bustEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('bustFront'), menu: 'fit' },
+    underbustEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('underbust'), menu: 'fit' },
+    waistEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('waist'), menu: 'fit' },
+    hipsEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('hips'), menu: 'fit' },
+    seatEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('seat'), menu: 'fit' },
+  },
+
+  draft: ({ options, measurements, part, store }) => {
+    /*
+     * create constants
+     */
+
+    const hpsToUnderbust = measurements.hpsToBust + measurements.bustPointToUnderbust
+
+    //style
+    store.set('hpsToUnderbust', hpsToUnderbust)
+    const strapWidth = (measurements.shoulderToShoulder / 4) * options.strapWidth
+    store.set('strapWidth', strapWidth)
+    const necklineCoverage = measurements.bustPointToUnderbust * options.necklineCoverage
+    store.set('necklineCoverage', necklineCoverage)
+    const backCoverage =
+      (measurements.hpsToWaistBack - measurements.waistToUnderbust) * options.backCoverage
+    store.set('backCoverage', backCoverage)
+    const skirtLength = measurements.waistToKnee * (1 + options.lengthBonus)
+    store.set('skirtLength', skirtLength)
+    const bottomWidth = measurements.seat * (1 + options.bottomWidthBonus)
+    store.set('bottomWidth', bottomWidth)
+
+    //body fit
+    const bustFront = measurements.bustFront * (1 + options.bustEase)
+    store.set('bustFront', bustFront)
+    const underbust = measurements.underbust * (1 + options.underbustEase)
+    store.set('underbust', underbust)
+    const waist = measurements.waist * (1 + options.waistEase)
+    store.set('waist', waist)
+    const hips = measurements.hips * (1 + options.hipsEase)
+    store.set('hips', hips)
+    const seat = measurements.seat * (1 + options.seatEase)
+    store.set('seat', seat)
+
+    //armhole fit
+    const armholeDepth = hpsToUnderbust * options.armholeDepth
+    store.set('armholeDepth', armholeDepth)
+
+    const armholeWidth =
+      (measurements.bustFront - measurements.bustSpan / 2) * options.armholeWidthFront
+    store.set('armholeWidth', armholeWidth)
+    const armholeWidthBack = (underbust / 4) * options.armholeWidthBack
+    store.set('armholeWidthBack', armholeWidthBack)
+
+    return part
+  },
+}
