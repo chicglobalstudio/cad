@@ -40,15 +40,16 @@ export const frontOutsideBelow = {
     //reuse paths.begin, .middle, .end and .chopper from frontoutsideabove
 
     log.debug('reusing chopped parts, about to recombine')
+    let chopped
     if (store.get('directionForBelow')) {
       // use halvesOfThatCutsB together with begin and end
       log.debug('using pathThatCuts instead of middle')
 
-      paths.chopped = paths.begin.join(paths.chopper.reverse()).join(paths.end)
+      chopped = paths.begin.join(paths.chopper.reverse()).join(paths.end)
     } else {
       log.debug('using middle followed by pathThatCuts')
 
-      paths.chopped = paths.middle.join(paths.chopper.reverse())
+      chopped = paths.middle.join(paths.chopper.reverse())
     }
 
     /*     // hide the parts
@@ -57,7 +58,7 @@ export const frontOutsideBelow = {
     paths.end.hide()
     paths.chopper.hide() */
 
-    paths.seam = paths.chopped
+    paths.seam = chopped
 
     // cutlist
     store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })
