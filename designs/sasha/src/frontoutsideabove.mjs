@@ -176,20 +176,18 @@ export const frontOutsideAbove = {
 
       // instead of the pocket opening, insert the pocket edges
       let pocketEdges = store.get('pocketEdges')
+      let chopped
       if (sameDirection) {
         //(halvesOfThatCutsB[0]) {
         // use halvesOfThatCutsB together with begin and end
         log.debug('using pathThatCuts instead of middle')
 
-        paths.chopped = paths.begin
-          .join(pocketEdges)
-          .join(paths.end)
-          .addClass('fabric sa stroke-2xl')
+        chopped = paths.begin.join(pocketEdges).join(paths.end).addClass('fabric sa stroke-2xl')
         //.hide()
       } else {
         log.debug('using middle followed by pathThatCuts')
 
-        paths.chopped = paths.middle.join(pocketEdges)
+        chopped = paths.middle.join(pocketEdges)
       }
 
       // mark the above/pocket transition with notches
@@ -206,7 +204,7 @@ export const frontOutsideAbove = {
 
       log.info('path was chopped')
 
-      paths.seam = paths.chopped //.hide()
+      paths.seam = chopped
     }
     /*    // end of 'chop' macro */
 

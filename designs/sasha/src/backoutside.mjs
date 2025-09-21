@@ -67,6 +67,7 @@ export const backOutside = {
       .join(lowerArmholeCurve)
       .join(nobleDartToArmhole.reverse())
       .join(nobleDartRightHalf || new Path().move(points.dartBottomRight)) // go through dartBottomRight either way
+      .line(points.godetEnd) // close() is not enough to get a good seam allowance
       .close()
 
     // mark the waist line with notches
