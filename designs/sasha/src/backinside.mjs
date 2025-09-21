@@ -70,6 +70,7 @@ export const backInside = {
       .join(nobleDartToArmhole)
       .join(nobleRest)
       .join(nobleCb)
+      .line(points.cbSkirtHem) // close() is not enough to draw seam allowance correctly
       .close()
 
     // mark the waist line with notches
