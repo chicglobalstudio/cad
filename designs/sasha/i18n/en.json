@@ -44,8 +44,8 @@
       "d": "Controls how deep the armhole cuts into the back"
     },
     "backDartHeight": {
-      "t": "Controls the height of the back dart",
-      "d": "Back dart height"
+      "t": "Back dart height",
+      "d": "Controls the height of the back dart"
     },
     "backHemSlope": {
       "t": "Back hem slope",
