@@ -18,18 +18,17 @@ export const base = {
     'waistToHips',
     'waistToSeat',
     'waistToKnee',
-    'waistToFloor',
   ],
   optionalMeasurements: [],
   options: {
-    strapWidth: { pct: 30, min: 0, max: 100, menu: 'style' },
-    necklineCoverage: { pct: 50, min: 0, max: 90, menu: 'style' },
-    backCoverage: { pct: 20, min: 0, max: 90, menu: 'style' },
+    strapWidth: { pct: 30, min: 10, max: 100, menu: 'style' },
+    necklineCoverage: { pct: 20, min: 0, max: 90, menu: 'style' },
+    backCoverage: { pct: 0, min: -50, max: 90, menu: 'style' },
     lengthBonus: { pct: 0, min: -50, max: 50, ...pctBasedOn('waistToKnee'), menu: 'style' },
     bottomWidthBonus: { pct: 20, min: 0, max: 100, ...pctBasedOn('seat'), menu: 'style' },
 
     //armhole fit
-    armholeDepth: { pct: 80, min: 20, max: 90, menu: 'fit' },
+    armholeDepth: { pct: 80, min: 50, max: 90, menu: 'fit' },
     armholeWidthFront: { pct: 30, min: 20, max: 90, menu: 'fit' },
     armholeWidthBack: { pct: 30, min: 20, max: 90, menu: 'fit' },
 
@@ -52,7 +51,8 @@ export const base = {
     store.set('hpsToUnderbust', hpsToUnderbust)
     const strapWidth = (measurements.shoulderToShoulder / 4) * options.strapWidth
     store.set('strapWidth', strapWidth)
-    const necklineCoverage = measurements.bustPointToUnderbust * options.necklineCoverage
+    const necklineCoverage =
+      (measurements.hpsToBust + measurements.bustPointToUnderbust) * options.necklineCoverage
     store.set('necklineCoverage', necklineCoverage)
     const backCoverage =
       (measurements.hpsToWaistBack - measurements.waistToUnderbust) * options.backCoverage

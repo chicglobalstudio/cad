@@ -162,12 +162,18 @@ export const frontPanel = {
         y: points.underbustSide.y,
         id: 'hd4',
       })
-
       macro('hd', {
         from: points.topCenterpoint,
         to: points.bottomSide,
         y: points.topCenterpoint.y - 10,
         id: 'hd5',
+      })
+
+      //linear distances
+      macro('ld', {
+        from: points.topCenterpoint,
+        to: points.underbustSide,
+        id: 'ld1',
       })
     }
 

@@ -112,6 +112,13 @@ export const cup = {
         y: points.d.y - sa - 10,
         id: 'hd3',
       })
+
+      //path distance
+      macro('pd', {
+        path: new Path().move(points.b).curve_(points.bc, points.c),
+        d: 15,
+        force: true,
+      })
     }
 
     /*

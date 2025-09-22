@@ -22,7 +22,7 @@ export const backStrap = {
      * Create the points
      */
 
-    points.a = new Point(0, totalHeight - (hpsToUnderbust - armholeDepth))
+    points.a = new Point(0, totalHeight - (hpsToUnderbust - armholeDepth)) //calculate seam line to attach to cup
     points.b = new Point(0, totalHeight)
     points.c = new Point(underbust / 4, totalHeight - backCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)
