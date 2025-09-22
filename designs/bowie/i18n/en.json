@@ -37,6 +37,18 @@
     "waistbandWidth": {
       "t": "Waistband Width",
       "d": "Width of band above godets"
+    },
+    "showGodetDimensions": {
+      "t": "Show Godet Dimensions",
+      "d": "Force godet dimension measurements"
+    },
+    "showGodetDimensionsYes": {
+      "t": "Show dimensions",
+      "d": "Shows radius and width dimensions of godet parts in complete view."
+    },
+    "showGodetDimensionsNo": {
+      "t": "Hide dimensions",
+      "d": "Hides radius and width dimensions of godet parts in complete view."
     }
   }
 }

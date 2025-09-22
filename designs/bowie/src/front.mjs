@@ -47,6 +47,7 @@ export const front = {
     }
 
     if (expand) {
+      paths.frontFront.hide()
       macro('grainline', {
         to: paths.frontSeam.start(),
         from: paths.frontSeam.end(),
@@ -63,7 +64,6 @@ export const front = {
         from: paths.frontSeam.end(),
         grainline: true,
       })
-      paths.front = paths.frontSeam.close()
     }
 
     store.cutlist.addCut({ cut: 1, onFold: !expand })
