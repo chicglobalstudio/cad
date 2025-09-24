@@ -204,7 +204,7 @@ export const frontOutsideAbove = {
 
       log.info('path was chopped')
 
-      paths.seam = chopped
+      paths.seam = chopped.addClass('fabric')
     }
     /*    // end of 'chop' macro */
 

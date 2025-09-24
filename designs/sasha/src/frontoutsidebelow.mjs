@@ -58,7 +58,7 @@ export const frontOutsideBelow = {
     paths.end.hide()
     paths.chopper.hide() */
 
-    paths.seam = chopped
+    paths.seam = chopped.addClass('fabric')
 
     // cutlist
     store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: false })

@@ -97,6 +97,7 @@ export const frontOutside = {
       .move(points.sideSkirtHem)
       .join(nobleRest)
       .close()
+      .addClass('fabric')
 
     if (options.withPocket) {
       // define the pocket opening

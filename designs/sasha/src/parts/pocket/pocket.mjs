@@ -36,7 +36,7 @@ function draftPocket({
   store.set('pocketEdges', shiftedEdges)
 
   // reverse the pocketOpening to fit the counterclockwise direction
-  paths.seam = shiftedEdges.join(paths.pocketOpening.reverse())
+  paths.seam = shiftedEdges.join(paths.pocketOpening.reverse()).addClass('fabric')
 
   points.titleAnchor = points.pocketEdges_p1
     .shiftFractionTowards(points.pocketEdges_p4_ep, 0.5)
