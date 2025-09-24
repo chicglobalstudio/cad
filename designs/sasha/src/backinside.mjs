@@ -72,6 +72,7 @@ export const backInside = {
       .join(nobleCb)
       .line(points.cbSkirtHem) // close() is not enough to draw seam allowance correctly
       .close()
+      .addClass('fabric')
 
     // mark the waist line with notches
     macro('sprinkle', {
