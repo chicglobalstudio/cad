@@ -69,6 +69,7 @@ export const backOutside = {
       .join(nobleDartRightHalf || new Path().move(points.dartBottomRight)) // go through dartBottomRight either way
       .line(points.godetEnd) // close() is not enough to get a good seam allowance
       .close()
+      .addClass('fabric')
 
     // mark the waist line with notches
     macro('sprinkle', {

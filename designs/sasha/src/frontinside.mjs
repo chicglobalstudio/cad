@@ -131,6 +131,7 @@ export const frontInside = {
       .join(nobleRest)
       .join(newCfPlus)
       .close()
+      .addClass('fabric')
 
     // mark the waist line with notches
     macro('sprinkle', {
@@ -159,9 +160,10 @@ export const frontInside = {
 
     macro('rmscalebox')
 
+    let seamExceptFold = paths.insideSeam.split(points.neckBottom)
+    console.debug(seamExceptFold)
     if (sa) {
-      paths.sa = paths.insideSeam.offset(sa).line(points.cfNeck).attr('class', 'fabric sa')
-      paths.sa = paths.sa.move(points.cfHem).line(paths.sa.start())
+      paths.sa = seamExceptFold[0].offset(sa).attr('class', 'fabric sa')
     }
 
     let extraOffset = 0
