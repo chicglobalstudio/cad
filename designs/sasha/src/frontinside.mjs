@@ -19,8 +19,8 @@ export const frontInside = {
   options: {
     lengthBonus: { pct: -10, min: -100, max: 100, ...pctBasedOn('waistToKnee'), menu: 'style' },
     skirtWidthBonus: { pct: 50, min: 0, max: 100, ...pctBasedOn('hips'), menu: 'style' },
-    necklineDepth: { pct: 25, min: 10, max: 50, menu: 'style' },
-    necklineWidth: { pct: 30, min: 10, max: 50, menu: 'style' },
+    necklineDepth: { pct: 30, min: 10, max: 70, menu: 'style' },
+    necklineWidth: { pct: 50, min: 10, max: 100, menu: 'style' },
     necklineBend: { pct: 30, min: 0, max: 150, menu: 'style' },
     collarFactor: 0, // ensures that the new neckline is lower than the old one (no intersections)
   },
@@ -46,7 +46,13 @@ export const frontInside = {
     // for (const i in snippets) delete snippets[i] // keep the notches etc
 
     // adjust neckline first
-    points.neckBottom = new Point(0, options.necklineDepth * measurements.hpsToWaistFront)
+
+    const necklineFromHps = options.necklineDepth * measurements.hpsToWaistFront
+    console.log('necklineFromHps', necklineFromHps, 'hpsToBust', measurements.hpsToBust)
+    log.info(
+      `bottom of neckline is expected to sit ${units(measurements.hpsToBust - necklineFromHps)} above bust`
+    )
+    points.neckBottom = new Point(0, necklineFromHps)
     points.neckShoulder = points.hps.shiftFractionTowards(
       points.shoulderDartInside,
       options.necklineWidth
@@ -64,11 +70,7 @@ export const frontInside = {
       points.neckCorner,
       options.necklineBend
     )
-    // NOTE: points.hps is equivalent of points.neck in teagan, keep name so path continues to work
-    points.newhps = points.hps.shiftFractionTowards(
-      points.shoulderDartInside,
-      options.necklineWidth
-    )
+
     points.neckShoulderCp2 = points.neckShoulder.shiftFractionTowards(
       points.neckCorner,
       0.2 + Math.min(options.necklineBend, 0.9)
@@ -161,7 +163,6 @@ export const frontInside = {
     macro('rmscalebox')
 
     let seamExceptFold = paths.insideSeam.split(points.neckBottom)
-    console.debug(seamExceptFold)
     if (sa) {
       paths.sa = seamExceptFold[0].offset(sa).attr('class', 'fabric sa')
     }
