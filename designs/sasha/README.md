@@ -32,7 +32,7 @@
 
 # @freesewing/sasha
 
-A FreeSewing pattern that needs a description
+A FreeSewing pattern for a skater dress with princess seams and pockets
 
 
 
