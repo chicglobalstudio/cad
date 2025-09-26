@@ -1,6 +1,12 @@
 Unreleased:
   Added:
 
+4.3.1:
+  date: 2025-09-26
+  Fixed:
+    collection:
+      - Remove the accidentally published (incomplete) Sasha design
+
 4.3.0:
   date: 2025-09-26
 

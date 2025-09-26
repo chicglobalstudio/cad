@@ -4,6 +4,15 @@
 ## Unreleased
 
 
+## 4.3.1 (2025-09-26)
+
+### collection
+
+#### Fixed
+
+ - Remove the accidentally published (incomplete) Sasha design
+
+
 ## 4.3.0 (2025-09-26)
 
 ### aaron

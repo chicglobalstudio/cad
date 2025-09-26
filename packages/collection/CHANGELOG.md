@@ -1,6 +1,12 @@
 # Change log for: @freesewing/collection
 
 
+## 4.3.1 (2025-09-26)
+
+### Fixed
+
+ - Remove the accidentally published (incomplete) Sasha design
+
 ## 4.0.0 (2025-04-01)
 
 ### Added
