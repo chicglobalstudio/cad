@@ -8,6 +8,9 @@
     "base": "Base"
   },
   "s": {
+    "seat": "Seat",
+    "hips": "Hips",
+    "waist": "Waist",
     "legElasticLength.t": "You need 2x {{{ length }}} elastic to finish the legs (optional)",
     "legElasticLength.d": "If you want to add elastic to your legs, you need two times {{{ length }}}.",
     "legMeasure": "Leg elastic: 2x ",

@@ -1,4 +1,4 @@
-import { base } from './base.mjs'
+import { addHorizontalLines, base } from './base.mjs'
 
 export const back = {
   name: 'umbra.back',
@@ -30,6 +30,12 @@ function draftUmbraBack({
    * We'll use this list later
    */
   const toFlip = [
+    'cfWaist',
+    'cfHips',
+    'cfSeat',
+    'cfWaistBack',
+    'cfHipsBack',
+    'cfSeatBack',
     'cfWaistbandDipCp1Back',
     'cfWaistbandDipCp2Back',
     'sideWaistbandBack',
@@ -124,6 +130,8 @@ function draftUmbraBack({
       .close()
       .unhide()
       .addClass('fabric')
+
+    addHorizontalLines(part, paths.seam)
 
     if (sa) {
       paths.sa = macro('sa', { paths: [paths.saBase, null] })

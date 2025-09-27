@@ -1,4 +1,4 @@
-import { base } from './base.mjs'
+import { addHorizontalLines, base } from './base.mjs'
 
 export const front = {
   name: 'umbra.front',
@@ -58,6 +58,9 @@ function draftUmbraFront({
     paths.seam = paths.seamBase.clone().close()
   }
   paths.seam.unhide().addClass('fabric')
+
+  addHorizontalLines(part, paths.seam)
+
   if (sa) {
     paths.saBase = new Path()
       .move(points.cfBackGussetBulge)
