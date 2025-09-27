@@ -8,7 +8,7 @@ import { frontOutsideAbove } from './frontoutsideabove.mjs'
 import { frontOutsideBelow } from './frontoutsidebelow.mjs'
 import { backInside } from './backinside.mjs'
 import { backOutside } from './backoutside.mjs'
-import { pocket } from './parts/pocket/pocket.mjs'
+import { pocket } from './pocket.mjs'
 import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
 import { backArmholeCalculation } from './backArmholeCalculation.mjs'
 // import { sleeve } from '@freesewing/brian'
@@ -23,11 +23,11 @@ const Sasha = new Design({
   parts: [
     frontInside,
     frontOutside,
+    pocket,
     frontOutsideAbove,
     frontOutsideBelow,
     backInside,
     backOutside,
-    pocket,
     sleevecap,
     sleeve,
   ],
@@ -37,11 +37,11 @@ const Sasha = new Design({
 export {
   frontInside,
   frontOutside,
+  pocket,
   frontOutsideAbove,
   frontOutsideBelow,
   backInside,
   backOutside,
-  pocket,
   sleevecap,
   sleeve,
   i18n,
