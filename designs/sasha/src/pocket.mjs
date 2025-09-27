@@ -38,7 +38,6 @@ function draft_pocketEdges(
     .curve(points.pocketEdges_p4_cp1, points.pocketEdges_p4_cp2, points.pocketEdges_p4_ep)
     .curve(points.pocketEdges_p5_cp1, points.pocketEdges_p5_cp2, points.pocketEdges_p5_ep)
     .line(points.pocketEdges_p6)
-  console.log('got draft_pocketEdges locally (top level)')
 }
 
 function draftPocket({
