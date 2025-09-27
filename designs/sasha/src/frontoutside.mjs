@@ -50,7 +50,7 @@ export const frontOutside = {
   }) => {
     // Hide Noble paths
     for (const key of Object.keys(paths)) paths[key].hide()
-    // for (const i in snippets) delete snippets[i] // keep the notches etc
+    for (const i in snippets) delete snippets[i] // delete notches because they won't rotate with the path
 
     // take Noble paths, split into convenient pieces
     // NOTE: nobleFrontOutside is drawn from waistDartLeft to sideHem to armhole (etc),
@@ -61,18 +61,17 @@ export const frontOutside = {
     // TODO: if ignoring, adjust back outside to match (how?)
 
     // rotate until the bottom edge is horizontal NOTE: this rotates the points as well!
-    const nobleRest = halvesA[1].rotate(
-      180 - points.sideHem.angle(points.waistDartRight),
-      points.waistDartRight
-    )
+    const rotAngle = 180 - points.sideHem.angle(points.waistDartRight)
+    const nobleRest = halvesA[1].rotate(rotAngle, points.waistDartRight)
 
     // get the rotated points from the rotated path
     points.sideHem = nobleRest.start() //.addCircle(10,'lining')
-    points.waistDartRight = nobleRest.end() //.addCircle(10,'note')
-    // TODO: rotate the notch as well (why doesn't this work?)
-    points.snippet
-      .rotate(180 - points.sideHem.angle(points.waistDartRight), points.waistDartRight)
-      .addCircle(10, 'lining')
+    // or just rotate them
+    points.armholeSplit = points.armholeDartOutside.rotate(rotAngle, points.waistDartRight)
+    points.armhole = points.armhole.rotate(rotAngle, points.waistDartRight)
+    points.dartTip = points.snippet.rotate(rotAngle, points.waistDartRight)
+    // now put the notch back
+    snippets.dartTip = new Snippet('notch', points.dartTip)
 
     // skirt portion consists of a rectangle and a 'godet' (but as one piece)
     points.sideSkirtHem = points.sideHem.shift(270, store.get('skirtLength'))
@@ -146,8 +145,8 @@ export const frontOutside = {
 
     // grainline
     macro('grainline', {
-      from: points.armhole.shift(0, 20),
-      to: points.sideSkirtHem.shift(0, 20),
+      from: points.sideHem.shift(0, -20),
+      to: points.sideSkirtHem.shift(0, -20),
     })
 
     // title
@@ -159,151 +158,97 @@ export const frontOutside = {
 
     if (sa) paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
 
-    const pLeft = paths.princessSeam.edge('left')
-    macro('hd', {
-      from: points.waistDartRight,
-      to: points.armholeOutsidePitchCp1,
-      y: points.sideHemInitial.y + sa + 35,
-      id: 'dartToArmhole',
-    })
-    macro('hd', {
-      from: points.waistDartRight,
-      to: points.sideHemInitial,
-      y: points.sideHemInitial.y + sa + 25,
-      id: 'dartToSide',
-    })
-    macro('hd', {
-      from: pLeft,
-      to: points.sideHemInitial,
-      y: points.sideHemInitial.y + sa + 15,
-      id: 'leftToSide',
-    })
-
-    macro('vd', {
-      from: points.armholeOutsidePitchCp1,
-      to: points.sideHemInitial,
-      x: points.sideHemInitial.x + sa + 15,
-      id: 'hemToArmhole',
-    })
-    macro('vd', {
-      from: points.waistDartRight,
-      to: pLeft,
-      x: pLeft.x - sa - 15,
-      id: 'hemToLeft',
-    })
-
-    if (options.dartPosition == 'shoulder') {
-      macro('hd', {
-        from: points.shoulderDartOutside,
-        to: points.shoulder,
-        y: points.shoulderDartOutside.y - sa - 15,
-        id: 'dartToShoulder',
-      })
-      macro('hd', {
-        from: points.snippet,
-        to: points.shoulder,
-        y: points.shoulderDartOutside.y - sa - 25,
-        id: 'dartPointToShoulder',
-      })
-      macro('hd', {
-        from: pLeft,
-        to: points.shoulder,
-        y: points.shoulderDartOutside.y - sa - 35,
-        id: 'leftToShoulder',
-      })
-      macro('hd', {
-        from: points.waistDartRight,
-        to: points.shoulder,
-        y: points.sideHemInitial.y + sa + 45,
-        id: 'hemDartToShoulder',
-      })
-      macro('vd', {
-        from: points.shoulder,
-        to: points.sideHemInitial,
-        x: points.shoulder.x,
-        id: 'hemToShoulder',
-      })
-      macro('vd', {
-        from: points.shoulderDartOutside,
-        to: points.sideHemInitial,
-        x: points.shoulderDartOutside.x,
-        id: 'sideHemToShoulderDart',
-      })
-      macro('vd', {
-        from: points.waistDartRight,
-        to: points.shoulderDartOutside,
-        x: pLeft.x - sa - 25,
-        id: 'hemToShoulderDart',
-      })
-      macro('vd', {
-        from: points.snippet,
-        to: points.shoulderDartOutside,
-        x: pLeft.x - sa - 15,
-        id: 'shoulderDartToDartPoint',
-      })
-
-      const pArmholeLeft = paths.armhole.edge('left')
-      macro('hd', {
-        from: points.waistDartRight,
-        to: pArmholeLeft,
-        y: points.sideHemInitial.y + sa + 5,
-        id: 'hemDartToRight',
-      })
-      macro('vd', {
-        from: pArmholeLeft,
-        to: points.sideHemInitial,
-        x: points.sideHemInitial.x + sa + 25,
-        id: 'hemSideToRight',
-      })
-    } else {
-      const pTop = paths.princessSeam.edge('top')
-      macro('hd', {
-        from: pLeft,
-        to: points.armholeOutsidePitchCp1,
-        y: pTop.y - sa - 35,
-        id: 'leftToArmhole',
-      })
-      macro('hd', {
-        from: pLeft,
-        to: points.armholeDartOutside,
-        y: pTop.y - sa - 25,
-        id: 'leftToArmholeDart',
-      })
-      macro('hd', {
-        from: pLeft,
-        to: pTop,
-        y: pTop.y - sa - 15,
-        id: 'leftToTop',
-      })
-      macro('vd', {
-        from: points.waistDartRight,
-        to: pTop,
-        x: pLeft.x - sa - 25,
-        id: 'hemToTop',
-      })
-      macro('vd', {
-        from: points.snippet,
-        to: pTop,
-        x: pLeft.x - sa - 15,
-        id: 'topToDartPoint',
-      })
-      macro('vd', {
-        from: points.armholeDartOutside,
-        to: points.sideHemInitial,
-        x: points.sideHemInitial.x + sa + 25,
-        id: 'sideHemToArmholeDart',
-      })
-      macro('vd', {
-        from: pTop,
-        to: points.sideHemInitial,
-        x: points.sideHemInitial.x + sa + 35,
-        id: 'sideHemToTop',
-      })
-    }
-
     if (options.withPocket) {
       // hide this part, use frontoutsideabove and frontoutsidebelow instead
       part.hide()
+    } else {
+      // dimensions for paperless
+      macro('hd', {
+        from: points.waistDartRight,
+        to: points.sideSkirtHem,
+        y: points.waistDartRight.y + 15,
+        id: 'dartToSide',
+      })
+      macro('hd', {
+        from: points.armholeSplit,
+        to: points.armhole,
+        y: points.armholeSplit.y - sa - 15,
+        id: 'armholeHorizontal',
+      })
+      macro('hd', {
+        from: points.dartTip,
+        to: points.armholeSplit,
+        y: points.armholeSplit.y - sa - 15,
+        id: 'dartTipToArmhole',
+      })
+      macro('hd', {
+        from: points.dartTip,
+        to: points.armhole,
+        y: points.armholeSplit.y - sa - 25,
+        id: 'middleToDartTip',
+      })
+
+      let extraOffset = 0
+      if (options.dartPosition != 'shoulder') {
+        macro('vd', {
+          from: points.armholeSplit,
+          to: points.armhole,
+          x: points.armhole.x + sa + 15,
+          id: 'armholeVertical',
+        })
+      }
+      macro('vd', {
+        from: points.dartTip,
+        to: points.armholeSplit,
+        x: points.dartTip.x - sa - 15,
+        id: 'dartPointToSplit',
+      })
+      macro('vd', {
+        from: points.waistDartRight,
+        to: points.dartTip,
+        x: points.waistDartRight.x - sa - 15,
+        id: 'dartPointToWaist',
+      })
+
+      /* // uncomment this if we add a rotateWaist option
+      if ()!options.rotateWaist) {
+        macro('vd', {
+          from: points.waistDartRight,
+          to: points.sideHem,
+          x: points.sideHem.x + 25,
+          id: 'waistVertical',
+        })
+      } */
+      macro('vd', {
+        from: points.sideSkirtHem,
+        to: points.sideHem,
+        x: points.sideHem.x + sa + 15,
+        id: 'hemToWaist',
+      })
+      macro('hd', {
+        from: points.godetStart,
+        to: points.sideSkirtHem,
+        y: points.sideSkirtHem.y + sa + 15,
+        id: 'middleToGodetStart',
+      })
+      macro('hd', {
+        from: points.godetEnd,
+        to: points.godetStart,
+        y: points.sideSkirtHem.y + sa + 15,
+        id: 'godetWidth',
+      })
+      macro('hd', {
+        from: points.godetEnd,
+        to: points.sideSkirtHem,
+        y: points.sideSkirtHem.y + sa + 25,
+        id: 'middleToGodetEnd',
+      })
+      macro('vd', {
+        from: points.sideSkirtHem,
+        to: points.godetEnd,
+        x: points.godetEnd.x - sa - 15,
+        id: 'hemVertical',
+      })
     }
 
     return part

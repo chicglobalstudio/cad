@@ -96,73 +96,95 @@ export const backOutside = {
 
     if (sa) paths.sa = paths.outsideSeam.offset(sa).attr('class', 'fabric sa')
 
-    /*     macro('hd', {
-      from: points.dartBottomRight,
-      to: points.armhole,
-      y: points.waistCenter.y + sa + 25,
-      id: 'dartToArmhole',
-    })
-    macro('hd', {
-      from: points.dartTip,
-      to: points.waistSide,
-      y: points.waistCenter.y + sa + 35,
-      id: 'leftToSide',
-    })
     macro('hd', {
       from: points.dartBottomRight,
-      to: points.waistSide,
-      y: points.waistCenter.y + sa + 45,
+      to: points.sideSkirtHem,
+      y: points.dartBottomRight.y + 15,
       id: 'dartToSide',
     })
     macro('hd', {
-      from: pLeft,
-      to: points.shoulder,
-      y: points.shoulderDart.y - sa - 15,
-      id: 'leftToShoulder',
-    })
-    macro('hd', {
-      from: points.shoulderDart,
-      to: points.shoulder,
-      y: points.shoulderDart.y - sa - 25,
-      id: 'dartToShoulder',
-    })
-    macro('hd', {
-      from: points.shoulderDart,
+      from: points.armholeSplit,
       to: points.armhole,
-      y: points.shoulderDart.y - sa - 35,
-      id: 'dartToArmhole',
+      y: points.armholeSplit.y - sa - 15,
+      id: 'armholeHorizontal',
+    })
+    macro('hd', {
+      from: points.dartTip,
+      to: points.armholeSplit,
+      y: points.armholeSplit.y - sa - 15,
+      id: 'dartTipToArmhole',
+    })
+    macro('hd', {
+      from: points.dartTip,
+      to: points.armhole,
+      y: points.armholeSplit.y - sa - 25,
+      id: 'middleToDartTip',
+    })
+
+    let extraOffset = 0
+    if (options.dartPosition != 'shoulder') {
+      macro('vd', {
+        from: points.armholeSplit,
+        to: points.armhole,
+        x: points.armhole.x + sa + 15,
+        id: 'armholeVertical',
+      })
+    }
+    macro('vd', {
+      from: points.dartTip,
+      to: points.armholeSplit,
+      x: points.dartTip.x - sa - 15,
+      id: 'dartPointToSplit',
+    })
+    macro('vd', {
+      from: points.dartTip,
+      to: points.dartBottomRight,
+      x: points.dartTip.x - sa - 15,
+      id: 'dartPointToWaist',
     })
 
     macro('vd', {
-      from: points.shoulder,
-      to: points.dartTip,
-      x: points.armhole.x + sa + 15,
-      id: 'dartPointToShoulder',
-    })
-    macro('vd', {
-      from: points.armhole,
+      from: points.dartBottomRight,
       to: points.waistSide,
+      x: points.waistSide.x + 25,
+      id: 'waistVertical',
+    })
+    macro('vd', {
+      from: points.sideSkirtHem,
+      to: points.armhole,
       x: points.armhole.x + sa + 15,
-      id: 'sideToArmhole',
+      id: 'hemToArmhole',
     })
     macro('vd', {
-      from: points.shoulder,
-      to: points.waistSide,
-      x: points.armhole.x + sa + 25,
-      id: 'sideToShoulder',
+      from: points.sideSkirtHem,
+      to: points.armhole,
+      x: points.armhole.x - sa - 25,
+      id: 'hemToHps',
+    })
+    macro('hd', {
+      from: points.godetStart,
+      to: points.sideSkirtHem,
+      y: points.sideSkirtHem.y + sa + 15,
+      id: 'middleToGodetStart',
+    })
+    macro('hd', {
+      from: points.godetEnd,
+      to: points.godetStart,
+      y: points.sideSkirtHem.y + sa + 15,
+      id: 'godetWidth',
+    })
+    macro('hd', {
+      from: points.godetEnd,
+      to: points.sideSkirtHem,
+      y: points.sideSkirtHem.y + sa + 25,
+      id: 'middleToGodetEnd',
     })
     macro('vd', {
-      from: points.shoulder,
-      to: points.dartBottomRight,
-      x: points.armhole.x + sa + 35,
-      id: 'dartToShoulder',
+      from: points.sideSkirtHem,
+      to: points.godetEnd,
+      x: points.godetEnd.x - sa - 15,
+      id: 'hemVertical',
     })
-    macro('vd', {
-      from: points.shoulderDart,
-      to: points.dartBottomRight,
-      x: points.armhole.x + sa + 45,
-      id: 'dartToDart',
-    }) */
 
     return part
   },
