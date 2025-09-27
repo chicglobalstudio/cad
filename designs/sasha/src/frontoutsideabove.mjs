@@ -1,6 +1,6 @@
 import { frontInside as sashaFrontInside } from '@freesewing/sasha'
 import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
-import { pocket } from './parts/pocket/pocket.mjs'
+import { pocket } from '@freesewing/sasha'
 
 /* // method to cut a (closed) path in two pieces using a second path (rest of the path is discarded)
 const chopPath = (pathToCut, pathThatCuts) => {
