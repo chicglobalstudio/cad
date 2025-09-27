@@ -1,4 +1,5 @@
 import { stretchToScale } from '@freesewing/core'
+import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 
 function draftUmbraBase({
   options,
@@ -636,6 +637,21 @@ function draftUmbraBase({
     },
   })
 
+  if (store.get('bulge')) {
+    paths.seamBase = new Path()
+      .move(points.cfBulgeSplit)
+      .curve(points.bulgeCpBottom, points.cfGussetBulgeCp, points.cfGussetBulge)
+      .line(points.cfBackGussetBulge)
+  } else {
+    paths.seamBase = new Path().move(points.cfBackGussetBulge)
+  }
+  paths.seamBase = paths.seamBase
+    .line(points.backGussetSplitBulge)
+    .join(paths.elasticLegFront)
+    .line(points.sideWaistbandFront)
+    .curve(points.cfWaistbandDipCp1Front, points.cfWaistbandDipCp2Front, points.cfWaistbandDipFront)
+    .join(paths.back)
+
   /*
    * Hide this part, others will extend it
    */
@@ -816,4 +832,5 @@ export const base = {
   },
   draft: draftUmbraBase,
   hide: { self: true },
+  plugins: [pathUtilsPlugin],
 }

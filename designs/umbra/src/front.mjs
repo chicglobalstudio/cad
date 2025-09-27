@@ -3,6 +3,7 @@ import { base } from './base.mjs'
 export const front = {
   name: 'umbra.front',
   from: base,
+  hide: { from: true },
   draft: draftUmbraFront,
 }
 
@@ -77,17 +78,17 @@ function draftUmbraFront({
         clone: true,
       })
       paths.saBase = paths.saBase.join(paths.mirroredSaBase.reverse()).close().hide()
-      paths.sa = paths.saBase.offset(sa).setClass('fabric sa').unhide()
+      paths.sa = macro('sa', { paths: ['saBase'] })
     } else {
-      paths.sa = paths.saBase
-        .offset(sa)
-        .reverse()
-        .line(new Point(0, points.cfBackGussetBulge.y))
-        .line(points.cfBulgeSplit)
-        .reverse()
-        .line(points.cfWaistbandDipFront)
-        .setClass('fabric sa')
-        .unhide()
+      paths.sa = macro('sa', {
+        paths: [
+          'saBase',
+          null,
+          store.get('bulge')
+            ? { p: new Path().move(points.cfBulgeSplit).line(points.cfGusset), offset: 0 }
+            : null,
+        ],
+      })
     }
   }
   store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: !expand })
