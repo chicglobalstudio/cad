@@ -85,7 +85,7 @@ export const backInside = {
 
     // grainline
     macro('grainline', {
-      from: points.cbNeck.shift(0, 20),
+      from: points.cbSkirtHem.shift(90, points.cbNeck.dy(points.cbSkirtHem)).shift(0, 20),
       to: points.cbSkirtHem.shift(0, 20),
     })
 
