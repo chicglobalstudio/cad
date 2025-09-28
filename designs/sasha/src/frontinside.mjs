@@ -20,7 +20,7 @@ export const frontInside = {
     lengthBonus: { pct: -10, min: -100, max: 100, ...pctBasedOn('waistToKnee'), menu: 'style' },
     skirtWidthBonus: { pct: 50, min: 0, max: 100, ...pctBasedOn('hips'), menu: 'style' },
     necklineDepth: { pct: 30, min: 10, max: 70, menu: 'style' },
-    necklineWidth: { pct: 50, min: 10, max: 100, menu: 'style' },
+    necklineWidth: { pct: 50, min: 10, max: 95, menu: 'style' }, // NOTE: crashes at 100%
     necklineBend: { pct: 30, min: 0, max: 150, menu: 'style' },
     collarFactor: 0, // ensures that the new neckline is lower than the old one (no intersections)
   },
@@ -48,7 +48,6 @@ export const frontInside = {
     // adjust neckline first
 
     const necklineFromHps = options.necklineDepth * measurements.hpsToWaistFront
-    console.log('necklineFromHps', necklineFromHps, 'hpsToBust', measurements.hpsToBust)
     log.info(
       `bottom of neckline is expected to sit ${units(measurements.hpsToBust - necklineFromHps)} above bust`
     )
@@ -170,19 +169,19 @@ export const frontInside = {
     let extraOffset = 0
     if (options.dartPosition == 'shoulder') {
       macro('hd', {
-        from: points.cfNeck,
+        from: points.neckShoulder,
         to: points.shoulderDartInside,
-        y: points.hps.y - 25,
+        y: points.neckShoulder.y - 25,
         id: 'hpsToDart',
       })
       macro('vd', {
-        from: points.cfHem,
+        from: points.cfSkirtHem,
         to: points.shoulderDartInside,
         x: 0 - 30,
         id: 'hemToDart',
       })
       macro('vd', {
-        from: points.cfHem,
+        from: points.cfSkirtHem,
         to: points.shoulderDartTip,
         x: 0 - 10,
         id: 'hemToDartTip',
@@ -196,31 +195,31 @@ export const frontInside = {
     } else {
       extraOffset = 10
       macro('hd', {
-        from: points.hps,
+        from: points.neckShoulder,
         to: points.shoulderCp1,
-        y: points.hps.y - 35,
+        y: points.neckShoulder.y - 35,
         id: 'hpsToShoulder',
       })
       macro('hd', {
-        from: points.hps,
+        from: points.neckShoulder,
         to: points.armholeDartInsideCp2,
-        y: points.hps.y - 25,
+        y: points.neckShoulder.y - 25,
         id: 'hpsToDart',
       })
       macro('vd', {
-        from: points.cfHem,
+        from: points.cfSkirtHem,
         to: points.armholeDartInsideCp2,
         x: 0 - 20,
         id: 'hemToDart',
       })
       macro('vd', {
-        from: points.cfHem,
+        from: points.cfSkirtHem,
         to: points.shoulderCp1,
         x: 0 - 40,
         id: 'hemToShoulder',
       })
       macro('vd', {
-        from: points.cfHem,
+        from: points.cfSkirtHem,
         to: points.armholeDartTipInside,
         x: 0 - 10,
         id: 'hemToDartTip',
@@ -228,33 +227,33 @@ export const frontInside = {
       macro('hd', {
         from: points.cfBust,
         to: points.armholeDartTipInside,
-        y: points.cfHem.y + sa + 25,
+        y: points.cfBust.y + 25,
         id: 'middleToDartTip',
       })
     }
 
     macro('vd', {
-      from: points.cfHem,
-      to: points.cfNeck,
+      from: points.cfSkirtHem,
+      to: points.neckBottom,
       x: 0 - 20 - extraOffset,
       id: 'hemToNeck',
     })
     macro('vd', {
-      from: points.cfHem,
-      to: points.hps,
+      from: points.cfSkirtHem,
+      to: points.neckShoulder,
       x: 0 - 40 - extraOffset,
       id: 'hemToHps',
     })
     macro('hd', {
-      from: points.cfHem,
+      from: points.cfSkirtHem,
       to: points.waistDartLeft,
-      y: points.cfHem.y + sa + 15,
+      y: points.waistDartLeft.y + 25,
       id: 'middleToDart',
     })
     macro('hd', {
-      from: points.cfNeck,
-      to: points.hps,
-      y: points.hps.y - sa - 15,
+      from: points.neckBottom,
+      to: points.neckShoulder,
+      y: points.neckShoulder.y - sa - 15,
       id: 'middleToHps',
     })
 

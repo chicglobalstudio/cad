@@ -8,10 +8,11 @@
     "backOutsideSkirt": "Back outside skirt",
     "backOutside": "Back outside",
     "backPoints": "Back base",
-    "front": "Front",
+    "front": "(dummy part for sleeve calculation)",
     "frontInside": "Front inside",
-    "frontOutsideTop": "Front outside top",
-    "frontOutsideSkirt": "Front outside skirt",
+    "frontOutside": "Front outside",
+    "frontOutsideAbove": "Front outside (upper)",
+    "frontOutsideBelow": "Front outside (lower)",
     "frontPoints": "Front base",
     "pocket": "Pocket bag",
     "sleevecap": "Sleeve cap",
@@ -70,18 +71,6 @@
     "cuffEase": {
       "t": "Cuff ease",
       "d": "The amount of ease around the wrist (or arm, for shorter sleeves)"
-    },
-    "dartPosition": {
-      "t": "Dart position",
-      "d": "Controls whether to split at the shoulder or armhole"
-    },
-    "dartPosition.armhole": {
-      "t": "Dart position at the armhole",
-      "d": "This moves the prince(ss) seam to the armhole"
-    },
-    "dartPosition.shoulder": {
-      "t": "Dart position at the shoulder",
-      "d": "This moves the prince(ss) seam to the shoulder"
     },
     "frontShoulderWidth": {
       "t": "Front shoulder width",

@@ -85,7 +85,7 @@ export const backInside = {
 
     // grainline
     macro('grainline', {
-      from: points.cbNeck.shift(0, 20),
+      from: points.cbSkirtHem.shift(90, points.cbNeck.dy(points.cbSkirtHem)).shift(0, 20),
       to: points.cbSkirtHem.shift(0, 20),
     })
 
@@ -106,26 +106,14 @@ export const backInside = {
     }
     macro('hd', {
       from: points.waistCenter,
-      to: points.shoulderPoint,
-      y: points.waistCenter.y + sa + 15,
-      id: 'middleToShoulder',
-    })
-    macro('hd', {
-      from: points.waistCenter,
-      to: points.dartTip,
-      y: points.waistCenter.y + sa + 25,
-      id: 'middleToDartPoint',
-    })
-    macro('hd', {
-      from: points.waistCenter,
       to: points.dartBottomLeft,
-      y: points.waistCenter.y + sa + 35,
+      y: points.waistCenter.y + 15,
       id: 'middleToDart',
     })
     macro('hd', {
       from: points.cbNeck,
       to: points.dartBottomLeft,
-      y: points.waistCenter.y + sa + 45,
+      y: points.waistCenter.y + 25,
       id: 'neckToDart',
     })
     macro('hd', {
@@ -140,79 +128,83 @@ export const backInside = {
       y: points.hps.y - sa - 15,
       id: 'hpsToShoulder',
     })
-    if (options.dartPosition != 'shoulder') {
-      macro('hd', {
-        from: points.dartTip,
-        to: points.waistSide,
-        y: points.waistCenter.y + sa + 25,
-        id: 'dartPointToSide',
-      })
-      macro('hd', {
-        from: points.dartBottomRight,
-        to: points.waistSide,
-        y: points.waistCenter.y + sa + 35,
-        id: 'dartToSide',
-      })
-      macro('hd', {
-        from: points.dartBottomRight,
-        to: points.armhole,
-        y: points.waistCenter.y + sa + 45,
-        id: 'dartToArmhole',
-      })
-    }
 
     let extraOffset = 0
     if (options.dartPosition != 'shoulder') {
       macro('vd', {
         from: points.shoulderPoint,
-        to: points.waistSide,
-        x: points.shoulderPoint.x + sa + 25,
-        id: 'sideToShoulder',
-      })
-      macro('vd', {
-        from: points.armhole,
-        to: points.waistSide,
+        to: points.armholeSplit,
         x: points.shoulderPoint.x + sa + 15,
-        id: 'sideToArmhole',
+        id: 'splitToShoulder',
       })
       extraOffset = 10
     }
 
     macro('vd', {
-      from: points.shoulderPoint,
+      from: points.armholeSplit,
       to: points.dartTip,
       x: points.shoulderPoint.x + sa + 15,
-      id: 'dartPointToShoulder',
+      id: 'dartPointToSplit',
     })
     macro('vd', {
       from: points.shoulderPoint,
-      to: points.dartBottomLeft,
+      to: points.dartTip,
       x: points.shoulderPoint.x + sa + 25 + extraOffset,
       id: 'dartToShoulder',
     })
     macro('vd', {
-      from: points.shoulderPoint,
-      to: points.waistCenter,
-      x: points.shoulderPoint.x + sa + 35 + extraOffset,
-      id: 'middleToShoulder',
+      from: points.dartTip,
+      to: points.dartBottomLeft,
+      x: points.shoulderPoint.x + sa + 15,
+      id: 'dartPointToWaist',
+    })
+    macro('hd', {
+      from: points.cbNeck,
+      to: points.dartTip,
+      y: points.dartTip.y,
+      id: 'middleToDartTip',
     })
     macro('vd', {
-      from: points.hps,
+      from: points.dartBottomLeft,
       to: points.waistCenter,
-      x: points.shoulderPoint.x + sa + 45 + extraOffset,
-      id: 'middleToHps',
+      x: points.dartBottomLeft.x + 25,
+      id: 'waistVertical',
     })
     macro('vd', {
-      from: points.waistCenter,
+      from: points.cbSkirtHem,
       to: points.cbNeck,
       x: points.cbNeck.x - sa - 15,
       id: 'hemToNeck',
     })
     macro('vd', {
-      from: points.waistCenter,
+      from: points.cbSkirtHem,
       to: points.hps,
       x: points.cbNeck.x - sa - 25,
       id: 'hemToHps',
+    })
+    macro('hd', {
+      from: points.cbSkirtHem,
+      to: points.godetStart,
+      y: points.cbSkirtHem.y + sa + 15,
+      id: 'middleToGodetStart',
+    })
+    macro('hd', {
+      from: points.godetStart,
+      to: points.godetEnd,
+      y: points.cbSkirtHem.y + sa + 15,
+      id: 'godetWidth',
+    })
+    macro('hd', {
+      from: points.cbSkirtHem,
+      to: points.godetEnd,
+      y: points.cbSkirtHem.y + sa + 25,
+      id: 'middleToGodetEnd',
+    })
+    macro('vd', {
+      from: points.cbSkirtHem,
+      to: points.godetEnd,
+      x: points.godetEnd.x + sa + 15,
+      id: 'hemVertical',
     })
 
     return part
