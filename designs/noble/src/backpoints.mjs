@@ -38,7 +38,7 @@ export const backPoints = {
     const aDiff = Math.abs(aUp - aDown)
 
     const dartCpAdjustment = aDiff / (options.dartPosition == 'shoulder' ? 50 : 400)
-    console.log({ aUp: aUp, aDown: aDown, aDiff: aDiff, dartCpAdjustment: dartCpAdjustment })
+    // console.log({ aUp: aUp, aDown: aDown, aDiff: aDiff, dartCpAdjustment: dartCpAdjustment })
 
     if (options.dartPosition == 'shoulder') {
       points.shoulderDartCpUp = points.shoulderDart.shiftFractionTowards(
