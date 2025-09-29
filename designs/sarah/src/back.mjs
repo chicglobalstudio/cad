@@ -20,20 +20,10 @@ export const back = {
     complete,
     paperless,
     expand,
-    hidden,
   }) => {
-    // since this is a block, only notify about expand if this is the current part
-    if (!(hidden || options.centerBackSeam)) {
-      if (expand) {
-        store.flag.preset('expandIsOn')
-      } else {
-        store.flag.preset('expandIsOff')
-      }
-    }
-
     const paperlessOffset = options.paperlessOffset
 
-    paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
+    paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom)
     paths.backBottom = new Path().move(points.cbBottom).line(points.sideBottom)
 
     paths.sideBack = new Path()
@@ -41,7 +31,6 @@ export const back = {
       .line(points.sideSeat)
       .curve(points.sshBCp, points.sshBCp, points.sshCpC)
       .curve(points.sshTCp, points.sshTCp, points.sbTop)
-      .hide()
 
     paths.backTopNoDarts = new Path()
       .move(points.sbTop)
@@ -62,6 +51,7 @@ export const back = {
           'backInsideDart',
           new Path().line(points.backInsideDartBottom).line(points.backInsideDartLeft)
         )
+        .unhide()
       paths.helpers = new Path()
         .move(points.backOutsideDartRight)
         .line(points.backOutsideDartLeft)
@@ -78,13 +68,25 @@ export const back = {
           'backInsideDart',
           new Path().move(points.backInsideDartRight).line(points.backInsideDartLeft)
         )
+        .unhide()
     }
 
-    paths.sarahBack = new Path()
-      .move(points.cbBottom)
-      .join(paths.backBottom)
-      .join(paths.sideBack)
-      .join(paths.backTop)
+    if (expand && !options.centerBackSeam) {
+      macro('mirror', {
+        mirror: [paths.centerBack.start(), paths.centerBack.end()],
+        clone: true,
+        paths: ['helpers', 'backBottom', 'backTop', 'sideBack', 'backTopNoDarts'],
+      })
+      paths.centerBack.hide()
+      paths.backBottom = paths.mirroredBackBottom.reverse().join(paths.backBottom)
+      paths.backTop = paths.backTop.join(paths.mirroredBackTop.reverse())
+      paths.backTopNoDarts = paths.backTopNoDarts
+        .join(paths.mirroredBackTopNoDarts.reverse())
+        .hide()
+      paths.mirroredSideBack = paths.mirroredSideBack.reverse()
+    } else {
+      paths.backTop.unhide()
+    }
 
     if (sa) {
       const hem = store.get('sarah.hem')
@@ -94,7 +96,7 @@ export const back = {
           path1: 'centerBack',
           path2: 'sideBack',
           hemWidth: hem,
-        }).hide()
+        })
 
         paths.backSa = macro('sa', {
           paths: ['centerBack', { p: 'backHem', offset: 0 }, 'sideBack', 'backTopNoDarts'],
@@ -102,26 +104,21 @@ export const back = {
       } else {
         paths.backHem = macro('hem', {
           class: 'fabric',
-          path1: 'centerBack',
+          path1: expand ? 'mirroredSideBack' : 'centerBack',
           path2: 'sideBack',
           hemWidth: hem,
-          offset1: 0,
-        }).hide()
+          offset1: expand ? null : 0,
+        })
 
         paths.backSa = macro('sa', {
-          paths: [{ p: 'backHem', offset: 0 }, 'sideBack', 'backTopNoDarts', null],
+          paths: [
+            { p: 'backHem', offset: 0 },
+            'sideBack',
+            'backTopNoDarts',
+            expand ? 'mirroredSideBack' : null,
+          ],
         })
       }
-    }
-
-    if (expand && !options.centerBackSeam) {
-      macro('mirror', {
-        mirror: [paths.centerBack.start(), paths.centerBack.end()],
-        clone: true,
-        paths: ['sarahBack', 'helpers', 'backHem', 'backSa', 'hemMacroFold1'],
-      })
-    } else {
-      paths.sarahBack = paths.sarahBack.join(paths.centerBack)
     }
 
     if (options.centerBackSeam) {

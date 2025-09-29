@@ -88,7 +88,28 @@ Point.prototype.shiftTowardsA = function (that, dist, theta) {
   return this.shift(theta, dist)
 }
 
-function draftBase({ Path, Point, paths, points, measurements, options, part, store, sa, expand }) {
+function draftBase({
+  Path,
+  Point,
+  paths,
+  points,
+  measurements,
+  options,
+  part,
+  store,
+  sa,
+  expand,
+  hidden,
+}) {
+  // since this is a block, only notify about expand if this is the current part
+  if (!(hidden || (options.centerFrontSeam && options.centerBackSeam))) {
+    if (expand) {
+      store.flag.preset('expandIsOn')
+    } else {
+      store.flag.preset('expandIsOff')
+    }
+  }
+
   const waistline =
     measurements.waist - options.waistDrop * (measurements.hips - measurements.waist)
   store.set('sarah.waistline', waistline)

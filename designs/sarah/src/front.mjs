@@ -20,24 +20,14 @@ export const front = {
     complete,
     paperless,
     expand,
-    hidden,
   }) => {
-    // since this is a block, only notify about expand if this is the current part
-    if (!(hidden || options.centerFrontSeam)) {
-      if (expand) {
-        store.flag.preset('expandIsOn')
-      } else {
-        store.flag.preset('expandIsOff')
-      }
-    }
-
     const paperlessOffset = options.paperlessOffset
     paths.sideFront = new Path()
       .move(points.sfTop)
       .curve(points.sfhTCp, points.sfhTCp, points.sfhCpC)
       .curve(points.sfhBCp, points.sfhBCp, points.sideSeat)
       .line(points.sideBottom)
-      .hide()
+    paths.frontBottom = new Path().move(points.sideBottom).line(points.cfBottom)
 
     paths.centerFront = new Path().move(points.cfBottom).line(points.cfTop).hide()
 
@@ -46,11 +36,6 @@ export const front = {
       .curve(points.cftCp, points.fdrCp, points.frontDartRight)
       .noop('frontDart')
       .curve(points.fdlCp, points.sftCp, points.sfTop)
-      .hide()
-
-    paths.frontTopSa = paths.frontTopNoDart
-      .clone()
-      .insop('frontDart', new Path().move(points.frontDartRight).line(points.frontDartLeft))
 
     if (complete) {
       paths.frontTop = paths.frontTopNoDart.insop(
@@ -64,15 +49,49 @@ export const front = {
         .move(points.frontDartRight)
         .line(points.frontDartLeft)
         .setClass('mark dashed')
+      paths.frontTopNoDart.hide()
     } else {
-      paths.frontTop = paths.frontTopSa
+      paths.frontTop = paths.frontTopNoDart
+        .clone()
+        .insop('frontDart', new Path().move(points.frontDartRight).line(points.frontDartLeft))
     }
 
-    paths.sarahFront = new Path()
-      .move(points.cfTop)
-      .join(paths.frontTop)
-      .join(paths.sideFront)
-      .line(points.cfBottom)
+    if (expand && !options.centerFrontSeam) {
+      macro('mirror', {
+        mirror: [paths.centerFront.start(), paths.centerFront.end()],
+        clone: true,
+        paths: ['frontTop', 'helpers', 'sideFront', 'frontTopNoDart', 'frontBottom'],
+      })
+      paths.frontTop = paths.mirroredFrontTop.reverse().join(paths.frontTop)
+      paths.mirroredSideFront = paths.mirroredSideFront.reverse()
+      paths.frontTopNoDart = paths.mirroredFrontTopNoDart
+        .reverse()
+        .join(paths.frontTopNoDart)
+        .hide()
+      paths.frontBottom = paths.frontBottom.join(paths.mirroredFrontBottom.reverse())
+    } else {
+      paths.centerFront.unhide()
+    }
+
+    if (sa) {
+      const hem = store.get('sarah.hem')
+      paths.frontHem = macro('hem', {
+        class: 'fabric',
+        path2: expand ? 'mirroredSideFront' : 'centerFront',
+        path1: 'sideFront',
+        hemWidth: hem,
+        offset2: expand ? null : 0,
+      })
+
+      paths.frontSa = macro('sa', {
+        paths: [
+          'sideFront',
+          { p: 'frontHem', offset: 0 },
+          expand ? 'mirroredSideFront' : null,
+          'frontTopNoDart',
+        ],
+      })
+    }
 
     if (options.centerFrontSeam) {
       points.gftop = points.cfTop.shift(0, -options.paperlessOffset)
@@ -150,44 +169,6 @@ export const front = {
       from: points.sideBottom,
       y: points.sideBottom.y + paperlessOffset,
     })
-
-    if (sa) {
-      const hem = store.get('sarah.hem')
-      if (options.centerFrontSeam) {
-        paths.frontHem = macro('hem', {
-          class: 'fabric',
-          path2: 'centerFront',
-          path1: 'sideFront',
-          hemWidth: hem,
-        }).hide()
-
-        paths.frontSa = macro('sa', {
-          paths: ['sideFront', { p: 'frontHem', offset: 0 }, 'centerFront', 'frontTopSa'],
-        })
-      } else {
-        paths.frontHem = macro('hem', {
-          class: 'fabric',
-          path2: 'centerFront',
-          path1: 'sideFront',
-          hemWidth: hem,
-          offset2: 0,
-        }).hide()
-
-        paths.frontSa = macro('sa', {
-          paths: ['sideFront', { p: 'frontHem', offset: 0 }, null, 'frontTopSa'],
-        })
-      }
-    }
-
-    if (expand && !options.centerFrontSeam) {
-      macro('mirror', {
-        mirror: [paths.centerFront.start(), paths.centerFront.end()],
-        clone: true,
-        paths: ['sarahFront', 'helpers', 'frontHem', 'frontSa', 'hemMacroFold1'],
-      })
-    } else {
-      paths.sarahFront = paths.sarahFront.join(paths.centerFront)
-    }
 
     points.title = points.cfSeat
       .shiftFractionTowards(points.sideSeat, 0.5)
