@@ -36,38 +36,54 @@ export const frontWaistband = {
     paths.frontWaistbandTop = new Path()
       .move(points.cfTop)
       .curve(points.cftCp, points.fdrCp, points.frontDartRight)
-      .line(points[frontDartLeft])
+      .noop('frontDart')
       .curve(points[fdlCp], points[sftCp], points[sfTop])
-      .hide()
 
-    paths.frontWaistbandSide = paths[frontSideTop].clone()
+    paths.frontWaistbandSide = paths[frontSideTop].clone().unhide()
 
     paths.frontWaistbandBottom = new Path()
       .move(points[sfwBottom])
       .curve(points[sfwbCp], points.cfwbCp, points.cfwBottom)
-      .hide()
-
-    paths.frontWaistband = new Path()
-      .move(points.cfTop)
-      .curve(points.cftCp, points.fdrCp, points.frontDartRight)
-      .noop('frontDart')
-      .curve(points[fdlCp], points[sftCp], points[sfTop])
-      .join(paths[frontSideTop])
-      .curve(points[sfwbCp], points.cfwbCp, points.cfwBottom)
 
     if (closeDarts)
-      paths.frontWaistband = paths.frontWaistband.insop(
+      paths.frontWaistbandTop = paths.frontWaistbandTop.insop(
         'frontDart',
-        new Path().move(points[frontDartLeft])
+        new Path().move(points.frontDartRight).line(points[frontDartLeft])
       )
     else
-      paths.frontWaistband = paths.frontWaistband.insop(
+      paths.frontWaistbandTop = paths.frontWaistbandTop.insop(
         'frontDart',
         new Path()
           .move(points.frontDartRight)
           .line(points.frontDartBottom)
-          .line(points.frontDartLeft)
+          .line(points[frontDartLeft])
       )
+
+    if (expand) {
+      macro('grainline', {
+        to: points.cfTop,
+        from: points.cfwBottom,
+      })
+      macro('mirror', {
+        mirror: [points.cfTop, points.cfwBottom],
+        paths: ['frontWaistbandTop', 'frontWaistbandBottom', 'frontWaistbandSide'],
+        clone: true,
+      })
+      paths.frontWaistbandTop = paths.mirroredFrontWaistbandTop
+        .reverse()
+        .join(paths.frontWaistbandTop)
+      paths.mirroredFrontWaistbandSide = paths.mirroredFrontWaistbandSide.reverse()
+      paths.frontWaistbandBottom = paths.frontWaistbandBottom.join(
+        paths.mirroredFrontWaistbandBottom.reverse()
+      )
+    } else {
+      paths.frontWaistbandCenter = new Path().move(points.cfwBottom).line(points.cfTop)
+      macro('cutOnFold', {
+        to: points.cfTop,
+        from: points.cfwBottom,
+        grainline: true,
+      })
+    }
 
     if (sa) {
       paths.fwSa = macro('sa', {
@@ -75,7 +91,7 @@ export const frontWaistband = {
           { p: 'frontWaistbandTop', offset: store.get('bowie.topSA') },
           'frontWaistbandSide',
           'frontWaistbandBottom',
-          null,
+          expand ? 'mirroredFrontWaistbandSide' : null,
         ],
       })
     }
@@ -124,24 +140,6 @@ export const frontWaistband = {
       y: points.cfwBottom.y + pOffset,
     })
 
-    if (expand) {
-      macro('grainline', {
-        to: paths.frontWaistband.start(),
-        from: paths.frontWaistband.end(),
-      })
-      macro('mirror', {
-        mirror: [paths.frontWaistband.start(), paths.frontWaistband.end()],
-        paths: ['frontWaistband', 'fwSa'],
-        clone: true,
-      })
-    } else {
-      macro('cutOnFold', {
-        to: paths.frontWaistband.start(),
-        from: paths.frontWaistband.end(),
-        grainline: true,
-      })
-      paths.frontWaistband = paths.frontWaistband.line(paths.frontWaistband.start())
-    }
     return part
   },
 }
