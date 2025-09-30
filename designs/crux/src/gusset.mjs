@@ -142,6 +142,7 @@ export const gusset = {
       .join(paths.gussetLegFront)
       .close()
       .addClass('note')
+      .hide()
 
     macro('mirror', {
       clone: false,
@@ -216,22 +217,104 @@ export const gusset = {
       .curve(points.gussetP3ToBackLeg, points.gussetBackLegToP3, points.gussetBackLeg)
       .close()
       .addClass('note')
+      .hide()
+
+    points.gussetTopRight = points.gussetFront.copy()
+    points.gussetTopLeft = points.gussetBack.copy()
+    points.gussetBottom = points.gussetBackLeg.copy()
+
+    const targetRight = paths.gussetFront.length()
+    const targetLeft = paths.gussetBack.length()
+    let controlRight = points.gussetTopRight.dist(points.gussetFrontCp)
+    let controlLeft = points.gussetTopLeft.dist(points.gussetBackCp)
+    let controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
+    let iter = 0
+    let diff = 0
+    do {
+      points.gussetTopRightCp = points.gussetTopRight.shift(controlAngle, controlRight)
+      paths.seamRight = new Path()
+        .move(points.gussetBottom)
+        .curve(points.gussetBottom, points.gussetTopRightCp, points.gussetTopRight)
+        .hide()
+
+      diff = targetRight - paths.seamRight.length()
+      controlRight += diff
+      points.gussetTopRight = points.gussetTopRight.shift(controlAngle + 180, diff * 0.2)
+      controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
+
+      iter++
+      console.log({
+        i: iter,
+        d: diff,
+      })
+    } while (iter < 100 && (diff > 0.1 || diff < -0.1))
+    if (iter >= 100) {
+      log.error('Could not find a point for "gussetTopRight" within 100 iterations')
+    }
+    iter = 0
+    diff = 0
+    do {
+      points.gussetTopLeftCp = points.gussetTopLeft.shift(controlAngle, controlLeft)
+      paths.seamLeft = new Path()
+        .move(points.gussetTopLeft)
+        .curve(points.gussetTopLeftCp, points.gussetBottom, points.gussetBottom)
+        .hide()
+
+      diff = targetLeft - paths.seamLeft.length()
+      controlLeft += diff
+      points.gussetTopLeft = points.gussetTopLeft.shift(controlAngle + 180, diff * 0.2)
+      controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
+
+      iter++
+      console.log({
+        i: iter,
+        d: diff,
+        a: controlAngle,
+      })
+    } while (iter < 100 && (diff > 0.1 || diff < -0.1))
+    if (iter >= 100) {
+      log.error('Could not find a point for "gussetTopLeft" within 100 iterations')
+    }
+
+    rotate(
+      part,
+      270 - controlAngle,
+      points.gussetBottom,
+      false,
+      ['gussetTopRight', 'gussetTopRightCp', 'gussetTopLeft', 'gussetTopLeftCp'],
+      ['seamLeft', 'seamRight']
+    )
+
+    macro('mirror', {
+      clone: true,
+      mirror: [points.gussetTopRight, points.gussetTopLeft],
+      points: ['gussetBottom'],
+      paths: ['seamLeft', 'seamRight'],
+    })
+    paths.mirroredSeamRight = paths.mirroredSeamRight.reverse()
+    paths.mirroredSeamLeft = paths.mirroredSeamLeft.reverse()
+    console.log({ ga: JSON.parse(JSON.stringify(paths)) })
+
+    paths.seam = new Path()
+      .move(points.gussetTopRight)
+      .join(paths.mirroredSeamRight)
+      .join(paths.mirroredSeamLeft)
+      .join(paths.seamLeft)
+      .join(paths.seamRight)
+      .close()
+
+    if (complete) {
+      paths.seamRight.addText('front', 'center')
+      paths.mirroredSeamRight.addText('front', 'center')
+      paths.seamLeft.addText('back', 'center')
+      paths.mirroredSeamLeft.addText('back', 'center')
+    }
+
+    snippets.rightMiddle = new Snippet('notch', points.gussetTopRight)
+    snippets.leftMiddle = new Snippet('notch', points.gussetTopLeft)
 
     return part
 
-    paths.seam = paths.waistSeamFront
-      .join(paths.fly)
-      .join(paths.crotchSeamFront)
-      .join(paths.gussetFront)
-      .join(paths.insideSeamFront)
-      .join(paths.legSeamFront)
-      .join(paths.sideSeamFront)
-      // .join(paths.pocketSeam)
-      .close()
-      .attr('class', 'fabric')
-    // .hide()
-
-    snippets.n1 = new Snippet('notch', points.pK)
     snippets.n2 = new Snippet('notch', points.pJ)
     snippets.n3 = new Snippet('notch', points.pocketWaist)
     snippets.n4 = new Snippet('notch', points.pocketSide)
