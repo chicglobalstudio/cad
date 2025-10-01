@@ -1,0 +1,69 @@
+---
+title: godet
+---
+
+The `godet` macro facilitates the drafting of [godets][1] to flare garments. They are are typically used in skirts.
+
+:::note
+
+##### Not a core-plugins macro
+
+The `godet` macro is not provided by the [core plugins](/reference/plugins/core),
+so you need to load the [godet plugin](/reference/plugins/godet) explicitly
+if you want to use it.
+:::
+
+## Signature
+
+```js
+macro('godet', {
+  Point from,
+  Number radius,
+  String shape='arc',
+  Number sweep=30,
+  String id='godet',
+  Number hem=30,
+  Boolean grainline=true,
+  Boolean force=false,
+  Number extraLength=0,
+  Number paperlessOffset=15,
+)
+```
+
+## Example
+
+<Example caption="Example of the godet macro">
+```js
+({ Point, macro, part }) => {
+
+macro('godet', {
+from: new Point(0,0),
+sweep: 15,
+radius: 100,
+})
+
+return part
+}
+
+```
+</Example>
+
+## Configuration
+
+| Property      | Default | Type       | Description                                  |
+|--------------:|---------|------------|----------------------------------------------|
+| `from`        |         | [Point][2] | The point to start drafting the godet from |
+| `radius`      |         | number     | The radius of the circle segment the godet is based on |
+| `sweep `      |    30   | number     | The angle of the godet sides at the point `from` |
+| `shape`       |  `arc`  | string     | The overall shape of the godet: `arc`, `squared`, `kite`, `triangle` |
+| `id`          | `godet` | string     | A prefix to apply to the names of the generated path and points |
+| `hem`         |  30     | number     | Size fo the hem when `sa` is enabled |
+| `extraLength` |   0     | number     | The length of the bottom portion of the godet for the `kite` shape |
+| `grainline`   | `true`  | boolean    | `grainline` argument for `cutonfold` macro when `expand` is false |
+| `force`       | `false` | boolean    | Force display of dimensions for visual reference |
+| `paperlessOffset` | 15  | number     | Offset used for dimension indicators |
+
+[1]: https://en.wikipedia.org/wiki/Godet_\(sewing\)
+
+[2]: /reference/api/point
+```
