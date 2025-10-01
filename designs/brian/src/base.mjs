@@ -31,6 +31,7 @@ export const base = {
       menu: (settings) => (settings?.measurements?.highBust ? 'fit' : false),
     },
     shoulderEase: { pct: 0, min: -2, max: 6, ...pctBasedOn('shoulderToShoulder'), menu: 'fit' },
+    neckTilt: { pct: 0, min: -10, max: 10, ...pctBasedOn('neck'), menu: 'fit' },
     // Style
     lengthBonus: { pct: 0, min: -4, max: 60, menu: 'style' },
     s3Collar: { pct: 0, min: -100, max: 100, menu: 'style' },
@@ -72,15 +73,16 @@ export const base = {
     store.set('shoulderEase', (measurements.shoulderToShoulder * options.shoulderEase) / 2)
 
     // Center back (cb) vertical axis
+    let neckTilt = 1 - options.neckTilt
     points.cbHps = new Point(0, 0)
-    points.cbNeck = new Point(0, options.backNeckCutout * measurements.neck)
+    points.cbNeck = new Point(0, options.backNeckCutout * measurements.neck * neckTilt)
     points.cbChest = new Point(0, measurements.hpsToBust)
     points.cbWaist = new Point(0, measurements.hpsToWaistBack)
     points.cbHips = new Point(0, points.cbWaist.y + measurements.waistToHips)
 
     // Shoulder line
     points.neck = new Point(
-      (measurements.neck * (1 + options.collarEase)) / options.collarFactor,
+      (measurements.neck * neckTilt * (1 + options.collarEase)) / options.collarFactor,
       0
     )
     points.hps = points.neck.clone() // We started using HPS in many measurements

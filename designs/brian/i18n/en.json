@@ -79,6 +79,10 @@
       "t": "Length bonus",
       "d": "The amount to lengthen the garment. A negative value will shorten it."
     },
+    "neckTilt": {
+      "t": "Neck tilt",
+      "d": "This tries to move the neck hole forward (if greater 0) or backward (if smaller 0)."
+    },
     "s3Collar": {
       "t": "Shoulder seam shift: collar side",
       "d": "Increase this option to shift the shoulder seam forward on the collar side. Decreasing it shifts it backwards."
