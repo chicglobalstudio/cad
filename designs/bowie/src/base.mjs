@@ -92,8 +92,9 @@ export const base = {
     const waistToSeat = store.get('sarah.waistToSeat')
     const waistbandWidth = waistToSeat * options.waistbandWidth
     store.set('bowie.waistbandWidth', waistbandWidth)
-    points.cbwbr = points.cbTop.shiftTowardsA(points.sbTop, waistbandWidth, -90)
-    points.sbwbr = points.sbTop.shiftTowardsA(points.cbTop, waistbandWidth, 90)
+
+    points.cbwbr = points.cbTop.shift(points.cbTop.angle(points.sbTop) - 90, waistbandWidth)
+    points.sbwbr = points.sbTop.shift(points.sbTop.angle(points.cbTop) + 90, waistbandWidth)
 
     paths.centerBack = new Path().move(points.cbTop).line(points.cbBottom).hide()
 
@@ -109,10 +110,9 @@ export const base = {
 
     points.sbwBottom = paths.sideBack.intersectsBeam(points.cbwbr, points.sbwbr)[0]
     points.cbwbCp = points.cbwBottom.shift(0, (points.cbwBottom.dist(points.sbwBottom) / 2) * cbqc)
-    points.sbwbCp = points.sbwBottom.shiftTowardsA(
-      points.sshCpC,
-      (points.cbwBottom.dist(points.sbwBottom) / 2) * cbqc,
-      90
+    points.sbwbCp = points.sbwBottom.shift(
+      points.sbwBottom.angle(points.sshCpC) + 90,
+      (points.cbwBottom.dist(points.sbwBottom) / 2) * cbqc
     )
     paths.backWaistbandBottom = new Path()
       .move(points.sbwBottom)
@@ -149,8 +149,8 @@ export const base = {
       .line(points.sideBottom)
       .hide()
 
-    points.cfwbr = points.cfTop.shiftTowardsA(points.sfTop, waistbandWidth, 90)
-    points.sfwbr = points.sfTop.shiftTowardsA(points.cfTop, waistbandWidth, -90)
+    points.cfwbr = points.cfTop.shift(points.cfTop.angle(points.sfTop) + 90, waistbandWidth)
+    points.sfwbr = points.sfTop.shift(points.sfTop.angle(points.cfTop) + -90, waistbandWidth)
 
     points.sfwBottom = paths.sideFront.intersectsBeam(points.cfwbr, points.sfwbr)[0]
     points.cfwBottom = paths.centerFront.intersectsBeam(points.cfwbr, points.sfwbr)[0]
@@ -158,10 +158,9 @@ export const base = {
       180,
       (points.cfwBottom.dist(points.sfwBottom) / 2) * cbqc
     )
-    points.sfwbCp = points.sfwBottom.shiftTowardsA(
-      points.sfhTCp,
-      (points.cfwBottom.dist(points.sfwBottom) / 2) * cbqc,
-      -90
+    points.sfwbCp = points.sfwBottom.shift(
+      points.sfwBottom.angle(points.sfhTCp) + -90,
+      (points.cfwBottom.dist(points.sfwBottom) / 2) * cbqc
     )
     paths.frontWaistbandBottom = new Path()
       .move(points.cfwBottom)
