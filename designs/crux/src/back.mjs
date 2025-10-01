@@ -13,8 +13,8 @@ export const back = {
       .close()
       .attr('class', 'fabric')
 
-    snippets.n1 = new Snippet('notch', points.p10)
-    snippets.n2 = new Snippet('notch', points.p11)
+    snippets.gussetBack = new Snippet('notch', points.gussetBack)
+    snippets.gussetBackLeg = new Snippet('notch', points.gussetBackLeg)
 
     points.gridAnchor = points.pO.clone()
 
@@ -24,7 +24,7 @@ export const back = {
     macro('title', {
       nr: 2,
       at: points.title,
-      title: 'Back',
+      title: 'back',
       align: 'center',
     })
 

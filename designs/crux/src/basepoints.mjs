@@ -52,12 +52,12 @@ function rotateDistanceForP3(part, point, distance, center) {
 
     iteration++
 
-    console.log({
-      i: iteration,
-      do: dOffset,
-      dl: dLength,
-      a: angle,
-    })
+    // console.log({
+    //   i: iteration,
+    //   do: dOffset,
+    //   dl: dLength,
+    //   a: angle,
+    // })
   } while ((dOffset > 0.1 || dOffset < -0.1 || dLength < -0.1 || dLength > 0.1) && iteration < 100)
 
   if (iteration >= 100) {
@@ -191,6 +191,15 @@ export const basepoints = {
     'heel',
   ],
   options: {
+    pctZtoR: 0.35,
+    pctRtoZin: 0.75,
+    pctRtoZup: 0.25,
+    pctRtoKin: 0.75,
+    pctRtoKdown: 0.25,
+    pctKtoRout: 0.15,
+    pctKtoRup: 0.25,
+    pctKtoH: 0.7,
+    flyWidth: { pct: 0.38, min: 0.2, max: 0.6, ...pctBasedOn('waist'), menu: 'style' },
     // pctAtoO: 0.5,
     // pctAtoC: 0.25,
     // pctUtoA: 0.25,
@@ -313,8 +322,8 @@ export const basepoints = {
       .curve(points.gussetFrontCp, points.gussetFrontLeg, points.gussetFrontLeg)
       .hide()
 
-    console.log({ po: JSON.parse(JSON.stringify(points)) })
-    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)) })
+    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     const csfa = paths.crotchSeamFront.split(points.gussetFront)
     paths.crotchSeamFront = csfa[0].hide()
@@ -380,8 +389,8 @@ export const basepoints = {
       .curve(points.gussetBackCp, points.gussetBackLeg, points.gussetBackLeg)
       .hide()
 
-    console.log({ po: JSON.parse(JSON.stringify(points)) })
-    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)) })
+    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     const csba = paths.crotchSeamBack.split(points.gussetBack)
     paths.crotchSeamBack = csba[0].hide()

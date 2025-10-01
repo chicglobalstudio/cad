@@ -1,20 +1,8 @@
-import { pctBasedOn } from '@freesewing/core'
 import { basepoints } from './basepoints.mjs'
 
 export const front = {
   name: 'crux.front',
   from: basepoints,
-  options: {
-    pctZtoR: 0.35,
-    pctRtoZin: 0.75,
-    pctRtoZup: 0.25,
-    pctRtoKin: 0.75,
-    pctRtoKdown: 0.25,
-    pctKtoRout: 0.15,
-    pctKtoRup: 0.25,
-    pctKtoH: 0.7,
-    flyWidth: { pct: 0.38, min: 0.2, max: 0.6, ...pctBasedOn('waist'), menu: 'style' },
-  },
   draft: ({
     options,
     Path,
@@ -45,11 +33,10 @@ export const front = {
       .attr('class', 'fabric')
     // .hide()
 
-    snippets.n1 = new Snippet('notch', points.pK)
-    snippets.n2 = new Snippet('notch', points.pJ)
-    snippets.n3 = new Snippet('notch', points.pocketWaist)
-    snippets.n4 = new Snippet('notch', points.pocketSide)
     snippets.n5 = new Snippet('notch', points.pZ)
+
+    snippets.gussetFront = new Snippet('notch', points.gussetFront)
+    snippets.gussetFrontLeg = new Snippet('notch', points.gussetFrontLeg)
 
     points.gridAnchor = points.pO.clone()
 
@@ -61,7 +48,7 @@ export const front = {
     macro('title', {
       nr: 1,
       at: points.title,
-      title: 'Front',
+      title: 'front',
       align: 'center',
     })
 

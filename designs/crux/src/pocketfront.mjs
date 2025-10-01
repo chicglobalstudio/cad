@@ -7,7 +7,12 @@ export const pocketFront = {
   options: {
     frontPocketWidth: { pct: 18, min: 5, max: 25, ...pctBasedOn('waist'), menu: 'style' },
     frontPocketHeight: { pct: 55, min: 25, max: 80, ...pctBasedOn('waistToKnee'), menu: 'style' },
-    frontPocketCurve: { pct: 50, min: 0, max: 100, menu: 'style' },
+    frontPocketCurve: { pct: 52, min: 0, max: 100, menu: 'style' },
+    frontPocketOpening: { pct: 25, min: 0, max: 100, menu: 'style' },
+    frontPocketOpeningSquareness: { pct: 0, min: 0, max: 100, menu: 'style' },
+    frontPocketOpeningAspect: { pct: 40, min: -100, max: 100, menu: 'style' },
+    frontPocketOpeningAngle: { count: 0, min: 0, max: 90, menu: 'style' },
+    frontPocketOpeningOffset: { pct: 28, min: 0, max: 100, menu: 'style' },
   },
   draft: ({
     options,
@@ -40,28 +45,28 @@ export const pocketFront = {
       points.pocketBottomRight.x - points.pocketBottomLeft.x,
       points.sideSeamEdgeRight.x - points.pocketBottomLeft.x
     )
-    console.log({
-      pocketMaxWidth: pocketMaxWidth,
-      pocketBottomRight: points.pocketBottomRight.x,
-      pocketBottomLeft: points.pocketBottomLeft.x,
-      sideSeamEdgeRight: points.sideSeamEdgeRight.x,
-      pocketBottomLeft: points.pocketBottomLeft.x,
-    })
+    // console.log({
+    //   pocketMaxWidth: pocketMaxWidth,
+    //   pocketBottomRight: points.pocketBottomRight.x,
+    //   pocketBottomLeft: points.pocketBottomLeft.x,
+    //   sideSeamEdgeRight: points.sideSeamEdgeRight.x,
+    //   pocketBottomLeft: points.pocketBottomLeft.x,
+    // })
 
     // paths.pocketSideSeam = paths.sideSeamFront.split(points.pocketBottomRight)[1]
 
     const pocketWidth = points.pocketBottomLeft.dist(points.pocketBottomRight)
     // const pocketCurveSize = pocketWidth * options.frontPocketCurve
-    const pocketCurveSize = Math.min(pocketWidth * options.frontPocketCurve, pocketMaxWidth * 0.5)
+    const pocketCurveSize = Math.min(pocketWidth * options.frontPocketCurve, pocketMaxWidth * 0.52)
     const pocketControlSize = pocketCurveSize * cbqc
-    console.log({
-      pocketWidth: pocketWidth,
-      pocketMaxWidth: pocketMaxWidth,
-      pocketCurveSize: pocketCurveSize,
-      pocketControlSize: pocketControlSize,
-      curveSize: pocketWidth * options.frontPocketCurve,
-      curveMaxSize: pocketMaxWidth * 0.55,
-    })
+    // console.log({
+    //   pocketWidth: pocketWidth,
+    //   pocketMaxWidth: pocketMaxWidth,
+    //   pocketCurveSize: pocketCurveSize,
+    //   pocketControlSize: pocketControlSize,
+    //   curveSize: pocketWidth * options.frontPocketCurve,
+    //   curveMaxSize: pocketMaxWidth * 0.55,
+    // })
     points.pocketBottomLeftUp = points.pocketBottomLeft.shift(90, pocketCurveSize)
     points.pocketBottomLeftRight = points.pocketBottomLeft.shift(0, pocketCurveSize)
     points.pocketBottomLeftToUpCp = points.pocketBottomLeft.shift(90, pocketControlSize)
@@ -95,12 +100,103 @@ export const pocketFront = {
       )
       .hide()
 
+    const mycbqc = cbqc * (1 - options.frontPocketOpeningSquareness)
+
     points.pocketBottomRightInt = paths.sideSeamFront.intersects(paths.pocketRightBottomCurve)[0]
 
     paths.pocketSideSeam = paths.sideSeamFront.split(points.pocketBottomRightInt)[1]
     paths.pocketRightBottomCurve = paths.pocketRightBottomCurve.split(
       points.pocketBottomRightInt
     )[0]
+
+    points.fpM = points.pU.shift(225, pocketWidth * options.frontPocketOpeningOffset)
+    points.fpT = points.fpM.shift(
+      90,
+      pocketWidth *
+        options.frontPocketOpening *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+    points.fpB = points.fpM.shift(
+      270,
+      pocketWidth *
+        options.frontPocketOpening *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+    points.fpL = points.fpM.shift(
+      180,
+      pocketWidth *
+        options.frontPocketOpening *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpR = points.fpM.shift(
+      0,
+      pocketWidth *
+        options.frontPocketOpening *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpT2R = points.fpT.shift(
+      0,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpT2L = points.fpT.shift(
+      180,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpB2R = points.fpB.shift(
+      0,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpB2L = points.fpB.shift(
+      180,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect > 0 ? options.frontPocketOpeningAspect : 0))
+    )
+    points.fpR2T = points.fpR.shift(
+      90,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+    points.fpR2B = points.fpR.shift(
+      270,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+    points.fpL2T = points.fpL.shift(
+      90,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+    points.fpL2B = points.fpL.shift(
+      270,
+      pocketWidth *
+        options.frontPocketOpening *
+        mycbqc *
+        (1 + (options.frontPocketOpeningAspect < 0 ? options.frontPocketOpeningAspect * -1 : 0))
+    )
+
+    paths.pocketOpening = new Path()
+      .move(points.fpT)
+      .curve(points.fpT2L, points.fpL2T, points.fpL)
+      .curve(points.fpL2B, points.fpB2L, points.fpB)
+      .curve(points.fpB2R, points.fpR2B, points.fpR)
+      .curve(points.fpR2T, points.fpT2R, points.fpT)
 
     paths.seam = new Path()
       .move(points.pU)
@@ -122,8 +218,9 @@ export const pocketFront = {
       // .join(paths.pocketSeam)
       .close()
       .attr('class', 'lining')
+      .hide()
 
-    console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
 
     return part
 
