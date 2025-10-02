@@ -112,6 +112,7 @@ export const backWaistband = {
         from: points.cbTop,
         grainline: true,
       })
+      paths.backWaistbandCenter = new Path().move(points.cbTop).line(points.cbwBottom)
     }
 
     if (sa) {
