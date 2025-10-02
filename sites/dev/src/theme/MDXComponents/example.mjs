@@ -2,6 +2,7 @@ import React from 'react'
 import Tabs from '@theme/Tabs'
 import TabItem from '@theme/TabItem'
 import { pluginFlip } from '@freesewing/plugin-flip'
+import { pluginGodet } from '@freesewing/plugin-godet'
 import { pluginGore } from '@freesewing/plugin-gore'
 import { pluginPathUtils } from '@freesewing/plugin-path-utils'
 import { pluginRingsector } from '@freesewing/plugin-ringsector'
@@ -50,7 +51,7 @@ const buildPattern = (children, settings = { margin: 5 }, tutorial = false, pape
           lengthRatio: { pct: 75, min: 55, max: 85, menu: 'style' },
         }
       : {},
-    plugins: [pluginFlip, pluginGore, pluginPathUtils, pluginRingsector],
+    plugins: [pluginFlip, pluginGodet, pluginGore, pluginPathUtils, pluginRingsector],
   }
   const design = new Design({
     parts: [part],

@@ -177,6 +177,20 @@ export const plugin_dimension = {
   },
 }
 
+export const plugin_godet = {
+  name: 'examples.plugin_godet',
+  draft: ({ Point, points, macro, part }) => {
+    points.from = new Point(0, 0)
+
+    macro('godet', {
+      from: points.from,
+      sweep: 15,
+      radius: 100,
+      force: true,
+    })
+  },
+}
+
 export const plugin_gore = {
   name: 'examples.plugin_gore',
   draft: ({ Point, points, macro, part }) => {

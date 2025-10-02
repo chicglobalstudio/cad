@@ -53,6 +53,7 @@ export default {
     'plugin_buttons',
     'plugin_cutonfold',
     'plugin_dimension',
+    'plugin_godet',
     'plugin_gore',
     'plugin_grainline',
     'plugin_logo',
