@@ -3450,6 +3450,127 @@ export const designs = {
       }
     }
   },
+  "gale": {
+    "t": "Gale",
+    "d": "Pencil skirt with godet",
+    "s": {},
+    "p": {
+      "back": "Back",
+      "front": "Front",
+      "base": "Base",
+      "godet": "Godet"
+    },
+    "o": {
+      "centerFrontSeam": {
+        "t": "Center Front Seam",
+        "d": "Create seam in center front (e.g., for zipper)."
+      },
+      "centerFrontSeamYes": {
+        "t": "Add Seam to Center Front",
+        "d": "Allows a zipper to be added to center front."
+      },
+      "centerFrontSeamNo": {
+        "t": "No Seam in Center Front",
+        "d": "Creates a flat front panel."
+      },
+      "centerBackSeam": {
+        "t": "Center Back Seam",
+        "d": "Disable for single center back piece."
+      },
+      "centerBackSeamYes": {
+        "t": "Add Seam to Center Back",
+        "d": "Seam in center of back panel. (e.g., for zipper)"
+      },
+      "centerBackSeamNo": {
+        "t": "Solid Back Piece",
+        "d": "Creates flat back panel."
+      },
+      "waistDrop": {
+        "t": "Waist Drop",
+        "d": "Waistline drop from waist toward hips"
+      },
+      "seatEase": {
+        "t": "Seat Ease",
+        "d": "Ease added to seat measurement"
+      },
+      "waistEaseFront": {
+        "t": "Front Waist Ease",
+        "d": "Ease added to front waistline"
+      },
+      "waistEaseBack": {
+        "t": "Back Waist Ease",
+        "d": "Ease added to back waistline."
+      },
+      "extraSeatEase": {
+        "t": "Extra Seat Ease",
+        "d": "Ease added to seat measurement to account for fabric stretch and closure style."
+      },
+      "extraWaistEase": {
+        "t": "Extra Waist Ease",
+        "d": "Ease added to waistline"
+      },
+      "waistRise": {
+        "t": "Waist Rise",
+        "d": "Rise of waistline between front/back center and sides"
+      },
+      "sideSeamCurveOffset": {
+        "t": "Side Seam Curve Offset",
+        "d": "Offset from line between side seat and front/back side top to shape hip/seat curve"
+      },
+      "backOutsideDartLength": {
+        "t": "Back Outside Dart Length",
+        "d": "Length of the outside darts on the back"
+      },
+      "backInsideDartLength": {
+        "t": "Back Inside Dart Length",
+        "d": "Length of inside darts on back"
+      },
+      "frontDartLength": {
+        "t": "Front Dart Length",
+        "d": "Length of darts on front"
+      },
+      "length": {
+        "t": "Length",
+        "d": "Skirt length"
+      },
+      "hem": {
+        "t": "Hem",
+        "d": "Hem width"
+      },
+      "godetShape.kite": {
+        "t": "Kite",
+        "d": "Triangular bottom"
+      },
+      "godetShape.squared": {
+        "t": "Squared",
+        "d": "Right angle bottom"
+      },
+      "godetShape.triangle": {
+        "t": "Triangle",
+        "d": "Straight bottom"
+      },
+      "godetShape.arc": {
+        "t": "Arc",
+        "d": "Circle segment/rounded bottom"
+      },
+      "godetSweep": {
+        "t": "Godet Sweep",
+        "d": "Angle between godet sides at top"
+      },
+      "godetRadius": {
+        "t": "Godet Radius",
+        "d": "Length of godet at seam with back panel"
+      },
+      "godetExtraLength": {
+        "t": "Godet Extra Length",
+        "d": "Length of bottom half of godet kite"
+      },
+      "godetShape": {
+        "t": "Godet Shape",
+        "d": "Shape of godet at bottom"
+      }
+    }
+  },
   "gozer": {
     "t": "Gozer",
     "d": "A FreeSewing pattern for a Halloween costume",
