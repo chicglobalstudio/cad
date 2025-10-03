@@ -55,8 +55,8 @@ export const backPanel = {
      * Add paperless if enabled
      */
 
-    //vertical distances
     if (paperless) {
+      //vertical distances
       macro('vd', {
         from: points.bottomCenterpoint,
         to: points.topCenterpoint,
@@ -69,67 +69,6 @@ export const backPanel = {
         to: points.topSide,
         x: points.bottomSide.x + sa + 10,
         id: 'vd1',
-      })
-
-      macro('vd', {
-        from: points.topSide,
-        to: points.waistSide,
-        x: points.bottomSide.x + sa + 10,
-        id: 'vd2',
-      })
-
-      macro('vd', {
-        from: points.waistSide,
-        to: points.hipsSide,
-        x: points.bottomSide.x + sa + 10,
-        id: 'vd3',
-      })
-
-      macro('vd', {
-        from: points.hipsSide,
-        to: points.seatSide,
-        x: points.bottomSide.x + sa + 10,
-        id: 'vd4',
-      })
-      macro('vd', {
-        from: points.seatSide,
-        to: points.bottomSide,
-        x: points.bottomSide.x + sa + 10,
-        id: 'vd5',
-      })
-
-      //horizontal distances
-      macro('hd', {
-        from: points.bottomCenterpoint,
-        to: points.bottomSide,
-        y: points.bottomSide.y + sa + 10,
-        id: 'hd0',
-      })
-
-      macro('hd', {
-        from: points.seatSide,
-        to: points.bottomSide,
-        y: points.seatSide.y,
-        id: 'hd1',
-      })
-
-      macro('hd', {
-        from: points.hipsSide,
-        to: points.bottomSide,
-        y: points.hipsSide.y,
-        id: 'hd2',
-      })
-      macro('hd', {
-        from: points.waistSide,
-        to: points.bottomSide,
-        y: points.waistSide.y,
-        id: 'hd3',
-      })
-      macro('hd', {
-        from: points.topSide,
-        to: points.bottomSide,
-        y: points.topSide.y,
-        id: 'hd4',
       })
 
       //linear distances

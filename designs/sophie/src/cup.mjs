@@ -37,7 +37,10 @@ export const cup = {
       underbust / 4 - cornerWidth,
       hpsToUnderbust + measurements.waistToUnderbust * options.sideCornerDrop
     )
-    points.bc = new Point(bustFront / 2 - measurements.bustSpan / 4, hpsToUnderbust)
+    points.bc = new Point(
+      bustFront / 2 - measurements.bustSpan / 4,
+      hpsToUnderbust + measurements.waistToUnderbust * options.sideCornerDrop
+    )
     points.c = new Point(bustFront / 2, hpsToUnderbust - necklineCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)
     points.e = points.d.shift(180 + measurements.shoulderSlope, strapWidth)
