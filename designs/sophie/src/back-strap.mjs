@@ -1,33 +1,52 @@
-import { base } from './base.mjs'
-
 export const backStrap = {
   name: 'sophie.backStrap',
   measurements: [],
   optionalMeasurements: [],
   options: {},
-  from: base,
-  draft: ({ Point, points, Path, paths, macro, sa, measurements, part, store, paperless }) => {
+
+  draft: ({
+    Point,
+    points,
+    Path,
+    paths,
+    macro,
+    sa,
+    measurements,
+    part,
+    store,
+    paperless,
+    options,
+  }) => {
     /*
      * Fetch constants
      */
-    const totalHeight = measurements.hpsToWaistBack - measurements.waistToUnderbust
+    const underbustVerticalPosition = measurements.hpsToWaistBack - measurements.waistToUnderbust
+    const totalHeight =
+      measurements.hpsToWaistBack - measurements.waistToUnderbust * (1 - options.sideCornerDrop)
+
     const hpsToUnderbust = store.get('hpsToUnderbust')
     const strapWidth = store.get('strapWidth')
     const armholeDepth = store.get('armholeDepth')
     const armholeWidth = store.get('armholeWidth')
     const backCoverage = store.get('backCoverage')
     const underbust = store.get('underbust')
+    const cornerWidth = store.get('cornerWidth')
 
+    console.log('underbust', underbust / 4)
+    console.log('cornerwidth', cornerWidth)
     /*
      * Create the points
      */
 
-    points.a = new Point(0, totalHeight - (hpsToUnderbust - armholeDepth)) //calculate seam line to attach to cup
-    points.b = new Point(0, totalHeight)
-    points.c = new Point(underbust / 4, totalHeight - backCoverage)
+    points.a = new Point(0, underbustVerticalPosition - (hpsToUnderbust - armholeDepth)) //calculate seam line to attach to cup
+    points.b = new Point(underbust / 4 - cornerWidth, totalHeight)
+    points.c = new Point(underbust / 4, underbustVerticalPosition - backCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)
     points.e = points.d.shift(180 + measurements.shoulderSlope, strapWidth)
-    points.ea = new Point(armholeWidth, totalHeight - (hpsToUnderbust - armholeDepth) * 0.9)
+    points.ea = new Point(
+      armholeWidth,
+      underbustVerticalPosition - (hpsToUnderbust - armholeDepth) * 0.9
+    )
 
     /*
      * Construct the path
@@ -111,6 +130,14 @@ export const backStrap = {
         to: points.d,
         y: points.d.y - sa - 10,
         id: 'hd3',
+      })
+
+      //linear distances
+      macro('ld', {
+        from: points.b,
+        to: points.c,
+        id: 'ld1',
+        d: 15,
       })
     }
 

@@ -24,6 +24,7 @@ export const base = {
     strapWidth: { pct: 30, min: 10, max: 100, menu: 'style' },
     necklineCoverage: { pct: 20, min: 0, max: 90, menu: 'style' },
     backCoverage: { pct: 0, min: -50, max: 90, menu: 'style' },
+    sideCornerDrop: { pct: 50, min: 0, max: 100, menu: 'style' },
     lengthBonus: { pct: 0, min: -50, max: 50, ...pctBasedOn('waistToKnee'), menu: 'style' },
     bottomWidthBonus: { pct: 20, min: 0, max: 100, ...pctBasedOn('seat'), menu: 'style' },
 
@@ -40,12 +41,24 @@ export const base = {
     seatEase: { pct: 5, min: 0, max: 25, ...pctBasedOn('seat'), menu: 'fit' },
   },
 
-  draft: ({ options, measurements, part, store }) => {
+  draft: ({ options, measurements, part, store, points, Point, Path, paths }) => {
     /*
      * create constants
      */
 
     const hpsToUnderbust = measurements.hpsToBust + measurements.bustPointToUnderbust
+
+    //body fit
+    const bustFront = measurements.bustFront * (1 + options.bustEase)
+    store.set('bustFront', bustFront)
+    const underbust = measurements.underbust * (1 + options.underbustEase)
+    store.set('underbust', underbust)
+    const waist = measurements.waist * (1 + options.waistEase)
+    store.set('waist', waist)
+    const hips = measurements.hips * (1 + options.hipsEase)
+    store.set('hips', hips)
+    const seat = measurements.seat * (1 + options.seatEase)
+    store.set('seat', seat)
 
     //style
     store.set('hpsToUnderbust', hpsToUnderbust)
@@ -61,18 +74,10 @@ export const base = {
     store.set('skirtLength', skirtLength)
     const bottomWidth = measurements.seat * (1 + options.bottomWidthBonus)
     store.set('bottomWidth', bottomWidth)
-
-    //body fit
-    const bustFront = measurements.bustFront * (1 + options.bustEase)
-    store.set('bustFront', bustFront)
-    const underbust = measurements.underbust * (1 + options.underbustEase)
-    store.set('underbust', underbust)
-    const waist = measurements.waist * (1 + options.waistEase)
-    store.set('waist', waist)
-    const hips = measurements.hips * (1 + options.hipsEase)
-    store.set('hips', hips)
-    const seat = measurements.seat * (1 + options.seatEase)
-    store.set('seat', seat)
+    const cornerWidth =
+      (underbust / 4) * (1 - options.sideCornerDrop) + (waist / 4) * options.sideCornerDrop
+    store.set('cornerWidth', cornerWidth)
+    const totalLength = measurements.waistToUnderbust + store.get('skirtLength')
 
     //armhole fit
     const armholeDepth = hpsToUnderbust * options.armholeDepth
@@ -83,6 +88,39 @@ export const base = {
     store.set('armholeWidth', armholeWidth)
     const armholeWidthBack = (underbust / 4) * options.armholeWidthBack
     store.set('armholeWidthBack', armholeWidthBack)
+
+    //create shared bottom part path
+    points.foldCenterpoint = new Point(0, totalLength / 2)
+    points.bottomCenterpoint = new Point(0, totalLength)
+    points.bottomSide = new Point(bottomWidth / 4, totalLength)
+    points.seatSide = new Point(seat / 4, measurements.waistToUnderbust + measurements.waistToSeat)
+    points.seatToHipsTweak = new Point(
+      seat / 4,
+      measurements.waistToUnderbust + (measurements.waistToSeat + measurements.waistToHips) / 2
+    )
+    points.hipsSide = new Point(hips / 4, measurements.waistToUnderbust + measurements.waistToHips)
+    points.hipsToWaistTweak = new Point(
+      waist / 4,
+      measurements.waistToUnderbust + measurements.waistToHips / 2
+    )
+    points.waistSide = new Point(waist / 4, measurements.waistToUnderbust)
+
+    points.topSide = new Point(
+      (underbust / 4) * (1 - options.sideCornerDrop) + (waist / 4) * options.sideCornerDrop,
+      measurements.waistToUnderbust * options.sideCornerDrop
+    )
+
+    paths.shared = new Path()
+      .move(points.bottomCenterpoint)
+      .line(points.bottomSide)
+      .line(points.seatSide)
+      .curve_(points.seatToHipsTweak, points.hipsSide)
+      .curve_(points.hipsToWaistTweak, points.waistSide)
+      .line(points.topSide)
+
+    points.seatSide = new Point(seat / 4, measurements.waistToUnderbust + measurements.waistToSeat)
+
+    part.hide()
 
     return part
   },

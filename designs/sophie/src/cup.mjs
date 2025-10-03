@@ -1,12 +1,21 @@
-import { base } from './base.mjs'
-
 export const cup = {
   name: 'sophie.cup',
   measurements: [],
   optionalMeasurements: [],
   options: {},
-  from: base,
-  draft: ({ Point, points, Path, paths, macro, sa, measurements, part, store, paperless }) => {
+  draft: ({
+    Point,
+    points,
+    Path,
+    paths,
+    macro,
+    sa,
+    measurements,
+    part,
+    store,
+    paperless,
+    options,
+  }) => {
     /*
      * Fetch constants
      */
@@ -16,13 +25,18 @@ export const cup = {
     const armholeWidth = store.get('armholeWidth')
     const necklineCoverage = store.get('necklineCoverage')
     const bustFront = store.get('bustFront')
+    const cornerWidth = store.get('cornerWidth')
+    const underbust = store.get('underbust')
 
     /*
      * Create the points
      */
 
     points.a = new Point(0, armholeDepth)
-    points.b = new Point(0, hpsToUnderbust)
+    points.b = new Point(
+      underbust / 4 - cornerWidth,
+      hpsToUnderbust + measurements.waistToUnderbust * options.sideCornerDrop
+    )
     points.bc = new Point(bustFront / 2 - measurements.bustSpan / 4, hpsToUnderbust)
     points.c = new Point(bustFront / 2, hpsToUnderbust - necklineCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)

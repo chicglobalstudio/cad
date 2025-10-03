@@ -1,13 +1,14 @@
+import { base } from './base.mjs'
+
 export const frontPanel = {
   name: 'sophie.frontPanel',
   measurements: [],
   optionalMeasurements: [],
   options: {},
-
+  from: base,
   draft: ({
     Point,
     points,
-    Path,
     paths,
     snippets,
     Snippet,
@@ -23,51 +24,20 @@ export const frontPanel = {
      */
 
     const totalLength = measurements.waistToUnderbust + store.get('skirtLength')
-    const underbust = store.get('underbust')
-    const waist = store.get('waist')
+
     const hips = store.get('hips')
-    const seat = store.get('seat')
+
     const necklineCoverage = store.get('necklineCoverage')
-    const bottomWidth = store.get('bottomWidth')
 
     /*
      * Create the points
      */
     points.topCenterpoint = new Point(0, -necklineCoverage)
-    points.foldCenterpoint = new Point(0, totalLength / 2)
-    points.bottomCenterpoint = new Point(0, totalLength)
-    points.bottomSide = new Point(bottomWidth / 4, totalLength)
-    points.bottomToSeatTweak = new Point(
-      seat / 4,
-      (totalLength + measurements.waistToUnderbust + measurements.waistToSeat) / 2
-    )
-    points.seatSide = new Point(seat / 4, measurements.waistToUnderbust + measurements.waistToSeat)
-    points.seatToHipsTweak = new Point(
-      seat / 4,
-      measurements.waistToUnderbust + (measurements.waistToSeat + measurements.waistToHips) / 2
-    )
-    points.hipsSide = new Point(hips / 4, measurements.waistToUnderbust + measurements.waistToHips)
-    points.hipsToWaistTweak = new Point(
-      waist / 4,
-      measurements.waistToUnderbust + measurements.waistToHips / 2
-    )
-    points.waistSide = new Point(waist / 4, measurements.waistToUnderbust)
-    points.waistToUnderbustTweak = new Point(waist / 4, measurements.waistToUnderbust / 2)
-    points.underbustSide = new Point(underbust / 4, 0)
 
     /*
      * Construct the path
      */
-    paths.seam = new Path()
-      .move(points.bottomCenterpoint)
-      .line(points.bottomSide)
-      .curve_(points.bottomToSeatTweak, points.seatSide)
-      .curve_(points.seatToHipsTweak, points.hipsSide)
-      .curve_(points.hipsToWaistTweak, points.waistSide)
-      .curve_(points.waistToUnderbustTweak, points.underbustSide)
-      .line(points.topCenterpoint)
-      .close()
-      .addClass('fabric')
+    paths.seam = paths.shared.clone().line(points.topCenterpoint).close().addClass('fabric')
 
     macro('cutonfold', {
       from: points.topCenterpoint,
@@ -86,6 +56,7 @@ export const frontPanel = {
      * Add paperless if enabled
      */
 
+    console.log(JSON.stringify(points))
     //vertical distances
     if (paperless) {
       macro('vd', {
@@ -97,13 +68,13 @@ export const frontPanel = {
 
       macro('vd', {
         from: points.topCenterpoint,
-        to: points.underbustSide,
+        to: points.topSide,
         x: points.bottomSide.x + sa + 10,
         id: 'vd1',
       })
 
       macro('vd', {
-        from: points.underbustSide,
+        from: points.topSide,
         to: points.waistSide,
         x: points.bottomSide.x + sa + 10,
         id: 'vd2',
@@ -157,23 +128,18 @@ export const frontPanel = {
         id: 'hd3',
       })
       macro('hd', {
-        from: points.underbustSide,
+        from: points.topSide,
         to: points.bottomSide,
-        y: points.underbustSide.y,
+        y: points.topSide.y,
         id: 'hd4',
-      })
-      macro('hd', {
-        from: points.topCenterpoint,
-        to: points.bottomSide,
-        y: points.topCenterpoint.y - 10,
-        id: 'hd5',
       })
 
       //linear distances
       macro('ld', {
         from: points.topCenterpoint,
-        to: points.underbustSide,
+        to: points.topSide,
         id: 'ld1',
+        d: 15,
       })
     }
 
