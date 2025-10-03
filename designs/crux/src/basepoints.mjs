@@ -1,175 +1,8 @@
 import { cbqc, pctBasedOn } from '@freesewing/core'
 import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
 
-function rotateDistanceForP3(part, point, distance, center) {
-  const { options, Path, points, paths, store, log } = part.shorthand()
-
-  const length = store.get('insideSeamFront')
-
-  const dCenter = point.dist(center)
-  let angle = Math.atan(distance / dCenter) * (180 / Math.PI)
-  let aOffset = (distance / dCenter) * -3 //angle *-.05;
-
-  let pDistance,
-    dOffset,
-    pLength,
-    dLength = 0
-  let iteration = 0
-
-  do {
-    points.p3 = point.rotate(angle, center)
-
-    points.p3cp10 = points.p3
-      .shiftFractionTowards(points.pF, options.pctRtoKin / 2)
-      .shiftFractionTowards(points.p10, options.pctRtoKdown)
-    points.p10cp3 = points.p10
-      .shiftFractionTowards(points.floorMiddle, -1 * (options.pctKtoRout + options.fullness))
-      .shiftFractionTowards(points.p3, options.pctKtoRup)
-
-    paths.insideSeamBack = new Path()
-      .move(points.p3)
-      .curve(points.p3cp10, points.p10cp3, points.p10)
-      .hide()
-
-    pLength = paths.insideSeamBack.length()
-
-    pDistance = point.dist(points.p3)
-    dOffset = distance - pDistance
-    dLength = pLength - length
-
-    if (dLength > 0.1) point = point.shiftTowards(center, 0.9 * dLength)
-    else if (dLength < -0.1) point = point.shiftTowards(center, 0.8 * dLength)
-    else {
-      if (dOffset > 0) {
-        if (aOffset > 0) aOffset *= 0.8
-        else aOffset *= -0.8
-      } else {
-        if (aOffset > 0) aOffset *= -0.9
-        else aOffset *= 0.9
-      }
-      angle += aOffset
-    }
-
-    iteration++
-
-    // console.log({
-    //   i: iteration,
-    //   do: dOffset,
-    //   dl: dLength,
-    //   a: angle,
-    // })
-  } while ((dOffset > 0.1 || dOffset < -0.1 || dLength < -0.1 || dLength > 0.1) && iteration < 100)
-
-  if (iteration >= 100) {
-    log.error('Could not find a point for "3" within 100 iterations')
-  }
-}
-
-function rotateDistanceForP4(part, point, distance, center, origin) {
-  const { options, Path, points, paths, store, log } = part.shorthand()
-
-  let aCPu,
-    aCPj,
-    a4to11 = null
-
-  const length = store.get('sideSeamFront')
-  const halfInch = store.get('halfInch')
-  let pLength,
-    dLength,
-    pDistance,
-    dOffset = 0
-
-  let pivotAngle, originalAngle, angleChange
-
-  const dCenter = point.dist(center)
-
-  let direction = 1
-
-  let angle = Math.atan(Math.abs(distance) / dCenter) * (180 / Math.PI)
-  if (distance < 0) {
-    angle = 360 - angle
-    distance *= -1
-    direction = -1
-  }
-  let p = point.rotate(angle, center)
-  let aOffset = (origin.dist(p) / dCenter) * -3 //angle *-.15;
-
-  let iteration = 0
-
-  do {
-    p = point.rotate(angle, center)
-    points.p4 = p.clone()
-
-    pivotAngle = points.floorSide.angle(points.p4)
-    originalAngle = points.floorSide.angle(points.pU)
-    angleChange = originalAngle - pivotAngle
-
-    points.p6 = points.floorSide.shift(
-      points.floorSide.angle(points.pT) - angleChange,
-      points.floorSide.dist(points.pT)
-    )
-    points.p7 = points.floorSide.shift(
-      points.floorSide.angle(points.pA) - angleChange,
-      points.floorSide.dist(points.pA)
-    )
-    points.p6 = points.p6.shift(
-      points.floorSide.angle(points.pT) - angleChange - 90,
-      halfInch * options.fullness * 2
-    )
-    points.p7 = points.p7.shift(
-      points.floorSide.angle(points.pA) - angleChange - 90,
-      halfInch * options.fullness * 2
-    )
-
-    aCPu = points.p7.dist(points.p4) * options.pctAtoO
-    aCPj = points.p7.dist(points.p11) * options.pctAtoC
-
-    a4to11 = points.p4.angle(points.p11)
-
-    // There's a tweak in there that moves the control point in when the fullness setting increases.
-    points.p7cp4 = points.p7.shift(a4to11 + 180 + 5 * options.fullness, aCPu)
-    points.p7cp11 = points.p7.shift(a4to11, aCPj)
-
-    points.p4cp7 = points.p4.shiftFractionTowards(points.p7cp4, options.pctUtoA)
-    points.p11cp7 = points.p11
-      .shiftFractionTowards(points.p7cp11, options.pctJtoA)
-      .shift(0, points.p11.dist(points.pH) * options.fullness)
-
-    paths.sideSeamBack = new Path()
-      .move(points.p11)
-      .curve(points.p11cp7, points.p7cp11, points.p7)
-      .curve(points.p7cp4, points.p4cp7, points.p4)
-      .hide()
-
-    pLength = paths.sideSeamBack.length()
-
-    pDistance = origin.dist(points.p4)
-    dOffset = distance - pDistance
-    dLength = pLength - length
-
-    // First check for the distance, the length of the side seam
-    if (dLength > 0.1) point = point.shiftTowards(center, 0.9 * dLength)
-    else if (dLength < -0.1) point = point.shiftTowards(center, 0.8 * dLength)
-    else {
-      // If the side seam length is okay, check for the waist length
-      if (dOffset > 0) {
-        if (aOffset > 0) aOffset *= 0.8
-        else aOffset *= -0.9
-      } else {
-        if (aOffset > 0) aOffset *= -0.9
-        else aOffset *= 0.9
-      }
-      // We adjust the waist length by altering the angle of rotation
-      angle += aOffset * direction
-    }
-
-    iteration++
-  } while ((dOffset > 0.1 || dOffset < -0.1 || dLength > 0.1 || dLength < -0.1) && iteration < 100)
-
-  if (iteration >= 100) {
-    log.error('Could not find a point for "4" within 100 iterations')
-  }
-}
+import { pathsInsidePath, pocketPresets, createPocketOpening } from './shared.mjs'
+import { rotateDistanceForP3, rotateDistanceForP4 } from './backutils.mjs'
 
 export const basepoints = {
   name: 'crux.basepoints',
@@ -213,8 +46,76 @@ export const basepoints = {
     gussetDepth: { pct: 17.5, min: 5, max: 25, menu: 'fit' },
     gussetWidthFront: { pct: 20, min: 5, max: 50, menu: 'fit' },
     gussetWidthBack: { pct: 10, min: 5, max: 20, menu: 'fit' },
+    frontPocketInside: {
+      bool: false,
+      menu: 'frontpocket',
+    },
+    frontPocketType: {
+      dflt: 'standard',
+      list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+      menu: 'frontpocket',
+    },
+    frontPocketWidth: {
+      pct: 18,
+      min: 5,
+      max: 25,
+      ...pctBasedOn('waist'),
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketHeight: {
+      pct: 55,
+      min: 25,
+      max: 80,
+      ...pctBasedOn('waistToKnee'),
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketCurve: {
+      pct: 52,
+      min: 0,
+      max: 100,
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketOpening: {
+      pct: 25,
+      min: 0,
+      max: 100,
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketOpeningSquareness: {
+      pct: 0,
+      min: 0,
+      max: 100,
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketOpeningAspect: {
+      pct: 40,
+      min: -100,
+      max: 100,
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
+    frontPocketOpeningOffset: {
+      pct: 28,
+      min: 0,
+      max: 100,
+      // eslint-disable-next-line no-unused-vars
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+    },
   },
   draft: ({ options, measurements, Point, Path, points, paths, store, log, part }) => {
+    console.log({ options: JSON.parse(JSON.stringify(options)) })
     // points.pAextra.addCircle(3)
     // points.pB.addCircle(5)
 
@@ -399,6 +300,129 @@ export const basepoints = {
     const isba = paths.insideSeamBack.split(points.gussetBackLeg)
     paths.insideSeamBack = isba[1].hide()
     paths.gussetLegBack = isba[0].hide()
+
+    const pocketType =
+      options.frontPocketType === 'custom' ? options : pocketPresets[options.frontPocketType]
+    const oFrontPocketWidth = pocketType.frontPocketWidth
+    const oFrontPocketHeight = pocketType.frontPocketHeight
+    const oFrontPocketCurve = pocketType.frontPocketCurve
+    const oFrontPocketOpening = pocketType.frontPocketOpening
+    const oFrontPocketOpeningSquareness = pocketType.frontPocketOpeningSquareness
+    const oFrontPocketOpeningAspect = pocketType.frontPocketOpeningAspect
+    const oFrontPocketOpeningOffset = pocketType.frontPocketOpeningOffset
+
+    points.pocketBottomRight = paths.sideSeamFront
+      .reverse()
+      .shiftAlong(measurements.waistToKnee * oFrontPocketHeight)
+    points.pocketTopLeft = points.pU.shiftFractionTowards(points.pW, oFrontPocketWidth * 4)
+    points.pocketBottomLeft = new Point(points.pocketTopLeft.x, points.pocketBottomRight.y)
+    points.sideSeamEdgeRight = paths.sideSeamFront.edge('right')
+    const rightMostEdge =
+      points.pocketBottomRight.y > points.sideSeamEdgeRight.y
+        ? Math.max(points.pocketBottomRight.x, points.sideSeamEdgeRight.x)
+        : points.pocketBottomRight.x
+    const pocketMaxWidth = Math.min(
+      points.pocketBottomRight.x - points.pocketBottomLeft.x,
+      points.sideSeamEdgeRight.x - points.pocketBottomLeft.x
+    )
+    // console.log({
+    //   pocketMaxWidth: pocketMaxWidth,
+    //   pocketBottomRight: points.pocketBottomRight.x,
+    //   pocketBottomLeft: points.pocketBottomLeft.x,
+    //   sideSeamEdgeRight: points.sideSeamEdgeRight.x,
+    //   pocketBottomLeft: points.pocketBottomLeft.x,
+    // })
+
+    // paths.pocketSideSeam = paths.sideSeamFront.split(points.pocketBottomRight)[1]
+
+    const pocketWidth = points.pocketBottomLeft.dist(points.pocketBottomRight)
+    // const pocketCurveSize = pocketWidth * oFrontPocketCurve
+    const pocketCurveSize = Math.min(pocketWidth * oFrontPocketCurve, pocketMaxWidth * 0.52)
+    const pocketControlSize = pocketCurveSize * cbqc
+    // console.log({
+    //   pocketWidth: pocketWidth,
+    //   pocketMaxWidth: pocketMaxWidth,
+    //   pocketCurveSize: pocketCurveSize,
+    //   pocketControlSize: pocketControlSize,
+    //   curveSize: pocketWidth * oFrontPocketCurve,
+    //   curveMaxSize: pocketMaxWidth * 0.55,
+    // })
+    points.pocketBottomLeftUp = points.pocketBottomLeft.shift(90, pocketCurveSize)
+    points.pocketBottomLeftRight = points.pocketBottomLeft.shift(0, pocketCurveSize)
+    points.pocketBottomLeftToUpCp = points.pocketBottomLeft.shift(90, pocketControlSize)
+    points.pocketBottomLeftToRightCp = points.pocketBottomLeft.shift(0, pocketControlSize)
+    const pocketBottomRightHelper = new Point(rightMostEdge + 10, points.pocketBottomRight.y)
+    points.pocketBottomRightHelper = new Point(rightMostEdge + 10, points.pocketBottomRight.y)
+    // points.pocketBottomRightUp = points.pocketBottomRight.shift(90, pocketCurveSize)
+    points.pocketBottomRightUp = pocketBottomRightHelper.shift(90, pocketCurveSize)
+    points.pocketBottomRightLeft = pocketBottomRightHelper.shift(180, pocketCurveSize)
+    points.pocketBottomRightToLeftCp = pocketBottomRightHelper.shift(180, pocketControlSize)
+    points.pocketBottomRightToUpCp = pocketBottomRightHelper.shift(90, pocketControlSize)
+
+    if (points.pocketBottomRightToLeftCp.x > points.pocketBottomRight.x) {
+      points.pocketBottomRightUp = points.pocketBottomRight.copy()
+      points.pocketBottomRightLeft = points.pocketBottomRight.copy()
+      points.pocketBottomRightToLeftCp = points.pocketBottomRight.copy()
+      points.pocketBottomRightToUpCp = points.pocketBottomRight.copy()
+    }
+    paths.pocketLeftBottomCurve = new Path()
+      .move(points.pocketBottomLeftUp)
+      .curve(
+        points.pocketBottomLeftToUpCp,
+        points.pocketBottomLeftToRightCp,
+        points.pocketBottomLeftRight
+      )
+      .hide()
+
+    paths.pocketRightBottomCurve = new Path()
+      .move(points.pocketBottomRightLeft)
+      .curve(
+        points.pocketBottomRightToLeftCp,
+        points.pocketBottomRightToUpCp,
+        points.pocketBottomRightUp
+      )
+      .hide()
+
+    const mycbqc = cbqc * (1 - oFrontPocketOpeningSquareness)
+    let pocketBottomRightInt = paths.sideSeamFront.intersects(paths.pocketRightBottomCurve)
+    console.log({
+      int: pocketBottomRightInt,
+      int2: JSON.parse(JSON.stringify(pocketBottomRightInt)),
+    })
+
+    if (pocketBottomRightInt.length != 0) {
+      points.pocketBottomRightInt = pocketBottomRightInt[0]
+
+      paths.pocketSideSeam = paths.sideSeamFront.split(points.pocketBottomRightInt)[1].hide()
+      paths.pocketRightBottomCurve = paths.pocketRightBottomCurve.split(
+        points.pocketBottomRightInt
+      )[0]
+    } else {
+      paths.pocketSideSeam = paths.sideSeamFront.split(points.pocketBottomRight)[1].hide()
+    }
+
+    createPocketOpening(
+      part,
+      pocketWidth,
+      mycbqc,
+      oFrontPocketOpening,
+      oFrontPocketOpeningOffset,
+      oFrontPocketOpeningAspect
+    )
+
+    paths.pocketSeam = new Path()
+      .move(points.pU)
+      .line(points.pocketTopLeft)
+      .line(points.pocketBottomLeftUp)
+      .join(paths.pocketLeftBottomCurve)
+      .line(points.pocketBottomRightLeft)
+      .join(paths.pocketRightBottomCurve)
+      .join(paths.pocketSideSeam)
+      .close()
+      .hide()
+
+    const segments = pathsInsidePath(paths.pocketSeam, paths.pocketOpening)
+    store.set('pocketSegments', segments)
 
     return part
   },
