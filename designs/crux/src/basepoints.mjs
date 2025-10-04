@@ -3,6 +3,7 @@ import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
 
 import { pathsInsidePath, pocketPresets, createPocketOpening } from './shared.mjs'
 import { rotateDistanceForP3, rotateDistanceForP4 } from './backutils.mjs'
+import { MarkdownSourceCode } from '@eslint/markdown'
 
 export const basepoints = {
   name: 'crux.basepoints',
@@ -32,6 +33,9 @@ export const basepoints = {
     pctKtoRout: 0.15,
     pctKtoRup: 0.25,
     pctKtoH: 0.7,
+
+    pctAtoT: 0.22,
+
     flyWidth: { pct: 0.38, min: 0.2, max: 0.6, ...pctBasedOn('waist'), menu: 'style' },
     // pctAtoO: 0.5,
     // pctAtoC: 0.25,
@@ -40,7 +44,9 @@ export const basepoints = {
     // pctSeatAdjustment: 0.5,
     ventLength: 0.7,
     // fullness: { pct: 0, min: 0, max: 55, menu: 'fit' },
-    waistbandBelowWaist: { pct: 50, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
+    // waistbandBelowWaist: { pct: 50, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
+    waistbandBelowWaist: { pct: 0, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
+    waistbandLower: { pct: 0, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
     // waistReduction: { pct: 1, min: -2, max: 10, ...pctBasedOn('waist'), menu: 'fit' },
     bandBelowKnee: 0.25,
     gussetDepth: { pct: 17.5, min: 5, max: 25, menu: 'fit' },
@@ -114,13 +120,41 @@ export const basepoints = {
         mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
     },
   },
-  draft: ({ options, measurements, Point, Path, points, paths, store, log, part }) => {
+  draft: ({
+    options,
+    measurements,
+    Point,
+    Path,
+    points,
+    paths,
+    store,
+    log,
+    macro,
+    utils,
+    part,
+  }) => {
+    console.log({ m: JSON.parse(JSON.stringify(measurements)) })
     console.log({ options: JSON.parse(JSON.stringify(options)) })
+
+    const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
+    const waistDown = measurements.waistToHips * options.waistbandBelowWaist
+    const waistToFloor = measurements.waistToFloor - waistDown
     // points.pAextra.addCircle(3)
     // points.pB.addCircle(5)
 
-    const waistDown = measurements.waistToHips * options.waistbandBelowWaist
-    const waistToFloor = measurements.waistToFloor - waistDown
+    points.pE.addCircle(6)
+    points.wHips = points.pE
+      .shift(90, measurements.waistToFloor - measurements.inseam - measurements.waistToHips)
+      .addCircle(9)
+    points.wHipsLeft = points.wHips.shift(180, measurements.hips / 8).addCircle(6)
+    points.wHipsRight = points.wHips.shift(0, measurements.hips / 8).addCircle(6)
+
+    points.newWaistBand = points.wHips.shift(
+      90,
+      measurements.waistToHips * (1 - options.waistbandLower)
+    )
+
+    // points.pW.y = points.newWaistBand.y
 
     points.floorMiddle = points.pD.shift(270, waistToFloor) //.addCircle(3)
     points.floorSide = points.floorMiddle.shift(0, measurements.heel / 4)
@@ -136,6 +170,12 @@ export const basepoints = {
       .curve(points.pAextraCPu, points.pUcpA, points.pU)
       .hide()
     store.set('sideSeamFront', paths.sideSeamFront.length())
+
+    points.pU = paths.sideSeamFront.intersectsY(points.newWaistBand.y)[0]
+    points.pW = utils.beamIntersectsY(points.pW, points.pZ, points.newWaistBand.y)
+
+    console.log({ po: JSON.parse(JSON.stringify(points)) })
+    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     const halfInch = store.get('halfInch')
     const waist = store.get('waist')
@@ -190,6 +230,8 @@ export const basepoints = {
       .curve(points.pZcpR, points.pRcpZ, points.pR)
       .hide()
 
+    // macro('pd',{d:10,path:paths.crotchSeamFront,force:true})
+
     points.pRcpK = points.pR
       .shiftFractionTowards(points.pF, options.pctRtoKin)
       .shiftFractionTowards(points.pK, options.pctRtoKdown)
@@ -222,9 +264,6 @@ export const basepoints = {
       .move(points.gussetFront)
       .curve(points.gussetFrontCp, points.gussetFrontLeg, points.gussetFrontLeg)
       .hide()
-
-    // console.log({ po: JSON.parse(JSON.stringify(points)) })
-    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     const csfa = paths.crotchSeamFront.split(points.gussetFront)
     paths.crotchSeamFront = csfa[0].hide()
@@ -289,9 +328,6 @@ export const basepoints = {
       .move(points.gussetBack)
       .curve(points.gussetBackCp, points.gussetBackLeg, points.gussetBackLeg)
       .hide()
-
-    // console.log({ po: JSON.parse(JSON.stringify(points)) })
-    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     const csba = paths.crotchSeamBack.split(points.gussetBack)
     paths.crotchSeamBack = csba[0].hide()

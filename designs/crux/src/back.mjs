@@ -1,9 +1,28 @@
+import { measurements } from '../../../packages/config/src/measurements.mjs'
 import { basepoints } from './basepoints.mjs'
 
 export const back = {
   name: 'crux.back',
   from: basepoints,
-  draft: ({ options, Path, points, paths, Snippet, snippets, sa, store, macro, part }) => {
+  draft: ({
+    options,
+    measurements,
+    Path,
+    points,
+    paths,
+    Snippet,
+    snippets,
+    sa,
+    store,
+    macro,
+    part,
+  }) => {
+    points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
+    const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
+    points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips).addCircle(15)
+    points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8).addCircle(6)
+    points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8).addCircle(6)
+
     paths.seam = paths.waistSeamBack
       .join(paths.crotchSeamBack)
       .join(paths.gussetBack)

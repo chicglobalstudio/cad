@@ -1,4 +1,42 @@
+import { Point } from '@freesewing/core'
 import { basepoints } from './basepoints.mjs'
+
+function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide) {
+  const { Path, points, paths, log } = part.shorthand()
+  console.log({ a: JSON.parse(JSON.stringify(points[side])) })
+
+  let iter = 0
+  let diff = 0
+  do {
+    points[side + 'Cp'] = points[side].shift(controlAngle, controlSide)
+    paths[side] = new Path()
+      .move(points[bottom])
+      .curve(points[bottom], points[side + 'Cp'], points[side])
+      .hide()
+
+    diff = target - paths[side].length()
+
+    console.log({ p: JSON.parse(JSON.stringify(points)) })
+
+    console.log({
+      i: iter,
+      d: diff.toFixed(3),
+      ca: controlAngle.toFixed(3),
+      cs: controlSide.toFixed(3),
+      p: points[side].x.toFixed(3) + ',' + points[side].y.toFixed(3),
+      cp: points[side + 'Cp'].x.toFixed(3) + ',' + points[side + 'Cp'].y.toFixed(3),
+    })
+
+    controlSide += diff * 0.7
+    points[side] = points[side].shift(controlAngle + 180, diff * 0.3)
+    // controlAngle = points[side1].angle(points[side2]) + 90
+
+    iter++
+  } while (iter < 100 && (diff > 0.1 || diff < -0.1))
+  if (iter >= 100) {
+    log.error('Could not find a point for "gussetTopRight" within 100 iterations')
+  }
+}
 
 export const gusset = {
   name: 'crux.gusset',
@@ -20,10 +58,18 @@ export const gusset = {
     macro,
     part,
   }) => {
+    // const newGussetWidthLeft = paths.gussetCrotchBack.length()
+    // const newGussetWidthRight = paths.gussetCrotchFront.length()
+    // const newGussetExtraSpace = (newGussetWidthLeft+newGussetWidthRight)*(options.gussetExtraSpace)
+
+    // points.newGussetMiddle = new Point(0, 0)
+    // points.newGussetLeft = points.newGussetMiddle.shift(180, newGussetWidthLeft +newGussetExtraSpace * 0.5)
+    // points.newGussetRight = points.newGussetMiddle.shift(0, newGussetWidthRight +newGussetExtraSpace  * 0.5)
+
     const deltaX = points.gussetFrontLeg.x - points.gussetBackLeg.x
     const deltaY = points.gussetFrontLeg.y - points.gussetBackLeg.y
 
-    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
+    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     points.gussetBackToP3cp = paths.gussetCrotchBack.ops[1].cp1
     points.gussetP3ToBackcp = paths.gussetCrotchBack.ops[1].cp2
@@ -86,107 +132,87 @@ export const gusset = {
       ],
     })
 
-    points.gussetTopRight = points.gussetFront.copy()
-    points.gussetTopLeft = points.gussetBack.copy()
+    points.gussetRight = points.gussetFront.copy()
+    points.gussetLeft = points.gussetBack.copy()
     points.gussetBottom = points.gussetBackLeg.copy()
 
     const targetRight = paths.gussetFront.length()
     const targetLeft = paths.gussetBack.length()
-    let controlRight = points.gussetTopRight.dist(points.gussetFrontCp)
-    let controlLeft = points.gussetTopLeft.dist(points.gussetBackCp)
-    let controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
-    let iter = 0
-    let diff = 0
-    do {
-      points.gussetTopRightCp = points.gussetTopRight.shift(controlAngle, controlRight)
-      paths.seamRight = new Path()
-        .move(points.gussetBottom)
-        .curve(points.gussetBottom, points.gussetTopRightCp, points.gussetTopRight)
-        .hide()
+    let controlRight = points.gussetRight.dist(points.gussetFrontCp)
+    let controlLeft = points.gussetLeft.dist(points.gussetBackCp)
+    let controlAngle = points.gussetRight.angle(points.gussetLeft) + 90
 
-      diff = targetRight - paths.seamRight.length()
-      controlRight += diff
-      points.gussetTopRight = points.gussetTopRight.shift(controlAngle + 180, diff * 0.2)
-      controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
+    adjustGussetSide(part, 'gussetRight', 'gussetBottom', targetRight, controlAngle, controlRight)
+    controlAngle = points.gussetRight.angle(points.gussetLeft) + 90
+    adjustGussetSide(part, 'gussetLeft', 'gussetBottom', targetLeft, controlAngle, controlLeft)
 
-      iter++
-      console.log({
-        i: iter,
-        d: diff,
-      })
-    } while (iter < 100 && (diff > 0.1 || diff < -0.1))
-    if (iter >= 100) {
-      log.error('Could not find a point for "gussetTopRight" within 100 iterations')
-    }
-    iter = 0
-    diff = 0
-    do {
-      points.gussetTopLeftCp = points.gussetTopLeft.shift(controlAngle, controlLeft)
-      paths.seamLeft = new Path()
-        .move(points.gussetTopLeft)
-        .curve(points.gussetTopLeftCp, points.gussetBottom, points.gussetBottom)
-        .hide()
+    // points.newGussetBottom = new Point(0, targetRight)
 
-      diff = targetLeft - paths.seamLeft.length()
-      controlLeft += diff
-      points.gussetTopLeft = points.gussetTopLeft.shift(controlAngle + 180, diff * 0.2)
-      controlAngle = points.gussetTopRight.angle(points.gussetTopLeft) + 90
+    // adjustGussetSide(part, 'newGussetRight', 'newGussetBottom', targetRight, controlAngle, controlRight)
+    // controlAngle = points.gussetRight.angle(points.gussetLeft) + 90
+    // adjustGussetSide(part, 'newGussetLeft', 'newGussetBottom', targetLeft, controlAngle, controlLeft)
 
-      iter++
-      console.log({
-        i: iter,
-        d: diff,
-        a: controlAngle,
-      })
-    } while (iter < 100 && (diff > 0.1 || diff < -0.1))
-    if (iter >= 100) {
-      log.error('Could not find a point for "gussetTopLeft" within 100 iterations')
-    }
+    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     macro('transform', {
       transform: 'rotate',
       angle: 270 - controlAngle,
       center: points.gussetBottom,
       clone: false,
-      points: ['gussetTopRight', 'gussetTopRightCp', 'gussetTopLeft', 'gussetTopLeftCp'],
-      paths: ['seamLeft', 'seamRight'],
+      points: ['gussetRight', 'gussetRightCp', 'gussetLeft', 'gussetLeftCp'],
+      paths: ['gussetLeft', 'gussetRight'],
     })
 
     macro('mirror', {
       clone: true,
-      mirror: [points.gussetTopRight, points.gussetTopLeft],
+      mirror: [points.gussetRight, points.gussetLeft],
       points: ['gussetBottom'],
-      paths: ['seamLeft', 'seamRight'],
+      paths: ['gussetLeft', 'gussetRight'],
     })
-    paths.mirroredSeamRight = paths.mirroredSeamRight.reverse().hide()
-    paths.mirroredSeamLeft = paths.mirroredSeamLeft.reverse().hide()
+    paths.mirroredGussetRight = paths.mirroredGussetRight.reverse().hide()
+    paths.mirroredGussetLeft = paths.mirroredGussetLeft.reverse().hide()
+
+    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     paths.seam = new Path()
-      .move(points.gussetTopRight)
-      .join(paths.mirroredSeamRight)
-      .join(paths.mirroredSeamLeft)
-      .join(paths.seamLeft)
-      .join(paths.seamRight)
-      .close()
+      .move(points.gussetBottom)
+      .join(paths.gussetRight)
+      .join(paths.mirroredGussetRight)
+      .join(paths.mirroredGussetLeft.reverse())
+      .join(paths.gussetLeft.reverse())
 
-    points.gussetTopMiddle = points.gussetTopRight.shiftFractionTowards(points.gussetTopLeft, 0.5)
-    const gussetWidth = points.gussetTopRight.dist(points.gussetTopLeft)
+    // macro('mirror', {
+    //   clone: true,
+    //   mirror: [points.newGussetRight, points.newGussetLeft],
+    //   points: ['newGussetBottom'],
+    //   paths: ['newGussetLeft', 'newGussetRight'],
+    // })
+    //   paths.newseam = new Path()
+    //   .move(points.newGussetBottom)
+    //   .join(paths.newGussetRight)
+    //   .join(paths.mirroredNewGussetRight)
+    //   .join(paths.mirroredNewGussetLeft.reverse())
+    //   .join(paths.newGussetLeft.reverse())
+    //   // .close()
+
+    points.gussetTopMiddle = points.gussetRight.shiftFractionTowards(points.gussetLeft, 0.5)
+    const gussetWidth = points.gussetRight.dist(points.gussetLeft)
     points.gl1 = points.gussetTopMiddle.shift(45, gussetWidth * 0.5).shift(270, gussetWidth * 0.3)
     points.gl2 = points.gussetTopMiddle.shift(225, gussetWidth * 0.5).shift(270, gussetWidth * 0.3)
 
     if (complete) {
-      paths.seamRight.addText('front', 'center')
-      paths.mirroredSeamRight.addText('front', 'center')
-      paths.seamLeft.addText('back', 'center')
-      paths.mirroredSeamLeft.addText('back', 'center')
+      paths.gussetRight.addText('front', 'center')
+      paths.mirroredGussetRight.addText('front', 'center')
+      paths.gussetLeft.addText('back', 'center')
+      paths.mirroredGussetLeft.addText('back', 'center')
     }
 
-    snippets.right = new Snippet('notch', points.gussetTopRight)
-    snippets.left = new Snippet('notch', points.gussetTopLeft)
+    snippets.right = new Snippet('notch', points.gussetRight)
+    snippets.left = new Snippet('notch', points.gussetLeft)
     snippets.top = new Snippet('notch', points.mirroredGussetBottom)
     snippets.bottom = new Snippet('notch', points.gussetBottom)
 
-    points.gridAnchor = points.gussetTopRight.clone()
+    points.gridAnchor = points.gussetRight.clone()
 
     store.cutlist.addCut({ cut: 1, from: 'fabric' })
 
