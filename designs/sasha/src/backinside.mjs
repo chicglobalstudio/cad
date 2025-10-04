@@ -17,8 +17,8 @@ export const backInside = {
     // custom split of armhole and curve from there to dart tip
     // NOTE: paths.armhole is generated in nobleBackPoints
     const backArmholeDartPosition = Math.max(
-      Math.min(0.9, options.armholeDartPosition + options.armholeDartPositionBackOffset),
-      0.1
+      Math.min(0.99, options.armholeDartPosition + options.armholeDartPositionBackOffset),
+      0.01
     )
     points.armholeSplit = paths.armhole.shiftFractionAlong(backArmholeDartPosition)
 
