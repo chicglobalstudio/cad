@@ -1,32 +1,30 @@
-import { backInside as nobleBackInside } from '@freesewing/noble'
-import { frontInside as sashaFrontInside } from '@freesewing/sasha'
+import { backInside as sashaBackInside } from '@freesewing/sasha'
 
 export const backOutside = {
   name: 'sasha.backOutside',
-  from: nobleBackInside,
-  after: sashaFrontInside,
-  hide: { from: true },
+  from: sashaBackInside,
   draft: ({ sa, store, Point, points, Path, paths, Snippet, snippets, options, macro, part }) => {
-    // Hide Noble paths
+    // hide the paths(s) inherited from sashaFrontInside
     for (const key of Object.keys(paths)) paths[key].hide()
-    // for (const i in snippets) delete snippets[i] // keep the notches etc
+    // hide the notches
+    for (const i in snippets) delete snippets[i]
 
-    // take Noble paths, split into convenient pieces
+    // custom split of armhole and curve from there to dart tip
+    // NOTE: paths.armhole is generated in nobleBackPoints
+    const lowerArmholeCurve = paths.armhole.split(points.armholeSplit)[0]
+
+    // NOTE: paths.sashaDartToArmhole is inherited from sashaBackInside
+
+    // redraw remaining paths as in Noble
     // NOTE: nobleBackInside is drawn from cbNeck to waistCenter to dart to waistSide to armhole etc
-    // NOTE: halvesA can be empty if noble does not create a dart
-    // when that happens, use dartBottomRight instead
-    let halvesA = paths.insideSeam.split(points.dartTip)
-    if (!halvesA[1]) {
-      halvesA = paths.insideSeam.split(points.dartBottomRight)
-    }
-    const halvesB = halvesA[1].split(points.dartBottomRight)
-    const halvesC = halvesB[1].split(points.waistSide)
-    const halvesD = halvesC[1].split(points.armhole)
-    const halvesE = halvesD[1].split(points.shoulderPoint)
 
-    const nobleDartRightHalf = halvesB[0]
-    const nobleSide = halvesD[0]
-    const nobleArmholeCurve = halvesE[0]
+    // nobleSide: points.waistSide --> points.armhole
+    const nobleSide = new Path().move(points.waistSide).curve_(points.waistSideCp2, points.armhole)
+
+    // nobleDartRightHalf: points.dartBottomRight --> points.dartTip
+    const nobleDartRightHalf = new Path()
+      .move(points.dartTip)
+      .curve(points.shoulderDartCpDown, points.dartRightCp, points.dartBottomRight)
 
     // skirt portion consists of a rectangle and a 'godet' (but as one piece)
     points.sideSkirtHem = points.waistSide.shift(270, store.get('skirtLength'))
@@ -35,21 +33,6 @@ export const backOutside = {
       270 - store.get('skirtDartAngle'),
       store.get('skirtLength')
     )
-
-    // code below is copied from backinside
-    // separate the armhole 1/3 of the way down = 2/3 of the way up
-    points.armholeSplit = nobleArmholeCurve.shiftFractionAlong(2 / 3)
-    const halvesArmhole = nobleArmholeCurve.split(points.armholeSplit)
-    const lowerArmholeCurve = halvesArmhole[0] // backinside uses [1] instead
-
-    // roughly circular path from point of tip to armhole split to bottom of armhole
-    const nobleDartToArmhole = new Path()
-      .move(points.dartTip)
-      .curve(
-        points.dartTip.shift(90, -points.dartTip.dy(points.armholeSplit) * 0.4),
-        points.armholeSplit.shift(180, -points.armholeSplit.dx(points.dartTip) * 0.5),
-        points.armholeSplit
-      )
 
     // assemble the seam from these paths
     paths.outsideSeam = new Path()
@@ -65,11 +48,13 @@ export const backOutside = {
       .move(points.sideSkirtHem)
       .join(nobleSide)
       .join(lowerArmholeCurve)
-      .join(nobleDartToArmhole.reverse())
+      .join(paths.sashaDartToArmhole.reverse())
       .join(nobleDartRightHalf || new Path().move(points.dartBottomRight)) // go through dartBottomRight either way
       .line(points.godetEnd) // close() is not enough to get a good seam allowance
       .close()
       .addClass('fabric')
+
+    paths.sashaDartToArmhole.hide() // avoid drawing it twice (which would make the line thicker)
 
     // mark the waist line with notches
     macro('sprinkle', {
