@@ -140,7 +140,7 @@ export const frontInside = {
     })
 
     // cutlist
-    store.cutlist.setCut({ cut: 2, from: 'fabric', onFold: true })
+    store.cutlist.setCut({ cut: 1, from: 'fabric', onFold: true })
 
     // cutonfold
     macro('cutonfold', {
