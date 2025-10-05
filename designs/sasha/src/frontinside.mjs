@@ -10,7 +10,6 @@ export const frontInside = {
     'seat',
     'crossSeam',
     'crossSeamFront',
-    'upperLeg',
     'waistToHips',
     'waistToSeat',
     'waistToKnee',
