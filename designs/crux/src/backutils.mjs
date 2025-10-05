@@ -158,12 +158,18 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       }
       // We adjust the waist length by altering the angle of rotation
       angle += aOffset * direction
+      console.log({
+        i: iteration,
+        do: dOffset,
+        dl: dLength,
+        a: angle,
+      })
     }
 
     iteration++
   } while ((dOffset > 0.1 || dOffset < -0.1 || dLength > 0.1 || dLength < -0.1) && iteration < 100)
 
   if (iteration >= 100) {
-    log.error('Could not find a point for "4" within 100 iterations')
+    // log.error('Could not find a point for "4" within 100 iterations')
   }
 }

@@ -1,5 +1,6 @@
 import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
+import { test } from './test.mjs'
 import { back } from './back.mjs'
 import { front } from './front.mjs'
 import { pocketFront } from './pocketfront.mjs'

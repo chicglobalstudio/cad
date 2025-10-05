@@ -180,6 +180,7 @@ export const gusset = {
       .join(paths.mirroredGussetRight)
       .join(paths.mirroredGussetLeft.reverse())
       .join(paths.gussetLeft.reverse())
+      .close()
 
     // macro('mirror', {
     //   clone: true,

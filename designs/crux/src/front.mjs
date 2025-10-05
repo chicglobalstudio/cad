@@ -17,9 +17,9 @@ export const front = {
     macro,
     part,
   }) => {
-    if (complete) {
-      paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
-    }
+    // if (complete) {
+    paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
+    // }
 
     paths.seam = paths.waistSeamFront
       .join(paths.fly)
