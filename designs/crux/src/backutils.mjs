@@ -1,3 +1,7 @@
+// import { utils } from "mocha"
+
+import { measurements } from '../../../packages/config/src/measurements.mjs'
+
 export function rotateDistanceForP3(part, point, distance, center) {
   const { options, Path, points, paths, store, log } = part.shorthand()
 
@@ -17,7 +21,7 @@ export function rotateDistanceForP3(part, point, distance, center) {
     points.p3 = point.rotate(angle, center)
 
     points.p3cp10 = points.p3
-      .shiftFractionTowards(points.pF, options.pctRtoKin / 2)
+      .shiftFractionTowards(points.pF, options.pctRtoKin)
       .shiftFractionTowards(points.p10, options.pctRtoKdown)
     points.p10cp3 = points.p10
       .shiftFractionTowards(points.floorMiddle, -1 * (options.pctKtoRout + options.fullness))
@@ -63,7 +67,7 @@ export function rotateDistanceForP3(part, point, distance, center) {
 }
 
 export function rotateDistanceForP4(part, point, distance, center, origin) {
-  const { options, Path, points, paths, store, log } = part.shorthand()
+  const { options, Path, points, paths, store, utils, log } = part.shorthand()
 
   let aCPu,
     aCPj,
@@ -88,14 +92,25 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     distance *= -1
     direction = -1
   }
-  let p = point.rotate(angle, center)
-  let aOffset = (origin.dist(p) / dCenter) * -3 //angle *-.15;
 
+  // let p = point.rotate(angle, center)
+  // let aOffset = (origin.dist(p) / dCenter) * -3 //angle *-.15;
+
+  // points.pY = points.p5shiftTowards(points.pT,measurements.seatBack*.5).addCircle(7)
+  // points.p6 = points.p5shiftTowards(points.pT,measurements.seatBack*.5 +halfInch*4).addCircle(9)
+
+  let p = undefined
+  let p4Length = length
   let iteration = 0
 
+  // console.log({i:JSON.parse(JSON.stringify(utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)))})
+  // points.p4temp0 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[0].addCircle(5)
+  // points.p4temp1 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[1].addCircle(9)
+  // points.pU.addCircle(2)
   do {
-    p = point.rotate(angle, center)
+    p = utils.circlesIntersect(points.p2, store.get('waistbandTargetBack'), center, p4Length)[1]
     points.p4 = p.clone()
+    // points['p4_'+iteration] = p.clone().addCircle(4)
 
     pivotAngle = points.floorSide.angle(points.p4)
     originalAngle = points.floorSide.angle(points.pU)
@@ -140,31 +155,18 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
 
     pLength = paths.sideSeamBack.length()
 
-    pDistance = origin.dist(points.p4)
-    dOffset = distance - pDistance
-    dLength = pLength - length
+    dOffset = 0
+    dLength = length - pLength
 
-    // First check for the distance, the length of the side seam
-    if (dLength > 0.1) point = point.shiftTowards(center, 0.9 * dLength)
-    else if (dLength < -0.1) point = point.shiftTowards(center, 0.8 * dLength)
-    else {
-      // If the side seam length is okay, check for the waist length
-      if (dOffset > 0) {
-        if (aOffset > 0) aOffset *= 0.8
-        else aOffset *= -0.9
-      } else {
-        if (aOffset > 0) aOffset *= -0.9
-        else aOffset *= 0.9
-      }
-      // We adjust the waist length by altering the angle of rotation
-      angle += aOffset * direction
-      console.log({
-        i: iteration,
-        do: dOffset,
-        dl: dLength,
-        a: angle,
-      })
-    }
+    p4Length += dLength
+
+    console.log({
+      i: iteration,
+      dLength: dLength,
+      pl: pLength,
+      pa: pivotAngle,
+      ac: angleChange,
+    })
 
     iteration++
   } while ((dOffset > 0.1 || dOffset < -0.1 || dLength > 0.1 || dLength < -0.1) && iteration < 100)

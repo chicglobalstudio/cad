@@ -15,6 +15,7 @@ export const basepoints = {
   },
   measurements: [
     'waist',
+    'waistBack',
     'hips',
     'inseam',
     'seat',
@@ -29,10 +30,14 @@ export const basepoints = {
     pctZtoR: 0.35,
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
-    pctRtoKin: 0.75,
-    pctRtoKdown: 0.25,
-    pctKtoRout: 0.15,
-    pctKtoRup: 0.25,
+    // pctRtoKin: 0.75,
+    pctRtoKin: { pct: 125, min: 0, max: 200, menu: 'style' },
+    // pctRtoKdown: 0.25,
+    pctRtoKdown: { pct: 20, min: 0, max: 50, menu: 'style' },
+    // pctKtoRout: 0.15,
+    pctKtoRout: { pct: 15, min: 0, max: 50, menu: 'style' },
+    // pctKtoRup: 0.25,
+    pctKtoRup: { pct: 20, min: 0, max: 50, menu: 'style' },
     pctKtoH: 0.7,
 
     pctAtoT: 0.22,
@@ -144,9 +149,27 @@ export const basepoints = {
     console.log({ m: JSON.parse(JSON.stringify(measurements)) })
     console.log({ options: JSON.parse(JSON.stringify(options)) })
 
+    const waistToHipsFront = measurements.waist - measurements.waistBack - measurements.hips * 0.5
+    const waistToHipsBack = measurements.waistBack - measurements.hips * 0.5
+
+    const waistbandTargetFront =
+      waistToHipsFront * (1 - options.waistbandLower) + measurements.hips * 0.5 * 0.5
+    const waistbandTargetBack =
+      waistToHipsBack * (1 - options.waistbandLower) + measurements.hips * 0.5 * 0.5
+    store.set('waistbandTargetFront', waistbandTargetFront)
+    store.set('waistbandTargetBack', waistbandTargetBack)
+
+    console.log({
+      wf: measurements.waist - measurements.waistBack,
+      hi: measurements.hips * 0.5,
+      w2h: measurements.waist - measurements.waistBack - measurements.hips * 0.5,
+      t: waistToHipsFront * (1 - options.waistbandLower) + measurements.hips * 0.5,
+    })
+
     const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
-    const waistDown = measurements.waistToHips * options.waistbandBelowWaist
-    const waistToFloor = measurements.waistToFloor - waistDown
+    // const waistDown = measurements.waistToHips * options.waistbandBelowWaist
+    const waistDown = measurements.waistToHips * options.waistbandLower
+    const waistbandToFloor = measurements.waistToFloor - waistDown
 
     const seatFront = measurements.seat - measurements.seatBack
 
@@ -171,7 +194,8 @@ export const basepoints = {
       measurements.waistToHips * (1 - options.waistbandLower)
     )
 
-    points.floorMiddle = points.pD.shift(270, waistToFloor) //.addCircle(3)
+    // points.floorMiddle = points.pD.shift(270, waistbandToFloor) //.addCircle(3)
+    points.floorMiddle = points.pD.shift(270, measurements.waistToFloor) //.addCircle(3)
     points.floorSide = points.floorMiddle.shift(0, measurements.heel / 4)
     points.floorIn = points.floorMiddle.shift(180, measurements.heel / 4)
 
@@ -179,25 +203,46 @@ export const basepoints = {
       .shiftFractionTowards(points.pAextraCPj, options.pctJtoA)
       .shift(0, points.pJ.dist(points.pH) * options.fullness)
 
-    paths.sideSeamFront = new Path()
-      .move(points.floorSide)
-      .curve(points.floorSideCpA, points.pAextraCPj, points.pAextra)
-      .curve(points.pAextraCPu, points.pUcpA, points.pU)
-      .hide()
+    let diff = 0
+    let iteration = 0
+    let pUtemp = points.pU.shift(180, diff)
+    let pUcpAtemp
+    do {
+      pUtemp = pUtemp.shift(180, diff)
+      pUcpAtemp = pUtemp.shiftFractionTowards(points.pAextraCPu, options.pctUtoA)
+      console.log('-------------')
 
-    points.frontWaistSide = paths.sideSeamFront.intersectsY(points.newWaistBand.y)[0]
-    points.frontWaistCenter = utils.beamIntersectsY(points.pW, points.pZ, points.newWaistBand.y)
+      paths.sideSeamFront = new Path()
+        .move(points.floorSide)
+        .curve(points.floorSideCpA, points.pAextraCPj, points.pAextra)
+        .curve(points.pAextraCPu, pUcpAtemp, pUtemp)
+        .hide()
+
+      points.frontWaistSide = paths.sideSeamFront.intersectsY(points.newWaistBand.y)[0]
+      points.frontWaistCenter = utils.beamIntersectsY(points.pW, points.pZ, points.newWaistBand.y)
+
+      diff = points.frontWaistSide.dist(points.frontWaistCenter) - waistbandTargetFront
+      iteration++
+      console.log({ i: iteration, d: diff })
+    } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
+
     points.frontWaistMiddle = new Point(points.pD.x, points.newWaistBand.y)
 
     paths.sideSeamFront = paths.sideSeamFront.split(points.frontWaistSide)[0].hide()
     store.set('sideSeamFront', paths.sideSeamFront.length())
+    console.log({
+      w2f: measurements.waistToFloor,
+      sl: paths.sideSeamFront.length(),
+      wb2f: waistbandToFloor,
+      wd: waistDown,
+    })
 
     // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
     // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
     // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
-    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistToFloor * options.legLength)
+    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * options.legLength)
     // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
-
+    console.log('=============')
     // paths.sideSeamFront = new Path()
     //   .move(points.hemSide)
     //   .curve(points.hemSideCpA, points.pAextraCPj, points.pAextra)
@@ -262,8 +307,9 @@ export const basepoints = {
       .move(points.frontWaistSide)
       .line(points.frontWaistCenter)
       .hide()
+      .addText('target: ' + waistbandTargetFront, 'note center')
 
-    store.set('waistLengthFront', paths.waistSeamFront.line(points.flyTop).length())
+    store.set('waistLengthFront', paths.waistSeamFront.length())
 
     paths.crotchSeamFront = new Path()
       .move(points.pZ)
@@ -296,6 +342,8 @@ export const basepoints = {
     // .move(points.pR)
     // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
     // .hide()
+
+    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
 
     points.hemIn = paths.insideSeamFront.intersectsY(points.hemSide.y)[0]
 
@@ -347,7 +395,8 @@ export const basepoints = {
     // const seat = store.get('seat')
     const seat = measurements.seatBack
 
-    points.p2 = points.frontWaistMiddle.shift(90, seat / 12 + halfInch)
+    // points.p2 = points.frontWaistMiddle.shift(90, seat / 11 + halfInch)
+    points.p2 = points.frontWaistMiddle.shift(90, seat / 16 /* + halfInch*/)
     points.p10 = points.floorIn.shiftTowards(points.floorMiddle, -halfInch)
     rotateDistanceForP3(part, points.pR.clone(), halfInch * 2, points.floorIn)
 
@@ -364,6 +413,8 @@ export const basepoints = {
     points.hemSideBack = paths.sideSeamBack.shiftAlong(
       store.get('sideSeamFront') - store.get('sideSeamFrontHem')
     )
+
+    paths.insideSeamBackTemp = paths.insideSeamBack.clone().unhide().addClass('note')
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
@@ -398,7 +449,12 @@ export const basepoints = {
     paths.legSeamBack = new Path().move(points.hemInBack).line(points.hemSideBack).hide()
     store.set('legSeamBack', paths.legSeamBack.length())
 
-    paths.waistSeamBack = new Path().move(points.p4).line(points.p2).hide()
+    paths.waistSeamBack = new Path()
+      .move(points.p4)
+      .line(points.p2)
+      .hide()
+      .addText('target: ' + waistbandTargetBack, 'note center')
+
     store.set('waistLengthBack', paths.waistSeamBack.length())
 
     points.gussetBack = paths.crotchSeamBack.shiftFractionAlong(1 - options.gussetWidthBack)

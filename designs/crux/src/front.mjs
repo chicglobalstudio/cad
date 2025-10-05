@@ -38,27 +38,30 @@ export const front = {
     snippets.gussetFront = new Snippet('notch', points.gussetFront)
     snippets.gussetFrontLeg = new Snippet('notch', points.gussetFrontLeg)
 
-    points.gridAnchor = points.pO.clone()
+    macro('pd', { d: 10, path: paths.waistSeamFront, force: true })
+    paths.waistSeamFront.unhide()
 
-    store.cutlist.addCut({ cut: 2, from: 'fabric' })
+    // points.gridAnchor = points.pO.clone()
 
-    points.logo = points.pE.clone()
-    snippets.logo = new Snippet('logo', points.logo)
-    points.title = points.logo.shift(270, 80)
-    macro('title', {
-      nr: 1,
-      at: points.title,
-      title: 'front',
-      align: 'center',
-    })
+    // store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.scaleboxAnchor = points.pD.shift(270, 60)
-    macro('scalebox', { at: points.scaleboxAnchor })
+    // points.logo = points.pE.clone()
+    // snippets.logo = new Snippet('logo', points.logo)
+    // points.title = points.logo.shift(270, 80)
+    // macro('title', {
+    //   nr: 1,
+    //   at: points.title,
+    //   title: 'front',
+    //   align: 'center',
+    // })
 
-    macro('grainline', {
-      from: points.pocketBL.shiftFractionTowards(points.pocketTL, -0.9),
-      to: points.pocketTL,
-    })
+    // points.scaleboxAnchor = points.pD.shift(270, 60)
+    // macro('scalebox', { at: points.scaleboxAnchor })
+
+    // macro('grainline', {
+    //   from: points.pocketBL.shiftFractionTowards(points.pocketTL, -0.9),
+    //   to: points.pocketTL,
+    // })
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
