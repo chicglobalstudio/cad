@@ -38,7 +38,8 @@ export const front = {
     snippets.gussetFront = new Snippet('notch', points.gussetFront)
     snippets.gussetFrontLeg = new Snippet('notch', points.gussetFrontLeg)
 
-    macro('pd', { d: 10, path: paths.waistSeamFront, force: true })
+    macro('pd', { d: 10, id: 'w', path: paths.waistSeamFront, force: true })
+    macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
     paths.waistSeamFront.unhide()
 
     // points.gridAnchor = points.pO.clone()

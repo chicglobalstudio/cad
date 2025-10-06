@@ -37,8 +37,10 @@ export const back = {
     snippets.gussetBack = new Snippet('notch', points.gussetBack)
     snippets.gussetBackLeg = new Snippet('notch', points.gussetBackLeg)
 
-    macro('pd', { id: 'W', d: 10, path: paths.waistSeamBack, force: true })
+    macro('pd', { id: 'W1', d: 10, path: paths.curveLeftOfDart, force: true })
+    macro('pd', { id: 'W2', d: 10, path: paths.curveRightOfDart, force: true })
     macro('pd', { id: 'c', d: 10, path: paths.crotchSeamBack, force: true })
+    macro('pd', { id: 's', d: 10, path: paths.sideSeamBack, force: true })
     paths.waistSeamBack.unhide()
     // points.gridAnchor = points.pO.clone()
 

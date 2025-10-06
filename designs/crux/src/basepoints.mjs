@@ -2,7 +2,7 @@ import { cbqc, pctBasedOn } from '@freesewing/core'
 import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
 
 import { pathsInsidePath, pocketPresets, createPocketOpening } from './shared.mjs'
-import { rotateDistanceForP3, rotateDistanceForP4 } from './backutils.mjs'
+import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
 import { MarkdownSourceCode } from '@eslint/markdown'
 
 export const basepoints = {
@@ -22,11 +22,16 @@ export const basepoints = {
     'seatBack',
     'waistToKnee',
     'waistToHips',
+    'waistToSeat',
     'waistToFloor',
     'knee',
     'heel',
   ],
   options: {
+    curvedDarts: { bool: true, menu: 'style' },
+    curvedDartControlAngle: 2,
+    curvedDartTopControlOffset: 0.2,
+    curvedDartBottomControlOffset: 0.4,
     pctZtoR: 0.35,
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
@@ -170,8 +175,8 @@ export const basepoints = {
     // const waistDown = measurements.waistToHips * options.waistbandBelowWaist
     const waistDown = measurements.waistToHips * options.waistbandLower
     const waistbandToFloor = measurements.waistToFloor - waistDown
-
     const seatFront = measurements.seat - measurements.seatBack
+    store.set('waistDown', waistDown)
 
     console.log({ seat: store.get('seat'), seatFront: seatFront })
     points.pE = points.pA.shift(180, seatFront / 4)
@@ -343,7 +348,7 @@ export const basepoints = {
     // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
     // .hide()
 
-    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
+    // paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
 
     points.hemIn = paths.insideSeamFront.intersectsY(points.hemSide.y)[0]
 
@@ -414,7 +419,26 @@ export const basepoints = {
       store.get('sideSeamFront') - store.get('sideSeamFrontHem')
     )
 
-    paths.insideSeamBackTemp = paths.insideSeamBack.clone().unhide().addClass('note')
+    // const curveWithDart = addDartToCurve(
+    //     part,
+    //     paths.waistBandBack,
+    //     paths.waistBandBack.length() * 0.45,
+    //     (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
+    //     (measurements.waistToSeat - waistDown) *-.7
+    //   )
+
+    //   console.log({
+    //     curveWithDart: JSON.parse(JSON.stringify(curveWithDart)),
+    //     d: measurements.waistToSeat ,
+    //     d1: waistDown,
+    //     d2: measurements.waistToSeat - waistDown
+    //   })
+
+    // macro('pd',{d:10,id:'left',path:paths.curveLeftOfDart,force:true})
+    // macro('ld',{d:10,id:'dart',from:paths.curveDart.start(),to:paths.curveDart.end(),force:true})
+    // macro('pd',{d:10,id:'right',path:paths.curveRightOfDart,force:true})
+
+    // macro('pd',{d:-10,id:'wbs',path:paths.waistBandBack,force:true})
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
@@ -433,8 +457,15 @@ export const basepoints = {
       .shiftFractionTowards(points.pF, options.pctRtoZin)
       .shiftFractionTowards(points.p5, options.pctRtoZup / 4)
 
-    points.p2cp5 = points.p2.shiftFractionTowards(points.pD, options.pctZtoR)
-    points.p5cp2 = points.p5.shiftFractionTowards(points.p2a, options.pctZtoR)
+    // points.p2cp5 = points.p2.shift(
+    //   points.p2.angle(points.p4) - 90,
+    //   points.p2.dist(points.p5) * options.pctZtoR
+    // )
+    points.p2cp5 = points.p2.shiftFractionTowards(points.p5, options.pctZtoR)
+    points.p5cp2 = points.p5.shift(
+      points.p5.angle(points.p5cp3) + 180,
+      points.p2.dist(points.p5) * options.pctZtoR
+    )
 
     paths.crotchSeamBack = new Path()
       .move(points.p2)
@@ -449,13 +480,21 @@ export const basepoints = {
     paths.legSeamBack = new Path().move(points.hemInBack).line(points.hemSideBack).hide()
     store.set('legSeamBack', paths.legSeamBack.length())
 
+    // paths.waistSeamBack = new Path()
+    //   .move(points.p4)
+    //   .line(points.p2)
+    //   .hide()
+    //   .addText('target: ' + waistbandTargetBack, 'note center')
+
     paths.waistSeamBack = new Path()
       .move(points.p4)
-      .line(points.p2)
+      .join(paths.curveRightOfDart)
+      .join(paths.curveDart)
+      .join(paths.curveLeftOfDart)
       .hide()
       .addText('target: ' + waistbandTargetBack, 'note center')
 
-    store.set('waistLengthBack', paths.waistSeamBack.length())
+    store.set('waistLengthBack', paths.curveLeftOfDart.length() + paths.curveRightOfDart.length())
 
     points.gussetBack = paths.crotchSeamBack.shiftFractionAlong(1 - options.gussetWidthBack)
     points.gussetBackLeg = paths.insideSeamBack.shiftAlong(
@@ -615,6 +654,11 @@ export const basepoints = {
 
     const segments = pathsInsidePath(paths.pocketSeam, paths.pocketOpening)
     store.set('pocketSegments', segments)
+
+    console.log({
+      points: JSON.parse(JSON.stringify(points)),
+      paths: JSON.parse(JSON.stringify(paths)),
+    })
 
     return part
   },
