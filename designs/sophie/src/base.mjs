@@ -29,7 +29,7 @@ export const base = {
     bottomWidthBonus: { pct: 20, min: 0, max: 100, ...pctBasedOn('seat'), menu: 'style' },
 
     //armhole fit
-    armholeDepth: { pct: 80, min: 50, max: 90, menu: 'fit' },
+    armholeDrop: { pct: 80, min: 50, max: 90, menu: 'fit' },
     armholeWidthFront: { pct: 30, min: 20, max: 90, menu: 'fit' },
     armholeWidthBack: { pct: 30, min: 20, max: 90, menu: 'fit' },
 
@@ -92,8 +92,8 @@ export const base = {
     const totalLength = measurements.waistToUnderbust + store.get('skirtLength')
 
     //armhole fit
-    const armholeDepth = hpsToUnderbust * options.armholeDepth
-    store.set('armholeDepth', armholeDepth)
+    const armholeDrop = hpsToUnderbust * options.armholeDrop
+    store.set('armholeDrop', armholeDrop)
 
     const armholeWidth =
       (measurements.bustFront - measurements.bustSpan / 2) * options.armholeWidthFront

@@ -26,7 +26,7 @@ export const backStrap = {
 
     const hpsToUnderbust = store.get('hpsToUnderbust')
     const strapWidth = store.get('strapWidth')
-    const armholeDepth = store.get('armholeDepth')
+    const armholeDrop = store.get('armholeDrop')
     const armholeWidth = store.get('armholeWidth')
     const backCoverage = store.get('backCoverage')
     const underbust = store.get('underbust')
@@ -38,14 +38,14 @@ export const backStrap = {
      * Create the points
      */
 
-    points.a = new Point(0, underbustVerticalPosition - (hpsToUnderbust - armholeDepth)) //calculate seam line to attach to cup
+    points.a = new Point(0, underbustVerticalPosition - (hpsToUnderbust - armholeDrop)) //calculate seam line to attach to cup
     points.b = new Point(underbust / 4 - cornerWidth, totalHeight)
     points.c = new Point(underbust / 4, underbustVerticalPosition - backCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)
     points.e = points.d.shift(180 + measurements.shoulderSlope, strapWidth)
     points.ea = new Point(
       armholeWidth,
-      underbustVerticalPosition - (hpsToUnderbust - armholeDepth) * 0.9
+      underbustVerticalPosition - (hpsToUnderbust - armholeDrop) * 0.9
     )
 
     /*

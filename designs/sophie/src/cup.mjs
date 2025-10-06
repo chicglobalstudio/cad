@@ -21,7 +21,7 @@ export const cup = {
      */
     const hpsToUnderbust = store.get('hpsToUnderbust')
     const strapWidth = store.get('strapWidth')
-    const armholeDepth = store.get('armholeDepth')
+    const armholeDrop = store.get('armholeDrop')
     const armholeWidth = store.get('armholeWidth')
     const necklineCoverage = store.get('necklineCoverage')
     const bustFront = store.get('bustFront')
@@ -32,7 +32,7 @@ export const cup = {
      * Create the points
      */
 
-    points.a = new Point(0, armholeDepth)
+    points.a = new Point(0, armholeDrop)
     points.b = new Point(
       underbust / 4 - cornerWidth,
       hpsToUnderbust + measurements.waistToUnderbust * options.sideCornerDrop
@@ -44,7 +44,7 @@ export const cup = {
     points.c = new Point(bustFront / 2, hpsToUnderbust - necklineCoverage)
     points.d = new Point(measurements.shoulderToShoulder / 4, 0)
     points.e = points.d.shift(180 + measurements.shoulderSlope, strapWidth)
-    points.ea = new Point(armholeWidth, armholeDepth * 0.9)
+    points.ea = new Point(armholeWidth, armholeDrop * 0.9)
 
     /*
      * Construct the path
