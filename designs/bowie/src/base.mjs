@@ -20,6 +20,10 @@ export const base = {
   name: 'bowie.base',
   hide: { from: true },
   options: {
+    lined: {
+      bool: false,
+      menu: 'fit',
+    },
     topSeamAllowance: {
       pct: 100,
       min: 100,

@@ -30,6 +30,7 @@ export const sideGodet = {
       id: 'side',
     })
     store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'contrast' })
+    if (options.lined) store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'lining' })
 
     const sgd = points[bottom].dx(points[left])
     points.sgTitle = points[bottom].translate((sgd * 2) / 5, sgd / 2)

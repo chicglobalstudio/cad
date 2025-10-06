@@ -19,6 +19,7 @@ export const front = {
     snippets,
     Snippet,
     complete,
+    options,
   }) => {
     const hem = store.get('sarah.hem')
 
@@ -67,6 +68,8 @@ export const front = {
     }
 
     store.cutlist.addCut({ cut: 1, onFold: !expand })
+
+    if (options.lined) store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
     const fd = points.sfBottom.dist(points.cfBottom)
     points.fTitle = points.sfBottom.translate(fd / 2, -(fd * 2) / 3)

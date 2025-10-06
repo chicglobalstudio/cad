@@ -64,6 +64,7 @@ export const back = {
     }
 
     store.cutlist.addCut({ cut: 1, onFold: !expand })
+    if (options.lined) store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
     const bd = points.sbBottom.dist(points.cbBottom)
     points.bTitle = points.cbBottom.translate(bd / 2, -(bd * 2) / 3)

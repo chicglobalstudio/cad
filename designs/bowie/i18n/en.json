@@ -14,7 +14,7 @@
     "frontWaistband": "Front Waistband"
   },
   "s": {
-    "waistbandElasticLength.t": "Elastic: {{{ length }}}",
+    "waistbandElasticLength.t": "Elastic:",
     "waistbandElasticLength.d": "You need {{{ length }}} of elastic to finish the waistband opening."
   },
   "o": {
@@ -33,6 +33,18 @@
     "closeDartsNo": {
       "t": "Leave Darts Open",
       "d": "Standard dart based waistline."
+    },
+    "lined": {
+      "t": "Lined",
+      "d": "Draft with a lining or to be reversible."
+    },
+    "linedYes": {
+      "t": "Lined",
+      "d": "Add cuts for a lined or reversible skirt."
+    },
+    "linedNo": {
+      "t": "Unlined",
+      "d": "Draft without lining (e.g., for knit fabrics)"
     },
     "waistbandWidth": {
       "t": "Waistband Width",

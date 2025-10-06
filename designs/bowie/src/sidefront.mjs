@@ -53,6 +53,7 @@ export const sideFront = {
     })
 
     store.cutlist.addCut({ cut: 2 })
+    if (options.lined) store.cutlist.addCut({ cut: 2, from: 'lining' })
 
     const sfd = points.sfBottom.dist(points.sideBottom)
     points.sfTitle = points.fsTop.translate(-sfd / 2, (sfd * 2) / 3)
