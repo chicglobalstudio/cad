@@ -1,6 +1,11 @@
 import { PatternDraftQueue } from './pattern-draft-queue.mjs'
 import { Part } from '../part.mjs'
-import { __macroName, getSnappedPercentageValue, mergeOptions } from '../utils.mjs'
+import {
+  __macroName,
+  getSnappedPercentageValue,
+  mergeOptions,
+  designNameFromPartName,
+} from '../utils.mjs'
 
 /**
  * A class to handle drafting a pattern
@@ -145,6 +150,7 @@ PatternDrafter.prototype.__createPartForSet = function (partName, set = 0) {
 PatternDrafter.prototype.__createPartWithContext = function (name, set) {
   // Context object to add to Part closure
   const part = new Part()
+  part.design = name.split('.')[0]
   part.name = name
   part.set = set
   part.stack = this.pattern.config.parts[name]?.stack || name

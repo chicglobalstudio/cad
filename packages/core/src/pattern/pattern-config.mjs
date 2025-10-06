@@ -1,4 +1,4 @@
-import { __addNonEnumProp } from '../utils.mjs'
+import { __addNonEnumProp, scopeOption, designNameFromPartName } from '../utils.mjs'
 import { getPluginName } from './pattern-plugins.mjs'
 
 export const hidePresets = {
@@ -30,6 +30,8 @@ export function PatternConfig(pattern) {
   this.plugins = { ...(pattern.designConfig.plugins || {}) }
   /** @type {Object} resolved options keyed by name */
   this.options = { ...(pattern.designConfig.options || {}) }
+  /** @type {Object} anu options that are scoped to avoid conflicts */
+  this.optionScope = pattern.designConfig.optionScope || {}
   /** @type {string[]} required measurements */
   this.measurements = [...(pattern.designConfig.measurements || [])]
   /** @type {string[]} optional measurements */
@@ -46,6 +48,8 @@ export function PatternConfig(pattern) {
   this.partHide = {}
   /** @type {String[]} The order in which parts should be drafted */
   this.draftOrder = []
+  /** @type {Object} (custom) option scopes */
+  this.optionScopes = {}
 
   /** @type {Object} to track when to overwrite options */
   __addNonEnumProp(this, '__mutated', {
@@ -62,6 +66,10 @@ export function PatternConfig(pattern) {
     always: {},
     never: {},
   })
+
+  /** @type {Object} tracking option origin */
+  __addNonEnumProp(this, '__optionOrigin', { list: {}, multi: {} })
+  __addNonEnumProp(this, '__designDeps', { deps: {}, roots: [] })
 }
 
 ////////////////////
@@ -121,6 +129,7 @@ PatternConfig.prototype.asConfig = function () {
     plugins: this.plugins,
     measurements: this.measurements,
     options: this.options,
+    optionScopes: this.optionScopes,
     optionalMeasurements: this.optionalMeasurements,
     resolvedDependencies: this.resolvedDependencies,
     directDependencies: this.directDependencies,
@@ -204,14 +213,46 @@ PatternConfig.prototype.__addPartOptions = function (part) {
 
   // get the part's option priority
   const partDistance = this.__mutated.partDistance?.[part.name]
+  // Get the design name
+  const design = designNameFromPartName(part.name)
 
   // loop through options
   for (const optionName in part.options) {
     const option = part.options[optionName]
     // get the priority of this option's current registration
     const optionDistance = this.__mutated.optionDistance[optionName]
+    // Track origin design for given option
+    if (!this.__optionOrigin.list[optionName]) this.__optionOrigin.list[optionName] = [design]
+    else this.__optionOrigin.list[optionName].push(design)
+    // Check for options with multiple roots
+    const optionRoots = this.__optionOrigin.list[optionName].filter((d) =>
+      this.__designDeps.roots.includes(d)
+    )
+    // Options with multiple roots will be scoped
+    const scoped = optionRoots.length > 1
+    if (scoped) {
+      this.__optionOrigin.multi[optionName] = optionRoots
+      this.store.log.warn(
+        `Option \`${optionName}\` in ${part.name} has multiple origin designs: ${optionRoots.join(', ')}`
+      )
+      // Find the root design name for this option
+      let key = false
+      for (const d of optionRoots) {
+        if (this.optionScopes[d]?.[optionName]) key = scopeOption(optionName, d)
+      }
+      if (!key) key = scopeOption(optionName, design)
+      // Register the custom scope for this option
+      if (!this.optionScopes[design]) this.optionScopes[design] = {}
+      this.optionScopes[design][optionName] = key
+      // Keep options immutable in the pattern or risk subtle bugs
+      this.options[key] = Object.freeze(option)
+      // register the new distance
+      this.__mutated.optionDistance[key] = partDistance
+      // debug appropriately
+      this.store.log.debug(`🟣  __${optionName}__ is scoped as __${key}__ in \`${part.name}\``)
+    }
     // if it's never been registered, or it's registered at a further distance
-    if (!optionDistance || optionDistance > partDistance) {
+    else if (!optionDistance || optionDistance > partDistance) {
       // Keep options immutable in the pattern or risk subtle bugs
       this.options[optionName] = Object.freeze(option)
       // register the new distance
@@ -425,6 +466,8 @@ PatternConfig.prototype.__resolvePartDependencies = function (depChain) {
 
         // if the dependency isn't registered, register it
         if (!this.parts[dot.name]) {
+          // Reduce design roots
+          this.__reduceDesignRootDeps()
           // add the part's configuration. this will recursively add the part's dependencies to all parts in the chain
           this.__addPart([dot, ...depChain])
         } else {
@@ -437,6 +480,25 @@ PatternConfig.prototype.__resolvePartDependencies = function (depChain) {
 
   // now that the chain has been registered, recalculate the part distances
   this.__resolveMutatedPartDistance(part.name)
+}
+
+/**
+ * Reduces the roots of a design to a list of base designs it inherits from
+ *
+ * @private
+ */
+PatternConfig.prototype.__reduceDesignRootDeps = function () {
+  const roots = new Set()
+  for (const dep of Object.values(this.__designDeps.deps)) {
+    if (Array.isArray(dep)) {
+      for (const d of dep) {
+        if (!this.__designDeps.deps[d]) roots.add(d)
+      }
+    } else {
+      if (!this.__designDeps.deps[dep]) roots.add(dep)
+    }
+  }
+  this.__designDeps.roots = [...roots]
 }
 
 /**
@@ -465,6 +527,20 @@ PatternConfig.prototype.__addDependency = function (dependencyList, partName, de
  * @private
  */
 PatternConfig.prototype.__handlePartDependencyOfType = function (part, depName, depType) {
+  // Track design dependencies
+  const design = designNameFromPartName(part.name)
+  const designDep = designNameFromPartName(depName)
+  if (design !== designDep) {
+    if (!this.__designDeps.deps[design]) this.__designDeps.deps[design] = designDep
+    else if (typeof this.__designDeps.deps[design] === 'string') {
+      if (this.__designDeps.deps[design] !== designDep) {
+        this.__designDeps.deps[design] = [this.__designDeps.deps[design], designDep]
+      }
+    } else if (Array.isArray(this.__designDeps.deps[design]))
+      this.__designDeps.deps[design].push(designDep)
+    else throw 'Unsupported design dependency structure'
+  }
+
   // if this dependency should be hidden based on dependency type, and doesn't already have an instruction, hide it
   if (this.__hiding[depType][part.name] === true && this.partHide[depName] === undefined) {
     this.partHide[depName] = true

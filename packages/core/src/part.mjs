@@ -185,11 +185,17 @@ Part.prototype.shorthand = function () {
     },
     set: (measurements, name, value) => (self.context.settings.measurements[name] = value),
   })
+
   shorthand.options = new Proxy(this.context.settings.options, {
     get: function (options, name) {
-      if (typeof options[name] === 'undefined')
+      const design = utils.designNameFromPartName(self.context.store.activePart)
+      // Check for scoped options
+      if (self.context.config.optionScopes[design]?.[name])
+        name = self.context.config.optionScopes[design][name]
+      if (typeof options[name] === 'undefined') {
         self.context.store.log.warn(`Tried to access \`options.${name}\` but it is \`undefined\``)
-      return Reflect.get(...arguments)
+      }
+      return Reflect.get(options, name)
     },
     set: (options, name, value) => (self.context.settings.options[name] = value),
   })

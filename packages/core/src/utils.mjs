@@ -1067,3 +1067,16 @@ export function getTransformedBounds(boundsObj, transforms = false) {
     bottomRight: transformedBr,
   }
 }
+
+export function scopeOption(name, design) {
+  return `${design}--${name}`
+}
+
+export function unscopeOption(name) {
+  const chunks = name.split('--')[1]
+  return chunks.length < 2 ? chunks[0] : chunks[1]
+}
+
+export function designNameFromPartName(partName) {
+  return partName.split('.')[0]
+}
