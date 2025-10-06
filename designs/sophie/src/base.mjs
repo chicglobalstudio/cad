@@ -23,7 +23,7 @@ export const base = {
   options: {
     strapWidth: { pct: 30, min: 10, max: 100, menu: 'style' },
     necklineCoverage: { pct: 20, min: 0, max: 90, menu: 'style' },
-    backCoverage: { pct: 0, min: -50, max: 90, menu: 'style' },
+    backCoverage: { pct: 10, min: -50, max: 90, menu: 'style' },
     sideCornerDrop: { pct: 50, min: 0, max: 100, menu: 'style' },
     lengthBonus: { pct: 0, min: -50, max: 50, ...pctBasedOn('waistToKnee'), menu: 'style' },
     bottomWidthBonus: { pct: 20, min: 0, max: 100, ...pctBasedOn('seat'), menu: 'style' },
