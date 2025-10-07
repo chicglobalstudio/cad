@@ -15,6 +15,7 @@ export const back = {
     sa,
     store,
     macro,
+    complete,
     part,
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
@@ -42,6 +43,97 @@ export const back = {
     macro('pd', { id: 'c', d: 10, path: paths.crotchSeamBack, force: true })
     macro('pd', { id: 's', d: 10, path: paths.sideSeamBack, force: true })
     paths.waistSeamBack.unhide()
+
+    if (complete) {
+      const waistDown = store.get('waistDown')
+
+      points.indicatorWaistbandSide = paths.waistSeamBackSA.shiftFractionAlong(0.2)
+      points.indicatorWaistbandInside = paths.waistSeamBackSA.shiftFractionAlong(0.8)
+      points.indicatorHipsSide = points.indicatorWaistbandSide.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandSide) + 90,
+        measurements.waistToHips - waistDown
+      )
+      points.indicatorHipsInside = points.indicatorWaistbandInside.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandInside) + 90,
+        measurements.waistToHips - waistDown
+      )
+      points.indicatorSeatSide = points.indicatorWaistbandSide.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandSide) + 90,
+        measurements.waistToSeat - waistDown
+      )
+      points.indicatorSeatInside = points.indicatorWaistbandInside.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandInside) + 90,
+        measurements.waistToSeat - waistDown
+      )
+      points.indicatorKneeSide = points.indicatorWaistbandSide.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandSide) + 90,
+        measurements.waistToKnee - waistDown
+      )
+      points.indicatorKneeInside = points.indicatorWaistbandInside.shift(
+        paths.waistSeamBackSA.angleAt(points.indicatorWaistbandInside) + 90,
+        measurements.waistToKnee - waistDown
+      )
+
+      points.markerHipsSide = paths.sideSeamBack.intersectsBeam(
+        points.indicatorHipsInside,
+        points.indicatorHipsSide
+      )[0]
+      points.markerSeatSide = paths.sideSeamBack.intersectsBeam(
+        points.indicatorSeatInside,
+        points.indicatorSeatSide
+      )[0]
+      points.markerKneeSide = paths.sideSeamBack.intersectsBeam(
+        points.indicatorKneeInside,
+        points.indicatorKneeSide
+      )[0]
+      points.markerHipsInside = paths.crotchSeamBack.intersectsBeam(
+        points.indicatorHipsInside,
+        points.indicatorHipsSide
+      )[0]
+      points.markerSeatInside = paths.crotchSeamBack.intersectsBeam(
+        points.indicatorSeatInside,
+        points.indicatorSeatSide
+      )[0]
+      points.markerKneeInside = paths.insideSeamBack.intersectsBeam(
+        points.indicatorKneeInside,
+        points.indicatorKneeSide
+      )[0]
+
+      paths.hipsLine = new Path()
+        .move(points.markerHipsInside)
+        .line(points.markerHipsSide)
+        .attr('class', 'contrast help')
+      macro('banner', {
+        id: 'hipsLine',
+        classes: 'center contrast help',
+        path: paths.hipsLine,
+        text: 'hipsLine',
+      })
+      macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
+      paths.seatLine = new Path()
+        .move(points.markerSeatInside)
+        .line(points.markerSeatSide)
+        .attr('class', 'contrast help')
+      macro('banner', {
+        id: 'seatLine',
+        classes: 'center contrast help',
+        path: paths.seatLine,
+        text: 'seatLine',
+      })
+      macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
+      paths.kneeLine = new Path()
+        .move(points.markerKneeInside)
+        .line(points.markerKneeSide)
+        .attr('class', 'contrast help')
+      macro('banner', {
+        id: 'kneeLine',
+        classes: 'center contrast help',
+        path: paths.kneeLine,
+        text: 'kneeLine',
+      })
+      macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
+    }
+
     // points.gridAnchor = points.pO.clone()
 
     // points.logo = points.pE.clone()
@@ -64,7 +156,16 @@ export const back = {
     // store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
     if (sa) {
-      paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+      paths.seamSA = paths.waistSeamBackSA
+        .join(paths.crotchSeamBack)
+        .join(paths.gussetBack)
+        .join(paths.insideSeamBack)
+        .join(paths.legSeamBack)
+        .join(paths.sideSeamBack)
+        .close()
+        .hide()
+
+      paths.sa = paths.seamSA.offset(sa).attr('class', 'fabric sa')
     }
 
     let tempP = paths.sideSeamBack.intersectsY(points.p3.y)[0]

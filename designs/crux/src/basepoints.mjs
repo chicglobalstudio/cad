@@ -331,7 +331,7 @@ export const basepoints = {
     // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
     // .hide()
 
-    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
+    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining') //.hide()      // ExtraLine
 
     const sideSeamShiftUp = (store.get('insideSeamFront') - measurements.inseam) * 0.7
 
@@ -371,6 +371,7 @@ export const basepoints = {
           points.frontWaistCenterTemp
         )
         .addClass('lining')
+        .hide()
 
       diff = paths.waistSeamFrontTemp.length() - waistbandTargetFront
       iteration++
@@ -391,7 +392,7 @@ export const basepoints = {
     )
     points.floorSide = paths.sideSeamFrontTemp.start()
     paths.sideSeamFront = paths.sideSeamFrontTemp.clone()
-    paths.waistSeamFront = paths.waistSeamFrontTemp.clone().reverse()
+    paths.waistSeamFront = paths.waistSeamFrontTemp.clone().reverse().hide()
     paths.waistSeamFrontTemp.hide()
     paths.sideSeamFrontTemp.hide()
 
@@ -510,7 +511,7 @@ export const basepoints = {
 
     // macro('pd',{d:-10,id:'wbs',path:paths.waistBandBack,force:true})
 
-    paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').unhide()
+    paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').unhide() //.hide()    // ExtraLine
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
@@ -558,6 +559,11 @@ export const basepoints = {
     //   .hide()
     //   .addText('target: ' + waistbandTargetBack, 'note center')
 
+    paths.waistSeamBackSA = new Path()
+      .move(points.p4)
+      .join(paths.curveRightOfDart)
+      .join(paths.curveLeftOfDart)
+      .hide()
     paths.waistSeamBack = new Path()
       .move(points.p4)
       .join(paths.curveRightOfDart)
