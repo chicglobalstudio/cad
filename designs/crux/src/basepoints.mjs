@@ -36,11 +36,11 @@ export const basepoints = {
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
     // pctRtoKin: 0.75,
-    pctRtoKin: { pct: 125, min: 0, max: 200, menu: 'style' },
+    pctRtoKin: { pct: 150, min: 0, max: 200, menu: 'style' },
     // pctRtoKdown: 0.25,
     pctRtoKdown: { pct: 20, min: 0, max: 50, menu: 'style' },
     // pctKtoRout: 0.15,
-    pctKtoRout: { pct: 15, min: 0, max: 50, menu: 'style' },
+    pctKtoRout: { pct: 8, min: 0, max: 50, menu: 'style' },
     // pctKtoRup: 0.25,
     pctKtoRup: { pct: 20, min: 0, max: 50, menu: 'style' },
     pctKtoH: 0.7,
@@ -56,8 +56,9 @@ export const basepoints = {
     ventLength: 0.7,
     // fullness: { pct: 0, min: 0, max: 55, menu: 'fit' },
     // waistbandBelowWaist: { pct: 50, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
-    waistbandBelowWaist: { pct: 0, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
+    waistbandBelowWaist: 0,
     waistbandLower: { pct: 80, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
+    hipsShift: { pct: 0, min: -10, max: 10, ...pctBasedOn('hips'), menu: 'fit' },
     waistReduction: 0.01,
     waistbandType: {
       dflt: 'standard',
@@ -67,9 +68,9 @@ export const basepoints = {
     legLength: { pct: 95, min: 40, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
 
     bandBelowKnee: 0.25,
-    gussetDepth: { pct: 17.5, min: 5, max: 25, menu: 'fit' },
-    gussetWidthFront: { pct: 20, min: 10, max: 50, menu: 'fit' },
-    gussetWidthBack: { pct: 10, min: 5, max: 20, menu: 'fit' },
+    gussetDepth: { pct: 20, min: 5, max: 25, menu: 'fit' },
+    gussetWidthFront: { pct: 25, min: 20, max: 50, menu: 'fit' },
+    gussetWidthBack: { pct: 15, min: 5, max: 20, menu: 'fit' },
     frontPocketInside: {
       bool: false,
       menu: 'frontpocket',
@@ -154,21 +155,28 @@ export const basepoints = {
     console.log({ m: JSON.parse(JSON.stringify(measurements)) })
     console.log({ options: JSON.parse(JSON.stringify(options)) })
 
-    const waistToHipsFront = measurements.waist - measurements.waistBack - measurements.hips * 0.5
-    const waistToHipsBack = measurements.waistBack - measurements.hips * 0.5
+    const hipsFront = measurements.hips * 0.5 + options.hipsShift * measurements.hips
+    const hipsBack = measurements.hips * 0.5 - options.hipsShift * measurements.hips
+    const waistToHipsFront = measurements.waist - measurements.waistBack - hipsFront
+    const waistToHipsBack = measurements.waistBack - hipsBack
 
-    const waistbandTargetFront =
-      waistToHipsFront * (1 - options.waistbandLower) + measurements.hips * 0.5 * 0.5
-    const waistbandTargetBack =
-      waistToHipsBack * (1 - options.waistbandLower) + measurements.hips * 0.5 * 0.5
+    const waistbandTargetFront = waistToHipsFront * (1 - options.waistbandLower) + hipsFront * 0.5
+    const waistbandTargetBack = waistToHipsBack * (1 - options.waistbandLower) + hipsBack * 0.5
     store.set('waistbandTargetFront', waistbandTargetFront)
     store.set('waistbandTargetBack', waistbandTargetBack)
+    store.set('hipsFront', hipsFront)
+    store.set('hipsBack', hipsBack)
+    console.log({
+      waistbandTargetFront: waistbandTargetFront,
+      waistbandTargetBack: waistbandTargetBack,
+    })
 
     console.log({
       wf: measurements.waist - measurements.waistBack,
-      hi: measurements.hips * 0.5,
-      w2h: measurements.waist - measurements.waistBack - measurements.hips * 0.5,
-      t: waistToHipsFront * (1 - options.waistbandLower) + measurements.hips * 0.5,
+      hif: hipsFront,
+      hib: hipsBack,
+      w2h: measurements.waist - measurements.waistBack - hipsBack,
+      t: waistToHipsFront * (1 - options.waistbandLower) + hipsFront,
     })
 
     const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
@@ -191,8 +199,8 @@ export const basepoints = {
       measurements.waistToFloor - measurements.inseam - measurements.waistToHips
     )
     // .addCircle(9)
-    points.wHipsLeft = points.wHips.shift(180, measurements.hips / 8) // .addCircle(6)
-    points.wHipsRight = points.wHips.shift(0, measurements.hips / 8) // .addCircle(6)
+    // points.wHipsLeft = points.wHips.shift(180, measurements.hips / 8) // .addCircle(6)
+    // points.wHipsRight = points.wHips.shift(0, measurements.hips / 8) // .addCircle(6)
 
     points.newWaistBand = points.wHips.shift(
       90,
@@ -234,31 +242,6 @@ export const basepoints = {
     points.frontWaistMiddle = new Point(points.pD.x, points.newWaistBand.y)
 
     paths.sideSeamFront = paths.sideSeamFront.split(points.frontWaistSide)[0].hide()
-    store.set('sideSeamFront', paths.sideSeamFront.length())
-    console.log({
-      w2f: measurements.waistToFloor,
-      sl: paths.sideSeamFront.length(),
-      wb2f: waistbandToFloor,
-      wd: waistDown,
-    })
-
-    // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
-    // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
-    // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
-    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * options.legLength)
-    // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
-    console.log('=============')
-    // paths.sideSeamFront = new Path()
-    //   .move(points.hemSide)
-    //   .curve(points.hemSideCpA, points.pAextraCPj, points.pAextra)
-    //   .curve(points.pAextraCPu, points.pUcpA, points.pU)
-    //   .hide()
-    paths.sideSeamFront = paths.sideSeamFront.split(points.hemSide)[1].hide()
-    store.set('sideSeamFrontHem', paths.sideSeamFront.length())
-
-    console.log({ po: JSON.parse(JSON.stringify(points)) })
-    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
-
     const halfInch = store.get('halfInch')
     const waist = store.get('waist')
 
@@ -348,7 +331,94 @@ export const basepoints = {
     // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
     // .hide()
 
-    // paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
+    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining')
+
+    const sideSeamShiftUp = (store.get('insideSeamFront') - measurements.inseam) * 0.7
+
+    paths.sideSeamFrontTemp = paths.sideSeamFront.clone().unhide().setClass('lining')
+    macro('transform', {
+      transform: 'translate',
+      deltaX: 0,
+      deltaY: sideSeamShiftUp * -1,
+      clone: false,
+      paths: ['sideSeamFrontTemp'],
+    })
+    points.frontWaistCenterTemp = paths.sideSeamFrontTemp.end()
+    paths.waistSeamFrontTemp = new Path()
+      .move(points.frontWaistCenter)
+      .curve(
+        points.frontWaistCenter.shiftFractionTowards(points.frontWaistSide, 0.8),
+        points.frontWaistCenterTemp,
+        points.frontWaistCenterTemp
+      )
+      .addClass('lining')
+
+    diff = paths.waistSeamFrontTemp.length() - waistbandTargetFront
+    iteration = 0
+    const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
+    do {
+      console.log({
+        iteration: iteration,
+        d: diff,
+      })
+      const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
+      points.frontWaistCenterTemp = points.frontWaistCenterTemp.shift(angleSide + 90, diff)
+      paths.waistSeamFrontTemp = new Path()
+        .move(points.frontWaistCenter)
+        .curve(
+          points.frontWaistCenter.shiftFractionTowards(points.frontWaistSide, 0.8),
+          points.frontWaistCenterTemp,
+          points.frontWaistCenterTemp
+        )
+        .addClass('lining')
+
+      diff = paths.waistSeamFrontTemp.length() - waistbandTargetFront
+      iteration++
+      console.log({
+        iteration: iteration,
+        d: diff,
+      })
+    } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
+
+    console.log({
+      angleSide: angleSide,
+      newAngle: points.floorSide.angle(points.frontWaistCenterTemp),
+    })
+
+    paths.sideSeamFrontTemp = paths.sideSeamFrontTemp.rotate(
+      points.floorSide.angle(points.frontWaistCenterTemp) - angleSide,
+      points.floorSide
+    )
+    points.floorSide = paths.sideSeamFrontTemp.start()
+    paths.sideSeamFront = paths.sideSeamFrontTemp.clone()
+    paths.waistSeamFront = paths.waistSeamFrontTemp.clone().reverse()
+    paths.waistSeamFrontTemp.hide()
+    paths.sideSeamFrontTemp.hide()
+
+    store.set('sideSeamFront', paths.sideSeamFront.length())
+    console.log({
+      w2f: measurements.waistToFloor,
+      sl: paths.sideSeamFront.length(),
+      wb2f: waistbandToFloor,
+      wd: waistDown,
+    })
+
+    // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
+    // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
+    // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
+    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * options.legLength)
+    // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
+    console.log('=============')
+    // paths.sideSeamFront = new Path()
+    //   .move(points.hemSide)
+    //   .curve(points.hemSideCpA, points.pAextraCPj, points.pAextra)
+    //   .curve(points.pAextraCPu, points.pUcpA, points.pU)
+    //   .hide()
+    paths.sideSeamFront = paths.sideSeamFront.split(points.hemSide)[1].hide()
+    store.set('sideSeamFrontHem', paths.sideSeamFront.length())
+
+    console.log({ po: JSON.parse(JSON.stringify(points)) })
+    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     points.hemIn = paths.insideSeamFront.intersectsY(points.hemSide.y)[0]
 
@@ -439,6 +509,8 @@ export const basepoints = {
     // macro('pd',{d:10,id:'right',path:paths.curveRightOfDart,force:true})
 
     // macro('pd',{d:-10,id:'wbs',path:paths.waistBandBack,force:true})
+
+    paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').unhide()
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()

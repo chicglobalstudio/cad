@@ -42,6 +42,13 @@ export const front = {
     macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
     paths.waistSeamFront.unhide()
 
+    console.log({
+      inseam: measurements.inseam,
+      isp: paths.insideSeamFrontTemp.length(),
+      wtf: measurements.waistToFloor - store.get('waistDown'),
+      ssp: paths.sideSeamFront.length(),
+    })
+
     // points.gridAnchor = points.pO.clone()
 
     // store.cutlist.addCut({ cut: 2, from: 'fabric' })

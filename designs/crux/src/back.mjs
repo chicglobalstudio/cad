@@ -19,9 +19,9 @@ export const back = {
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
     const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
-    points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
-    points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
-    points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
+    // points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
+    // points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
+    // points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
 
     paths.seam = paths.waistSeamBack
       .join(paths.crotchSeamBack)
