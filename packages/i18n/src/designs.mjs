@@ -1398,6 +1398,181 @@ export const designs = {
     },
     "o": {}
   },
+  "bowie": {
+    "t": "Bowie",
+    "d": "Six godet skirt",
+    "s": {
+      "waistbandElasticLength.t": "Elastic:",
+      "waistbandElasticLength.d": "You need {{{ length }}} of elastic to finish the waistband opening."
+    },
+    "p": {
+      "back": "Back",
+      "front": "Front",
+      "base": "Base",
+      "godet": "Godet",
+      "sideFront": "Side Front",
+      "sideBack": "Side Back",
+      "sideGodet": "Side Godet",
+      "backGodet": "Back Godet",
+      "frontGodet": "Front Godet",
+      "backWaistband": "Back Waistband",
+      "frontWaistband": "Front Waistband"
+    },
+    "o": {
+      "centerFrontSeam": {
+        "t": "Center Front Seam",
+        "d": "Create seam in center front (e.g., for zipper)."
+      },
+      "centerFrontSeamYes": {
+        "t": "Add Seam to Center Front",
+        "d": "Allows a zipper to be added to center front."
+      },
+      "centerFrontSeamNo": {
+        "t": "No Seam in Center Front",
+        "d": "Creates a flat front panel."
+      },
+      "centerBackSeam": {
+        "t": "Center Back Seam",
+        "d": "Disable for single center back piece."
+      },
+      "centerBackSeamYes": {
+        "t": "Add Seam to Center Back",
+        "d": "Seam in center of back panel. (e.g., for zipper)"
+      },
+      "centerBackSeamNo": {
+        "t": "Solid Back Piece",
+        "d": "Creates flat back panel."
+      },
+      "waistDrop": {
+        "t": "Waist Drop",
+        "d": "Waistline drop from waist toward hips"
+      },
+      "seatEase": {
+        "t": "Seat Ease",
+        "d": "Ease added to seat measurement"
+      },
+      "waistEaseFront": {
+        "t": "Front Waist Ease",
+        "d": "Ease added to front waistline"
+      },
+      "waistEaseBack": {
+        "t": "Back Waist Ease",
+        "d": "Ease added to back waistline."
+      },
+      "extraSeatEase": {
+        "t": "Extra Seat Ease",
+        "d": "Ease added to seat measurement to account for fabric stretch and closure style."
+      },
+      "extraWaistEase": {
+        "t": "Extra Waist Ease",
+        "d": "Ease added to waistline"
+      },
+      "waistRise": {
+        "t": "Waist Rise",
+        "d": "Rise of waistline between front/back center and sides"
+      },
+      "sideSeamCurveOffset": {
+        "t": "Side Seam Curve Offset",
+        "d": "Offset from line between side seat and front/back side top to shape hip/seat curve"
+      },
+      "backOutsideDartLength": {
+        "t": "Back Outside Dart Length",
+        "d": "Length of the outside darts on the back"
+      },
+      "backInsideDartLength": {
+        "t": "Back Inside Dart Length",
+        "d": "Length of inside darts on back"
+      },
+      "frontDartLength": {
+        "t": "Front Dart Length",
+        "d": "Length of darts on front"
+      },
+      "length": {
+        "t": "Length",
+        "d": "Skirt length"
+      },
+      "hem": {
+        "t": "Hem",
+        "d": "Hem width"
+      },
+      "godetShape.kite": {
+        "t": "Kite",
+        "d": "Triangular bottom"
+      },
+      "godetShape.squared": {
+        "t": "Squared",
+        "d": "Right angle bottom"
+      },
+      "godetShape.triangle": {
+        "t": "Triangle",
+        "d": "Straight bottom"
+      },
+      "godetShape.arc": {
+        "t": "Arc",
+        "d": "Circle segment/rounded bottom"
+      },
+      "godetSweep": {
+        "t": "Godet Sweep",
+        "d": "Angle between godet sides at top"
+      },
+      "godetRadius": {
+        "t": "Godet Radius",
+        "d": "Length of godet at seam with back panel"
+      },
+      "godetExtraLength": {
+        "t": "Godet Extra Length",
+        "d": "Length of bottom half of godet kite"
+      },
+      "godetShape": {
+        "t": "Godet Shape",
+        "d": "Shape of godet at bottom"
+      },
+      "topSeamAllowance": {
+        "t": "Top Seam Allowance",
+        "d": "Space to attach elastic at the top seam"
+      },
+      "closeDarts": {
+        "t": "Close Darts",
+        "d": "Close waistline darts"
+      },
+      "closeDartsYes": {
+        "t": "Close Darts",
+        "d": "Creates curved waistline piece."
+      },
+      "closeDartsNo": {
+        "t": "Leave Darts Open",
+        "d": "Standard dart based waistline."
+      },
+      "lined": {
+        "t": "Lined",
+        "d": "Draft with a lining or to be reversible."
+      },
+      "linedYes": {
+        "t": "Lined",
+        "d": "Add cuts for a lined or reversible skirt."
+      },
+      "linedNo": {
+        "t": "Unlined",
+        "d": "Draft without lining (e.g., for knit fabrics)"
+      },
+      "waistbandWidth": {
+        "t": "Waistband Width",
+        "d": "Width of band above godets"
+      },
+      "showGodetDimensions": {
+        "t": "Show Godet Dimensions",
+        "d": "Force godet dimension measurements"
+      },
+      "showGodetDimensionsYes": {
+        "t": "Show dimensions",
+        "d": "Shows radius and width dimensions of godet parts in complete view."
+      },
+      "showGodetDimensionsNo": {
+        "t": "Hide dimensions",
+        "d": "Hides radius and width dimensions of godet parts in complete view."
+      }
+    }
+  },
   "breanna": {
     "t": "Breanna body block",
     "d": "Breanna is a basic body block for people with breasts.",
