@@ -20,9 +20,25 @@
   },
   "s": { },
   "o": {
+    "armholeDartCurved": {
+      "t": "Princess Seam Curviness",
+      "d": "Controls the curvature of the princess seam"
+    },
+    "armholeDartCurvePoint": {
+      "t": "Armhole princess seam curve point",
+      "d": "This controls where (vertically) the curve of the princess seam starts"
+    },
+    "armholeDartCurveWidth": {
+      "t": "Armhole princess seam curve width",
+      "d": "This controls the radius of the curve of the princess seam"
+    },
     "armholeDartPosition": {
       "t": "Armhole dart position",
       "d": "Controls the position of the armhole dart"
+    },
+    "armholeDartPositionBackOffset": {
+      "t": "Armhole dart position back offset",
+      "d": "Controls the position of the back armhole dart relative to that of the front"
     },
     "armholeDepth": {
       "t": "Armhole depth",
