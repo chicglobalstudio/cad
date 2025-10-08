@@ -5,8 +5,15 @@
     "back": "Back",
     "front": "Front",
     "gusset": "Gusset",
-    "basepoints": "Base Points"
+    "pocketfront": "Front pocket",
+    "basepoints": "Base Points",
+    "hipsLine": "Approximate line of the hips",
+    "seatLine": "Approximate line of the seat",
+    "kneeLine": "Approximate line of the knee"
+
   },
-  "s": { },
+  "s": {
+    
+  },
   "o": { }
 }

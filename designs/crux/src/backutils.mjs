@@ -21,8 +21,8 @@ export function rotateDistanceForP3(part, point, distance, center) {
     points.p3 = point.rotate(angle, center)
 
     points.p3cp10 = points.p3
-      .shiftFractionTowards(points.pF, options.pctRtoKin)
-      .shiftFractionTowards(points.p10, options.pctRtoKdown)
+      .shiftFractionTowards(points.pF, options.pctRtoKin) //*1.5
+      .shiftFractionTowards(points.p10, options.pctRtoKdown) //*0.8
     points.p10cp3 = points.p10
       .shiftFractionTowards(points.floorMiddle, -1 * (options.pctKtoRout + options.fullness))
       .shiftFractionTowards(points.p3, options.pctKtoRup)

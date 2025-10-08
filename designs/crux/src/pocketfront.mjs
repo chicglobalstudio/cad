@@ -24,7 +24,7 @@ export const pocketFront = {
   }) => {
     const waist = store.get('waist')
 
-    paths.pocketSeam.unhide()
+    // paths.pocketSeam.unhide()
 
     paths.frontseam = paths.waistSeamFront
       .join(paths.fly)
@@ -42,16 +42,53 @@ export const pocketFront = {
 
     console.log({ s: JSON.parse(JSON.stringify(segments)) })
 
-    const colors = ['note', 'lining', 'canvas', 'mark', 'various']
-    if (segments.length > 0) {
-      for (let i = 0; i < segments.length; i++) {
-        if (segments[i].inside) {
-          paths['segment1_' + i] = segments[i].path
-            .clone()
-            .addClass('stroke-lg ' + colors[i])
-            .unhide()
-        }
+    // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
+    // if (segments.length > 0) {
+    //   for (let i = 0; i < segments.length; i++) {
+    //     if (segments[i].inside) {
+    //       paths['segment1_' + i] = segments[i].path
+    //         .clone()
+    //         .addClass('stroke-lg ' + colors[i])
+    //         .unhide()
+    //     }
+    //   }
+    // }
+
+    delete paths['pocketSeam']
+    let pocketSegment = 0
+    for (let i = 0; i < segments.length; i++) {
+      console.log({
+        i: i,
+        Inside: segments[i].inside,
+        edgeY: segments[i].parent.edge('bottom').y,
+        bottomY: points.pocketBottomRight.y,
+      })
+
+      if (
+        segments[i].inside &&
+        segments[i].parent.edge('bottom').y.toFixed(0) == points.pocketBottomRight.y.toFixed(0)
+      ) {
+        console.log('Found it')
+
+        pocketSegment = i
       }
+    }
+
+    if (segments.length == 1 && segments[0].inside == true) {
+      paths.pocketSeam = segments[0].parent.close().unhide()
+      paths.pocketOpening = segments[0].path.close().unhide()
+    } else {
+      paths.pocketSeam = segments[pocketSegment].parent
+        .join(segments[pocketSegment].path.reverse())
+        .close()
+        .unhide()
+      delete paths['pocketOpening']
+    }
+
+    if (paths.pocketSeam === undefined) {
+      log.error('Pocket seam is missing!')
+
+      return part.hide()
     }
 
     // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
@@ -70,38 +107,33 @@ export const pocketFront = {
 
     console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
 
-    return part
+    points.gridAnchor = points.pocketTopLeft.clone()
 
-    snippets.right = new Snippet('notch', points.gussetTopRight)
-    snippets.left = new Snippet('notch', points.gussetTopLeft)
-    snippets.top = new Snippet('notch', points.mirroredGussetBottom)
-    snippets.bottom = new Snippet('notch', points.gussetBottom)
+    store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.gridAnchor = points.gussetTopRight.clone()
+    points.logo = points.pocketTopLeft.shiftFractionTowards(points.pocketBottomRight, 0.4)
 
-    store.cutlist.addCut({ cut: 1, from: 'fabric' })
-
-    points.logo = points.gussetTopMiddle.clone()
-
-    points.title = points.logo.shift(90, gussetWidth * 0.5)
+    points.title = points.logo.clone()
     macro('title', {
-      nr: 3,
+      nr: 4,
       at: points.title,
-      title: 'gusset',
+      title: 'pocketFront',
       align: 'center',
       scale: 0.5,
-      rotation: 90,
+      // rotation: 90,
     })
 
     macro('grainline', {
-      from: points.gl2,
-      to: points.gl1,
+      from: points.pocketBottomLeftUp.shift(0, 10),
+      to: points.pocketTopLeft.shift(0, 10),
     })
 
     if (sa) {
-      paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+      paths.sa = paths.pocketSeam.offset(sa).attr('class', 'fabric sa')
+      if (paths.pocketOpening !== undefined) {
+        paths.pocketOpeningSA = paths.pocketOpening.reverse().offset(sa).attr('class', 'fabric sa')
+      }
     }
-    console.log({ za: JSON.parse(JSON.stringify(paths)) })
 
     return part
   },

@@ -36,9 +36,9 @@ export const basepoints = {
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
     // pctRtoKin: 0.75,
-    pctRtoKin: { pct: 150, min: 0, max: 200, menu: 'style' },
+    pctRtoKin: { pct: 200, min: 0, max: 200, menu: 'style' },
     // pctRtoKdown: 0.25,
-    pctRtoKdown: { pct: 20, min: 0, max: 50, menu: 'style' },
+    pctRtoKdown: { pct: 50, min: 0, max: 50, menu: 'style' },
     // pctKtoRout: 0.15,
     pctKtoRout: { pct: 8, min: 0, max: 50, menu: 'style' },
     // pctKtoRup: 0.25,
@@ -47,7 +47,7 @@ export const basepoints = {
 
     pctAtoT: 0.22,
 
-    flyWidth: { pct: 0.38, min: 0.2, max: 0.6, ...pctBasedOn('waist'), menu: 'style' },
+    flyWidth: { pct: 3.8, min: 2, max: 6, ...pctBasedOn('waist'), menu: 'style' },
     // pctAtoO: 0.5,
     // pctAtoC: 0.25,
     // pctUtoA: 0.25,
@@ -149,6 +149,7 @@ export const basepoints = {
     store,
     log,
     macro,
+    complete,
     utils,
     part,
   }) => {
@@ -258,25 +259,31 @@ export const basepoints = {
       waistAngle -= 180
     }
 
-    const flyConst = 14
-    store.set('flyConst', flyConst)
+    // paths.waistSeamFront = paths.waistSeam
+    paths.waistSeamFront = new Path()
+      .move(points.frontWaistSide)
+      .line(points.frontWaistCenter)
+      .hide()
+      .addText('target: ' + waistbandTargetFront, 'note center')
+
+    store.set('waistLengthFront', paths.waistSeamFront.length())
 
     points.flyTop = points.frontWaistCenter.shift(
-      points.frontWaistCenter.angle(points.pZ) - 180 + waistAngle,
-      flyConst * flyWidth
+      (points.frontWaistCenter.angle(points.pZ) - 270) * 2 + 180,
+      flyWidth
     )
     points.flyBottom = points.flyTop.shift(
       points.frontWaistCenter.angle(points.pZ),
-      points.frontWaistCenter.dist(points.pZ) - flyConst * flyWidth
+      points.frontWaistCenter.dist(points.pZ) - flyWidth
     )
 
     points.pZcpFB = points.pZ.shift(
       points.frontWaistCenter.angle(points.pZ) - waistAngle,
-      flyConst * flyWidth * cbqc
+      flyWidth * cbqc
     )
     points.pFBcpZ = points.flyBottom.shift(
       points.frontWaistCenter.angle(points.pZ),
-      halfInch * flyWidth * cbqc
+      flyWidth * cbqc
     )
 
     paths.fly = new Path()
@@ -289,15 +296,6 @@ export const basepoints = {
     paths.flyFold = new Path().move(points.frontWaistCenter).line(points.pZ).hide()
 
     store.set('flyLength', paths.flyFold.length())
-
-    // paths.waistSeamFront = paths.waistSeam
-    paths.waistSeamFront = new Path()
-      .move(points.frontWaistSide)
-      .line(points.frontWaistCenter)
-      .hide()
-      .addText('target: ' + waistbandTargetFront, 'note center')
-
-    store.set('waistLengthFront', paths.waistSeamFront.length())
 
     paths.crotchSeamFront = new Path()
       .move(points.pZ)
@@ -331,7 +329,7 @@ export const basepoints = {
     // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
     // .hide()
 
-    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining') //.hide()      // ExtraLine
+    paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining').hide() // ExtraLine
 
     const sideSeamShiftUp = (store.get('insideSeamFront') - measurements.inseam) * 0.7
 
@@ -390,6 +388,7 @@ export const basepoints = {
       points.floorSide.angle(points.frontWaistCenterTemp) - angleSide,
       points.floorSide
     )
+    points.frontWaistCenter = points.frontWaistCenterTemp.clone()
     points.floorSide = paths.sideSeamFrontTemp.start()
     paths.sideSeamFront = paths.sideSeamFrontTemp.clone()
     paths.waistSeamFront = paths.waistSeamFrontTemp.clone().reverse().hide()
@@ -472,7 +471,7 @@ export const basepoints = {
     const seat = measurements.seatBack
 
     // points.p2 = points.frontWaistMiddle.shift(90, seat / 11 + halfInch)
-    points.p2 = points.frontWaistMiddle.shift(90, seat / 16 /* + halfInch*/)
+    points.p2 = points.frontWaistMiddle.shift(90, seat / 12 /* + halfInch*/)
     points.p10 = points.floorIn.shiftTowards(points.floorMiddle, -halfInch)
     rotateDistanceForP3(part, points.pR.clone(), halfInch * 2, points.floorIn)
 
@@ -511,7 +510,7 @@ export const basepoints = {
 
     // macro('pd',{d:-10,id:'wbs',path:paths.waistBandBack,force:true})
 
-    paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').unhide() //.hide()    // ExtraLine
+    paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').hide() // ExtraLine
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
@@ -623,7 +622,8 @@ export const basepoints = {
     points.pocketBottomRight = paths.sideSeamFront
       .reverse()
       .shiftAlong(measurements.waistToKnee * oFrontPocketHeight)
-    points.pocketTopLeft = points.pU.shiftFractionTowards(points.pW, oFrontPocketWidth * 4)
+    // points.pocketTopLeft = points.pU.shiftFractionTowards(points.pW, oFrontPocketWidth * 4)
+    points.pocketTopLeft = paths.waistSeamFront.shiftFractionAlong(oFrontPocketWidth * 4)
     points.pocketBottomLeft = new Point(points.pocketTopLeft.x, points.pocketBottomRight.y)
     points.sideSeamEdgeRight = paths.sideSeamFront.edge('right')
     const rightMostEdge =
@@ -719,9 +719,13 @@ export const basepoints = {
       oFrontPocketOpeningAspect
     )
 
-    paths.pocketSeam = new Path()
-      .move(points.pU)
-      .line(points.pocketTopLeft)
+    console.log({
+      s0: paths.waistSeamFront.split(points.pocketTopLeft)[0],
+      s1: paths.waistSeamFront.split(points.pocketTopLeft)[1],
+    })
+
+    paths.pocketSeam = paths.waistSeamFront
+      .split(points.pocketTopLeft)[0]
       .line(points.pocketBottomLeftUp)
       .join(paths.pocketLeftBottomCurve)
       .line(points.pocketBottomRightLeft)

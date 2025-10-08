@@ -38,9 +38,9 @@ export const front = {
     snippets.gussetFront = new Snippet('notch', points.gussetFront)
     snippets.gussetFrontLeg = new Snippet('notch', points.gussetFrontLeg)
 
-    macro('pd', { d: 10, id: 'w', path: paths.waistSeamFront, force: true })
-    macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
-    paths.waistSeamFront.unhide()
+    // macro('pd', { d: 10, id: 'w', path: paths.waistSeamFront, force: true })
+    // macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
+    // paths.waistSeamFront.unhide()
 
     console.log({
       inseam: measurements.inseam,
@@ -50,18 +50,48 @@ export const front = {
     })
 
     if (complete) {
+      // paths.insideSeamFrontTemp.unhide()
+
       const waistDown = store.get('waistDown')
+      const frontPath = paths.flyFold.join(paths.crotchSeamFront)
 
       points.indicatorWaistbandSide = paths.waistSeamFront.shiftFractionAlong(0.2)
       points.indicatorWaistbandInside = paths.waistSeamFront.shiftFractionAlong(0.8)
-      points.indicatorHipsSide = points.indicatorWaistbandSide.shift(
-        paths.waistSeamFront.angleAt(points.indicatorWaistbandSide) + 90,
-        measurements.waistToHips - waistDown
-      )
-      points.indicatorHipsInside = points.indicatorWaistbandInside.shift(
-        paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
-        measurements.waistToHips - waistDown
-      )
+
+      console.log({
+        b1: measurements.waistToHips / waistDown,
+        b2: measurements.waistToHips,
+        b3: waistDown,
+      })
+
+      if (measurements.waistToHips / waistDown > 1.1) {
+        points.indicatorHipsSide = points.indicatorWaistbandSide.shift(
+          paths.waistSeamFront.angleAt(points.indicatorWaistbandSide) + 90,
+          measurements.waistToHips - waistDown
+        )
+        points.indicatorHipsInside = points.indicatorWaistbandInside.shift(
+          paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
+          measurements.waistToHips - waistDown
+        )
+        points.markerHipsSide = paths.sideSeamFront.intersectsBeam(
+          points.indicatorHipsInside,
+          points.indicatorHipsSide
+        )[0]
+        points.markerHipsInside = frontPath.intersectsBeam(
+          points.indicatorHipsInside,
+          points.indicatorHipsSide
+        )[0]
+        paths.hipsLine = new Path()
+          .move(points.markerHipsInside)
+          .line(points.markerHipsSide)
+          .attr('class', 'contrast help')
+        macro('banner', {
+          id: 'hipsLine',
+          classes: 'center contrast help',
+          path: paths.hipsLine,
+          text: 'hipsLine',
+        })
+      }
       points.indicatorSeatSide = points.indicatorWaistbandSide.shift(
         paths.waistSeamFront.angleAt(points.indicatorWaistbandSide) + 90,
         measurements.waistToSeat - waistDown
@@ -70,53 +100,15 @@ export const front = {
         paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
         measurements.waistToSeat - waistDown
       )
-      points.indicatorKneeSide = points.indicatorWaistbandSide.shift(
-        paths.waistSeamFront.angleAt(points.indicatorWaistbandSide) + 90,
-        measurements.waistToKnee - waistDown
-      )
-      points.indicatorKneeInside = points.indicatorWaistbandInside.shift(
-        paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
-        measurements.waistToKnee - waistDown
-      )
-
-      const frontPath = paths.flyFold.join(paths.crotchSeamFront)
-
-      points.markerHipsSide = paths.sideSeamFront.intersectsBeam(
-        points.indicatorHipsInside,
-        points.indicatorHipsSide
-      )[0]
       points.markerSeatSide = paths.sideSeamFront.intersectsBeam(
         points.indicatorSeatInside,
         points.indicatorSeatSide
-      )[0]
-      points.markerKneeSide = paths.sideSeamFront.intersectsBeam(
-        points.indicatorKneeInside,
-        points.indicatorKneeSide
-      )[0]
-      points.markerHipsInside = frontPath.intersectsBeam(
-        points.indicatorHipsInside,
-        points.indicatorHipsSide
       )[0]
       points.markerSeatInside = frontPath.intersectsBeam(
         points.indicatorSeatInside,
         points.indicatorSeatSide
       )[0]
-      points.markerKneeInside = paths.insideSeamFront.intersectsBeam(
-        points.indicatorKneeInside,
-        points.indicatorKneeSide
-      )[0]
 
-      paths.hipsLine = new Path()
-        .move(points.markerHipsInside)
-        .line(points.markerHipsSide)
-        .attr('class', 'contrast help')
-      macro('banner', {
-        id: 'hipsLine',
-        classes: 'center contrast help',
-        path: paths.hipsLine,
-        text: 'hipsLine',
-      })
-      macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       paths.seatLine = new Path()
         .move(points.markerSeatInside)
         .line(points.markerSeatSide)
@@ -127,18 +119,67 @@ export const front = {
         path: paths.seatLine,
         text: 'seatLine',
       })
-      macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
-      paths.kneeLine = new Path()
-        .move(points.markerKneeInside)
-        .line(points.markerKneeSide)
-        .attr('class', 'contrast help')
-      macro('banner', {
-        id: 'kneeLine',
-        classes: 'center contrast help',
-        path: paths.kneeLine,
-        text: 'kneeLine',
+
+      console.log({
+        a1: measurements.waistToKnee / (measurements.waistToFloor * options.legLength),
+        a2: measurements.waistToKnee,
+        a3: measurements.waistToFloor,
+        a4: options.legLength,
+        a5: measurements.waistToFloor * options.legLength,
       })
-      macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
+      if (measurements.waistToKnee / (measurements.waistToFloor * options.legLength) < 0.97) {
+        points.markerKneeSide = paths.sideSeamFront
+          .reverse()
+          .shiftAlong(measurements.waistToKnee - waistDown)
+        points.indicatorKneeInside = points.markerKneeSide.shift(
+          points.hemSide.angle(points.hemIn),
+          2000
+        )
+        points.markerKneeInside = paths.insideSeamFront.intersectsBeam(
+          points.indicatorKneeInside,
+          points.markerKneeSide
+        )[0]
+        paths.kneeLine = new Path()
+          .move(points.markerKneeInside)
+          .line(points.markerKneeSide)
+          .attr('class', 'contrast help')
+        macro('banner', {
+          id: 'kneeLine',
+          classes: 'center contrast help',
+          path: paths.kneeLine,
+          text: 'kneeLine',
+        })
+
+        // points.indicatorKneeSide = points.indicatorWaistbandSide.shift(
+        //   paths.waistSeamFront.angleAt(points.indicatorWaistbandSide) + 90,
+        //   measurements.waistToKnee - waistDown
+        // )
+        // points.indicatorKneeInside = points.indicatorWaistbandInside.shift(
+        //   paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
+        //   measurements.waistToKnee - waistDown
+        // )
+        // points.markerKneeSide = paths.sideSeamFront.intersectsBeam(
+        //   points.indicatorKneeInside,
+        //   points.indicatorKneeSide
+        // )[0]
+        // points.markerKneeInside = paths.insideSeamFront.intersectsBeam(
+        //   points.indicatorKneeInside,
+        //   points.indicatorKneeSide
+        // )[0]
+        // paths.kneeLine = new Path()
+        //   .move(points.markerKneeInside)
+        //   .line(points.markerKneeSide)
+        //   .attr('class', 'contrast help')
+        // macro('banner', {
+        //   id: 'kneeLine',
+        //   classes: 'center contrast help',
+        //   path: paths.kneeLine,
+        //   text: 'kneeLine',
+        // })
+      }
+      // macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
+      // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
+      // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
     }
     // points.gridAnchor = points.pO.clone()
 

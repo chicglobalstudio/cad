@@ -87,7 +87,7 @@ export const gusset = {
       )
       .close()
       .addClass('mark')
-    // .hide()
+      .hide()
 
     paths.gussetF1 = new Path()
       .move(points.gussetFrontLeg)
@@ -96,7 +96,7 @@ export const gusset = {
       .join(paths.gussetLegFront)
       .close()
       .addClass('various')
-    // .hide()
+      .hide()
 
     macro('mirror', {
       clone: false,
@@ -118,7 +118,7 @@ export const gusset = {
       .curve(points.gussetP3ToBackLeg, points.gussetBackLegToP3, points.gussetBackLeg)
       .close()
       .addClass('lining')
-    // .hide()
+      .hide()
 
     macro('transform', {
       transform: 'translate',
@@ -154,12 +154,10 @@ export const gusset = {
       (paths.gussetCrotchFront.length() + paths.gussetCrotchBack.length()) *
       options.gussetExtraSpace
     const extraSpacePoint = points.pR.shiftTowards(points.gussetFront, extraSpace * -1)
-    points.extraSpacePoint = extraSpacePoint.clone().addCircle(7)
     const rotateAngle1 =
       points.gussetBackLeg.angle(points.pR) - points.gussetBackLeg.angle(points.p3)
     const rotateAngle2 =
       points.gussetBackLeg.angle(points.pR) - points.gussetBackLeg.angle(extraSpacePoint)
-    points.pR.addCircle(4)
     macro('transform', {
       transform: 'rotate',
       angle: rotateAngle1 - rotateAngle2,
@@ -184,7 +182,7 @@ export const gusset = {
       .curve(points.gussetP3ToBackLeg, points.gussetBackLegToP3, points.gussetBackLeg)
       .close()
       .addClass('note')
-    // .hide()
+      .hide()
 
     points.gussetRight = points.gussetFront.copy()
     points.gussetLeft = points.gussetBack.copy()

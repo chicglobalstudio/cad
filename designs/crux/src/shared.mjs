@@ -60,10 +60,10 @@ export function createPathSegments(path, intersections) {
 }
 
 export function pathsInsidePath(parent, path) {
-  console.log({
-    parent: JSON.parse(JSON.stringify(parent)),
-    path: JSON.parse(JSON.stringify(path)),
-  })
+  // console.log({
+  //   parent: JSON.parse(JSON.stringify(parent)),
+  //   path: JSON.parse(JSON.stringify(path)),
+  // })
 
   const segmentsPath = createPathSegments(path, parent.intersects(path))
   const segmentsParent = createPathSegments(parent, path.intersects(parent))
@@ -98,13 +98,13 @@ export function pathsInsidePath(parent, path) {
     const sb = Math.round(s.path.edge('bottom').y * 10)
     const sl = Math.round(s.path.edge('left').x * 10)
     const sr = Math.round(s.path.edge('right').x * 10)
-    console.log({
-      P1: l + ',' + t,
-      P2: r + ',' + b,
-      p1: sl + ',' + st,
-      p2: sr + ',' + sb,
-      t: b >= sb && t <= st && r >= sr && l <= sl,
-    })
+    // console.log({
+    //   P1: l + ',' + t,
+    //   P2: r + ',' + b,
+    //   p1: sl + ',' + st,
+    //   p2: sr + ',' + sb,
+    //   t: b >= sb && t <= st && r >= sr && l <= sl,
+    // })
     s.inside = b >= sb && t <= st && r >= sr && l <= sl
   })
 
@@ -159,7 +159,7 @@ export function createPocketOpening(
 ) {
   const { options, Path, points, paths, store, log } = part.shorthand()
 
-  points.fpM = points.pU.shift(225, pocketWidth * oFrontPocketOpeningOffset)
+  points.fpM = points.frontWaistSide.shift(225, pocketWidth * oFrontPocketOpeningOffset)
   createOvalPoint(points, 'fpT', 90, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
   createOvalPoint(points, 'fpB', 270, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
   createOvalPoint(points, 'fpL', 180, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
@@ -289,6 +289,6 @@ export const pocketPresets = {
     frontPocketOpening: 0.2,
     frontPocketOpeningSquareness: 0.72,
     frontPocketOpeningAspect: 0.6,
-    frontPocketOpeningOffset: 0.38,
+    frontPocketOpeningOffset: 0.42,
   },
 }
