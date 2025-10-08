@@ -104,19 +104,24 @@ export const frontOutside = {
       // base position is wrist height, approximated by assuming shoulder and hps are same height
       // pocketOpening (as a path) runs from princess seam to side seam, optionally curving down
       const waistToWrist = measurements.shoulderToWrist - measurements.hpsToWaistBack
-      const pocketHeight = options.pocketOpeningHeight * measurements.waistToHips
+      // pocket should not start above waist height (pocket width would not be calculated correctly)
+      // TODO: find a good way to extend the pocket opening above the waist and remove the restriction
+      const pocketHeight = Math.min(
+        options.pocketOpeningHeight * measurements.waistToHips,
+        waistToWrist
+      )
       points.pocketStart = utils.beamsIntersect(
         points.waistDartRight,
         points.godetEnd,
-        points.sideHemInitial.shift(0, 1).shift(270, waistToWrist - pocketHeight),
-        points.sideHemInitial.shift(180, 1).shift(270, waistToWrist - pocketHeight)
+        points.sideHem.shift(0, 1).shift(270, waistToWrist - pocketHeight),
+        points.sideHem.shift(180, 1).shift(270, waistToWrist - pocketHeight)
       )
 
       points.pocketEnd = utils.beamsIntersect(
         points.sideHem,
         points.sideSkirtHem,
-        points.sideHemInitial.shift(0, 1).shift(270, waistToWrist),
-        points.sideHemInitial.shift(180, 1).shift(270, waistToWrist)
+        points.sideHem.shift(0, 1).shift(270, waistToWrist),
+        points.sideHem.shift(180, 1).shift(270, waistToWrist)
       )
 
       const pocketWidth = -points.pocketStart.dx(points.pocketEnd)
