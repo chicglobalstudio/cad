@@ -20,7 +20,7 @@ export const pocketFrontFacing = {
     part,
   }) => {
     paths.pocketSeam.hide()
-    paths.sa.hide()
+    if (paths.sa !== undefined) paths.sa.hide()
     macro('rmgrainline')
 
     paths.pocketFacing.unhide().close()

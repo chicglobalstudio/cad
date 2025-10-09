@@ -135,26 +135,26 @@ export const back = {
       // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
     }
 
-    // points.gridAnchor = points.pO.clone()
+    points.gridAnchor = points.pO.clone()
 
-    // points.logo = points.pE.clone()
-    // snippets.logo = new Snippet('logo', points.logo)
-    // points.title = points.logo.shift(270, 80)
-    // macro('title', {
-    //   nr: 2,
-    //   at: points.title,
-    //   title: 'back',
-    //   align: 'center',
-    // })
+    points.logo = points.pE.clone()
+    snippets.logo = new Snippet('logo', points.logo)
+    points.title = points.logo.shift(270, 80)
+    macro('title', {
+      nr: 2,
+      at: points.title,
+      title: 'back',
+      align: 'center',
+    })
 
-    // const angle = points.p11.angle(points.p4)
-    // const dist = points.p11.dist(points.p4)
-    // macro('grainline', {
-    //   from: points.pA.shift(angle, dist * 0.15),
-    //   to: points.pA.shift(angle + 180, dist * 0.55),
-    // })
+    const angle = points.p11.angle(points.p4)
+    const dist = points.p11.dist(points.p4) * 0.7
+    macro('grainline', {
+      from: points.pA.shift(angle, dist * 0.15),
+      to: points.pA.shift(angle + 180, dist * 0.55),
+    })
 
-    // store.cutlist.addCut({ cut: 2, from: 'fabric' })
+    store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
     if (sa) {
       paths.seamSA = paths.waistSeamBackSA
