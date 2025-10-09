@@ -77,12 +77,52 @@ export const pocketFront = {
     if (segments.length == 1 && segments[0].inside == true) {
       paths.pocketSeam = segments[0].parent.close().unhide()
       paths.pocketOpening = segments[0].path.close().unhide()
+      paths.pocketFacing = paths.pocketOpening.clone().hide()
+      paths.pocketFacingOutside = paths.pocketFacing.offset(Math.max(20, sa * 4)).hide()
     } else {
-      paths.pocketSeam = segments[pocketSegment].parent
-        .join(segments[pocketSegment].path.reverse())
-        .close()
-        .unhide()
-      delete paths['pocketOpening']
+      if (pocketSegment > 0) {
+        paths.pocketSeam = segments[pocketSegment].parent
+          .join(segments[pocketSegment].path.reverse())
+          .close()
+          .unhide()
+
+        paths.pocketFacingCurve1 = segments[pocketSegment].path.reverse().hide()
+        paths.pocketFacingCurve2 = segments[pocketSegment].path.offset(Math.max(20, sa * 4)).hide()
+
+        points.pocketFacingLeft = segments[pocketSegment].parent.intersects(
+          paths.pocketFacingCurve2
+        )[0]
+        paths.pocketFacingCurve1.hide() //.addClass('note stroke-xl')
+        paths.pocketFacingCurve2.hide() //.addClass('canvas stroke-xl')
+        const pTempLeft = paths.pocketFacingCurve2
+          .start()
+          .shift(paths.pocketFacingCurve2.angleAt(paths.pocketFacingCurve2.start()) + 180, 200)
+        const pTempRight = paths.pocketFacingCurve2
+          .end()
+          .shift(paths.pocketFacingCurve2.angleAt(paths.pocketFacingCurve2.end()), 200)
+        paths.pocketFacingCurve2 = new Path()
+          .move(pTempLeft)
+          .line(paths.pocketFacingCurve2.start())
+          .join(paths.pocketFacingCurve2)
+          .line(pTempRight)
+        points.pocketFacingRight = segments[pocketSegment].parent.intersects(
+          paths.pocketFacingCurve2
+        )[1]
+        paths.pocketFacingCurve2 = paths.pocketFacingCurve2.split(points.pocketFacingLeft)[1]
+        paths.pocketFacingCurve2 = paths.pocketFacingCurve2
+          .split(points.pocketFacingRight)[0]
+          .hide()
+
+        paths.pocketFacing = paths.pocketFacingCurve2
+          .line(paths.pocketFacingCurve1.start())
+          .join(paths.pocketFacingCurve1)
+          .line(paths.pocketFacingCurve2.start())
+          .close()
+          .hide()
+
+        delete paths['pocketOpening']
+        delete paths['pocketFacingOutside']
+      }
     }
 
     if (paths.pocketSeam === undefined) {
@@ -117,7 +157,7 @@ export const pocketFront = {
     macro('title', {
       nr: 4,
       at: points.title,
-      title: 'pocketFront',
+      title: 'pocketfront',
       align: 'center',
       scale: 0.5,
       // rotation: 90,
