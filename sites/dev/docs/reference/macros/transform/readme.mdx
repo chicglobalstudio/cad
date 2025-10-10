@@ -12,15 +12,13 @@ part of [core-plugins](/reference/plugins/core) (so it is available by default).
 ```js
 macro('transform', {
   String transform,
-  Number deltaX, deltaY,
+  Number x, y,
   Number angle,
-  Number fraction,
-  Point center,
+  Point c,
   Boolean clone,
   Array points,
   Array paths,
-  String prefix,
-  Function nameFormat,
+  String or Function prefix,
 })
 ```
 
@@ -40,7 +38,7 @@ macro('transform', {
   
   macro('transform', {
     transform: 'rotate',
-    center: points.center,
+    c: points.center,
     angle: 145,
     clone: true,
     paths: ['example'],
@@ -50,8 +48,8 @@ macro('transform', {
   macro('transform', {
     transform: 'scale',
     clone: true,
-    fraction: 0.6,
-    center: points.center,
+    x: 0.6,
+    c: points.center,
     paths: ['example'],
     prefix: 'scale',
   })
@@ -59,10 +57,10 @@ macro('transform', {
   macro('transform', {
     transform: 'translate',
     clone: true,
-    deltaX: 20,
-    deltaY: 10,
+    x: 20,
+    y: 10,
     paths: ['example'],
-    prefix: 'translate',
+    prefix: (n, t) => {return 'translated-'+ t +'-'+ n },
   })
 
 paths.rotateExample.addText('rotate','note center')
@@ -86,17 +84,15 @@ return part
 | `clone`      | `true`        | `bool`     | Whether to clone transformed points and/or paths |
 | `points`     |               | `array`    | An array of pointnames, the names of Points in the `points` array to transform |
 | `paths`      |               | `array`    | An array of pathnames, the names of Paths in the `paths` array to transform |
-| `prefix`     | `transformed` | `string`   | A prefix to apply to the names of the clones points and or paths. Ignored if `nameFormat` is set |
-| `nameFormat` |               | `function` | A method that receives the name of the path or point as a first argument and one of `path` or `point` as the second argument and should return the name for the cloned path and or point |
-| `center`     | (0,0)         | [Point](/reference/api/point) | The point used to `rotate` around (or `scale` from) |
+| `prefix`     | `transformed` | `string`   | A prefix to apply to the names of the clones points and or paths.<br>or<br>A method that receives the name of the path or point as a first argument and one of `path` or `point` as the second argument and should return the name for the cloned path and or point |
+| `c`          | (0,0)         | [Point](/reference/api/point) | The point used to `rotate` around (or `scale` from) |
 | `angle`      | 0             | `float`    | The angle of rotation, used with the `rotate` option |
-| `fraction`   | 1             | `float`    | The factor used with the `scale` option |
-| `deltaX`     | 0             | `float`    | How far to move in the X direction, used with the `translate` option |
-| `deltaY`     | 0             | `float`    | How far to move in the Y direction, used with the `translate` option |
+| `x`          | 0             | `float`    | How far to move in the X direction in the `translate` option or<br>How much to scale in the X direction in the `scale` option |
+| `y`          | 0             | `float`    | How far to move in the Y direction in the `translate` option or<br>How much to scale in the Y direction in the `scale` option |
 
 
 ## Notes
 
-When using the `scale` option, a center point is required. The macro does not automatically calculate the center point
+When using the `scale` option, a center point is recommended. The macro does not automatically calculate the center point
 for the arrays of `points` and `paths`. If omitted, a default of (0,0) will be used.
 ```
