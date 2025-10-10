@@ -29,16 +29,13 @@ export const pocketFrontFacing = {
     }
 
     if (paths.pocketFacingOutside !== undefined) {
-      // pocketOpeningSA.hide()
       if (sa) {
         paths.pocketFacingSA = paths.pocketFacing.reverse().offset(sa).attr('class', 'fabric sa')
-      }
-      paths.pocketFacingOutside.unhide()
-      if (sa) {
         paths.pocketFacingOutsideSA = paths.pocketFacingOutside
           .offset(sa)
           .attr('class', 'fabric sa')
       }
+      paths.pocketFacingOutside.unhide()
       points.logo = paths.pocketFacingOutside
         .edge('left')
         .shiftFractionTowards(paths.pocketFacingOutside.edge('bottom'), 0.5)
@@ -61,11 +58,6 @@ export const pocketFrontFacing = {
       scale: 0.25,
       rotation: 45,
     })
-
-    // macro('grainline', {
-    //   from: points.pocketBottomLeftUp.shift(0, 10),
-    //   to: points.pocketTopLeft.shift(0, 10),
-    // })
 
     return part
   },

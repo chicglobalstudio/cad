@@ -1,11 +1,15 @@
 import { cbqc, pctBasedOn } from '@freesewing/core'
 import { basepoints } from './basepoints.mjs'
+import { front } from './front.mjs'
+import { back } from './back.mjs'
+import { gusset } from './gusset.mjs'
 
 import { createOvalControlPoint, createOvalPoint, pathsInsidePath } from './shared.mjs'
 
 export const pocketFront = {
   name: 'crux.pocketfront',
   from: basepoints,
+  after: [back, front, gusset],
   options: {},
   draft: ({
     options,

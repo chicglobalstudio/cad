@@ -32,6 +32,7 @@ export const basepoints = {
     curvedDartControlAngle: 2,
     curvedDartTopControlOffset: 0.2,
     curvedDartBottomControlOffset: 0.4,
+    bandBelowKnee: 0.25,
     pctZtoR: 0.35,
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
@@ -60,17 +61,35 @@ export const basepoints = {
     waistbandLower: { pct: 80, min: 0, max: 100, ...pctBasedOn('waistToHips'), menu: 'style' },
     hipsShift: { pct: 0, min: -10, max: 10, ...pctBasedOn('hips'), menu: 'fit' },
     waistReduction: 0.01,
+    waistBandWidth: { pct: 5, min: 1, max: 10, ...pctBasedOn('waistToFloor'), menu: 'style' },
     waistbandType: {
       dflt: 'standard',
       list: ['standard', 'elastic', 'ribknit'],
       menu: 'style',
     },
-    legLength: { pct: 95, min: 40, max: 100, ...pctBasedOn('waistToFloor'), menu: 'style' },
+    legLength: { dflt: 'long', list: ['long', 'capris', 'shorts', 'custom'], menu: 'style' },
+    legLengthCustom: {
+      pct: 95,
+      min: 40,
+      max: 100,
+      ...pctBasedOn('waistToFloor'),
+      menu: (settings, mergedOptions) => (mergedOptions.legLength === 'custom' ? 'style' : false),
+    },
 
-    bandBelowKnee: 0.25,
     gussetDepth: { pct: 20, min: 5, max: 25, menu: 'fit' },
     gussetWidthFront: { pct: 25, min: 20, max: 50, menu: 'fit' },
     gussetWidthBack: { pct: 15, min: 5, max: 20, menu: 'fit' },
+    frontPocketCargo: {
+      bool: false,
+      menu: 'frontpocket',
+    },
+    frontPocketCargoWidth: {
+      pct: 2,
+      min: 0.3,
+      max: 5,
+      ...pctBasedOn('waistToFloor'),
+      menu: (settings, mergedOptions) => (mergedOptions.frontPocketCargo ? 'frontpocket' : false),
+    },
     frontPocketInside: {
       bool: false,
       menu: 'frontpocket',
@@ -160,6 +179,14 @@ export const basepoints = {
     const hipsBack = measurements.hips * 0.5 - options.hipsShift * measurements.hips
     const waistToHipsFront = measurements.waist - measurements.waistBack - hipsFront
     const waistToHipsBack = measurements.waistBack - hipsBack
+    const legLength =
+      options.legLength === 'long'
+        ? 0.95
+        : options.legLength === 'capris'
+          ? 0.7
+          : options.legLength === 'shorts'
+            ? 0.47
+            : options.legLengthCustom
 
     const waistbandTargetFront = waistToHipsFront * (1 - options.waistbandLower) + hipsFront * 0.5
     const waistbandTargetBack = waistToHipsBack * (1 - options.waistbandLower) + hipsBack * 0.5
@@ -336,8 +363,8 @@ export const basepoints = {
     paths.sideSeamFrontTemp = paths.sideSeamFront.clone().unhide().setClass('lining')
     macro('transform', {
       transform: 'translate',
-      deltaX: 0,
-      deltaY: sideSeamShiftUp * -1,
+      x: 0,
+      y: sideSeamShiftUp * -1,
       clone: false,
       paths: ['sideSeamFrontTemp'],
     })
@@ -406,7 +433,7 @@ export const basepoints = {
     // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
     // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
     // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
-    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * options.legLength)
+    points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * legLength)
     // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
     console.log('=============')
     // paths.sideSeamFront = new Path()
@@ -733,6 +760,17 @@ export const basepoints = {
       .join(paths.pocketSideSeam)
       .close()
       .hide()
+
+    store.set(
+      'frontPocketSeamCargoLength',
+      new Path()
+        .move(points.pocketTopLeft)
+        .line(points.pocketBottomLeftUp)
+        .join(paths.pocketLeftBottomCurve)
+        .line(points.pocketBottomRightLeft)
+        .join(paths.pocketRightBottomCurve)
+        .length()
+    )
 
     const segments = pathsInsidePath(paths.pocketSeam, paths.pocketOpening)
     store.set('pocketSegments', segments)

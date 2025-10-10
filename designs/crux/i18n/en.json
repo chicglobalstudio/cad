@@ -6,6 +6,8 @@
     "front": "Front",
     "gusset": "Gusset",
     "pocketfront": "Front pocket",
+    "pocketfrontfacing": "Front pocket facing",
+    "pocketfrontcargo": "Front pocket cargo strip",
     "basepoints": "Base Points",
     "hipsLine": "Approximate line of the hips",
     "seatLine": "Approximate line of the seat",

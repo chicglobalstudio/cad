@@ -1,6 +1,4 @@
 export function createPathSegments(path, intersections) {
-  console.log({ intersections: JSON.parse(JSON.stringify(intersections)) })
-
   if (path.ops[path.ops.length - 1].type == 'close') {
     path.ops.pop(path.ops[path.ops.length - 1])
   }
@@ -56,6 +54,7 @@ export function createPathSegments(path, intersections) {
       segments.push(s)
     })
   }
+  // segments.forEach((s) => {s.hide()})
   return segments
 }
 

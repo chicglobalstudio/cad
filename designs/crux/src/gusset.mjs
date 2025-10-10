@@ -122,8 +122,8 @@ export const gusset = {
 
     macro('transform', {
       transform: 'translate',
-      deltaX: deltaX,
-      deltaY: deltaY,
+      x: deltaX,
+      y: deltaY,
       clone: false,
       points: [
         'p3',
@@ -161,7 +161,7 @@ export const gusset = {
     macro('transform', {
       transform: 'rotate',
       angle: rotateAngle1 - rotateAngle2,
-      center: points.gussetBackLeg,
+      c: points.gussetBackLeg,
       clone: false,
       points: [
         'p3',
@@ -209,7 +209,7 @@ export const gusset = {
     macro('transform', {
       transform: 'rotate',
       angle: 270 - controlAngle,
-      center: points.gussetBottom,
+      c: points.gussetBottom,
       clone: false,
       points: ['gussetRight', 'gussetRightCp', 'gussetLeft', 'gussetLeftCp'],
       paths: ['gussetLeft', 'gussetRight'],
