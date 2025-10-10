@@ -194,18 +194,19 @@ export const basepoints = {
     store.set('waistbandTargetBack', waistbandTargetBack)
     store.set('hipsFront', hipsFront)
     store.set('hipsBack', hipsBack)
-    console.log({
-      waistbandTargetFront: waistbandTargetFront,
-      waistbandTargetBack: waistbandTargetBack,
-    })
+    store.set('legLength', legLength)
+    // console.log({
+    //   waistbandTargetFront: waistbandTargetFront,
+    //   waistbandTargetBack: waistbandTargetBack,
+    // })
 
-    console.log({
-      wf: measurements.waist - measurements.waistBack,
-      hif: hipsFront,
-      hib: hipsBack,
-      w2h: measurements.waist - measurements.waistBack - hipsBack,
-      t: waistToHipsFront * (1 - options.waistbandLower) + hipsFront,
-    })
+    // console.log({
+    //   wf: measurements.waist - measurements.waistBack,
+    //   hif: hipsFront,
+    //   hib: hipsBack,
+    //   w2h: measurements.waist - measurements.waistBack - hipsBack,
+    //   t: waistToHipsFront * (1 - options.waistbandLower) + hipsFront,
+    // })
 
     const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
     // const waistDown = measurements.waistToHips * options.waistbandBelowWaist

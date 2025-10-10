@@ -107,7 +107,7 @@ export const back = {
         text: 'seatLine',
       })
 
-      if (measurements.waistToKnee / (measurements.waistToFloor * options.legLength) < 0.97) {
+      if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
         points.markerKneeSide = paths.sideSeamBack
           .reverse()
           .shiftAlong(measurements.waistToKnee - waistDown)

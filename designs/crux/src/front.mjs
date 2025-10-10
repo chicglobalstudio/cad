@@ -121,13 +121,13 @@ export const front = {
       })
 
       console.log({
-        a1: measurements.waistToKnee / (measurements.waistToFloor * options.legLength),
+        a1: measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')),
         a2: measurements.waistToKnee,
         a3: measurements.waistToFloor,
-        a4: options.legLength,
-        a5: measurements.waistToFloor * options.legLength,
+        a4: store.get('legLength'),
+        a5: measurements.waistToFloor * store.get('legLength'),
       })
-      if (measurements.waistToKnee / (measurements.waistToFloor * options.legLength) < 0.97) {
+      if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
         points.markerKneeSide = paths.sideSeamFront
           .reverse()
           .shiftAlong(measurements.waistToKnee - waistDown)
