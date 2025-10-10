@@ -1,6 +1,11 @@
 import about from '../about.json' with { type: 'json' }
+import { capitalize } from '@freesewing/core'
 
-const capFirst = (string) => string.charAt(0).toUpperCase() + string.slice(1)
+const scalePoint = (p, x, y, c) => {
+  p.x = (p.x - c.x) * x + c.x
+  p.y = (p.y - c.y) * y + c.y
+  return p
+}
 
 export const plugin = {
   name: about.id,
@@ -8,44 +13,44 @@ export const plugin = {
   macros: {
     transform: function ({
       transform = Object.freeze({ rotate: 'rotate', translate: 'translate', scale: 'scale' }),
-      deltaX = 0,
-      deltaY = 0,
+      x = 0,
+      y,
       angle = 0,
-      center = new this.Point(0, 0),
-      fraction = 1,
+      c = new this.Point(0, 0),
       clone = true,
       points = [],
       paths = [],
       prefix = 'transformed',
-      nameFormat = undefined,
     }) {
+      if (y === undefined) y = x
+
       for (const pathId of paths) {
         // Make sure the path exists
         if (this.paths[pathId]) {
           const path = clone ? this.paths[pathId].clone() : this.paths[pathId]
 
           const newId = clone
-            ? typeof nameFormat == 'function'
-              ? nameFormat(pathId, 'path')
-              : `${prefix}${capFirst(pathId)}`
+            ? typeof prefix == 'function'
+              ? prefix(pathId, 'path')
+              : `${prefix}${capitalize(pathId)}`
             : pathId
 
           switch (transform) {
             case 'rotate':
-              this.paths[newId] = path.rotate(angle, center)
+              this.paths[newId] = path.rotate(angle, c)
               break
             case 'translate':
-              this.paths[newId] = path.translate(deltaX, deltaY)
+              this.paths[newId] = path.translate(x, y)
               break
             case 'scale':
               for (const op of path.ops) {
                 switch (op.type) {
                   case 'curve':
-                    op.cp1 = op.cp1.shiftFractionTowards(center, (fraction - 1) * -1)
-                    op.cp2 = op.cp2.shiftFractionTowards(center, (fraction - 1) * -1)
+                    op.cp1 = scalePoint(op.cp1, x, y, c)
+                    op.cp2 = scalePoint(op.cp2, x, y, c)
                   case 'move':
                   case 'line':
-                    op.to = op.to.shiftFractionTowards(center, (fraction - 1) * -1)
+                    op.to = scalePoint(op.to, x, y, c)
                 }
               }
               this.paths[newId] = path
@@ -59,20 +64,20 @@ export const plugin = {
           const point = clone ? this.points[pointId].clone() : this.points[pointId]
 
           const newId = clone
-            ? typeof nameFormat == 'function'
-              ? nameFormat(pointId, 'point')
-              : `${prefix}${capFirst(pointId)}`
+            ? typeof prefix == 'function'
+              ? prefix(pointId, 'point')
+              : `${prefix}${capitalize(pointId)}`
             : pointId
 
           switch (transform) {
             case 'rotate':
-              this.points[newId] = point.rotate(angle, center)
+              this.points[newId] = point.rotate(angle, c)
               break
             case 'translate':
-              this.points[newId] = point.translate(deltaX, deltaY)
+              this.points[newId] = point.translate(x, y)
               break
             case 'scale':
-              this.points[newId] = point.shiftFractionTowards(center, (fraction - 1) * -1)
+              this.points[newId] = scalePoint(point, x, y, c)
               break
           }
         }
