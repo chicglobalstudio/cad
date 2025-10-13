@@ -104,13 +104,13 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   let p2to4 =
     store.get('waistbandTargetBack') +
     (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.6
-  console.log({
-    p2to4:
-      store.get('waistbandTargetBack') +
-      (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
-    wtb: store.get('waistbandTargetBack'),
-    sb: measurements.seatBack * 0.5,
-  })
+  // console.log({
+  //   p2to4:
+  //     store.get('waistbandTargetBack') +
+  //     (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
+  //   wtb: store.get('waistbandTargetBack'),
+  //   sb: measurements.seatBack * 0.5,
+  // })
   let sLength = length,
     wLength = p2to4
   let sDiff = 0,
@@ -128,8 +128,8 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     p4Length
   )[1]
 
-  console.log(points.p4)
-  console.log(points.p4orig)
+  // console.log(points.p4)
+  // console.log(points.p4orig)
   points.p2cp4 = points.p2.shift(points.p2.angle(points.pX) + 90, points.p2.dist(points.pX) * 0.2)
 
   do {
@@ -205,24 +205,24 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     sDiff = sLength - length
     wDiff = wLength - store.get('waistbandTargetBack')
 
-    console.log({
-      i: iteration,
-      l: store.get('waistbandTargetBack'),
-      cdl: curveWithDart.left.length(),
-      cdr: curveWithDart.right.length(),
-    })
+    // console.log({
+    //   i: iteration,
+    //   l: store.get('waistbandTargetBack'),
+    //   cdl: curveWithDart.left.length(),
+    //   cdr: curveWithDart.right.length(),
+    // })
 
-    console.log({
-      i: iteration,
-      l: length,
-      sL: sLength,
-      sDiff: sDiff,
-      w: p2to4,
-      wl: wLength,
-      wDiff: wDiff,
-      pa: pivotAngle,
-      ac: angleChange,
-    })
+    // console.log({
+    //   i: iteration,
+    //   l: length,
+    //   sL: sLength,
+    //   sDiff: sDiff,
+    //   w: p2to4,
+    //   wl: wLength,
+    //   wDiff: wDiff,
+    //   pa: pivotAngle,
+    //   ac: angleChange,
+    // })
 
     iteration++
   } while ((sDiff > 0.1 || sDiff < -0.1 || wDiff > 0.1 || wDiff < -0.1) && iteration < 100)
@@ -325,13 +325,13 @@ export function rotateDistanceForP4a(part, point, distance, center, origin) {
 
     p4Length += dLength
 
-    console.log({
-      i: iteration,
-      dLength: dLength,
-      pl: pLength,
-      pa: pivotAngle,
-      ac: angleChange,
-    })
+    // console.log({
+    //   i: iteration,
+    //   dLength: dLength,
+    //   pl: pLength,
+    //   pa: pivotAngle,
+    //   ac: angleChange,
+    // })
 
     iteration++
   } while ((dOffset > 0.1 || dOffset < -0.1 || dLength > 0.1 || dLength < -0.1) && iteration < 100)
@@ -354,7 +354,7 @@ export function rotateDistanceForP4a(part, point, distance, center, origin) {
 export function addDartToCurve(part, curvePath, distance, dartSize, dartDepth) {
   const { options } = part.shorthand()
 
-  console.log({ distance, distance, pathLength: curvePath.length(), dartSize: dartSize })
+  // console.log({ distance, distance, pathLength: curvePath.length(), dartSize: dartSize })
   if (dartSize > curvePath.length()) {
     // Curve too small to fit dart!
     return null
@@ -384,28 +384,28 @@ export function addDartToCurve(part, curvePath, distance, dartSize, dartDepth) {
     curvePaths[1].length() * distanceFactor,
     curvePaths[1].ops[0].to.dist(curvePaths[1].ops[1].cp1)
   )
-  console.log({
-    leftCPdistance: leftCPdistance,
-    cpl: curvePaths[0].length(),
-    df: distanceFactor,
-    dist: curvePaths[0].ops[1].to.dist(curvePaths[0].ops[1].cp1),
-  })
-  console.log({
-    rightCPdistance: rightCPdistance,
-    cpl: curvePaths[1].length(),
-    df: distanceFactor,
-    dist: curvePaths[1].ops[0].to.dist(curvePaths[1].ops[1].cp1),
-  })
+  // console.log({
+  //   leftCPdistance: leftCPdistance,
+  //   cpl: curvePaths[0].length(),
+  //   df: distanceFactor,
+  //   dist: curvePaths[0].ops[1].to.dist(curvePaths[0].ops[1].cp1),
+  // })
+  // console.log({
+  //   rightCPdistance: rightCPdistance,
+  //   cpl: curvePaths[1].length(),
+  //   df: distanceFactor,
+  //   dist: curvePaths[1].ops[0].to.dist(curvePaths[1].ops[1].cp1),
+  // })
 
   const dartBottom = dartMiddle.shift(dartLeft.angle(dartRight) - 90, dartDepth)
 
   const leftDartCP = dartLeft.shift(dartLeft.angle(dartBottom) + 90, leftCPdistance)
   const rightDartCP = dartRight.shift(dartRight.angle(dartBottom) - 90, rightCPdistance)
-  console.log({
-    dartLeft: dartLeft,
-    dartBottom: dartBottom,
-    dartRight: dartRight,
-  })
+  // console.log({
+  //   dartLeft: dartLeft,
+  //   dartBottom: dartBottom,
+  //   dartRight: dartRight,
+  // })
   const curveLeftOfDart = new part.Path()
     .move(curvePaths[0].ops[0].to)
     .curve(curvePaths[0].ops[1].cp1, leftDartCP, dartLeft)
@@ -417,11 +417,11 @@ export function addDartToCurve(part, curvePath, distance, dartSize, dartDepth) {
 
   let dart = null
   if (options.curvedDarts) {
-    console.log({
-      a: dartBottom.angle(dartLeft) - dartBottom.angle(dartRight),
-      al: dartBottom.angle(dartLeft),
-      ar: dartBottom.angle(dartRight),
-    })
+    // console.log({
+    //   a: dartBottom.angle(dartLeft) - dartBottom.angle(dartRight),
+    //   al: dartBottom.angle(dartLeft),
+    //   ar: dartBottom.angle(dartRight),
+    // })
     if (
       Math.abs(dartBottom.angle(dartLeft) - dartBottom.angle(dartRight)) <
       options.curvedDartControlAngle * 2

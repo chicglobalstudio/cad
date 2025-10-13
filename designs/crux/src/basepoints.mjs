@@ -172,8 +172,8 @@ export const basepoints = {
     utils,
     part,
   }) => {
-    console.log({ m: JSON.parse(JSON.stringify(measurements)) })
-    console.log({ options: JSON.parse(JSON.stringify(options)) })
+    // console.log({ m: JSON.parse(JSON.stringify(measurements)) })
+    // console.log({ options: JSON.parse(JSON.stringify(options)) })
 
     const hipsFront = measurements.hips * 0.5 + options.hipsShift * measurements.hips
     const hipsBack = measurements.hips * 0.5 - options.hipsShift * measurements.hips
@@ -215,7 +215,7 @@ export const basepoints = {
     const seatFront = measurements.seat - measurements.seatBack
     store.set('waistDown', waistDown)
 
-    console.log({ seat: store.get('seat'), seatFront: seatFront })
+    // console.log({ seat: store.get('seat'), seatFront: seatFront })
     points.pE = points.pA.shift(180, seatFront / 4)
     points.pF = points.pA.shift(180, seatFront / 2)
     points.pD = points.pO.shift(180, seatFront / 4)
@@ -252,7 +252,7 @@ export const basepoints = {
     do {
       pUtemp = pUtemp.shift(180, diff)
       pUcpAtemp = pUtemp.shiftFractionTowards(points.pAextraCPu, options.pctUtoA)
-      console.log('-------------')
+      // console.log('-------------')
 
       paths.sideSeamFront = new Path()
         .move(points.floorSide)
@@ -265,7 +265,7 @@ export const basepoints = {
 
       diff = points.frontWaistSide.dist(points.frontWaistCenter) - waistbandTargetFront
       iteration++
-      console.log({ i: iteration, d: diff })
+      // console.log({ i: iteration, d: diff })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
 
     points.frontWaistMiddle = new Point(points.pD.x, points.newWaistBand.y)
@@ -383,10 +383,10 @@ export const basepoints = {
     iteration = 0
     const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
     do {
-      console.log({
-        iteration: iteration,
-        d: diff,
-      })
+      // console.log({
+      //   iteration: iteration,
+      //   d: diff,
+      // })
       const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
       points.frontWaistCenterTemp = points.frontWaistCenterTemp.shift(angleSide + 90, diff)
       paths.waistSeamFrontTemp = new Path()
@@ -401,16 +401,16 @@ export const basepoints = {
 
       diff = paths.waistSeamFrontTemp.length() - waistbandTargetFront
       iteration++
-      console.log({
-        iteration: iteration,
-        d: diff,
-      })
+      // console.log({
+      //   iteration: iteration,
+      //   d: diff,
+      // })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
 
-    console.log({
-      angleSide: angleSide,
-      newAngle: points.floorSide.angle(points.frontWaistCenterTemp),
-    })
+    // console.log({
+    //   angleSide: angleSide,
+    //   newAngle: points.floorSide.angle(points.frontWaistCenterTemp),
+    // })
 
     paths.sideSeamFrontTemp = paths.sideSeamFrontTemp.rotate(
       points.floorSide.angle(points.frontWaistCenterTemp) - angleSide,
@@ -422,21 +422,22 @@ export const basepoints = {
     paths.waistSeamFront = paths.waistSeamFrontTemp.clone().reverse().hide()
     paths.waistSeamFrontTemp.hide()
     paths.sideSeamFrontTemp.hide()
+    points.waistSeamFrontStart = paths.waistSeamFront.start()
 
     store.set('sideSeamFront', paths.sideSeamFront.length())
-    console.log({
-      w2f: measurements.waistToFloor,
-      sl: paths.sideSeamFront.length(),
-      wb2f: waistbandToFloor,
-      wd: waistDown,
-    })
+    // console.log({
+    //   w2f: measurements.waistToFloor,
+    //   sl: paths.sideSeamFront.length(),
+    //   wb2f: waistbandToFloor,
+    //   wd: waistDown,
+    // })
 
     // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
     // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
     // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
     points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * legLength)
     // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
-    console.log('=============')
+    // console.log('=============')
     // paths.sideSeamFront = new Path()
     //   .move(points.hemSide)
     //   .curve(points.hemSideCpA, points.pAextraCPj, points.pAextra)
@@ -445,8 +446,8 @@ export const basepoints = {
     paths.sideSeamFront = paths.sideSeamFront.split(points.hemSide)[1].hide()
     store.set('sideSeamFrontHem', paths.sideSeamFront.length())
 
-    console.log({ po: JSON.parse(JSON.stringify(points)) })
-    console.log({ pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)) })
+    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     points.hemIn = paths.insideSeamFront.intersectsY(points.hemSide.y)[0]
 
@@ -468,11 +469,11 @@ export const basepoints = {
       store.get('insideSeamFront') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront)
     )
 
-    console.log({
-      a: store.get('insideSeamFront') * options.gussetDepth * 0.25,
-      b: store.get('insideSeamFront') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
-      c: store.get('insideSeamFront') * options.gussetDepth * 0.5 * options.gussetWidthFront,
-    })
+    // console.log({
+    //   a: store.get('insideSeamFront') * options.gussetDepth * 0.25,
+    //   b: store.get('insideSeamFront') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
+    //   c: store.get('insideSeamFront') * options.gussetDepth * 0.5 * options.gussetWidthFront,
+    // })
 
     paths.gussetFront = new Path()
       .move(points.gussetFront)
@@ -612,11 +613,11 @@ export const basepoints = {
       store.get('insideSeamBack') * options.gussetDepth * 0.75 * (1 - options.gussetWidthBack * 4)
     )
 
-    console.log({
-      a: store.get('insideSeamBack') * options.gussetDepth * 0.25,
-      b: store.get('insideSeamBack') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
-      c: store.get('insideSeamBack') * options.gussetDepth * 0.5 * options.gussetWidthFront,
-    })
+    // console.log({
+    //   a: store.get('insideSeamBack') * options.gussetDepth * 0.25,
+    //   b: store.get('insideSeamBack') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
+    //   c: store.get('insideSeamBack') * options.gussetDepth * 0.5 * options.gussetWidthFront,
+    // })
 
     paths.gussetBack = new Path()
       .move(points.gussetBack)
@@ -722,10 +723,10 @@ export const basepoints = {
 
     const mycbqc = cbqc * (1 - oFrontPocketOpeningSquareness)
     let pocketBottomRightInt = paths.sideSeamFront.intersects(paths.pocketRightBottomCurve)
-    console.log({
-      int: pocketBottomRightInt,
-      int2: JSON.parse(JSON.stringify(pocketBottomRightInt)),
-    })
+    // console.log({
+    //   int: pocketBottomRightInt,
+    //   int2: JSON.parse(JSON.stringify(pocketBottomRightInt)),
+    // })
 
     if (pocketBottomRightInt.length != 0) {
       points.pocketBottomRightInt = pocketBottomRightInt[0]
@@ -747,10 +748,10 @@ export const basepoints = {
       oFrontPocketOpeningAspect
     )
 
-    console.log({
-      s0: paths.waistSeamFront.split(points.pocketTopLeft)[0],
-      s1: paths.waistSeamFront.split(points.pocketTopLeft)[1],
-    })
+    // console.log({
+    //   s0: paths.waistSeamFront.split(points.pocketTopLeft)[0],
+    //   s1: paths.waistSeamFront.split(points.pocketTopLeft)[1],
+    // })
 
     paths.pocketSeam = paths.waistSeamFront
       .split(points.pocketTopLeft)[0]
@@ -778,10 +779,10 @@ export const basepoints = {
     const segments = pathsInsidePath(paths.pocketSeam, paths.pocketOpening)
     store.set('pocketSegments', segments)
 
-    console.log({
-      points: JSON.parse(JSON.stringify(points)),
-      paths: JSON.parse(JSON.stringify(paths)),
-    })
+    // console.log({
+    //   points: JSON.parse(JSON.stringify(points)),
+    //   paths: JSON.parse(JSON.stringify(paths)),
+    // })
 
     return part
   },

@@ -57,8 +57,8 @@ export function createPocketSeams(part) {
   if (segments.length == 1 && segments[0].inside == true) {
     // console.log('Length = 1')
 
-    paths.pocketSeam = segments[0].parent.close().unhide()
-    paths.pocketOpening = segments[0].path.close().unhide()
+    paths.pocketSeam = segments[0].parent.close().hide()
+    paths.pocketOpening = segments[0].path.close().hide()
     paths.pocketFacing = paths.pocketOpening.clone().hide()
     paths.pocketFacingOutside = paths.pocketFacing.offset(Math.max(20, sa * 4)).hide()
   } else {
@@ -68,6 +68,7 @@ export function createPocketSeams(part) {
       points.pocketFrontOpeningSeam = segments[pocketSegment].parent.end()
       paths.pocketOpeningSeam = segments[pocketSegment].path.reverse().hide()
 
+      paths.pocketSeamMarker = segments[pocketSegment].parent.clone().hide()
       paths.pocketSeam = segments[pocketSegment].parent
         .join(segments[pocketSegment].path.reverse())
         .close()
@@ -212,18 +213,18 @@ export function pathsInsidePath(parent, path) {
   }
 
   segmentPairs.forEach((s) => {
-    console.log({ parent1: s.parent, path2: s.path })
+    // console.log({ parent1: s.parent, path2: s.path })
 
-    console.log({
-      t: Math.round(s.parent.edge('top').y * 10),
-      b: Math.round(s.parent.edge('bottom').y * 10),
-      l: Math.round(s.parent.edge('left').x * 10),
-      r: Math.round(s.parent.edge('right').x * 10),
-      st: Math.round(s.path.edge('top').y * 10),
-      sb: Math.round(s.path.edge('bottom').y * 10),
-      sl: Math.round(s.path.edge('left').x * 10),
-      sr: Math.round(s.path.edge('right').x * 10),
-    })
+    // console.log({
+    //   t: Math.round(s.parent.edge('top').y * 10),
+    //   b: Math.round(s.parent.edge('bottom').y * 10),
+    //   l: Math.round(s.parent.edge('left').x * 10),
+    //   r: Math.round(s.parent.edge('right').x * 10),
+    //   st: Math.round(s.path.edge('top').y * 10),
+    //   sb: Math.round(s.path.edge('bottom').y * 10),
+    //   sl: Math.round(s.path.edge('left').x * 10),
+    //   sr: Math.round(s.path.edge('right').x * 10),
+    // })
     const tl = s.parent.edge('topLeft')
     const t = Math.round(tl.y * 10)
     const l = Math.round(tl.x * 10)
@@ -236,14 +237,14 @@ export function pathsInsidePath(parent, path) {
     const sbr = s.path.edge('bottomRight')
     const sb = Math.round(sbr.y * 10)
     const sr = Math.round(sbr.x * 10)
-    console.log({ parent2: s.parent, path2: s.path })
-    console.log({
-      P1: l + ',' + t,
-      P2: r + ',' + b,
-      p1: sl + ',' + st,
-      p2: sr + ',' + sb,
-      t: b >= sb && t <= st && r >= sr && l <= sl,
-    })
+    // console.log({ parent2: s.parent, path2: s.path })
+    // console.log({
+    //   P1: l + ',' + t,
+    //   P2: r + ',' + b,
+    //   p1: sl + ',' + st,
+    //   p2: sr + ',' + sb,
+    //   t: b >= sb && t <= st && r >= sr && l <= sl,
+    // })
     s.inside = b >= sb && t <= st && r >= sr && l <= sl
   })
 

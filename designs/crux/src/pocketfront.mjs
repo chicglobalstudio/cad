@@ -81,7 +81,7 @@ export const pocketFront = {
 
     if (sa) {
       paths.sa = paths.pocketSeam.offset(sa).attr('class', 'fabric sa')
-      if (paths.pocketOpening !== undefined) {
+      if (paths.pocketOpening !== undefined && paths.pocketOpeningFront !== undefined) {
         paths.pocketOpeningSA = paths.pocketOpening.reverse().offset(sa).attr('class', 'fabric sa')
       }
     }
