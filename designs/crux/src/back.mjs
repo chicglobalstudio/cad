@@ -153,6 +153,8 @@ export const back = {
       from: points.pA.shift(angle, dist * 0.15),
       to: points.pA.shift(angle + 180, dist * 0.55),
     })
+    points.scaleboxAnchor = points.pD.shift(270, 130)
+    macro('scalebox', { at: points.scaleboxAnchor })
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 

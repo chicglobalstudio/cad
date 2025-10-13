@@ -81,7 +81,7 @@ export const basepoints = {
     gussetWidthBack: { pct: 15, min: 5, max: 20, menu: 'fit' },
     frontPocketCargo: {
       bool: false,
-      menu: 'frontpocket',
+      menu: (settings, mergedOptions) => (mergedOptions.frontPocketInside ? false : 'frontpocket'),
     },
     frontPocketCargoWidth: {
       pct: 2,
@@ -506,8 +506,8 @@ export const basepoints = {
     points.p11 = points.floorSide.shiftTowards(points.pH, -halfInch)
 
     rotateDistanceForP4(part, points.pU, -1 * (waist / 2 + halfInch), points.p11, points.p2)
-    console.log('=====================')
-    console.log(paths.sideSeamBack.length())
+    // console.log('=====================')
+    // console.log(paths.sideSeamBack.length())
     // points.hemInBack = points.hemIn.shiftTowards(points.hemMiddle, -halfInch)
     // points.hemInBack = paths.insideSeamBack.shiftAlong(waistToFloor * options.legLength)
     // points.hemInBack = paths.insideSeamBack.intersectsY(points.hemSide.y)[0]
@@ -543,7 +543,7 @@ export const basepoints = {
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
     paths.insideSeamBack = paths.insideSeamBack.split(points.hemInBack)[0].hide()
-    console.log(paths.sideSeamBack.length())
+    // console.log(paths.sideSeamBack.length())
 
     points.p2a = points.p2.shiftTowards(points.p4, halfInch)
 
@@ -772,6 +772,8 @@ export const basepoints = {
         .join(paths.pocketRightBottomCurve)
         .length()
     )
+
+    paths.pocketSeamOutline = paths.pocketSeam.clone()
 
     const segments = pathsInsidePath(paths.pocketSeam, paths.pocketOpening)
     store.set('pocketSegments', segments)
