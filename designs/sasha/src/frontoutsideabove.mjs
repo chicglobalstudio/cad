@@ -43,7 +43,10 @@ export const frontOutsideAbove = {
     // now cut this in half to insert the pocket
 
     let pathToCut = paths.seam
-    let pathThatCuts = paths.pocketOpening.unhide().addClass('fabric dotted')
+    let pathThatCuts = paths.pocketOpening
+      .unhide()
+      .addClass('fabric help')
+      .addText('pocket opening (do not cut)', 'center')
 
     let opToCut = pathToCut.ops[1]
     let opThatCuts = pathThatCuts.ops[1]
