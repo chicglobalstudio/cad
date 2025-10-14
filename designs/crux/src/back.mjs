@@ -1,6 +1,28 @@
 import { measurements } from '../../../packages/config/src/measurements.mjs'
 import { basepoints } from './basepoints.mjs'
 
+function createKneePath(part, waistDown) {
+  const { options, Path, points, paths, store, measurements, log, sa } = part.shorthand()
+  console.log({
+    calc: measurements.waistToKnee - waistDown,
+    wtk: measurements.waistToKnee,
+    wd: waistDown,
+    s: JSON.parse(JSON.stringify(store)),
+  })
+  points.markerKneeSide = paths.sideSeamBack
+    .reverse()
+    .shiftAlong(measurements.waistToKnee - waistDown)
+  points.indicatorKneeInside = points.markerKneeSide.shift(
+    points.hemSideBack.angle(points.hemInBack),
+    2000
+  )
+  points.markerKneeInside = paths.insideSeamBack.intersectsBeam(
+    points.indicatorKneeInside,
+    points.markerKneeSide
+  )[0]
+  paths.kneeLine = new Path().move(points.markerKneeInside).line(points.markerKneeSide).hide()
+}
+
 export const back = {
   name: 'crux.back',
   from: basepoints,
@@ -20,6 +42,8 @@ export const back = {
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
     const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
+    const waistDown = store.get('waistDown')
+
     // points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
     // points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
     // points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
@@ -32,6 +56,49 @@ export const back = {
       .join(paths.sideSeamBack)
       .close()
       .attr('class', 'fabric')
+
+    if (
+      options.articulatedKnee &&
+      measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.9
+    ) {
+      createKneePath(part, waistDown)
+
+      const artKneeOffset = measurements.knee * options.articulatedKneeSize
+      const artKneeDart = measurements.knee * options.articulatedKneeDartSize
+      const kneeAngle = points.markerKneeSide.angle(points.markerKneeInside)
+
+      points.artKneeInside = points.markerKneeInside.shiftTowards(
+        points.markerKneeSide,
+        artKneeOffset * 1.5
+      )
+      points.artKneeSide = points.markerKneeSide.shiftTowards(
+        points.markerKneeInside,
+        artKneeOffset * 1.5
+      )
+      points.artKneeMiddle = points.markerKneeSide.shiftFractionTowards(
+        points.markerKneeInside,
+        0.5
+      )
+
+      points.artKneeMiddleUp = points.artKneeMiddle.shift(kneeAngle - 90, artKneeDart * 0.5)
+      points.artKneeMiddleDown = points.artKneeMiddle.shift(kneeAngle + 90, artKneeDart * 0.5)
+
+      points.artKneeMiddleUpCpInside = points.artKneeMiddleUp.shift(kneeAngle, artKneeOffset)
+      points.artKneeMiddleUpCpSide = points.artKneeMiddleUp.shift(kneeAngle + 180, artKneeOffset)
+      points.artKneeMiddleDownCpInside = points.artKneeMiddleDown.shift(kneeAngle, artKneeOffset)
+      points.artKneeMiddleDownCpSide = points.artKneeMiddleDown.shift(
+        kneeAngle + 180,
+        artKneeOffset
+      )
+
+      paths.kneeDart = new Path()
+        .move(points.artKneeInside)
+        .curve(points.artKneeInside, points.artKneeMiddleDownCpInside, points.artKneeMiddleDown)
+        .curve(points.artKneeMiddleDownCpSide, points.artKneeSide, points.artKneeSide)
+        .curve(points.artKneeSide, points.artKneeMiddleUpCpSide, points.artKneeMiddleUp)
+        .curve(points.artKneeMiddleUpCpInside, points.artKneeInside, points.artKneeInside)
+        .close()
+    }
 
     // paths.sideSeamBack.attr('class', 'canvas stroke-xl').unhide()
 
@@ -46,8 +113,6 @@ export const back = {
 
     if (complete) {
       // paths.insideSeamBackTemp.unhide()
-
-      const waistDown = store.get('waistDown')
 
       points.indicatorWaistbandSide = paths.waistSeamBackSA.shiftFractionAlong(0.2)
       points.indicatorWaistbandInside = paths.waistSeamBackSA.shiftFractionAlong(0.8)
@@ -108,21 +173,17 @@ export const back = {
       })
 
       if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
-        points.markerKneeSide = paths.sideSeamBack
-          .reverse()
-          .shiftAlong(measurements.waistToKnee - waistDown)
-        points.indicatorKneeInside = points.markerKneeSide.shift(
-          points.hemSideBack.angle(points.hemInBack),
-          2000
-        )
-        points.markerKneeInside = paths.insideSeamBack.intersectsBeam(
-          points.indicatorKneeInside,
-          points.markerKneeSide
-        )[0]
-        paths.kneeLine = new Path()
-          .move(points.markerKneeInside)
-          .line(points.markerKneeSide)
-          .attr('class', 'contrast help')
+        if (paths.kneeLine === undefined) {
+          createKneePath(part, waistDown)
+        } else {
+          paths.kneeLine = new Path()
+            .move(points.markerKneeInside)
+            .line(points.artKneeInside)
+            .move(points.artKneeSide)
+            .line(points.markerKneeSide)
+        }
+
+        paths.kneeLine.unhide().attr('class', 'contrast help')
         macro('banner', {
           id: 'kneeLine',
           classes: 'center contrast help',
