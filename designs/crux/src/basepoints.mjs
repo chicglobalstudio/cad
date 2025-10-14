@@ -4,6 +4,7 @@ import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
 import { pathsInsidePath, pocketPresets, createPocketOpening } from './shared.mjs'
 import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
 import { MarkdownSourceCode } from '@eslint/markdown'
+import { options } from '../../penelope/src/shape.mjs'
 
 export const basepoints = {
   name: 'crux.basepoints',
@@ -37,18 +38,18 @@ export const basepoints = {
     pctRtoZin: 0.75,
     pctRtoZup: 0.25,
     // pctRtoKin: 0.75,
-    pctRtoKin: { pct: 200, min: 0, max: 200, menu: 'style' },
+    pctRtoKin: { pct: 200, min: 0, max: 200, menu: 'advanced' },
     // pctRtoKdown: 0.25,
-    pctRtoKdown: { pct: 50, min: 0, max: 50, menu: 'style' },
+    pctRtoKdown: { pct: 50, min: 0, max: 50, menu: 'advanced' },
     // pctKtoRout: 0.15,
-    pctKtoRout: { pct: 8, min: 0, max: 50, menu: 'style' },
+    pctKtoRout: { pct: 8, min: 0, max: 50, menu: 'advanced' },
     // pctKtoRup: 0.25,
-    pctKtoRup: { pct: 20, min: 0, max: 50, menu: 'style' },
+    pctKtoRup: { pct: 20, min: 0, max: 50, menu: 'advanced' },
     pctKtoH: 0.7,
 
     pctAtoT: 0.22,
 
-    flyWidth: { pct: 3.8, min: 2, max: 6, ...pctBasedOn('waist'), menu: 'style' },
+    flyWidth: { pct: 3.8, min: 2, max: 6, ...pctBasedOn('waist'), menu: 'advanced' },
     // pctAtoO: 0.5,
     // pctAtoC: 0.25,
     // pctUtoA: 0.25,
@@ -75,29 +76,45 @@ export const basepoints = {
       ...pctBasedOn('waistToFloor'),
       menu: (settings, mergedOptions) => (mergedOptions.legLength === 'custom' ? 'style' : false),
     },
+    articulatedKnee: {
+      bool: true,
+      menu: (settings, mergedOptions) =>
+        mergedOptions.legLength === 'shorts'
+          ? false
+          : (mergedOptions.legLength === 'custom' &&
+                settings.measurements.waistToKnee /
+                  (settings.measurements.waistToFloor * mergedOptions.legLengthCustom)) < 0.9
+            ? 'style'
+            : false,
+    },
+    articulatedKneeSize: 0.125,
+    articulatedKneeDartSize: 0.026,
+    articulatedKneeAngle: 70,
 
     gussetDepth: { pct: 20, min: 5, max: 25, menu: 'fit' },
     gussetWidthFront: { pct: 25, min: 20, max: 50, menu: 'fit' },
     gussetWidthBack: { pct: 15, min: 5, max: 20, menu: 'fit' },
     frontPocketCargo: {
       bool: false,
-      menu: (settings, mergedOptions) => (mergedOptions.frontPocketInside ? false : 'frontpocket'),
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketInside ? false : 'style.frontpocket',
     },
     frontPocketCargoWidth: {
       pct: 2,
       min: 0.3,
       max: 5,
       ...pctBasedOn('waistToFloor'),
-      menu: (settings, mergedOptions) => (mergedOptions.frontPocketCargo ? 'frontpocket' : false),
+      menu: (settings, mergedOptions) =>
+        mergedOptions.frontPocketCargo ? 'style.frontpocket' : false,
     },
     frontPocketInside: {
       bool: false,
-      menu: 'frontpocket',
+      menu: 'style.frontpocket',
     },
     frontPocketType: {
       dflt: 'standard',
       list: ['standard', 'hole', 'square', 'diamond', 'custom'],
-      menu: 'frontpocket',
+      menu: 'style',
     },
     frontPocketWidth: {
       pct: 18,
@@ -106,7 +123,7 @@ export const basepoints = {
       ...pctBasedOn('waist'),
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketHeight: {
       pct: 55,
@@ -115,7 +132,7 @@ export const basepoints = {
       ...pctBasedOn('waistToKnee'),
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketCurve: {
       pct: 52,
@@ -123,7 +140,7 @@ export const basepoints = {
       max: 100,
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketOpening: {
       pct: 25,
@@ -131,7 +148,7 @@ export const basepoints = {
       max: 100,
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketOpeningSquareness: {
       pct: 0,
@@ -139,7 +156,7 @@ export const basepoints = {
       max: 100,
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketOpeningAspect: {
       pct: 40,
@@ -147,7 +164,7 @@ export const basepoints = {
       max: 100,
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
     frontPocketOpeningOffset: {
       pct: 28,
@@ -155,7 +172,7 @@ export const basepoints = {
       max: 100,
       // eslint-disable-next-line no-unused-vars
       menu: (settings, mergedOptions) =>
-        mergedOptions.frontPocketType === 'custom' ? 'frontpocket' : false,
+        mergedOptions.frontPocketType === 'custom' ? 'style.frontpocket.custom' : false,
     },
   },
   draft: ({

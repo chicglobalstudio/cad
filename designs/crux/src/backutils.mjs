@@ -190,7 +190,9 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       part,
       paths.waistBandBack,
       paths.waistBandBack.length() * 0.45,
-      (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
+      (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) *
+        0.8 *
+        (options.waistbandType === 'standard' ? 1 : 0.7),
       (measurements.waistToSeat - store.get('waistDown')) * -0.65
     )
 

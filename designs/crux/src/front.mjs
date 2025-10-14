@@ -21,10 +21,151 @@ export const front = {
     // if (complete) {
     paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
     // }
+    const waistDown = store.get('waistDown')
+    const waistToKnee = measurements.waistToKnee - waistDown
+    const hemToKneeInside = paths.sideSeamFront.length() - waistToKnee //- waistDown
+    console.log({
+      l: paths.sideSeamFront.length(),
+      wtk: waistToKnee,
+      htki: hemToKneeInside,
+    })
 
     createPocketSeams(part)
 
-    paths.sideSeamFrontFull = paths.sideSeamFront.clone()
+    // paths.sst = paths.sideSeamFront.clone().unhide().addClass('canvas stroke-xxl')
+
+    if (
+      options.articulatedKnee &&
+      measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.9
+    ) {
+      const sideSeamInverse = paths.sideSeamFront.reverse()
+      const artKneeOffset = measurements.knee * options.articulatedKneeSize
+      const artKneeDart = measurements.knee * options.articulatedKneeDartSize
+
+      points.artKneeSideUp = sideSeamInverse.shiftAlong(
+        measurements.waistToKnee - waistDown - artKneeOffset
+      )
+      points.artKneeSideUpDart = sideSeamInverse.shiftAlong(
+        measurements.waistToKnee - waistDown - artKneeOffset + artKneeDart
+      )
+      points.artKneeSideDown = sideSeamInverse.shiftAlong(
+        measurements.waistToKnee - waistDown + artKneeOffset
+      )
+      points.artKneeSideDownDart = sideSeamInverse.shiftAlong(
+        measurements.waistToKnee - waistDown + artKneeOffset - artKneeDart
+      )
+
+      points.artKneeSideInUp = points.artKneeSideUp.shift(
+        sideSeamInverse.angleAt(points.artKneeSideUp) - options.articulatedKneeAngle,
+        artKneeOffset
+      )
+      points.artKneeSideUpDart = points.artKneeSideInUp.shiftTowards(
+        points.artKneeSideUpDart,
+        artKneeOffset
+      )
+      points.artKneeSideInDown = points.artKneeSideDown.shift(
+        sideSeamInverse.angleAt(points.artKneeSideDown) - (180 - options.articulatedKneeAngle),
+        artKneeOffset
+      )
+      points.artKneeSideDownDart = points.artKneeSideInDown.shiftTowards(
+        points.artKneeSideDownDart,
+        artKneeOffset
+      )
+
+      const insideSeamInverse = paths.insideSeamFront.reverse()
+
+      // points.kneeSide = sideSeamInverse.shiftAlong(
+      //   waistToKnee
+      // ).addCircle(5)
+      // points.kneeInside = insideSeamInverse.shiftAlong(
+      //   hemToKneeInside
+      // ).addCircle(5)
+      points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside + artKneeOffset)
+      points.artKneeInsideUpDart = insideSeamInverse.shiftAlong(
+        hemToKneeInside + artKneeOffset - artKneeDart
+      )
+      points.artKneeInsideDown = insideSeamInverse.shiftAlong(hemToKneeInside - artKneeOffset)
+      points.artKneeInsideDownDart = insideSeamInverse.shiftAlong(
+        hemToKneeInside - artKneeOffset + artKneeDart
+      )
+
+      points.artKneeInsideInUp = points.artKneeInsideUp.shift(
+        insideSeamInverse.angleAt(points.artKneeInsideUp) + options.articulatedKneeAngle + 180,
+        artKneeOffset
+      )
+      points.artKneeInsideUpDart = points.artKneeInsideInUp.shiftTowards(
+        points.artKneeInsideUpDart,
+        artKneeOffset
+      )
+      points.artKneeInsideInDown = points.artKneeInsideDown.shift(
+        insideSeamInverse.angleAt(points.artKneeInsideDown) +
+          (180 - options.articulatedKneeAngle) +
+          180,
+        artKneeOffset
+      )
+      points.artKneeInsideDownDart = points.artKneeInsideInDown.shiftTowards(
+        points.artKneeInsideDownDart,
+        artKneeOffset
+      )
+
+      paths.artSideSeamUp = paths.sideSeamFront.split(points.artKneeSideUp)[1].hide()
+      paths.artSideSeamDown = paths.sideSeamFront.split(points.artKneeSideDown)[0].hide()
+      paths.artInsideSeamUp = paths.insideSeamFront.split(points.artKneeInsideUp)[0].hide()
+      paths.artInsideSeamDown = paths.insideSeamFront.split(points.artKneeInsideDown)[1].hide()
+
+      macro('transform', {
+        transform: 'translate',
+        clone: false,
+        x: 0,
+        y: artKneeDart * 0.96 * 2,
+        paths: ['artInsideSeamDown', 'artSideSeamDown', 'legSeamFront'],
+        points: [
+          'artKneeSideDown',
+          'artKneeSideInDown',
+          'artKneeSideDownDart',
+          'artKneeInsideDown',
+          'artKneeInsideInDown',
+          'artKneeInsideDownDart',
+          'hemIn',
+          'hemSide',
+        ],
+      })
+
+      paths.sideSeamFront = new Path()
+        .move(points.hemSide)
+        .join(paths.artSideSeamDown)
+        .line(points.artKneeSideDownDart)
+        .line(points.artKneeSideUpDart)
+        .line(points.artKneeSideUp)
+        .join(paths.artSideSeamUp)
+
+      paths.insideSeamFront = new Path()
+        .move(points.gussetFrontLeg)
+        .join(paths.artInsideSeamUp)
+        .line(points.artKneeInsideUpDart)
+        .line(points.artKneeInsideDownDart)
+        .line(points.artKneeInsideDown)
+        .join(paths.artInsideSeamDown)
+
+      paths.darts1 = new Path()
+        .move(points.artKneeSideUp)
+        .line(points.artKneeSideInUp)
+        .line(points.artKneeSideUpDart)
+      paths.darts2 = new Path()
+        .move(points.artKneeSideDown)
+        .line(points.artKneeSideInDown)
+        .line(points.artKneeSideDownDart)
+      paths.darts3 = new Path()
+        .move(points.artKneeInsideUp)
+        .line(points.artKneeInsideInUp)
+        .line(points.artKneeInsideUpDart)
+      paths.darts4 = new Path()
+        .move(points.artKneeInsideDown)
+        .line(points.artKneeInsideInDown)
+        .line(points.artKneeInsideDownDart)
+    }
+
+    paths.sideSeamFrontFull = paths.sideSeamFront.clone().hide()
 
     if (options.frontPocketInside) {
       if (points.pocketFrontOpeningSeam !== undefined) {
@@ -109,7 +250,6 @@ export const front = {
     if (complete) {
       // paths.insideSeamFrontTemp.unhide()
 
-      const waistDown = store.get('waistDown')
       const frontPath = paths.flyFold.join(paths.crotchSeamFront)
 
       points.indicatorWaistbandSide = paths.waistSeamFront.shiftFractionAlong(0.2)
@@ -185,9 +325,15 @@ export const front = {
       //   a5: measurements.waistToFloor * store.get('legLength'),
       // })
       if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
-        points.markerKneeSide = paths.sideSeamFront
+        points.markerKneeSide = paths.sideSeamFrontFull
           .reverse()
-          .shiftAlong(measurements.waistToKnee - waistDown)
+          .shiftAlong(
+            measurements.waistToKnee -
+              waistDown +
+              (options.articulatedKnee
+                ? measurements.knee * options.articulatedKneeDartSize * 0.96
+                : 0)
+          )
         points.indicatorKneeInside = points.markerKneeSide.shift(
           points.hemSide.angle(points.hemIn),
           2000
@@ -206,6 +352,7 @@ export const front = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
+        macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
       // if (paths.pocketSeam !== undefined) paths.pocketSeamMarker = paths.pocketSeam.clone().unhide().addClass('lining')

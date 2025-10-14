@@ -56,7 +56,7 @@ export const pocketFront = {
     //   }
     // }
 
-    console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
 
     points.gridAnchor = points.pocketTopLeft.clone()
 

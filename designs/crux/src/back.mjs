@@ -129,10 +129,10 @@ export const back = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
+        macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
       // macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
-      // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
     }
 
     points.gridAnchor = points.pO.clone()
@@ -153,7 +153,7 @@ export const back = {
       from: points.pA.shift(angle, dist * 0.15),
       to: points.pA.shift(angle + 180, dist * 0.55),
     })
-    points.scaleboxAnchor = points.pD.shift(270, 130)
+    points.scaleboxAnchor = points.pD.shiftFractionTowards(points.pA, 0.8)
     macro('scalebox', { at: points.scaleboxAnchor })
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
