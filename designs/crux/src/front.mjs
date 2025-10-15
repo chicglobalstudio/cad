@@ -1,5 +1,5 @@
 import { basepoints } from './basepoints.mjs'
-import { createPocketSeams } from './shared.mjs'
+import { createFrontPocketSeams } from './shared.mjs'
 
 export const front = {
   name: 'crux.front',
@@ -30,7 +30,7 @@ export const front = {
       htki: hemToKneeInside,
     })
 
-    createPocketSeams(part)
+    createFrontPocketSeams(part)
 
     // paths.sst = paths.sideSeamFront.clone().unhide().addClass('canvas stroke-xxl')
 
@@ -225,7 +225,7 @@ export const front = {
         .join(paths.insideSeamFront)
         .join(paths.legSeamFront)
         .join(paths.sideSeamFront)
-        // .join(paths.pocketSeam)
+        // .join(paths.frontPocketSeam)
         .close()
         .attr('class', 'fabric')
       // .hide()
@@ -355,8 +355,9 @@ export const front = {
         macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
-      // if (paths.pocketSeam !== undefined) paths.pocketSeamMarker = paths.pocketSeam.clone().unhide().addClass('lining')
-      if (paths.pocketSeam !== undefined) paths.pocketSeamMarker.unhide().addClass('lining')
+      // if (paths.frontPocketSeam !== undefined) paths.frontPocketSeamMarker = paths.frontPocketSeam.clone().unhide().addClass('lining')
+      if (paths.frontPocketSeam !== undefined)
+        paths.frontPocketSeamMarker.unhide().addClass('lining')
       // if (paths.pocketOpening !== undefined) paths.pocketOpeningMarker = paths.pocketOpening.clone().unhide().addClass('lining')
     }
     points.gridAnchor = points.pO.clone()

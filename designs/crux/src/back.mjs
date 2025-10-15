@@ -1,14 +1,7 @@
-import { measurements } from '../../../packages/config/src/measurements.mjs'
 import { basepoints } from './basepoints.mjs'
 
 function createKneePath(part, waistDown) {
-  const { options, Path, points, paths, store, measurements, log, sa } = part.shorthand()
-  console.log({
-    calc: measurements.waistToKnee - waistDown,
-    wtk: measurements.waistToKnee,
-    wd: waistDown,
-    s: JSON.parse(JSON.stringify(store)),
-  })
+  const { Path, points, paths, measurements } = part.shorthand()
   points.markerKneeSide = paths.sideSeamBack
     .reverse()
     .shiftAlong(measurements.waistToKnee - waistDown)
@@ -41,7 +34,7 @@ export const back = {
     part,
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
-    const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
+    // const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
     const waistDown = store.get('waistDown')
 
     // points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
@@ -192,7 +185,7 @@ export const back = {
         })
         macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
-      // macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
+      macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
     }
 

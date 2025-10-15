@@ -3,7 +3,7 @@ import { basepoints } from './basepoints.mjs'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { gusset } from './gusset.mjs'
-import { createPocketSeams } from './shared.mjs'
+import { createFrontPocketSeams } from './shared.mjs'
 
 import { createOvalControlPoint, createOvalPoint, pathsInsidePath } from './shared.mjs'
 
@@ -28,15 +28,14 @@ export const pocketFront = {
     log,
     part,
   }) => {
-    createPocketSeams(part)
-
+    createFrontPocketSeams(part)
     if (options.frontPocketInside) {
-      paths.pocketSeam = paths.pocketSeamOutline.clone()
+      paths.frontPocketSeam = paths.frontPocketSeamOutline.clone()
     }
 
-    paths.pocketSeam.unhide()
+    paths.frontPocketSeam.unhide()
     // return part?
-    if (paths.pocketSeam === undefined) {
+    if (paths.frontPocketSeam === undefined) {
       log.error('Pocket seam is missing!')
 
       return part.hide()
@@ -58,11 +57,11 @@ export const pocketFront = {
 
     // console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
 
-    points.gridAnchor = points.pocketTopLeft.clone()
+    points.gridAnchor = points.frontPocketTopLeft.clone()
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.logo = points.pocketTopLeft.shiftFractionTowards(points.pocketBottomRight, 0.4)
+    points.logo = points.frontPocketTopLeft.shiftFractionTowards(points.frontPocketBottomRight, 0.4)
 
     points.title = points.logo.clone()
     macro('title', {
@@ -75,14 +74,17 @@ export const pocketFront = {
     })
 
     macro('grainline', {
-      from: points.pocketBottomLeftUp.shift(0, 10),
-      to: points.pocketTopLeft.shift(0, 10),
+      from: points.frontPocketBottomLeftUp.shift(0, 10),
+      to: points.frontPocketTopLeft.shift(0, 10),
     })
 
     if (sa) {
-      paths.sa = paths.pocketSeam.offset(sa).attr('class', 'fabric sa')
-      if (paths.pocketOpening !== undefined && paths.pocketOpeningFront !== undefined) {
-        paths.pocketOpeningSA = paths.pocketOpening.reverse().offset(sa).attr('class', 'fabric sa')
+      paths.sa = paths.frontPocketSeam.offset(sa).attr('class', 'fabric sa')
+      if (paths.frontPocketOpening !== undefined && paths.frontPocketOpeningFront !== undefined) {
+        paths.frontPocketOpeningSA = paths.frontPocketOpening
+          .reverse()
+          .offset(sa)
+          .attr('class', 'fabric sa')
       }
     }
 

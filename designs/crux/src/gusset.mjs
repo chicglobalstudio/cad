@@ -1,4 +1,3 @@
-import { Point } from '@freesewing/core'
 import { basepoints } from './basepoints.mjs'
 
 function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide) {

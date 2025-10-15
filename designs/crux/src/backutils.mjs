@@ -1,7 +1,3 @@
-// import { utils } from "mocha"
-
-import { measurements } from '../../../packages/config/src/measurements.mjs'
-
 export function rotateDistanceForP3(part, point, distance, center) {
   const { options, Path, points, paths, store, log } = part.shorthand()
 
