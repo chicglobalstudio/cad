@@ -82,8 +82,8 @@ export const pocketFrontCargo = {
     })
 
     // macro('grainline', {
-    //   from: points.pocketBottomLeftUp.shift(0, 10),
-    //   to: points.pocketTopLeft.shift(0, 10),
+    //   from: points.frontPocketBottomLeftUp.shift(0, 10),
+    //   to: points.frontPocketTopLeft.shift(0, 10),
     // })
 
     if (sa) {

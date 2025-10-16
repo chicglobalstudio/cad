@@ -1,9 +1,9 @@
-export function createPocketSeams(part) {
+export function createBackPocketSeams(part) {
   const { options, Path, points, paths, store, log, sa } = part.shorthand()
 
-  const segments = store.get('pocketSegments')
+  const segments = store.get('backPocketSegments')
 
-  // console.log({ s: JSON.parse(JSON.stringify(segments)) })
+  console.log({ s: JSON.parse(JSON.stringify(segments)) })
 
   // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
   // if (segments.length > 0) {
@@ -34,19 +34,19 @@ export function createPocketSeams(part) {
   //   }
   // }
 
-  // delete paths['pocketSeam']
+  // delete paths['backPocketSeam']
   let pocketSegment = -1
   for (let i = 0; i < segments.length; i++) {
-    // console.log({
-    //   i: i,
-    //   Inside: segments[i].inside,
-    //   edgeY: segments[i].parent.edge('bottom').y,
-    //   bottomY: points.pocketBottomRight.y,
-    // })
+    console.log({
+      i: i,
+      Inside: segments[i].inside,
+      edgeY: segments[i].parent.edge('bottom').y,
+      bottomY: points.backPocketBottomRight.y,
+    })
 
     if (
       segments[i].inside &&
-      segments[i].parent.edge('bottom').y.toFixed(0) == points.pocketBottomRight.y.toFixed(0)
+      segments[i].parent.edge('bottom').y.toFixed(0) == points.backPocketBottomRight.y.toFixed(0)
     ) {
       // console.log('Found it: ' + i)
 
@@ -57,57 +57,66 @@ export function createPocketSeams(part) {
   if (segments.length == 1 && segments[0].inside == true) {
     // console.log('Length = 1')
 
-    paths.pocketSeam = segments[0].parent.close().hide()
-    paths.pocketOpening = segments[0].path.close().hide()
-    paths.pocketFacing = paths.pocketOpening.clone().hide()
-    paths.pocketFacingOutside = paths.pocketFacing.offset(Math.max(20, sa * 4)).hide()
+    paths.backPocketSeam = segments[0].parent.close().hide()
+    paths.backPocketOpening = segments[0].path.close().hide()
+    paths.backPocketFacing = paths.backPocketOpening.clone().hide()
+    paths.backPocketFacingOutside = paths.backPocketFacing.offset(Math.max(20, sa * 4)).hide()
   } else {
     // console.log('Length > 1')
     if (pocketSegment > -1) {
-      points.waistSeamFrontStart = segments[pocketSegment].path.start()
-      points.pocketFrontOpeningSeam = segments[pocketSegment].parent.end()
-      paths.pocketOpeningSeam = segments[pocketSegment].path.reverse().hide()
+      points.waistSeamBackStart = segments[pocketSegment].path.start()
+      points.backPocketBackOpeningSeam = segments[pocketSegment].parent.end()
+      paths.backPocketOpeningSeam = segments[pocketSegment].path.reverse().hide()
 
-      paths.pocketSeamMarker = segments[pocketSegment].parent.clone().hide()
-      paths.pocketSeam = segments[pocketSegment].parent
+      paths.backPocketSeamMarker = segments[pocketSegment].parent.clone().hide()
+      paths.backPocketSeam = segments[pocketSegment].parent
         .join(segments[pocketSegment].path.reverse())
         .close()
         .hide()
       // .addClass('note stroke-xxl')
 
       // console.log({
-      //   pocketSeam: JSON.parse(JSON.stringify(paths.pocketSeam)),
+      //   backPocketSeam: JSON.parse(JSON.stringify(paths.backPocketSeam)),
       // })
 
-      paths.pocketFacingCurve1 = segments[pocketSegment].path.reverse().hide()
-      paths.pocketFacingCurve2 = segments[pocketSegment].path.offset(Math.max(20, sa * 4)).hide()
+      paths.backPocketFacingCurve1 = segments[pocketSegment].path.reverse().hide()
+      paths.backPocketFacingCurve2 = segments[pocketSegment].path
+        .offset(Math.max(20, sa * 4))
+        .hide()
 
-      points.pocketFacingLeft = segments[pocketSegment].parent.intersects(
-        paths.pocketFacingCurve2
+      points.backPocketFacingLeft = segments[pocketSegment].parent.intersects(
+        paths.backPocketFacingCurve2
       )[0]
-      paths.pocketFacingCurve1.hide() //.addClass('note stroke-xl')
-      paths.pocketFacingCurve2.hide() //.addClass('canvas stroke-xl')
-      const pTempLeft = paths.pocketFacingCurve2
+      paths.backPocketFacingCurve1.hide() //.addClass('note stroke-xl')
+      paths.backPocketFacingCurve2.hide() //.addClass('canvas stroke-xl')
+      const pTempLeft = paths.backPocketFacingCurve2
         .start()
-        .shift(paths.pocketFacingCurve2.angleAt(paths.pocketFacingCurve2.start()) + 180, 200)
-      const pTempRight = paths.pocketFacingCurve2
+        .shift(
+          paths.backPocketFacingCurve2.angleAt(paths.backPocketFacingCurve2.start()) + 180,
+          200
+        )
+      const pTempRight = paths.backPocketFacingCurve2
         .end()
-        .shift(paths.pocketFacingCurve2.angleAt(paths.pocketFacingCurve2.end()), 200)
-      paths.pocketFacingCurve2 = new Path()
+        .shift(paths.backPocketFacingCurve2.angleAt(paths.backPocketFacingCurve2.end()), 200)
+      paths.backPocketFacingCurve2 = new Path()
         .move(pTempLeft)
-        .line(paths.pocketFacingCurve2.start())
-        .join(paths.pocketFacingCurve2)
+        .line(paths.backPocketFacingCurve2.start())
+        .join(paths.backPocketFacingCurve2)
         .line(pTempRight)
-      points.pocketFacingRight = segments[pocketSegment].parent.intersects(
-        paths.pocketFacingCurve2
+      points.backPocketFacingRight = segments[pocketSegment].parent.intersects(
+        paths.backPocketFacingCurve2
       )[1]
-      paths.pocketFacingCurve2 = paths.pocketFacingCurve2.split(points.pocketFacingLeft)[1]
-      paths.pocketFacingCurve2 = paths.pocketFacingCurve2.split(points.pocketFacingRight)[0].hide()
+      paths.backPocketFacingCurve2 = paths.backPocketFacingCurve2.split(
+        points.backPocketFacingLeft
+      )[1]
+      paths.backPocketFacingCurve2 = paths.backPocketFacingCurve2
+        .split(points.backPocketFacingRight)[0]
+        .hide()
 
-      paths.pocketFacing = paths.pocketFacingCurve2
-        .line(paths.pocketFacingCurve1.start())
-        .join(paths.pocketFacingCurve1)
-        .line(paths.pocketFacingCurve2.start())
+      paths.backPocketFacing = paths.backPocketFacingCurve2
+        .line(paths.backPocketFacingCurve1.start())
+        .join(paths.backPocketFacingCurve1)
+        .line(paths.backPocketFacingCurve2.start())
         .close()
         .hide()
 
@@ -115,6 +124,141 @@ export function createPocketSeams(part) {
       delete paths['pocketFacingOutside']
     }
   }
+
+  // console.log({
+  //   se: JSON.parse(JSON.stringify(segments)),
+  //   po: JSON.parse(JSON.stringify(points)),
+  //   pa: JSON.parse(JSON.stringify(paths)),
+  // })
+}
+
+export function createFrontPocketSeams(part) {
+  const { options, Path, points, paths, store, log, sa } = part.shorthand()
+
+  const segments = store.get('frontPocketSegments')
+
+  console.log({ s: JSON.parse(JSON.stringify(segments)) })
+
+  // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
+  // if (segments.length > 0) {
+  //   for (let i = 0; i < segments.length; i++) {
+  //     points['s'+i+'b_start'] = segments[i].path.start()
+  //     points['s'+i+'a_start'] = segments[i].parent.start()
+  //     points['s'+i+'b_end'] = segments[i].path.end()
+  //     points['s'+i+'a_end'] = segments[i].parent.end()
+  //     // if (segments[i].inside) {
+  //       paths['segment1_' + i] = segments[i].path
+  //         .clone()
+  //         .addClass('stroke-lg ' + colors[i])
+  //         .unhide()
+  //       paths['segment1a_' + i] = segments[i].parent
+  //         .clone()
+  //         .addClass('stroke-lg ' + colors[i])
+  //         .unhide()
+  //     // }
+  //     console.log({
+  //       aTopLeft:segments[i].parent.edge('topLeft'),
+  //       bTopLeft:segments[i].path.edge('topLeft'),
+  //       aLeft:segments[i].parent.edge('left'),
+  //       bLeft:segments[i].path.edge('left'),
+  //       aBottomRight:segments[i].parent.edge('bottomRight'),
+  //       bBottomRight:segments[i].path.edge('bottomRight'),
+  //       a:JSON.stringify(segments[i].parent)
+  //     })
+  //   }
+  // }
+
+  // delete paths['frontPocketSeam']
+  let pocketSegment = -1
+  for (let i = 0; i < segments.length; i++) {
+    console.log({
+      i: i,
+      Inside: segments[i].inside,
+      edgeY: segments[i].parent.edge('bottom').y,
+      bottomY: points.frontPocketBottomRight.y,
+    })
+
+    if (
+      segments[i].inside &&
+      segments[i].parent.edge('bottom').y.toFixed(0) == points.frontPocketBottomRight.y.toFixed(0)
+    ) {
+      // console.log('Found it: ' + i)
+
+      pocketSegment = i
+    }
+  }
+
+  if (segments.length == 1 && segments[0].inside == true) {
+    // console.log('Length = 1')
+
+    paths.frontPocketSeam = segments[0].parent.close().hide()
+    paths.frontPocketOpening = segments[0].path.close().hide()
+    paths.frontPocketFacing = paths.frontPocketOpening.clone().hide()
+    paths.frontPocketFacingOutside = paths.frontPocketFacing.offset(Math.max(20, sa * 4)).hide()
+  } else {
+    // console.log('Length > 1')
+    if (pocketSegment > -1) {
+      points.waistSeamFrontStart = segments[pocketSegment].path.start()
+      points.frontPocketFrontOpeningSeam = segments[pocketSegment].parent.end()
+      paths.frontPocketOpeningSeam = segments[pocketSegment].path.reverse().hide()
+
+      paths.frontPocketSeamMarker = segments[pocketSegment].parent.clone().hide()
+      paths.frontPocketSeam = segments[pocketSegment].parent
+        .join(segments[pocketSegment].path.reverse())
+        .close()
+        .hide()
+      // .addClass('note stroke-xxl')
+
+      // console.log({
+      //   frontPocketSeam: JSON.parse(JSON.stringify(paths.frontPocketSeam)),
+      // })
+
+      paths.frontPocketFacingCurve1 = segments[pocketSegment].path.reverse().hide()
+      paths.frontPocketFacingCurve2 = segments[pocketSegment].path
+        .offset(Math.max(20, sa * 4))
+        .hide()
+
+      points.frontPocketFacingLeft = segments[pocketSegment].parent.intersects(
+        paths.frontPocketFacingCurve2
+      )[0]
+      paths.frontPocketFacingCurve1.hide() //.addClass('note stroke-xl')
+      paths.frontPocketFacingCurve2.hide() //.addClass('canvas stroke-xl')
+      const pTempLeft = paths.frontPocketFacingCurve2
+        .start()
+        .shift(
+          paths.frontPocketFacingCurve2.angleAt(paths.frontPocketFacingCurve2.start()) + 180,
+          200
+        )
+      const pTempRight = paths.frontPocketFacingCurve2
+        .end()
+        .shift(paths.frontPocketFacingCurve2.angleAt(paths.frontPocketFacingCurve2.end()), 200)
+      paths.frontPocketFacingCurve2 = new Path()
+        .move(pTempLeft)
+        .line(paths.frontPocketFacingCurve2.start())
+        .join(paths.frontPocketFacingCurve2)
+        .line(pTempRight)
+      points.frontPocketFacingRight = segments[pocketSegment].parent.intersects(
+        paths.frontPocketFacingCurve2
+      )[1]
+      paths.frontPocketFacingCurve2 = paths.frontPocketFacingCurve2.split(
+        points.frontPocketFacingLeft
+      )[1]
+      paths.frontPocketFacingCurve2 = paths.frontPocketFacingCurve2
+        .split(points.frontPocketFacingRight)[0]
+        .hide()
+
+      paths.frontPocketFacing = paths.frontPocketFacingCurve2
+        .line(paths.frontPocketFacingCurve1.start())
+        .join(paths.frontPocketFacingCurve1)
+        .line(paths.frontPocketFacingCurve2.start())
+        .close()
+        .hide()
+
+      delete paths['frontPocketOpening']
+      delete paths['frontPocketFacingOutside']
+    }
+  }
+
   // console.log({
   //   se: JSON.parse(JSON.stringify(segments)),
   //   po: JSON.parse(JSON.stringify(points)),
@@ -183,14 +327,18 @@ export function createPathSegments(path, intersections) {
 }
 
 export function pathsInsidePath(parent, path) {
-  // console.log({
-  //   parent: JSON.parse(JSON.stringify(parent)),
-  //   path: JSON.parse(JSON.stringify(path)),
-  // })
+  console.log({
+    parent: JSON.parse(JSON.stringify(parent)),
+    path: JSON.parse(JSON.stringify(path)),
+  })
 
   const segmentsPath = createPathSegments(path, parent.intersects(path))
   const segmentsParent = createPathSegments(parent, path.intersects(parent))
   // const segmentsParent = createPathSegments(path, parent.intersects(path))
+  console.log({
+    Sparent: JSON.parse(JSON.stringify(segmentsParent)),
+    Spath: JSON.parse(JSON.stringify(segmentsPath)),
+  })
 
   const segmentPairs = []
   if (segmentsParent.length == 1 && segmentsPath.length == 1) {
@@ -211,6 +359,9 @@ export function pathsInsidePath(parent, path) {
       })
     })
   }
+  console.log({
+    Spairs: JSON.parse(JSON.stringify(segmentPairs)),
+  })
 
   segmentPairs.forEach((s) => {
     // console.log({ parent1: s.parent, path2: s.path })
@@ -225,6 +376,9 @@ export function pathsInsidePath(parent, path) {
     //   sl: Math.round(s.path.edge('left').x * 10),
     //   sr: Math.round(s.path.edge('right').x * 10),
     // })
+    console.log({
+      S1: JSON.parse(JSON.stringify(s)),
+    })
     const tl = s.parent.edge('topLeft')
     const t = Math.round(tl.y * 10)
     const l = Math.round(tl.x * 10)
@@ -246,6 +400,13 @@ export function pathsInsidePath(parent, path) {
     //   t: b >= sb && t <= st && r >= sr && l <= sl,
     // })
     s.inside = b >= sb && t <= st && r >= sr && l <= sl
+    console.log({
+      S2: JSON.parse(JSON.stringify(s)),
+    })
+  })
+  console.log('here')
+  console.log({
+    Spairs: JSON.parse(JSON.stringify(segmentPairs)),
   })
 
   return segmentPairs
@@ -255,17 +416,18 @@ export function createOvalPoint(
   points,
   name,
   angle,
+  middle,
   pocketWidth,
-  oFrontPocketOpening,
-  oFrontPocketOpeningAspect
+  pocketOpening,
+  pocketOpeningAspect
 ) {
-  points[name] = points.fpM.shift(
+  points[name] = middle.shift(
     angle,
     pocketWidth *
-      oFrontPocketOpening *
-      (angle == 90 || angle == 270
-        ? 1 + (oFrontPocketOpeningAspect < 0 ? oFrontPocketOpeningAspect * -1 : 0)
-        : 1 + (oFrontPocketOpeningAspect > 0 ? oFrontPocketOpeningAspect : 0))
+      pocketOpening *
+      ((angle > 60 && angle < 120) || (angle > 240 && angle < 300)
+        ? 1 + (pocketOpeningAspect < 0 ? pocketOpeningAspect * -1 : 0)
+        : 1 + (pocketOpeningAspect > 0 ? pocketOpeningAspect : 0))
   )
 }
 export function createOvalControlPoint(
@@ -275,21 +437,21 @@ export function createOvalControlPoint(
   angle,
   mycbqc,
   pocketWidth,
-  oFrontPocketOpening,
-  oFrontPocketOpeningAspect
+  pocketOpening,
+  pocketOpeningAspect
 ) {
   points[name] = points[parent].shift(
     angle,
     pocketWidth *
-      oFrontPocketOpening *
+      pocketOpening *
       mycbqc *
-      (angle == 90 || angle == 270
-        ? 1 + (oFrontPocketOpeningAspect < 0 ? oFrontPocketOpeningAspect * -1 : 0)
-        : 1 + (oFrontPocketOpeningAspect > 0 ? oFrontPocketOpeningAspect : 0))
+      ((angle > 60 && angle < 120) || (angle > 240 && angle < 300)
+        ? 1 + (pocketOpeningAspect < 0 ? pocketOpeningAspect * -1 : 0)
+        : 1 + (pocketOpeningAspect > 0 ? pocketOpeningAspect : 0))
   )
 }
 
-export function createPocketOpening(
+export function createFrontPocketOpening(
   part,
   pocketWidth,
   mycbqc,
@@ -322,19 +484,51 @@ export function createPocketOpening(
     //     pocketWidth *
     //       oFrontPocketOpening *
     //       (1 + (oFrontPocketOpeningAspect > 0 ? oFrontPocketOpeningAspect : 0)),
-    //   pocketTopLeft: points.pocketTopLeft.x,
+    //   pocketTopLeft: points.frontPocketTopLeft.x,
     // })
   } while (
     points.fpM.x -
       pocketWidth *
         oFrontPocketOpening *
         (1 + (oFrontPocketOpeningAspect > 0 ? oFrontPocketOpeningAspect : 0)) <
-    points.pocketTopLeft.x - 1
+    points.frontPocketTopLeft.x - 1
   )
-  createOvalPoint(points, 'fpT', 90, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
-  createOvalPoint(points, 'fpB', 270, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
-  createOvalPoint(points, 'fpL', 180, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
-  createOvalPoint(points, 'fpR', 0, pocketWidth, oFrontPocketOpening, oFrontPocketOpeningAspect)
+  createOvalPoint(
+    points,
+    'fpT',
+    90,
+    points.fpM,
+    pocketWidth,
+    oFrontPocketOpening,
+    oFrontPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'fpB',
+    270,
+    points.fpM,
+    pocketWidth,
+    oFrontPocketOpening,
+    oFrontPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'fpL',
+    180,
+    points.fpM,
+    pocketWidth,
+    oFrontPocketOpening,
+    oFrontPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'fpR',
+    0,
+    points.fpM,
+    pocketWidth,
+    oFrontPocketOpening,
+    oFrontPocketOpeningAspect
+  )
   createOvalControlPoint(
     points,
     'fpT2R',
@@ -416,7 +610,7 @@ export function createPocketOpening(
     oFrontPocketOpeningAspect
   )
 
-  paths.pocketOpening = new Path()
+  paths.frontPocketOpening = new Path()
     .move(points.fpT)
     .curve(points.fpT2L, points.fpL2T, points.fpL)
     .curve(points.fpL2B, points.fpB2L, points.fpB)
@@ -424,8 +618,215 @@ export function createPocketOpening(
     .curve(points.fpR2T, points.fpT2R, points.fpT)
     .hide()
 }
+export function createBackPocketOpening(
+  part,
+  angle,
+  pocketWidth,
+  mycbqc,
+  oBackPocketOpening,
+  oBackPocketOpeningOffset,
+  oBackPocketOpeningAspect
+) {
+  const { options, Path, points, paths, store, log } = part.shorthand()
 
-export const pocketPresets = {
+  console.log({
+    angle: angle,
+    pocketWidth: pocketWidth,
+    mycbqc: mycbqc,
+    oBackPocketOpening: oBackPocketOpening,
+    oBackPocketOpeningOffset: oBackPocketOpeningOffset,
+    oBackPocketOpeningAspect: oBackPocketOpeningAspect,
+    cal:
+      pocketWidth *
+      oBackPocketOpening *
+      (1 + (oBackPocketOpeningAspect > 0 ? oBackPocketOpeningAspect : 0)),
+  })
+
+  // do {
+  points.bpM = points.backPocketTopMiddle.shift(angle + 90, pocketWidth * oBackPocketOpeningOffset)
+  oBackPocketOpeningOffset *= 0.95
+  // console.log({
+  //   offset: oBackPocketOpeningOffset,
+  //   bpm: points.bpM.x,
+  //   cal:
+  //     points.bpM.x -
+  //     pocketWidth *
+  //       oBackPocketOpening *
+  //       (1 + (oBackPocketOpeningAspect > 0 ? oBackPocketOpeningAspect : 0)),
+  //   pocketTopLeft: points.backPocketTopLeft.x,
+  // })
+  // } while (
+  //   points.bpM.x -
+  //     pocketWidth *
+  //       oBackPocketOpening *
+  //       (1 + (oBackPocketOpeningAspect > 0 ? oBackPocketOpeningAspect : 0)) <
+  //   points.backPocketTopLeft.x - 1
+  // )
+  createOvalPoint(
+    points,
+    'bpT',
+    angle - 90,
+    points.bpM,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'bpB',
+    angle + 90,
+    points.bpM,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'bpL',
+    angle,
+    points.bpM,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalPoint(
+    points,
+    'bpR',
+    angle + 180,
+    points.bpM,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpT2R',
+    'bpT',
+    angle + 180,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpT2L',
+    'bpT',
+    angle,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpB2R',
+    'bpB',
+    angle + 180,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpB2L',
+    'bpB',
+    angle,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpR2T',
+    'bpR',
+    angle - 90,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpR2B',
+    'bpR',
+    angle + 90,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpL2T',
+    'bpL',
+    angle - 90,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+  createOvalControlPoint(
+    points,
+    'bpL2B',
+    'bpL',
+    angle + 90,
+    mycbqc,
+    pocketWidth,
+    oBackPocketOpening,
+    oBackPocketOpeningAspect
+  )
+
+  paths.backPocketOpening = new Path()
+    .move(points.bpT)
+    .curve(points.bpT2L, points.bpL2T, points.bpL)
+    .curve(points.bpL2B, points.bpB2L, points.bpB)
+    .curve(points.bpB2R, points.bpR2B, points.bpR)
+    .curve(points.bpR2T, points.bpT2R, points.bpT)
+  // .hide()
+}
+
+export const backPocketPresets = {
+  standard: {
+    backPocketWidth: 0.14,
+    backPocketHeight: 0.55,
+    backPocketCurve: 0.52,
+    backPocketOpening: 0.4,
+    backPocketOpeningSquareness: 0.0,
+    backPocketOpeningAspect: -0.75,
+    backPocketOpeningOffset: 0.28,
+  },
+  hole: {
+    backPocketWidth: 0.18,
+    backPocketHeight: 0.55,
+    backPocketCurve: 0.52,
+    backPocketOpening: 0.25,
+    backPocketOpeningSquareness: 0.0,
+    backPocketOpeningAspect: 0.4,
+    backPocketOpeningOffset: 0.45,
+  },
+  square: {
+    backPocketWidth: 0.18,
+    backPocketHeight: 0.55,
+    backPocketCurve: 0.0,
+    backPocketOpening: 0.45,
+    backPocketOpeningSquareness: 0.0,
+    backPocketOpeningAspect: 0.35,
+    backPocketOpeningOffset: 0.0,
+  },
+  diamond: {
+    backPocketWidth: 0.18,
+    backPocketHeight: 0.45,
+    backPocketCurve: 0.04,
+    backPocketOpening: 0.2,
+    backPocketOpeningSquareness: 0.72,
+    backPocketOpeningAspect: 0.6,
+    backPocketOpeningOffset: 0.42,
+  },
+}
+export const frontPocketPresets = {
   standard: {
     frontPocketWidth: 0.18,
     frontPocketHeight: 0.55,

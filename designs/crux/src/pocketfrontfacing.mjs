@@ -19,33 +19,36 @@ export const pocketFrontFacing = {
     macro,
     part,
   }) => {
-    paths.pocketSeam.hide()
+    paths.frontPocketSeam.hide()
     if (paths.sa !== undefined) paths.sa.hide()
     macro('rmgrainline')
 
-    paths.pocketFacing.unhide().close()
+    paths.frontPocketFacing.unhide().close()
     if (sa) {
-      paths.pocketFacingSA = paths.pocketFacing.offset(sa).attr('class', 'fabric sa')
+      paths.frontPocketFacingSA = paths.frontPocketFacing.offset(sa).attr('class', 'fabric sa')
     }
 
-    if (paths.pocketFacingOutside !== undefined) {
+    if (paths.frontPocketFacingOutside !== undefined) {
       if (sa) {
-        paths.pocketFacingSA = paths.pocketFacing.reverse().offset(sa).attr('class', 'fabric sa')
-        paths.pocketFacingOutsideSA = paths.pocketFacingOutside
+        paths.frontPocketFacingSA = paths.frontPocketFacing
+          .reverse()
+          .offset(sa)
+          .attr('class', 'fabric sa')
+        paths.frontPocketFacingOutsideSA = paths.frontPocketFacingOutside
           .offset(sa)
           .attr('class', 'fabric sa')
       }
-      paths.pocketFacingOutside.unhide()
-      points.logo = paths.pocketFacingOutside
+      paths.frontPocketFacingOutside.unhide()
+      points.logo = paths.frontPocketFacingOutside
         .edge('left')
-        .shiftFractionTowards(paths.pocketFacingOutside.edge('bottom'), 0.5)
+        .shiftFractionTowards(paths.frontPocketFacingOutside.edge('bottom'), 0.5)
     } else {
-      points.logo = paths.pocketFacing
+      points.logo = paths.frontPocketFacing
         .edge('left')
-        .shiftFractionTowards(paths.pocketFacing.edge('bottom'), 0.5)
+        .shiftFractionTowards(paths.frontPocketFacing.edge('bottom'), 0.5)
     }
 
-    points.gridAnchor = points.pocketTopLeft.clone()
+    points.gridAnchor = points.frontPocketTopLeft.clone()
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 

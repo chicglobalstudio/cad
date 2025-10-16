@@ -1,4 +1,5 @@
 import { basepoints } from './basepoints.mjs'
+import { createBackPocketSeams } from './shared.mjs'
 
 function createKneePath(part, waistDown) {
   const { Path, points, paths, measurements } = part.shorthand()
@@ -40,6 +41,8 @@ export const back = {
     // points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
     // points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
     // points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
+
+    // createBackPocketSeams(part)
 
     paths.seam = paths.waistSeamBack
       .join(paths.crotchSeamBack)
@@ -187,6 +190,8 @@ export const back = {
       }
       macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
+
+      if (paths.backPocketSeam !== undefined) paths.backPocketSeamMarker.unhide().addClass('lining')
     }
 
     points.gridAnchor = points.pO.clone()

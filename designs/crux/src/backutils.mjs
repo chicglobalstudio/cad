@@ -185,7 +185,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     const curveWithDart = addDartToCurve(
       part,
       paths.waistBandBack,
-      paths.waistBandBack.length() * 0.45,
+      paths.waistBandBack.length() * options.dartPosition,
       (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) *
         0.8 *
         (options.waistbandType === 'standard' ? 1 : 0.7),

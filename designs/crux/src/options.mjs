@@ -4,6 +4,7 @@ export const curvedDarts = { bool: true, menu: 'style' }
 export const curvedDartControlAngle = 2
 export const curvedDartTopControlOffset = 0.2
 export const curvedDartBottomControlOffset = 0.4
+export const dartPosition = 0.5
 
 // Unused, but needed in cornelius:
 export const bandBelowKnee = 0.25
@@ -104,7 +105,7 @@ export const backPocketCargoWidth = {
     mergedOptions.backPocketCargo ? 'style.pockets.backpocket' : false,
 }
 export const backPocketWidth = {
-  pct: 18,
+  pct: 14,
   min: 5,
   max: 25,
   ...pctBasedOn('waist'),
@@ -130,9 +131,9 @@ export const backPocketCurve = {
     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
 }
 export const backPocketOpening = {
-  pct: 25,
+  pct: 40,
   min: 0,
-  max: 100,
+  max: 50,
   // eslint-disable-next-line no-unused-vars
   menu: (settings, mergedOptions) =>
     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
@@ -146,7 +147,7 @@ export const backPocketOpeningSquareness = {
     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
 }
 export const backPocketOpeningAspect = {
-  pct: 40,
+  pct: -75,
   min: -100,
   max: 100,
   // eslint-disable-next-line no-unused-vars
