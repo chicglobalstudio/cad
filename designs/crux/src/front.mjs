@@ -24,9 +24,8 @@ export const front = {
       fp_paths: J(paths),
     })
 
-    // if (complete) {
     paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
-    // }
+
     const waistDown = store.get('waistDown')
     const waistToKnee = measurements.waistToKnee - waistDown
     const hemToKneeInside = paths.sideSeamFront.length() - waistToKnee //- waistDown
@@ -35,10 +34,6 @@ export const front = {
       wtk: waistToKnee,
       htki: hemToKneeInside,
     })
-
-    // createFrontPocketSeams(part)
-
-    // paths.sst = paths.sideSeamFront.clone().unhide().addClass('canvas stroke-xxl')
 
     if (
       options.articulatedKnee &&
@@ -80,12 +75,6 @@ export const front = {
 
       const insideSeamInverse = paths.insideSeamFront.reverse()
 
-      // points.kneeSide = sideSeamInverse.shiftAlong(
-      //   waistToKnee
-      // ).addCircle(5)
-      // points.kneeInside = insideSeamInverse.shiftAlong(
-      //   hemToKneeInside
-      // ).addCircle(5)
       points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside + artKneeOffset)
       points.artKneeInsideUpDart = insideSeamInverse.shiftAlong(
         hemToKneeInside + artKneeOffset - artKneeDart
@@ -115,6 +104,12 @@ export const front = {
       )
 
       paths.artSideSeamUp = paths.sideSeamFront.split(points.artKneeSideUp)[1].hide()
+      if (
+        options.frontPocketInside &&
+        (options.frontPocketType === 'standard' || options.frontPocketType === 'square')
+      ) {
+        paths.artSideSeamUp = paths.artSideSeamUp.split(points.frontPocketOpeningSideSeam)[0].hide()
+      }
       paths.artSideSeamDown = paths.sideSeamFront.split(points.artKneeSideDown)[0].hide()
       paths.artInsideSeamUp = paths.insideSeamFront.split(points.artKneeInsideUp)[0].hide()
       paths.artInsideSeamDown = paths.insideSeamFront.split(points.artKneeInsideDown)[1].hide()
@@ -178,68 +173,24 @@ export const front = {
     paths.sideSeamFrontFull = paths.sideSeamFront.clone().hide()
 
     if (options.frontPocketInside) {
-      switch (options.frontPocketType) {
-        case 'standard':
-          const intersections = paths.frontPocketSeam.intersects(paths.frontPocketOpening)
-          console.log({
-            int: J(intersections),
-          })
-          for (let i = 0; i < intersections.length; i++) {
-            points['fpIntersections' + i] = intersections[i].clone().addText(i.toFixed(0))
-          }
-
-          let splits = paths.frontPocketOpening.split(intersections[0])
-          splits = splits[1].split(intersections[2])
-          console.log({
-            splits: J(splits),
-          })
-
-          // const colors = [
-          //   'note',
-          //   'lining',
-          //   'canvas',
-          //   'mark',
-          //   'various',
-          //   'contrast',
-          //   'interfacing',
-          //   'canvas',
-          //   'mark',
-          // ]
-          // if (splits.length > 0) {
-          //   for (let i = 0; i < splits.length; i++) {
-          //     paths['segment1_' + i] = splits[i]
-          //       .clone()
-          //       .addClass('stroke-lg ' + colors[i])
-          //       .unhide()
-          //       .addText('segment'+i,'stroke-lg text-xl center bold ' + colors[i])
-          //   }
-          // }
-
-          paths.fpPocketOpeing = splits[0].unhide().addClass('contrast stroke-xl')
-          break
-
-        default:
-          break
-      }
-
-      if (points.pocketFrontOpeningSeam !== undefined) {
-        paths.waistSeamFront = paths.waistSeamFront.split(points.pocketTopLeft)[1]
-        paths.sideSeamFront = paths.sideSeamFront.split(points.pocketFrontOpeningSeam)[0]
+      if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
         paths.seam = new Path()
-          .move(points.waistSeamFrontStart)
-          .join(paths.waistSeamFront)
+          .move(points.frontPocketTopMiddle)
+          .join(paths.waistSeamFrontMiddle)
+          .join(paths.waistSeamFrontInside)
           .join(paths.fly)
           .join(paths.crotchSeamFront)
           .join(paths.gussetFront)
           .join(paths.insideSeamFront)
           .join(paths.legSeamFront)
           .join(paths.sideSeamFront)
-          .join(paths.pocketOpeningSeam)
+          .join(paths.frontPocketOpening.reverse())
           .close()
           .attr('class', 'fabric')
       } else {
         paths.seam = new Path()
           .move(points.waistSeamFrontStart)
+
           .join(paths.waistSeamFront)
           .join(paths.fly)
           .join(paths.crotchSeamFront)
@@ -247,30 +198,11 @@ export const front = {
           .join(paths.insideSeamFront)
           .join(paths.legSeamFront)
           .join(paths.sideSeamFront)
-          // .join(paths.pocketOpeningSeam)
           .close()
           .attr('class', 'fabric')
 
-        paths.pocketOpening.unhide().attr('class', 'fabric')
-        paths.pocketOpeningFront = paths.frontPocketOpening.clone().unhide().attr('class', 'fabric')
+        paths.frontPocketOpening.unhide().attr('class', 'fabric')
       }
-
-      // paths.waistSeamFront = paths.waistSeamFront.split(points.pocketTopLeft)[1]
-      // paths.sideSeamFront = paths.sideSeamFront.split(points.pocketFrontOpeningSeam)[0]
-
-      // console.log({
-      //   waistSeamFront: paths.waistSeamFront,
-      //   fly: paths.fly,
-      //   crotchSeamFront: paths.crotchSeamFront,
-      //   gussetFront: paths.gussetFront,
-      //   insideSeamFront: paths.insideSeamFront,
-      //   legSeamFront: paths.legSeamFront,
-      //   sideSeamFront: paths.sideSeamFront,
-      //   pocketOpening: paths.pocketOpening,
-      //   pocketOpeningSeam: paths.pocketOpeningSeam,
-      // })
-
-      // .hide()
     } else {
       paths.seam = paths.waistSeamFront
         .join(paths.fly)
@@ -279,10 +211,8 @@ export const front = {
         .join(paths.insideSeamFront)
         .join(paths.legSeamFront)
         .join(paths.sideSeamFront)
-        // .join(paths.frontPocketSeam)
         .close()
         .attr('class', 'fabric')
-      // .hide()
     }
 
     snippets.n5 = new Snippet('notch', points.pZ)
@@ -292,28 +222,12 @@ export const front = {
 
     // macro('pd', { d: 10, id: 'w', path: paths.waistSeamFront, force: true })
     // macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
-    // paths.waistSeamFront.unhide()
-
-    // console.log({
-    //   inseam: measurements.inseam,
-    //   isp: paths.insideSeamFrontTemp.length(),
-    //   wtf: measurements.waistToFloor - store.get('waistDown'),
-    //   ssp: paths.sideSeamFront.length(),
-    // })
 
     if (complete) {
-      // paths.insideSeamFrontTemp.unhide()
-
       const frontPath = paths.flyFold.join(paths.crotchSeamFront)
 
       points.indicatorWaistbandSide = paths.waistSeamFront.shiftFractionAlong(0.2)
       points.indicatorWaistbandInside = paths.waistSeamFront.shiftFractionAlong(0.8)
-
-      // console.log({
-      //   b1: measurements.waistToHips / waistDown,
-      //   b2: measurements.waistToHips,
-      //   b3: waistDown,
-      // })
 
       if (measurements.waistToHips / waistDown > 1.1) {
         points.indicatorHipsSide = points.indicatorWaistbandSide.shift(
@@ -371,13 +285,6 @@ export const front = {
         text: 'seatLine',
       })
 
-      // console.log({
-      //   a1: measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')),
-      //   a2: measurements.waistToKnee,
-      //   a3: measurements.waistToFloor,
-      //   a4: store.get('legLength'),
-      //   a5: measurements.waistToFloor * store.get('legLength'),
-      // })
       if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
         points.markerKneeSide = paths.sideSeamFrontFull
           .reverse()
@@ -409,12 +316,12 @@ export const front = {
         macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
-      if (paths.frontPocketSeamMarker !== undefined)
-        paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
-      // if (paths.frontPocketSeam !== undefined)
-      // paths.frontPocketSeamMarker.unhide().addClass('lining')
-      if (paths.frontPocketOpening !== undefined)
-        paths.pocketOpeningMarker = paths.frontPocketOpening.clone().unhide().addClass('lining')
+      if (options.frontPocketInside == false) {
+        if (paths.frontPocketSeamMarker !== undefined)
+          paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
+        if (paths.frontPocketOpening !== undefined)
+          paths.pocketOpeningMarker = paths.frontPocketOpening.clone().unhide().addClass('lining')
+      }
     }
     points.gridAnchor = points.pO.clone()
 
@@ -437,6 +344,12 @@ export const front = {
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+      if (options.frontPocketInside) {
+        paths.frontPocketOpeningSA = paths.frontPocketOpening
+          .reverse()
+          .offset(sa)
+          .attr('class', 'fabric sa')
+      }
     }
 
     return part
