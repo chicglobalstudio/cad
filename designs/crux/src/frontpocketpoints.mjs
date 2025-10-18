@@ -146,77 +146,100 @@ export const frontPocketPoints = {
       oFrontPocketOpeningAspect
     )
 
-    switch (options.frontPocketType) {
-      case 'standard':
-        points.frontPocketBottomRight = paths.sideSeamFront
-          .reverse()
-          .shiftAlong(
-            measurements.waistToKnee * oFrontPocketHeight -
-              frontPocketWidth * oFrontPocketOpeningOffset
-          )
-        splits = paths.sideSeamFront.split(points.frontPocketBottomRight)
-        paths.sideSeamFrontLower = splits[0].hide()
-        paths.sideSeamFrontUpper = splits[1].hide()
+    // switch (options.frontPocketType) {
+    //   case 'standard':
+    points.frontPocketBottomRight = paths.sideSeamFront.reverse().shiftAlong(
+      measurements.waistToKnee * oFrontPocketHeight - frontPocketWidth * 0.45 //oFrontPocketOpeningOffset
+    )
+    splits = paths.sideSeamFront.split(points.frontPocketBottomRight)
+    paths.sideSeamFrontLower = splits[0].hide()
+    paths.sideSeamFrontUpper = splits[1].hide()
 
-        points.frontPocketTopMiddle = paths.waistSeamFrontOutside.shiftFractionAlong(0.5)
-        splits = paths.waistSeamFrontOutside.split(points.frontPocketTopMiddle)
-        paths.waistSeamFrontOutside = splits[0].hide()
-        paths.waistSeamFrontMiddle = splits[1].hide()
-        points.frontPocketTopMiddleCp = points.frontPocketTopMiddle.shift(
-          195,
-          frontPocketWidth * oFrontPocketOpeningOffset * mycbqc * 0.5
+    points.frontPocketTopMiddle = paths.waistSeamFrontOutside.shiftFractionAlong(
+      options.frontPocketType === 'square' ? 0.7 : 0.5
+    )
+
+    if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+      // if(options.frontPocketType === 'square'){
+      //     points.frontPocketTopMiddle.x = points.fpL.x
+      //     points.fpL2T.y =points.frontPocketTopMiddle.y
+      // }
+      splits = paths.waistSeamFrontOutside.split(points.frontPocketTopMiddle)
+      paths.waistSeamFrontOutside = splits[0].hide()
+      paths.waistSeamFrontMiddle = splits[1].hide()
+      points.frontPocketTopMiddleCp = points.frontPocketTopMiddle.shift(
+        195,
+        frontPocketWidth * oFrontPocketOpeningOffset * mycbqc * 0.5
+      )
+
+      points.frontPocketOpeningSideSeam = paths.sideSeamFront
+        .reverse()
+        .shiftAlong(
+          (points.fpR2B.y - points.fpT2R.y) * (options.frontPocketType === 'square' ? 0.74 : 0.85)
         )
-
-        points.frontPocketOpeningSideSeam = paths.sideSeamFront
-          .reverse()
-          .shiftAlong((points.fpR2B.y - points.fpT2R.y) * 0.85)
-        points.frontPocketOpeningSideSeamCp = points.frontPocketOpeningSideSeam.shift(
-          245,
-          frontPocketWidth * oFrontPocketOpeningOffset * mycbqc * 0.5
-        )
-        splits = paths.sideSeamFrontUpper.split(points.frontPocketOpeningSideSeam)
-        paths.sideSeamFrontUpper = splits[1].hide()
-        paths.sideSeamFrontMiddle = splits[0].hide()
-
-        points.frontPocketBottomRightToUpCp = points.frontPocketBottomRight.shift(
-          270,
-          pocketControlSize * mycbqc
-        )
-
-        paths.frontPocketRightBottomCurve = new Path()
-          .move(points.frontPocketBottomRightLeft)
-          .curve(
-            points.frontPocketBottomRightToLeftCp,
-            points.frontPocketBottomRightToUpCp,
-            points.frontPocketBottomRight
-          )
-          .hide()
-
-        paths.frontPocketOpening = new Path()
-          .move(points.frontPocketTopMiddle)
-          .curve(points.frontPocketTopMiddleCp, points.fpL2T, points.fpL)
-          .curve(points.fpL2B, points.fpB2L, points.fpB)
-          .curve(
-            points.fpB2R,
-            points.frontPocketOpeningSideSeamCp,
-            points.frontPocketOpeningSideSeam
-          )
-
-        console.log({ froPaths: J(paths), froPoints: J(points) })
-
-        paths.frontPocketSeam = new Path()
-          .move(points.frontPocketTopMiddle)
-          .join(paths.waistSeamFrontMiddle)
-          .line(points.frontPocketBottomLeftUp)
-          .join(paths.frontPocketLeftBottomCurve)
-          .line(points.frontPocketBottomRightLeft)
-          .join(paths.frontPocketRightBottomCurve)
-          .join(paths.sideSeamFrontMiddle)
-      // .hide()
-
-      default:
-        break
+      points.frontPocketOpeningSideSeamCp = points.frontPocketOpeningSideSeam.shift(
+        245,
+        frontPocketWidth * oFrontPocketOpeningOffset * mycbqc * 0.5
+      )
+      splits = paths.sideSeamFrontUpper.split(points.frontPocketOpeningSideSeam)
+      paths.sideSeamFrontUpper = splits[1].hide()
+      paths.sideSeamFrontMiddle = splits[0].hide()
+    } else {
+      paths.sideSeamFrontMiddle = paths.sideSeamFrontUpper.clone()
+      paths.waistSeamFrontMiddle = paths.waistSeamFrontOutside.clone()
+      //   paths.waistSeamFrontOutsideTwemp = paths.waistSeamFrontOutside.clone().addClass('canvas stroke-xl').unhide()
+      points.frontPocketTopMiddle = points.waistSeamFrontStart.clone()
     }
+    points.frontPocketBottomRightToUpCp = points.frontPocketBottomRight.shift(
+      270,
+      pocketControlSize * mycbqc
+    )
+
+    paths.frontPocketRightBottomCurve = new Path()
+      .move(points.frontPocketBottomRightLeft)
+      .curve(
+        points.frontPocketBottomRightToLeftCp,
+        points.frontPocketBottomRightToUpCp,
+        points.frontPocketBottomRight
+      )
+      .hide()
+
+    paths.frontPocketSeam = new Path()
+      .move(points.frontPocketTopMiddle)
+      .join(paths.waistSeamFrontMiddle)
+      .line(points.frontPocketBottomLeftUp)
+      .join(paths.frontPocketLeftBottomCurve)
+      .line(points.frontPocketBottomRightLeft)
+      .join(paths.frontPocketRightBottomCurve)
+      .join(paths.sideSeamFrontMiddle)
+
+    if (options.frontPocketType === 'standard') {
+      paths.frontPocketOpening = new Path()
+        .move(points.frontPocketTopMiddle)
+        .curve(points.frontPocketTopMiddleCp, points.fpL2T, points.fpL)
+        .curve(points.fpL2B, points.fpB2L, points.fpB)
+        .curve(points.fpB2R, points.frontPocketOpeningSideSeamCp, points.frontPocketOpeningSideSeam)
+    } else if (options.frontPocketType === 'square') {
+      paths.frontPocketOpening = new Path()
+        .move(points.frontPocketTopMiddle)
+        .line(points.fpL)
+        .curve(points.fpL2B, points.fpB2L, points.fpB)
+        .line(points.frontPocketOpeningSideSeam)
+    } else if (options.frontPocketType === 'hole' || options.frontPocketType === 'diamond') {
+      paths.frontPocketOpening = new Path()
+        .move(points.fpT)
+        .curve(points.fpT2L, points.fpL2T, points.fpL)
+        .curve(points.fpL2B, points.fpB2L, points.fpB)
+        .curve(points.fpB2R, points.fpR2B, points.fpR)
+        .curve(points.fpR2T, points.fpT2R, points.fpT)
+      //   .hide()
+    }
+    // .hide()
+
+    console.log({ froPaths: J(paths), froPoints: J(points) })
+    //   default:
+    //     break
+    // }
     return part
     let frontPocketBottomRightInt = paths.sideSeamFront.intersects(
       paths.frontPocketRightBottomCurve
