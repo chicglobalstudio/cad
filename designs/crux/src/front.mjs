@@ -238,10 +238,21 @@ export const front = {
           paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
           measurements.waistToHips - waistDown
         )
-        points.markerHipsSide = paths.sideSeamFrontFull.intersectsBeam(
-          points.indicatorHipsInside,
-          points.indicatorHipsSide
-        )[0]
+        console.log('-----------------------------------------------------')
+        if (
+          options.frontPocketInside &&
+          (options.frontPocketType === 'standard' || options.frontPocketType === 'square')
+        ) {
+          points.markerHipsSide = paths.frontPocketOpening.intersectsBeam(
+            points.indicatorHipsInside,
+            points.indicatorHipsSide
+          )[0]
+        } else {
+          points.markerHipsSide = paths.sideSeamFrontFull.intersectsBeam(
+            points.indicatorHipsInside,
+            points.indicatorHipsSide
+          )[0]
+        }
         points.markerHipsInside = frontPath.intersectsBeam(
           points.indicatorHipsInside,
           points.indicatorHipsSide
@@ -316,9 +327,9 @@ export const front = {
         macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
+      if (paths.frontPocketSeamMarker !== undefined)
+        paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
       if (options.frontPocketInside == false) {
-        if (paths.frontPocketSeamMarker !== undefined)
-          paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
         if (paths.frontPocketOpening !== undefined)
           paths.pocketOpeningMarker = paths.frontPocketOpening.clone().unhide().addClass('lining')
       }

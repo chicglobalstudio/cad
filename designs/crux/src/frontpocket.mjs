@@ -32,13 +32,20 @@ export const frontPocket = {
     // createFrontPocketSeams(part)
 
     if (options.frontPocketInside) {
-      paths.frontPocketSeam = paths.frontPocketSeamOutline.clone()
+      if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+        // paths.frontPocketSeam = paths.frontPocketSeamOutline.clone()
+        paths.frontPocketSeam = paths.frontPocketSeam
+          .join(paths.sideSeamFrontUpper)
+          .join(paths.waistSeamFrontOutside)
+      }
     } else {
       if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
         paths.frontPocketSeam = paths.frontPocketSeam.join(paths.frontPocketOpening.reverse())
+      } else {
+        paths.frontPocketOpening.unhide()
       }
     }
-    paths.frontPocketSeam.unhide()
+    paths.frontPocketSeam.unhide().close()
     // return part?
     if (paths.frontPocketSeam === undefined) {
       log.error('Pocket seam is missing!')
@@ -85,7 +92,7 @@ export const frontPocket = {
 
     if (sa) {
       paths.sa = paths.frontPocketSeam.offset(sa).attr('class', 'fabric sa')
-      if (paths.frontPocketOpening !== undefined && paths.frontPocketOpeningFront !== undefined) {
+      if (options.frontPocketInside == false) {
         paths.frontPocketOpeningSA = paths.frontPocketOpening
           .reverse()
           .offset(sa)
