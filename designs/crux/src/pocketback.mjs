@@ -1,13 +1,13 @@
 import { basepoints } from './basepoints.mjs'
 import { back } from './back.mjs'
-import { back } from './back.mjs'
+import { front } from './front.mjs'
 import { gusset } from './gusset.mjs'
-import { createBackPocketSeams } from './shared.mjs'
+import { createBackPocketSeams, pointOnPath } from './shared.mjs'
 
 export const pocketBack = {
   name: 'crux.pocketback',
   from: basepoints,
-  after: [back, back, gusset],
+  after: [back, front, gusset],
   options: {},
   draft: ({
     options,
@@ -27,9 +27,16 @@ export const pocketBack = {
   }) => {
     createBackPocketSeams(part)
 
+    console.log({
+      points: JSON.parse(JSON.stringify(points)),
+      paths: JSON.parse(JSON.stringify(paths)),
+    })
+
     if (options.backPocketInside) {
       paths.backPocketSeam = paths.backPocketSeamOutline.clone()
     }
+
+    if (paths.backPocketOpeningSeam) paths.backPocketOpeningSeam.unhide()
 
     paths.backPocketSeam.unhide()
     // return part?
@@ -38,6 +45,8 @@ export const pocketBack = {
 
       return part.hide()
     }
+
+    console.log('here')
 
     // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
     // if (segments.length > 0) {
@@ -59,8 +68,27 @@ export const pocketBack = {
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.logo = points.backPocketTopLeft.shiftFractionTowards(points.backPocketBottomRight, 0.4)
+    console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft) })
+    console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight) })
 
+    snippets.backPocketTopLeft = new Snippet(
+      'notch',
+      pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft)
+        ? points.backPocketTopLeft
+        : points.waistSeamBackStart
+    )
+    snippets.backPocketTopRight = new Snippet(
+      'notch',
+      pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight)
+        ? points.backPocketTopRight
+        : points.backPocketBackOpeningSeam
+    )
+    snippets.backPocketBottomMiddle = new Snippet('notch', points.backPocketBottomMiddle)
+
+    points.logo = points.backPocketTopMiddle.shiftFractionTowards(
+      points.backPocketBottomMiddle,
+      0.7
+    )
     points.title = points.logo.clone()
     macro('title', {
       nr: 4,
@@ -68,7 +96,7 @@ export const pocketBack = {
       title: 'pocketback',
       align: 'center',
       scale: 0.5,
-      // rotation: 90,
+      rotation: 180 - store.get('backAngle'),
     })
 
     macro('grainline', {

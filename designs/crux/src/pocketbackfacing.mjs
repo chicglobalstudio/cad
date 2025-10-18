@@ -1,8 +1,8 @@
-import { pocketFront } from './pocketfront.mjs'
+import { pocketBack } from './pocketback.mjs'
 
-export const pocketFrontFacing = {
-  name: 'crux.pocketfrontfacing',
-  from: pocketFront,
+export const pocketBackFacing = {
+  name: 'crux.pocketbackfacing',
+  from: pocketBack,
   options: {},
   draft: ({
     options,
@@ -23,6 +23,8 @@ export const pocketFrontFacing = {
     if (paths.sa !== undefined) paths.sa.hide()
     macro('rmgrainline')
 
+    paths.backPocketOpeningSeam.hide()
+    return part
     paths.backPocketFacing.unhide().close()
     if (sa) {
       paths.backPocketFacingSA = paths.backPocketFacing.offset(sa).attr('class', 'fabric sa')
@@ -56,7 +58,7 @@ export const pocketFrontFacing = {
     macro('title', {
       nr: 5,
       at: points.title,
-      title: 'pocketfrontfacing',
+      title: 'pocketbackfacing',
       align: 'center',
       scale: 0.25,
       rotation: 45,

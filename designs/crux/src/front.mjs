@@ -1,9 +1,11 @@
-import { basepoints } from './basepoints.mjs'
+import { frontPocketPoints } from './frontpocketpoints.mjs'
 import { createFrontPocketSeams } from './shared.mjs'
+
+const J = (o) => JSON.parse(JSON.stringify(o))
 
 export const front = {
   name: 'crux.front',
-  from: basepoints,
+  from: frontPocketPoints,
   draft: ({
     options,
     Path,
@@ -18,6 +20,10 @@ export const front = {
     macro,
     part,
   }) => {
+    console.log({
+      fp_paths: J(paths),
+    })
+
     // if (complete) {
     paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
     // }
@@ -30,7 +36,7 @@ export const front = {
       htki: hemToKneeInside,
     })
 
-    createFrontPocketSeams(part)
+    // createFrontPocketSeams(part)
 
     // paths.sst = paths.sideSeamFront.clone().unhide().addClass('canvas stroke-xxl')
 
@@ -151,23 +157,71 @@ export const front = {
         .move(points.artKneeSideUp)
         .line(points.artKneeSideInUp)
         .line(points.artKneeSideUpDart)
+        .addClass('dotted')
       paths.darts2 = new Path()
         .move(points.artKneeSideDown)
         .line(points.artKneeSideInDown)
         .line(points.artKneeSideDownDart)
+        .addClass('dotted')
       paths.darts3 = new Path()
         .move(points.artKneeInsideUp)
         .line(points.artKneeInsideInUp)
         .line(points.artKneeInsideUpDart)
+        .addClass('dotted')
       paths.darts4 = new Path()
         .move(points.artKneeInsideDown)
         .line(points.artKneeInsideInDown)
         .line(points.artKneeInsideDownDart)
+        .addClass('dotted')
     }
 
     paths.sideSeamFrontFull = paths.sideSeamFront.clone().hide()
 
     if (options.frontPocketInside) {
+      switch (options.frontPocketType) {
+        case 'standard':
+          const intersections = paths.frontPocketSeam.intersects(paths.frontPocketOpening)
+          console.log({
+            int: J(intersections),
+          })
+          for (let i = 0; i < intersections.length; i++) {
+            points['fpIntersections' + i] = intersections[i].clone().addText(i.toFixed(0))
+          }
+
+          let splits = paths.frontPocketOpening.split(intersections[0])
+          splits = splits[1].split(intersections[2])
+          console.log({
+            splits: J(splits),
+          })
+
+          // const colors = [
+          //   'note',
+          //   'lining',
+          //   'canvas',
+          //   'mark',
+          //   'various',
+          //   'contrast',
+          //   'interfacing',
+          //   'canvas',
+          //   'mark',
+          // ]
+          // if (splits.length > 0) {
+          //   for (let i = 0; i < splits.length; i++) {
+          //     paths['segment1_' + i] = splits[i]
+          //       .clone()
+          //       .addClass('stroke-lg ' + colors[i])
+          //       .unhide()
+          //       .addText('segment'+i,'stroke-lg text-xl center bold ' + colors[i])
+          //   }
+          // }
+
+          paths.fpPocketOpeing = splits[0].unhide().addClass('contrast stroke-xl')
+          break
+
+        default:
+          break
+      }
+
       if (points.pocketFrontOpeningSeam !== undefined) {
         paths.waistSeamFront = paths.waistSeamFront.split(points.pocketTopLeft)[1]
         paths.sideSeamFront = paths.sideSeamFront.split(points.pocketFrontOpeningSeam)[0]
@@ -198,7 +252,7 @@ export const front = {
           .attr('class', 'fabric')
 
         // paths.pocketOpening.unhide().attr('class', 'fabric')
-        paths.pocketOpeningFront = paths.pocketOpening.clone().unhide().attr('class', 'fabric')
+        paths.pocketOpeningFront = paths.frontPocketOpening.clone().unhide().attr('class', 'fabric')
       }
 
       // paths.waistSeamFront = paths.waistSeamFront.split(points.pocketTopLeft)[1]
@@ -356,8 +410,8 @@ export const front = {
       }
 
       // if (paths.frontPocketSeam !== undefined) paths.frontPocketSeamMarker = paths.frontPocketSeam.clone().unhide().addClass('lining')
-      if (paths.frontPocketSeam !== undefined)
-        paths.frontPocketSeamMarker.unhide().addClass('lining')
+      // if (paths.frontPocketSeam !== undefined)
+      // paths.frontPocketSeamMarker.unhide().addClass('lining')
       // if (paths.pocketOpening !== undefined) paths.pocketOpeningMarker = paths.pocketOpening.clone().unhide().addClass('lining')
     }
     points.gridAnchor = points.pO.clone()

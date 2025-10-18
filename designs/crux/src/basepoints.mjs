@@ -1,5 +1,6 @@
 import { cbqc } from '@freesewing/core'
 import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
+import { pointOnPath } from './shared.mjs'
 
 import {
   pathsInsidePath,
@@ -508,337 +509,209 @@ export const basepoints = {
     paths.insideSeamBack = isba[1].hide()
     paths.gussetLegBack = isba[0].hide()
 
-    //     paths.gussetBackOutline = new Path()
-    // .move(points.gussetBack)
-    // .join(paths.gussetCrotchBack)
-    // .join(paths.gussetLegBack)
-    // .addClass('note')
+    if (false) {
+      const backPocketType =
+        options.backPocketType === 'custom' ? options : backPocketPresets[options.backPocketType]
+      const oBackPocketWidth = backPocketType.backPocketWidth
+      const oBackPocketHeight = backPocketType.backPocketHeight
+      const oBackPocketCurve = backPocketType.backPocketCurve
+      const oBackPocketOpening = backPocketType.backPocketOpening
+      const oBackPocketOpeningSquareness = backPocketType.backPocketOpeningSquareness
+      const oBackPocketOpeningAspect = backPocketType.backPocketOpeningAspect
+      const oBackPocketOpeningOffset = backPocketType.backPocketOpeningOffset
 
-    const frontPocketType =
-      options.frontPocketType === 'custom' ? options : frontPocketPresets[options.frontPocketType]
-    const oFrontPocketWidth = frontPocketType.frontPocketWidth
-    const oFrontPocketHeight = frontPocketType.frontPocketHeight
-    const oFrontPocketCurve = frontPocketType.frontPocketCurve
-    const oFrontPocketOpening = frontPocketType.frontPocketOpening
-    const oFrontPocketOpeningSquareness = frontPocketType.frontPocketOpeningSquareness
-    const oFrontPocketOpeningAspect = frontPocketType.frontPocketOpeningAspect
-    const oFrontPocketOpeningOffset = frontPocketType.frontPocketOpeningOffset
+      console.log({
+        oBackPocketWidth: oBackPocketWidth,
+        oBackPocketHeight: oBackPocketHeight,
+        oBackPocketCurve: oBackPocketCurve,
+        oBackPocketOpening: oBackPocketOpening,
+        oBackPocketOpeningSquareness: oBackPocketOpeningSquareness,
+        oBackPocketOpeningAspect: oBackPocketOpeningAspect,
+        oBackPocketOpeningOffset: oBackPocketOpeningOffset,
+        ll: paths.curveLeftOfDart.length(),
+        lr: paths.curveRightOfDart.length(),
+      })
 
-    points.frontPocketBottomRight = paths.sideSeamFront
-      .reverse()
-      .shiftAlong(measurements.waistToKnee * oFrontPocketHeight)
-    // points.frontPocketTopLeft = points.pU.shiftFractionTowards(points.pW, oFrontPocketWidth * 4)
-    points.frontPocketTopLeft = paths.waistSeamFront.shiftFractionAlong(oFrontPocketWidth * 4)
-    points.frontPocketBottomLeft = new Point(
-      points.frontPocketTopLeft.x,
-      points.frontPocketBottomRight.y
-    )
-    points.sideSeamEdgeRight = paths.sideSeamFront.edge('right')
-    const rightMostEdge =
-      points.frontPocketBottomRight.y > points.sideSeamEdgeRight.y
-        ? Math.max(points.frontPocketBottomRight.x, points.sideSeamEdgeRight.x)
-        : points.frontPocketBottomRight.x
-    const pocketMaxWidth = Math.min(
-      points.frontPocketBottomRight.x - points.frontPocketBottomLeft.x,
-      points.sideSeamEdgeRight.x - points.frontPocketBottomLeft.x
-    )
-    // console.log({
-    //   pocketMaxWidth: pocketMaxWidth,
-    //   pocketBottomRight: points.frontPocketBottomRight.x,
-    //   pocketBottomLeft: points.frontPocketBottomLeft.x,
-    //   sideSeamEdgeRight: points.sideSeamEdgeRight.x,
-    //   pocketBottomLeft: points.frontPocketBottomLeft.x,
-    // })
-
-    // paths.frontPocketSideSeam = paths.sideSeamFront.split(points.frontPocketBottomRight)[1]
-
-    const frontPocketWidth = points.frontPocketBottomLeft.dist(points.frontPocketBottomRight)
-    // const pocketCurveSize = frontPocketWidth * oFrontPocketCurve
-    const pocketCurveSize = Math.min(frontPocketWidth * oFrontPocketCurve, pocketMaxWidth * 0.52)
-    const pocketControlSize = pocketCurveSize * cbqc
-    // console.log({
-    //   frontPocketWidth: frontPocketWidth,
-    //   pocketMaxWidth: pocketMaxWidth,
-    //   pocketCurveSize: pocketCurveSize,
-    //   pocketControlSize: pocketControlSize,
-    //   curveSize: frontPocketWidth * oFrontPocketCurve,
-    //   curveMaxSize: pocketMaxWidth * 0.55,
-    // })
-    points.frontPocketBottomLeftUp = points.frontPocketBottomLeft.shift(90, pocketCurveSize)
-    points.frontPocketBottomLeftRight = points.frontPocketBottomLeft.shift(0, pocketCurveSize)
-    points.frontPocketBottomLeftToUpCp = points.frontPocketBottomLeft.shift(90, pocketControlSize)
-    points.frontPocketBottomLeftToRightCp = points.frontPocketBottomLeft.shift(0, pocketControlSize)
-    const pocketBottomRightHelper = new Point(rightMostEdge + 10, points.frontPocketBottomRight.y)
-    points.frontPocketBottomRightHelper = new Point(
-      rightMostEdge + 10,
-      points.frontPocketBottomRight.y
-    )
-    // points.frontPocketBottomRightUp = points.frontPocketBottomRight.shift(90, pocketCurveSize)
-    points.frontPocketBottomRightUp = pocketBottomRightHelper.shift(90, pocketCurveSize)
-    points.frontPocketBottomRightLeft = pocketBottomRightHelper.shift(180, pocketCurveSize)
-    points.frontPocketBottomRightToLeftCp = pocketBottomRightHelper.shift(180, pocketControlSize)
-    points.frontPocketBottomRightToUpCp = pocketBottomRightHelper.shift(90, pocketControlSize)
-
-    if (points.frontPocketBottomRightToLeftCp.x > points.frontPocketBottomRight.x) {
-      points.frontPocketBottomRightUp = points.frontPocketBottomRight.copy()
-      points.frontPocketBottomRightLeft = points.frontPocketBottomRight.copy()
-      points.frontPocketBottomRightToLeftCp = points.frontPocketBottomRight.copy()
-      points.frontPocketBottomRightToUpCp = points.frontPocketBottomRight.copy()
-    }
-    paths.frontPocketLeftBottomCurve = new Path()
-      .move(points.frontPocketBottomLeftUp)
-      .curve(
-        points.frontPocketBottomLeftToUpCp,
-        points.frontPocketBottomLeftToRightCp,
-        points.frontPocketBottomLeftRight
+      points.backPocketTopLeft = paths.curveLeftOfDart.shiftFractionAlong(oBackPocketWidth * 4)
+      points.backPocketTopRight = paths.curveRightOfDart
+        .reverse()
+        .shiftFractionAlong(oBackPocketWidth * 4)
+      points.backPocketTopMiddle = points.backPocketTopLeft.shiftFractionTowards(
+        points.backPocketTopRight,
+        0.5
       )
-      .hide()
+      const oBackPocketAngle = points.backPocketTopRight.angle(points.backPocketTopLeft)
+      store.set('backAngle', oBackPocketAngle)
 
-    paths.frontPocketRightBottomCurve = new Path()
-      .move(points.frontPocketBottomRightLeft)
-      .curve(
-        points.frontPocketBottomRightToLeftCp,
-        points.frontPocketBottomRightToUpCp,
-        points.frontPocketBottomRightUp
+      points.backPocketBottomLeft = points.backPocketTopLeft.shift(
+        oBackPocketAngle + 90,
+        measurements.waistToKnee * oBackPocketHeight
       )
-      .hide()
+      points.backPocketBottomRight = points.backPocketTopRight.shift(
+        oBackPocketAngle + 90,
+        measurements.waistToKnee * oBackPocketHeight
+      )
+      points.backPocketBottomMiddle = points.backPocketBottomLeft.shiftFractionTowards(
+        points.backPocketBottomRight,
+        0.5
+      )
 
-    const mycbqc = cbqc * (1 - oFrontPocketOpeningSquareness)
-    let frontPocketBottomRightInt = paths.sideSeamFront.intersects(
-      paths.frontPocketRightBottomCurve
-    )
-    // console.log({
-    //   int: frontPocketBottomRightInt,
-    //   int2: JSON.parse(JSON.stringify(frontPocketBottomRightInt)),
-    // })
+      const backPocketWidth = points.backPocketBottomLeft.dist(points.backPocketBottomRight)
+      const backPocketCurveSize = oBackPocketCurve * backPocketWidth * 0.5
+      const backPocketControlSize = backPocketCurveSize * cbqc
 
-    if (frontPocketBottomRightInt.length != 0) {
-      points.frontPocketBottomRightInt = frontPocketBottomRightInt[0]
+      points.backPocketBottomLeftUp = points.backPocketBottomLeft.shift(
+        oBackPocketAngle - 90,
+        backPocketCurveSize
+      )
+      points.backPocketBottomRightUp = points.backPocketBottomRight.shift(
+        oBackPocketAngle - 90,
+        backPocketCurveSize
+      )
+      points.backPocketBottomLeftRight = points.backPocketBottomLeft.shift(
+        oBackPocketAngle - 180,
+        backPocketCurveSize
+      )
+      points.backPocketBottomRightLeft = points.backPocketBottomRight.shift(
+        oBackPocketAngle,
+        backPocketCurveSize
+      )
 
-      paths.frontPocketSideSeam = paths.sideSeamFront
-        .split(points.frontPocketBottomRightInt)[1]
+      points.backPocketBottomLeftToUpCp = points.backPocketBottomLeft.shift(
+        oBackPocketAngle - 90,
+        backPocketControlSize
+      )
+      points.backPocketBottomLeftToRightCp = points.backPocketBottomLeft.shift(
+        oBackPocketAngle - 180,
+        backPocketControlSize
+      )
+      points.backPocketBottomRightToUpCp = points.backPocketBottomRight.shift(
+        oBackPocketAngle - 90,
+        backPocketControlSize
+      )
+      points.backPocketBottomRightToLeftCp = points.backPocketBottomRight.shift(
+        oBackPocketAngle,
+        backPocketControlSize
+      )
+
+      paths.backPocketLeftBottomCurve = new Path()
+        .move(points.backPocketBottomLeftUp)
+        .curve(
+          points.backPocketBottomLeftToUpCp,
+          points.backPocketBottomLeftToRightCp,
+          points.backPocketBottomLeftRight
+        )
         .hide()
-      paths.frontPocketRightBottomCurve = paths.frontPocketRightBottomCurve
-        .split(points.frontPocketBottomRightInt)[0]
+
+      paths.backPocketRightBottomCurve = new Path()
+        .move(points.backPocketBottomRightLeft)
+        .curve(
+          points.backPocketBottomRightToLeftCp,
+          points.backPocketBottomRightToUpCp,
+          points.backPocketBottomRightUp
+        )
         .hide()
-    } else {
-      paths.frontPocketSideSeam = paths.sideSeamFront.split(points.frontPocketBottomRight)[1].hide()
-    }
 
-    createFrontPocketOpening(
-      part,
-      frontPocketWidth,
-      mycbqc,
-      oFrontPocketOpening,
-      oFrontPocketOpeningOffset,
-      oFrontPocketOpeningAspect
-    )
+      const backCBQG = cbqc * (1 - oBackPocketOpeningSquareness)
 
-    // console.log({
-    //   s0: paths.waistSeamFront.split(points.frontPocketTopLeft)[0],
-    //   s1: paths.waistSeamFront.split(points.frontPocketTopLeft)[1],
-    // })
-
-    paths.frontPocketSeam = paths.waistSeamFront
-      .split(points.frontPocketTopLeft)[0]
-      .line(points.frontPocketBottomLeftUp)
-      .join(paths.frontPocketLeftBottomCurve)
-      .line(points.frontPocketBottomRightLeft)
-      .join(paths.frontPocketRightBottomCurve)
-      .join(paths.frontPocketSideSeam)
-      .close()
-      .hide()
-
-    store.set(
-      'frontPocketSeamCargoLength',
-      new Path()
-        .move(points.frontPocketTopLeft)
-        .line(points.frontPocketBottomLeftUp)
-        .join(paths.frontPocketLeftBottomCurve)
-        .line(points.frontPocketBottomRightLeft)
-        .join(paths.frontPocketRightBottomCurve)
-        .length()
-    )
-
-    paths.frontPocketSeamOutline = paths.frontPocketSeam.clone()
-
-    const frontSegments = pathsInsidePath(paths.frontPocketSeam, paths.frontPocketOpening)
-    store.set('frontPocketSegments', frontSegments)
-
-    const backPocketType =
-      options.backPocketType === 'custom' ? options : backPocketPresets[options.backPocketType]
-    const oBackPocketWidth = backPocketType.backPocketWidth
-    const oBackPocketHeight = backPocketType.backPocketHeight
-    const oBackPocketCurve = backPocketType.backPocketCurve
-    const oBackPocketOpening = backPocketType.backPocketOpening
-    const oBackPocketOpeningSquareness = backPocketType.backPocketOpeningSquareness
-    const oBackPocketOpeningAspect = backPocketType.backPocketOpeningAspect
-    const oBackPocketOpeningOffset = backPocketType.backPocketOpeningOffset
-
-    console.log({
-      oBackPocketWidth: oBackPocketWidth,
-      oBackPocketHeight: oBackPocketHeight,
-      oBackPocketCurve: oBackPocketCurve,
-      oBackPocketOpening: oBackPocketOpening,
-      oBackPocketOpeningSquareness: oBackPocketOpeningSquareness,
-      oBackPocketOpeningAspect: oBackPocketOpeningAspect,
-      oBackPocketOpeningOffset: oBackPocketOpeningOffset,
-      ll: paths.curveLeftOfDart.length(),
-      lr: paths.curveRightOfDart.length(),
-    })
-
-    points.backPocketTopLeft = paths.curveLeftOfDart
-      .shiftFractionAlong(oBackPocketWidth * 4)
-      .addCircle(4)
-    points.backPocketTopRight = paths.curveRightOfDart
-      .reverse()
-      .shiftFractionAlong(oBackPocketWidth * 4)
-      .addCircle(4)
-    points.backPocketTopMiddle = points.backPocketTopLeft.shiftFractionTowards(
-      points.backPocketTopRight,
-      0.5
-    )
-    const oBackPocketAngle = points.backPocketTopRight.angle(points.backPocketTopLeft)
-
-    points.backPocketBottomLeft = points.backPocketTopLeft.shift(
-      oBackPocketAngle + 90,
-      measurements.waistToKnee * oBackPocketHeight
-    )
-    points.backPocketBottomRight = points.backPocketTopRight.shift(
-      oBackPocketAngle + 90,
-      measurements.waistToKnee * oBackPocketHeight
-    )
-    const backPocketWidth = points.backPocketBottomLeft.dist(points.backPocketBottomRight)
-    const backPocketCurveSize = oBackPocketCurve * backPocketWidth * 0.5
-    const backPocketControlSize = backPocketCurveSize * cbqc
-
-    points.backPocketBottomLeftUp = points.backPocketBottomLeft.shift(
-      oBackPocketAngle - 90,
-      backPocketCurveSize
-    )
-    points.backPocketBottomRightUp = points.backPocketBottomRight.shift(
-      oBackPocketAngle - 90,
-      backPocketCurveSize
-    )
-    points.backPocketBottomLeftRight = points.backPocketBottomLeft.shift(
-      oBackPocketAngle - 180,
-      backPocketCurveSize
-    )
-    points.backPocketBottomRightLeft = points.backPocketBottomRight.shift(
-      oBackPocketAngle,
-      backPocketCurveSize
-    )
-
-    points.backPocketBottomLeftToUpCp = points.backPocketBottomLeft.shift(
-      oBackPocketAngle - 90,
-      backPocketControlSize
-    )
-    points.backPocketBottomLeftToRightCp = points.backPocketBottomLeft.shift(
-      oBackPocketAngle - 180,
-      backPocketControlSize
-    )
-    points.backPocketBottomRightToUpCp = points.backPocketBottomRight.shift(
-      oBackPocketAngle - 90,
-      backPocketControlSize
-    )
-    points.backPocketBottomRightToLeftCp = points.backPocketBottomRight.shift(
-      oBackPocketAngle,
-      backPocketControlSize
-    )
-
-    paths.backPocketLeftBottomCurve = new Path()
-      .move(points.backPocketBottomLeftUp)
-      .curve(
-        points.backPocketBottomLeftToUpCp,
-        points.backPocketBottomLeftToRightCp,
-        points.backPocketBottomLeftRight
+      createBackPocketOpening(
+        part,
+        oBackPocketAngle,
+        backPocketWidth,
+        backCBQG,
+        oBackPocketOpening,
+        oBackPocketOpeningOffset,
+        oBackPocketOpeningAspect
       )
-    // .hide()
 
-    paths.backPocketRightBottomCurve = new Path()
-      .move(points.backPocketBottomRightLeft)
-      .curve(
-        points.backPocketBottomRightToLeftCp,
-        points.backPocketBottomRightToUpCp,
-        points.backPocketBottomRightUp
+      // console.log({
+      //   s0: paths.waistSeamBack.split(points.backPocketTopLeft)[0],
+      //   s1: paths.waistSeamBack.split(points.backPocketTopLeft)[1],
+      // })
+
+      paths.backPocketSeam = paths.waistSeamBack
+        .clone()
+        .split(points.backPocketTopLeft)[0]
+        .split(points.backPocketTopRight)[1]
+        .line(points.backPocketBottomLeftUp)
+        .join(paths.backPocketLeftBottomCurve)
+        .line(points.backPocketBottomRightLeft)
+        .join(paths.backPocketRightBottomCurve)
+        .line(points.backPocketTopRight)
+        .close()
+        .hide()
+
+      // paths.backPocketSeamOutline = paths.backPocketSeam.clone().hide()
+      paths.backPocketSeamOutline = paths.waistSeamBackSA
+        .clone()
+        .split(points.backPocketTopLeft)[0]
+        .split(points.backPocketTopRight)[1]
+        .line(points.backPocketBottomLeftUp)
+        .join(paths.backPocketLeftBottomCurve)
+        .line(points.backPocketBottomRightLeft)
+        .join(paths.backPocketRightBottomCurve)
+        .line(points.backPocketTopRight)
+        .close()
+        .hide()
+
+      const backSegments = pathsInsidePath(paths.backPocketSeam, paths.backPocketOpening)
+      console.log('aaa')
+      console.log({
+        bs: JSON.parse(JSON.stringify(backSegments)),
+      })
+
+      store.set(
+        'backPocketSeamCargoLength',
+        new Path()
+          .move(
+            pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft)
+              ? points.backPocketTopLeft
+              : points.waistSeamBackStart
+          )
+          .line(points.backPocketBottomLeftUp)
+          .join(paths.backPocketLeftBottomCurve)
+          .line(points.backPocketBottomRightLeft)
+          .join(paths.backPocketRightBottomCurve)
+          .line(
+            pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight)
+              ? points.backPocketTopRight
+              : points.backPocketBackOpeningSeam
+          )
+          .length()
       )
-    // .hide()
 
-    const backCBQG = cbqc * (1 - oBackPocketOpeningSquareness)
+      // const colors = [
+      //   'note',
+      //   'lining',
+      //   'canvas',
+      //   'mark',
+      //   'various',
+      //   'contrast',
+      //   'interfacing',
+      //   'canvas',
+      //   'mark',
+      // ]
+      // if (backSegments.length > 0) {
+      //   for (let i = 0; i < backSegments.length; i++) {
+      //     paths['segment1_' + i] = backSegments[i].parent
+      //       .clone()
+      //       .addClass('stroke-lg ' + colors[i])
+      //       .unhide()
+      //       .addText('segment'+i,'stroke-lg text-xl center bold ' + colors[i])
+      //     paths['segment2_' + i] = backSegments[i].path
+      //       .clone()
+      //       .addClass('stroke-lg ' + colors[i])
+      //       .unhide()
+      //       .addText(i.toFixed(0),'stroke-lg text-xl center bold ' + colors[i])
+      //   }
+      // }
 
-    createBackPocketOpening(
-      part,
-      oBackPocketAngle,
-      backPocketWidth,
-      backCBQG,
-      oBackPocketOpening,
-      oBackPocketOpeningOffset,
-      oBackPocketOpeningAspect
-    )
-
-    // console.log({
-    //   s0: paths.waistSeamBack.split(points.backPocketTopLeft)[0],
-    //   s1: paths.waistSeamBack.split(points.backPocketTopLeft)[1],
-    // })
-
-    paths.backPocketSeam = paths.waistSeamBack
-      .split(points.backPocketTopLeft)[0]
-      .split(points.backPocketTopRight)[1]
-      .line(points.backPocketBottomLeftUp)
-      .join(paths.backPocketLeftBottomCurve)
-      .line(points.backPocketBottomRightLeft)
-      .join(paths.backPocketRightBottomCurve)
-      .line(points.backPocketTopRight)
-      .close()
-    // .hide()
-
-    paths.backPocketSeamOutline = paths.backPocketSeam.clone()
-
-    const backSegments = pathsInsidePath(paths.backPocketSeam, paths.backPocketOpening)
-    console.log('aaa')
-    console.log({
-      bs: JSON.parse(JSON.stringify(backSegments)),
-    })
-    // store.set(
-    //   'backPocketSeamCargoLength',
-    //   new Path()
-    //   .move(points.backPocketTopLeft)
-    //   .line(points.backPocketBottomLeftUp)
-    //   .join(paths.backPocketLeftBottomCurve)
-    //   .line(points.backPocketBottomRightLeft)
-    //   .join(paths.backPocketRightBottomCurve)
-    //   .length()
-    // )
-
-    const colors = [
-      'note',
-      'lining',
-      'canvas',
-      'mark',
-      'various',
-      'contrast',
-      'interfacing',
-      'canvas',
-      'mark',
-    ]
-    if (backSegments.length > 0) {
-      for (let i = 0; i < backSegments.length; i++) {
-        paths['segment1_' + i] = backSegments[i].parent
-          .clone()
-          .addClass('stroke-lg ' + colors[i])
-          .unhide()
-        paths['segment2_' + i] = backSegments[i].path
-          .clone()
-          .addClass('stroke-lg ' + colors[i])
-          .unhide()
-      }
+      store.set('backPocketSegments', backSegments)
+      console.log({
+        points: JSON.parse(JSON.stringify(points)),
+        paths: JSON.parse(JSON.stringify(paths)),
+      })
     }
-
-    store.set('backPocketSegments', backSegments)
-    // console.log({
-    //   points: JSON.parse(JSON.stringify(points)),
-    //   paths: JSON.parse(JSON.stringify(paths)),
-    // })
 
     return part
   },

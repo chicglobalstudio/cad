@@ -1,5 +1,5 @@
 import { basepoints } from './basepoints.mjs'
-import { createBackPocketSeams } from './shared.mjs'
+import { createBackPocketSeams, pointOnPath } from './shared.mjs'
 
 function createKneePath(part, waistDown) {
   const { Path, points, paths, measurements } = part.shorthand()
@@ -42,7 +42,7 @@ export const back = {
     // points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
     // points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
 
-    // createBackPocketSeams(part)
+    createBackPocketSeams(part)
 
     paths.seam = paths.waistSeamBack
       .join(paths.crotchSeamBack)
@@ -100,6 +100,20 @@ export const back = {
 
     snippets.gussetBack = new Snippet('notch', points.gussetBack)
     snippets.gussetBackLeg = new Snippet('notch', points.gussetBackLeg)
+
+    snippets.backPocketTopLeft = new Snippet(
+      'notch',
+      pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft)
+        ? points.backPocketTopLeft
+        : points.waistSeamBackStart
+    )
+    snippets.backPocketTopRight = new Snippet(
+      'notch',
+      pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight)
+        ? points.backPocketTopRight
+        : points.backPocketBackOpeningSeam
+    )
+    snippets.backPocketBottomMiddle = new Snippet('notch', points.backPocketBottomMiddle)
 
     // macro('pd', { id: 'W1', d: 10, path: paths.curveLeftOfDart, force: true })
     // macro('pd', { id: 'W2', d: 10, path: paths.curveRightOfDart, force: true })
@@ -191,6 +205,7 @@ export const back = {
       macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
 
+      // NEEDS FIXING!
       if (paths.backPocketSeam !== undefined) paths.backPocketSeamMarker.unhide().addClass('lining')
     }
 
@@ -204,6 +219,7 @@ export const back = {
       at: points.title,
       title: 'back',
       align: 'center',
+      rotation: 180 - store.get('backAngle'),
     })
 
     const angle = points.p11.angle(points.p4)
@@ -213,7 +229,7 @@ export const back = {
       to: points.pA.shift(angle + 180, dist * 0.55),
     })
     points.scaleboxAnchor = points.pD.shiftFractionTowards(points.pA, 0.8)
-    macro('scalebox', { at: points.scaleboxAnchor })
+    macro('scalebox', { at: points.scaleboxAnchor, rotation: 180 - store.get('backAngle') })
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 

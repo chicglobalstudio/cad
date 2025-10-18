@@ -29,6 +29,7 @@ export const pocketFront = {
     part,
   }) => {
     createFrontPocketSeams(part)
+
     if (options.frontPocketInside) {
       paths.frontPocketSeam = paths.frontPocketSeamOutline.clone()
     }

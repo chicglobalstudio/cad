@@ -84,162 +84,161 @@ export const gussetWidthBack = { pct: 15, min: 5, max: 20, menu: 'fit' }
 
 export const backPocketType = {
   dflt: 'standard',
-  list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+  // list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+  list: ['standard', 'hole', 'square', 'diamond'],
   menu: 'style.pockets',
 }
 export const backPocketInside = {
   bool: false,
-  menu: 'style.pockets.backpocket',
+  menu: (settings, mergedOptions) =>
+    mergedOptions.backPocketType === 'square' ? false : 'style.pockets',
 }
 export const backPocketCargo = {
   bool: false,
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketInside ? false : 'style.pockets.backpocket',
+  menu: (settings, mergedOptions) => (mergedOptions.backPocketInside ? false : 'style.pockets'),
 }
 export const backPocketCargoWidth = {
   pct: 2,
   min: 0.3,
   max: 5,
   ...pctBasedOn('waistToFloor'),
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketCargo ? 'style.pockets.backpocket' : false,
+  menu: (settings, mergedOptions) => (mergedOptions.backPocketCargo ? 'style.pockets' : false),
 }
-export const backPocketWidth = {
-  pct: 14,
-  min: 5,
-  max: 25,
-  ...pctBasedOn('waist'),
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketHeight = {
-  pct: 55,
-  min: 25,
-  max: 80,
-  ...pctBasedOn('waistToKnee'),
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketCurve = {
-  pct: 52,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketOpening = {
-  pct: 40,
-  min: 0,
-  max: 50,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketOpeningSquareness = {
-  pct: 0,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketOpeningAspect = {
-  pct: -75,
-  min: -100,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
-export const backPocketOpeningOffset = {
-  pct: 28,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
-}
+// export const backPocketWidth = {
+//   pct: 14,
+//   min: 5,
+//   max: 25,
+//   ...pctBasedOn('waist'),
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketHeight = {
+//   pct: 55,
+//   min: 25,
+//   max: 80,
+//   ...pctBasedOn('waistToKnee'),
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketCurve = {
+//   pct: 52,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketOpening = {
+//   pct: 40,
+//   min: 0,
+//   max: 50,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketOpeningSquareness = {
+//   pct: 0,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketOpeningAspect = {
+//   pct: -75,
+//   min: -100,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
+// export const backPocketOpeningOffset = {
+//   pct: 28,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
+// }
 
 export const frontPocketType = {
   dflt: 'standard',
-  list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+  // list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+  list: ['standard', 'hole', 'square', 'diamond'],
   menu: 'style.pockets',
 }
 export const frontPocketInside = {
   bool: false,
-  menu: 'style.pockets.frontpocket',
+  menu: 'style.pockets',
 }
 export const frontPocketCargo = {
   bool: false,
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketInside ? false : 'style.pockets.frontpocket',
+  menu: (settings, mergedOptions) => (mergedOptions.frontPocketInside ? false : 'style.pockets'),
 }
 export const frontPocketCargoWidth = {
   pct: 2,
   min: 0.3,
   max: 5,
   ...pctBasedOn('waistToFloor'),
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketCargo ? 'style.pockets.frontpocket' : false,
+  menu: (settings, mergedOptions) => (mergedOptions.frontPocketCargo ? 'style.pockets' : false),
 }
-export const frontPocketWidth = {
-  pct: 18,
-  min: 5,
-  max: 25,
-  ...pctBasedOn('waist'),
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketHeight = {
-  pct: 55,
-  min: 25,
-  max: 80,
-  ...pctBasedOn('waistToKnee'),
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketCurve = {
-  pct: 52,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketOpening = {
-  pct: 25,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketOpeningSquareness = {
-  pct: 0,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketOpeningAspect = {
-  pct: 40,
-  min: -100,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
-export const frontPocketOpeningOffset = {
-  pct: 28,
-  min: 0,
-  max: 100,
-  // eslint-disable-next-line no-unused-vars
-  menu: (settings, mergedOptions) =>
-    mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
-}
+// export const frontPocketWidth = {
+//   pct: 18,
+//   min: 5,
+//   max: 25,
+//   ...pctBasedOn('waist'),
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketHeight = {
+//   pct: 55,
+//   min: 25,
+//   max: 80,
+//   ...pctBasedOn('waistToKnee'),
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketCurve = {
+//   pct: 52,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketOpening = {
+//   pct: 25,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketOpeningSquareness = {
+//   pct: 0,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketOpeningAspect = {
+//   pct: 40,
+//   min: -100,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
+// export const frontPocketOpeningOffset = {
+//   pct: 28,
+//   min: 0,
+//   max: 100,
+//   // eslint-disable-next-line no-unused-vars
+//   menu: (settings, mergedOptions) =>
+//     mergedOptions.frontPocketType === 'custom' ? 'style.pockets.frontpocket.custom' : false,
+// }
