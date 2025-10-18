@@ -52,6 +52,8 @@ export const frontPocketPoints = {
       .shiftAlong(measurements.waistToKnee * oFrontPocketHeight)
     let splits
 
+    points.frontPocketBottomRightStart = points.frontPocketBottomRight.clone()
+
     points.frontPocketTopLeft = paths.waistSeamFront.shiftFractionAlong(oFrontPocketWidth * 4)
     splits = paths.waistSeamFront.split(points.frontPocketTopLeft)
     paths.waistSeamFrontInside = splits[1].hide()
@@ -128,14 +130,14 @@ export const frontPocketPoints = {
       )
       .hide()
 
-    paths.frontPocketRightBottomCurve = new Path()
-      .move(points.frontPocketBottomRightLeft)
-      .curve(
-        points.frontPocketBottomRightToLeftCp,
-        points.frontPocketBottomRightToUpCp,
-        points.frontPocketBottomRightUp
-      )
-      .hide()
+    // paths.frontPocketRightBottomCurve = new Path()
+    //   .move(points.frontPocketBottomRightLeft)
+    //   .curve(
+    //     points.frontPocketBottomRightToLeftCp,
+    //     points.frontPocketBottomRightToUpCp,
+    //     points.frontPocketBottomRightUp
+    //   )
+    //   .hide()
 
     createFrontPocketOpening(
       part,
@@ -187,7 +189,6 @@ export const frontPocketPoints = {
     } else {
       paths.sideSeamFrontMiddle = paths.sideSeamFrontUpper.clone()
       paths.waistSeamFrontMiddle = paths.waistSeamFrontOutside.clone()
-      //   paths.waistSeamFrontOutsideTwemp = paths.waistSeamFrontOutside.clone().addClass('canvas stroke-xl').unhide()
       points.frontPocketTopMiddle = points.waistSeamFrontStart.clone()
     }
     points.frontPocketBottomRightToUpCp = points.frontPocketBottomRight.shift(
@@ -195,23 +196,33 @@ export const frontPocketPoints = {
       pocketControlSize * mycbqc
     )
 
-    paths.frontPocketRightBottomCurve = new Path()
-      .move(points.frontPocketBottomRightLeft)
-      .curve(
-        points.frontPocketBottomRightToLeftCp,
-        points.frontPocketBottomRightToUpCp,
-        points.frontPocketBottomRight
-      )
-      .hide()
+    if (options.frontPocketType === 'diamond' || options.frontPocketType === 'square') {
+      splits = paths.sideSeamFrontLower.split(points.frontPocketBottomRightStart)
+      paths.frontPocketRightBottomCurve = splits[1].clone().hide()
+    } else {
+      paths.frontPocketRightBottomCurve = new Path()
+        .move(points.frontPocketBottomRightLeft)
+        .curve(
+          points.frontPocketBottomRightToLeftCp,
+          points.frontPocketBottomRightToUpCp,
+          points.frontPocketBottomRight
+        )
+        .hide()
+    }
 
-    paths.frontPocketSeam = new Path()
-      .move(points.frontPocketTopMiddle)
-      .join(paths.waistSeamFrontMiddle)
+    paths.frontPocketSeamMarker = new Path()
+      .move(points.frontPocketTopLeft)
       .line(points.frontPocketBottomLeftUp)
       .join(paths.frontPocketLeftBottomCurve)
       .line(points.frontPocketBottomRightLeft)
       .join(paths.frontPocketRightBottomCurve)
+      .hide()
+    paths.frontPocketSeam = new Path()
+      .move(points.frontPocketTopMiddle)
+      .join(paths.waistSeamFrontMiddle)
+      .join(paths.frontPocketSeamMarker)
       .join(paths.sideSeamFrontMiddle)
+      .hide()
 
     if (options.frontPocketType === 'standard') {
       paths.frontPocketOpening = new Path()
@@ -219,12 +230,19 @@ export const frontPocketPoints = {
         .curve(points.frontPocketTopMiddleCp, points.fpL2T, points.fpL)
         .curve(points.fpL2B, points.fpB2L, points.fpB)
         .curve(points.fpB2R, points.frontPocketOpeningSideSeamCp, points.frontPocketOpeningSideSeam)
+        .hide()
     } else if (options.frontPocketType === 'square') {
       paths.frontPocketOpening = new Path()
         .move(points.frontPocketTopMiddle)
         .line(points.fpL)
         .curve(points.fpL2B, points.fpB2L, points.fpB)
-        .line(points.frontPocketOpeningSideSeam)
+        .curve(
+          points.fpB.shift(0, points.fpB.dist(points.frontPocketOpeningSideSeam) * 0.5),
+          points.frontPocketOpeningSideSeam,
+          points.frontPocketOpeningSideSeam
+        )
+        // .line(points.frontPocketOpeningSideSeam)
+        .hide()
     } else if (options.frontPocketType === 'hole' || options.frontPocketType === 'diamond') {
       paths.frontPocketOpening = new Path()
         .move(points.fpT)
@@ -232,9 +250,8 @@ export const frontPocketPoints = {
         .curve(points.fpL2B, points.fpB2L, points.fpB)
         .curve(points.fpB2R, points.fpR2B, points.fpR)
         .curve(points.fpR2T, points.fpT2R, points.fpT)
-      //   .hide()
+        .hide()
     }
-    // .hide()
 
     console.log({ froPaths: J(paths), froPoints: J(points) })
     //   default:

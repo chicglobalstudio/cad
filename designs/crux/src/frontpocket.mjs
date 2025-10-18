@@ -1,4 +1,5 @@
 import { cbqc, pctBasedOn } from '@freesewing/core'
+import { frontPocketPoints } from './frontpocketpoints.mjs'
 import { basepoints } from './basepoints.mjs'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
@@ -7,10 +8,10 @@ import { createFrontPocketSeams } from './shared.mjs'
 
 import { createOvalControlPoint, createOvalPoint, pathsInsidePath } from './shared.mjs'
 
-export const pocketFront = {
-  name: 'crux.pocketfront',
-  from: basepoints,
-  after: [back, front, gusset],
+export const frontPocket = {
+  name: 'crux.frontpocket',
+  from: frontPocketPoints,
+  // after: [back, front, gusset],
   options: {},
   draft: ({
     options,
@@ -28,12 +29,15 @@ export const pocketFront = {
     log,
     part,
   }) => {
-    createFrontPocketSeams(part)
+    // createFrontPocketSeams(part)
 
     if (options.frontPocketInside) {
       paths.frontPocketSeam = paths.frontPocketSeamOutline.clone()
+    } else {
+      if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+        paths.frontPocketSeam = paths.frontPocketSeam.join(paths.frontPocketOpening.reverse())
+      }
     }
-
     paths.frontPocketSeam.unhide()
     // return part?
     if (paths.frontPocketSeam === undefined) {
@@ -62,7 +66,7 @@ export const pocketFront = {
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.logo = points.frontPocketTopLeft.shiftFractionTowards(points.frontPocketBottomRight, 0.4)
+    points.logo = points.frontPocketTopLeft.shiftFractionTowards(points.frontPocketBottomRight, 0.6)
 
     points.title = points.logo.clone()
     macro('title', {

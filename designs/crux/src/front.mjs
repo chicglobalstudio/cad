@@ -251,7 +251,7 @@ export const front = {
           .close()
           .attr('class', 'fabric')
 
-        // paths.pocketOpening.unhide().attr('class', 'fabric')
+        paths.pocketOpening.unhide().attr('class', 'fabric')
         paths.pocketOpeningFront = paths.frontPocketOpening.clone().unhide().attr('class', 'fabric')
       }
 
@@ -409,10 +409,12 @@ export const front = {
         macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
-      // if (paths.frontPocketSeam !== undefined) paths.frontPocketSeamMarker = paths.frontPocketSeam.clone().unhide().addClass('lining')
+      if (paths.frontPocketSeamMarker !== undefined)
+        paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
       // if (paths.frontPocketSeam !== undefined)
       // paths.frontPocketSeamMarker.unhide().addClass('lining')
-      // if (paths.pocketOpening !== undefined) paths.pocketOpeningMarker = paths.pocketOpening.clone().unhide().addClass('lining')
+      if (paths.frontPocketOpening !== undefined)
+        paths.pocketOpeningMarker = paths.frontPocketOpening.clone().unhide().addClass('lining')
     }
     points.gridAnchor = points.pO.clone()
 

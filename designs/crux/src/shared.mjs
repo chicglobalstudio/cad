@@ -912,6 +912,6 @@ export const frontPocketPresets = {
     frontPocketOpening: 0.2,
     frontPocketOpeningSquareness: 0.72,
     frontPocketOpeningAspect: 0.6,
-    frontPocketOpeningOffset: 0.42,
+    frontPocketOpeningOffset: 0.49,
   },
 }
