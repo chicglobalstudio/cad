@@ -79,7 +79,7 @@ export const frontPocket = {
     macro('title', {
       nr: 4,
       at: points.title,
-      title: 'pocketfront',
+      title: 'frontpocket',
       align: 'center',
       scale: 0.5,
       // rotation: 90,

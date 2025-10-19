@@ -17,8 +17,7 @@ export const frontPocketPoints = {
   name: 'crux.frontpocketpoints',
   from: basepoints,
   hide: {
-    // self: true,
-    self: false,
+    self: true,
     from: true,
     inherited: true,
   },
@@ -254,68 +253,6 @@ export const frontPocketPoints = {
     }
 
     console.log({ froPaths: J(paths), froPoints: J(points) })
-    //   default:
-    //     break
-    // }
-    return part
-    let frontPocketBottomRightInt = paths.sideSeamFront.intersects(
-      paths.frontPocketRightBottomCurve
-    )
-    // console.log({
-    //   int: frontPocketBottomRightInt,
-    //   int2: JSON.parse(JSON.stringify(frontPocketBottomRightInt)),
-    // })
-
-    if (frontPocketBottomRightInt.length != 0) {
-      points.frontPocketBottomRightInt = frontPocketBottomRightInt[0]
-
-      paths.frontPocketSideSeam = paths.sideSeamFront
-        .split(points.frontPocketBottomRightInt)[1]
-        .hide()
-      paths.frontPocketRightBottomCurve = paths.frontPocketRightBottomCurve
-        .split(points.frontPocketBottomRightInt)[0]
-        .hide()
-    } else {
-      paths.frontPocketSideSeam = paths.sideSeamFront.split(points.frontPocketBottomRight)[1].hide()
-    }
-
-    // console.log({
-    //   s0: paths.waistSeamFront.split(points.frontPocketTopLeft)[0],
-    //   s1: paths.waistSeamFront.split(points.frontPocketTopLeft)[1],
-    // })
-
-    paths.frontPocketSeam = paths.waistSeamFront
-      .split(points.frontPocketTopLeft)[0]
-      .line(points.frontPocketBottomLeftUp)
-      .join(paths.frontPocketLeftBottomCurve)
-      .line(points.frontPocketBottomRightLeft)
-      .join(paths.frontPocketRightBottomCurve)
-      .join(paths.frontPocketSideSeam)
-      .close()
-      .hide()
-
-    store.set(
-      'frontPocketSeamCargoLength',
-      new Path()
-        .move(points.frontPocketTopLeft)
-        .line(points.frontPocketBottomLeftUp)
-        .join(paths.frontPocketLeftBottomCurve)
-        .line(points.frontPocketBottomRightLeft)
-        .join(paths.frontPocketRightBottomCurve)
-        .length()
-    )
-
-    paths.frontPocketSeamOutline = paths.frontPocketSeam.clone()
-
-    console.log({
-      pa: J(paths),
-    })
-    // const frontSegments = pathsInsidePath(paths.frontPocketSeam, paths.frontPocketOpening)
-    // store.set('frontPocketSegments', frontSegments)
-
-    paths.frontPocketSeam.unhide().addClass('canvas')
-    paths.frontPocketOpening.unhide().addClass('note')
-    // paths.frontPocketSeamOutline.unhide().addClass('lining')
 
     return part
   },

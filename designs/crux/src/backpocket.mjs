@@ -1,13 +1,13 @@
-import { basepoints } from './basepoints.mjs'
-import { back } from './back.mjs'
-import { front } from './front.mjs'
-import { gusset } from './gusset.mjs'
+import { backPocketPoints } from './backpocketpoints.mjs'
+// import { back } from './back.mjs'
+// import { front } from './front.mjs'
+// import { gusset } from './gusset.mjs'
 import { createBackPocketSeams, pointOnPath } from './shared.mjs'
 
-export const pocketBack = {
-  name: 'crux.pocketback',
-  from: basepoints,
-  after: [back, front, gusset],
+export const backPocket = {
+  name: 'crux.backpocket',
+  from: backPocketPoints,
+  // after: [back, front, gusset],
   options: {},
   draft: ({
     options,
@@ -25,12 +25,86 @@ export const pocketBack = {
     log,
     part,
   }) => {
-    createBackPocketSeams(part)
+    // createBackPocketSeams(part)
+
+    const backAngle = store.get('backAngle')
+
+    macro('transform', {
+      transform: 'rotate',
+      c: points.backPocketTopMiddle,
+      angle: 180 - backAngle,
+      clone: false,
+      paths: [
+        'backPocketSeamOutline',
+        'backPocketOpeningSeam',
+        'backPocketSeam',
+        // 'curveLeftOfDart',
+        // 'curveRightOfDart',
+        'waistSeamPocketPart',
+      ],
+      points: [
+        'bpT2L',
+        'bpL2T',
+        'bpL',
+        'bpL2B',
+        'bpB2L',
+        'bpB',
+        'bpB2R',
+        'bpR2B',
+        'bpR',
+        'bpR2T',
+        'bpT2R',
+        'bpT',
+        'backPocketTopRight',
+        'backPocketTopLeft',
+        'backPocketBottomLeftUp',
+        'backPocketBottomRightUp',
+        'backPocketBottomLeftRight',
+        'backPocketBottomRightLeft',
+        'backPocketBottomMiddle',
+        'backPocketBottomLeftToRightCp',
+        'backPocketBottomRightToLeftCp',
+        'backPocketBottomLeftToUpCp',
+        'backPocketBottomRightToUpCp',
+      ],
+    })
+
+    paths.opening = new Path()
+      .move(points.bpT)
+      .curve(points.bpT2L, points.bpL2T, points.bpL)
+      .curve(points.bpL2B, points.bpB2L, points.bpB)
+      .curve(points.bpB2R, points.bpR2B, points.bpR)
+      .curve(points.bpR2T, points.bpT2R, points.bpT)
 
     console.log({
       points: JSON.parse(JSON.stringify(points)),
       paths: JSON.parse(JSON.stringify(paths)),
     })
+
+    if (options.backPocketType === 'standard') {
+      points.backOpeningLeft = paths.waistSeamPocketPart
+        .reverse()
+        .shiftFractionAlong(0.06)
+        .addCircle(4)
+      points.backOpeningRight = paths.waistSeamPocketPart.shiftFractionAlong(0.06).addCircle(4)
+      points.backOpeningLeftCp = points.backOpeningLeft.shift(
+        250,
+        points.backOpeningLeft.dist(points.bpL) * 0.3
+      )
+      points.backOpeningRightCp = points.backOpeningRight.shift(
+        290,
+        points.backOpeningRight.dist(points.bpR) * 0.3
+      )
+      points.bpL2T = points.bpL2T.shiftFractionTowards(points.bpL, 0.75)
+      points.bpR2T = points.bpR2T.shiftFractionTowards(points.bpR, 0.75)
+
+      paths.opening = new Path()
+        .move(points.backOpeningLeft)
+        .curve(points.backOpeningLeftCp, points.bpL2T, points.bpL)
+        .curve(points.bpL2B, points.bpB2L, points.bpB)
+        .curve(points.bpB2R, points.bpR2B, points.bpR)
+        .curve(points.bpR2T, points.backOpeningRightCp, points.backOpeningRight)
+    }
 
     if (options.backPocketInside) {
       paths.backPocketSeam = paths.backPocketSeamOutline.clone()

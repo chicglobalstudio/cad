@@ -238,7 +238,7 @@ export const front = {
           paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
           measurements.waistToHips - waistDown
         )
-        console.log('-----------------------------------------------------')
+        // console.log('-----------------------------------------------------')
         if (
           options.frontPocketInside &&
           (options.frontPocketType === 'standard' || options.frontPocketType === 'square')

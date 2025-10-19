@@ -1,8 +1,8 @@
-import { pocketBack } from './pocketback.mjs'
+import { backPocket } from './backpocket.mjs'
 
 export const pocketBackFacing = {
   name: 'crux.pocketbackfacing',
-  from: pocketBack,
+  from: backPocket,
   options: {},
   draft: ({
     options,
