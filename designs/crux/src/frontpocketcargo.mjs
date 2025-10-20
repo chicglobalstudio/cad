@@ -1,7 +1,9 @@
 import { frontPocket } from './frontpocket.mjs'
 
-export const pocketFrontCargo = {
-  name: 'crux.pocketfrontcargo',
+const J = (o) => JSON.parse(JSON.stringify(o))
+
+export const frontPocketCargo = {
+  name: 'crux.frontpocketcargo',
   after: [frontPocket],
   options: {},
   draft: ({
@@ -22,6 +24,7 @@ export const pocketFrontCargo = {
     if (!options.frontPocketCargo) {
       return part.hide()
     }
+    console.log({ store: J(store) })
 
     const cargoLength = store.get('frontPocketSeamCargoLength')
     const cargoWidth = measurements.waistToFloor * options.frontPocketCargoWidth
@@ -75,7 +78,7 @@ export const pocketFrontCargo = {
     macro('title', {
       nr: 6,
       at: points.title,
-      title: 'pocketfrontcargo',
+      title: 'frontpocketcargo',
       align: 'center',
       scale: 0.25,
       rotation: 90,

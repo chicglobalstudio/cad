@@ -5,6 +5,7 @@ import { back } from './back.mjs'
 import { backPocketPoints } from './backpocketpoints.mjs'
 import { backPocket } from './backpocket.mjs'
 import { backPocketFacing } from './backpocketfacing.mjs'
+import { backPocketCargo } from './backpocketcargo.mjs'
 import { front } from './front.mjs'
 import { frontPocketPoints } from './frontpocketpoints.mjs'
 import { frontPocket } from './frontpocket.mjs'
@@ -25,8 +26,10 @@ const Crux = new Design({
     basepoints,
     frontPocketPoints,
     frontPocket,
+    frontPocketCargo,
     backPocketPoints,
     backPocket,
+    backPocketCargo,
   ],
 })
 
@@ -52,8 +55,10 @@ export {
   basepoints,
   frontPocketPoints,
   frontPocket,
+  frontPocketCargo,
   backPocketPoints,
   backPocket,
+  backPocketCargo,
   Crux,
   i18n,
   about,

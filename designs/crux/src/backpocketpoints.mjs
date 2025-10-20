@@ -17,8 +17,8 @@ export const backPocketPoints = {
   name: 'crux.backpocketpoints',
   from: basepoints,
   hide: {
-    // self: true,
-    self: false,
+    self: true,
+    // self: false,
     from: true,
     inherited: true,
   },
@@ -160,49 +160,69 @@ export const backPocketPoints = {
       .split(points.backPocketTopLeft)[0]
       .split(points.backPocketTopRight)[1]
 
-    paths.backPocketSeam = paths.waistSeamPocketPart
-      .clone()
-      .line(points.backPocketBottomLeftUp)
-      .join(paths.backPocketLeftBottomCurve)
-      .line(points.backPocketBottomRightLeft)
-      .join(paths.backPocketRightBottomCurve)
-      .line(points.backPocketTopRight)
-      .close()
-      .hide()
+    console.log({
+      backPocketType: options.backPocketType,
+      test: options.backPocketType == 'square',
+    })
 
-    // paths.backPocketSeamOutline = paths.backPocketSeam.clone().hide()
-    paths.backPocketSeamOutline = paths.waistSeamBackSA
-      .clone()
-      .split(points.backPocketTopLeft)[0]
-      .split(points.backPocketTopRight)[1]
-      .line(points.backPocketBottomLeftUp)
-      .join(paths.backPocketLeftBottomCurve)
-      .line(points.backPocketBottomRightLeft)
-      .join(paths.backPocketRightBottomCurve)
-      .line(points.backPocketTopRight)
-      .close()
-      .hide()
+    if (options.backPocketType == 'square') {
+      points.backPocketTopLeft = points.backPocketTopLeft.shiftTowards(
+        points.backPocketBottomLeft,
+        points.backPocketTopMiddle.dist(points.bpB)
+      )
+      points.backPocketTopRight = points.backPocketTopRight.shiftTowards(
+        points.backPocketBottomRight,
+        points.backPocketTopMiddle.dist(points.bpB)
+      )
 
-    // Needs fixing:
-    store.set(
-      'backPocketSeamCargoLength',
-      new Path()
-        .move(
-          pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft)
-            ? points.backPocketTopLeft
-            : points.waistSeamBackStart
-        )
+      paths.backPocketSeamMarker = new Path()
+        .move(points.backPocketTopLeft)
         .line(points.backPocketBottomLeftUp)
         .join(paths.backPocketLeftBottomCurve)
         .line(points.backPocketBottomRightLeft)
         .join(paths.backPocketRightBottomCurve)
-        .line(
-          pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight)
-            ? points.backPocketTopRight
-            : points.backPocketBackOpeningSeam
-        )
-        .length()
-    )
+        .line(points.backPocketTopRight)
+        .hide()
+      paths.backPocketSeam = new Path()
+        .move(points.backPocketTopLeft)
+        .join(paths.backPocketSeamMarker)
+        .line(points.backPocketTopLeft)
+        .close()
+        .hide()
+
+      paths.backPocketSeamOutline = paths.backPocketSeam.clone().hide()
+
+      console.log({ bppsquare: J(paths) })
+    } else {
+      paths.backPocketSeamMarker = new Path()
+        .move(points.backPocketTopLeft)
+        .line(points.backPocketBottomLeftUp)
+        .join(paths.backPocketLeftBottomCurve)
+        .line(points.backPocketBottomRightLeft)
+        .join(paths.backPocketRightBottomCurve)
+        .line(points.backPocketTopRight)
+        .hide()
+
+      paths.backPocketSeam = paths.waistSeamPocketPart
+        .clone()
+        .join(paths.backPocketSeamMarker)
+        .close()
+        .hide()
+
+      paths.backPocketSeamOutline = paths.waistSeamBackSA
+        .clone()
+        .split(points.backPocketTopLeft)[0]
+        .split(points.backPocketTopRight)[1]
+        .line(points.backPocketBottomLeftUp)
+        .join(paths.backPocketLeftBottomCurve)
+        .line(points.backPocketBottomRightLeft)
+        .join(paths.backPocketRightBottomCurve)
+        .line(points.backPocketTopRight)
+        .close()
+        .hide()
+    }
+    // Needs fixing:
+    store.set('backPocketSeamCargoLength', paths.backPocketSeamMarker.length())
 
     // const colors = [
     //   'note',

@@ -252,6 +252,8 @@ export const frontPocketPoints = {
         .hide()
     }
 
+    store.set('frontPocketSeamCargoLength', paths.frontPocketSeamMarker.length())
+
     console.log({ froPaths: J(paths), froPoints: J(points) })
 
     return part

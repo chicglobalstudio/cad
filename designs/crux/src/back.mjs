@@ -93,6 +93,7 @@ export const back = {
         .curve(points.artKneeMiddleDownCpSide, points.artKneeSide, points.artKneeSide)
         .curve(points.artKneeSide, points.artKneeMiddleUpCpSide, points.artKneeMiddleUp)
         .curve(points.artKneeMiddleUpCpInside, points.artKneeInside, points.artKneeInside)
+        .addClass('dotted')
         .close()
     }
 

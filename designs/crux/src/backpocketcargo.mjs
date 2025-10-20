@@ -1,7 +1,7 @@
 import { backPocket } from './backpocket.mjs'
 
-export const pocketFrontCargo = {
-  name: 'crux.backPocketCargo',
+export const backPocketCargo = {
+  name: 'crux.backpocketcargo',
   after: [backPocket],
   options: {},
   draft: ({
@@ -23,8 +23,8 @@ export const pocketFrontCargo = {
       return part.hide()
     }
 
-    const cargoLength = store.get('frontPocketSeamCargoLength')
-    const cargoWidth = measurements.waistToFloor * options.frontPocketCargoWidth
+    const cargoLength = store.get('backPocketSeamCargoLength')
+    const cargoWidth = measurements.waistToFloor * options.backPocketCargoWidth
 
     points.top = new Point(0, 0)
     points.topLeft = points.top.shift(270, cargoWidth * 2).shift(180, cargoWidth * 0.5)
@@ -73,9 +73,9 @@ export const pocketFrontCargo = {
 
     points.title = points.logo.clone()
     macro('title', {
-      nr: 6,
+      nr: 9,
       at: points.title,
-      title: 'pocketfrontcargo',
+      title: 'backpocketcargo',
       align: 'center',
       scale: 0.25,
       rotation: 90,

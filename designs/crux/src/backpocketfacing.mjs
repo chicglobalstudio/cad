@@ -56,7 +56,7 @@ export const pocketBackFacing = {
 
     points.title = points.logo.clone()
     macro('title', {
-      nr: 5,
+      nr: 8,
       at: points.title,
       title: 'pocketbackfacing',
       align: 'center',
