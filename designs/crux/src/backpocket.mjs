@@ -39,7 +39,7 @@ export const backPocket = {
       clone: false,
       paths: [
         'backPocketSeamOutline',
-        'backPocketOpeningSeam',
+        'backPocketOpening',
         'backPocketSeam',
         'backPocketLeftBottomCurve',
         'backPocketRightBottomCurve',
@@ -73,6 +73,10 @@ export const backPocket = {
         'backPocketBottomRightToUpCp',
       ],
     })
+
+    paths.backPocketOpening.hide()
+    paths.backPocketLeftBottomCurve.hide()
+    paths.backPocketRightBottomCurve.hide()
 
     paths.opening = new Path()
       .move(points.bpT)

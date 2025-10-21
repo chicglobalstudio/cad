@@ -27,9 +27,11 @@ const Crux = new Design({
     frontPocketPoints,
     frontPocket,
     frontPocketCargo,
+    frontPocketFacing,
     backPocketPoints,
     backPocket,
     backPocketCargo,
+    backPocketFacing,
   ],
 })
 
@@ -56,9 +58,11 @@ export {
   frontPocketPoints,
   frontPocket,
   frontPocketCargo,
+  frontPocketFacing,
   backPocketPoints,
   backPocket,
   backPocketCargo,
+  backPocketFacing,
   Crux,
   i18n,
   about,

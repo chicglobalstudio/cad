@@ -207,8 +207,17 @@ export const back = {
       macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
 
+      macro('ld', {
+        d: 10,
+        id: 'po',
+        from: points.indicatorWaistbandSide,
+        to: points.backPocketBottomRight,
+        force: true,
+      })
+
       // NEEDS FIXING!
       if (paths.backPocketSeam !== undefined) paths.backPocketSeam.unhide().addClass('lining')
+      if (paths.backPocketOpening !== undefined) paths.backPocketOpening.unhide().addClass('lining')
     }
 
     points.gridAnchor = points.pO.clone()

@@ -73,7 +73,7 @@ export const frontPocket = {
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.logo = points.frontPocketTopLeft.shiftFractionTowards(points.frontPocketBottomRight, 0.6)
+    points.logo = points.frontPocketTopLeft.shiftFractionTowards(points.frontPocketBottomRight, 0.7)
 
     points.title = points.logo.clone()
     macro('title', {

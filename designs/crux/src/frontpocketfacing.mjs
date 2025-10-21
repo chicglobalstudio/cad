@@ -1,6 +1,8 @@
 import { frontPocket } from './frontpocket.mjs'
 
-export const pocketFrontFacing = {
+const J = (o) => JSON.parse(JSON.stringify(o))
+
+export const frontPocketFacing = {
   name: 'crux.pocketfrontfacing',
   from: frontPocket,
   options: {},
@@ -19,44 +21,70 @@ export const pocketFrontFacing = {
     macro,
     part,
   }) => {
-    paths.frontPocketSeam.hide()
-    if (paths.sa !== undefined) paths.sa.hide()
-    macro('rmgrainline')
+    const facingOffset = Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x - sa) * -1
 
-    paths.frontPocketFacing.unhide().close()
-    if (sa) {
-      paths.frontPocketFacingSA = paths.frontPocketFacing.offset(sa).attr('class', 'fabric sa')
+    console.log({ fpf_paths: J(paths) })
+    paths.frontPocketSeam.hide()
+
+    if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+      // points.p1 = paths.frontPocketOpening.ops[2].to.addCircle(9)
+      // points.p1 = paths.frontPocketOpening.ops[3].to.addCircle(5)
+      paths.frontPocketOpeningFacing = paths.frontPocketOpening.offset(facingOffset * -1)
+      // paths.frontPocketOpeningFacingTemp = frontPocketOpeningFacing.clone().addClass('canvas stroke-xl')
+
+      let intersects = paths.frontPocketSeam.intersects(paths.frontPocketOpeningFacing)
+      console.log({ intersects: J(intersects) })
+
+      if (intersects.length > 0) {
+        paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
+          .split(intersects[0])[1]
+          .hide()
+      }
+      if (intersects.length > 1) {
+        paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
+          .split(intersects[1])[0]
+          .hide()
+      }
+      points.fpof0 = paths.frontPocketOpeningFacing.start().clone() //.addCircle(3)
+      points.fpof1 = paths.frontPocketOpeningFacing.end().clone() //.addCircle(5)
+
+      paths.frontPocketOpeningFacing.unhide()
+      // paths.frontPocketOpeningFacingSA1 = paths.frontPocketOpeningFacing.offset(-13).addClass('lining stroke-xl')
+      console.log({ fpf_q_paths: J(paths) })
+
+      paths.frontPocketFacing = new Path()
+        .move(points.fpof0)
+        .join(paths.frontPocketOpeningFacing)
+        .line(points.frontPocketOpeningSideSeam)
+        .join(paths.frontPocketOpening.reverse())
+        .line(points.fpof0)
+        .close()
+      // .hide()
+
+      // paths.frontPocketOpeningFacingSA2 = paths.frontPocketOpeningFacing.offset(15).addClass('contrast stroke-xl')
+    } else {
+      paths.frontPocketFacing = paths.frontPocketOpening
+        .reverse()
+        .offset(facingOffset)
+        .reverse()
+        .close()
     }
 
-    if (paths.frontPocketFacingOutside !== undefined) {
-      if (sa) {
-        paths.frontPocketFacingSA = paths.frontPocketFacing
-          .reverse()
-          .offset(sa)
-          .attr('class', 'fabric sa')
-        paths.frontPocketFacingOutsideSA = paths.frontPocketFacingOutside
-          .offset(sa)
-          .attr('class', 'fabric sa')
-      }
-      paths.frontPocketFacingOutside.unhide()
-      points.logo = paths.frontPocketFacingOutside
-        .edge('left')
-        .shiftFractionTowards(paths.frontPocketFacingOutside.edge('bottom'), 0.5)
-    } else {
-      points.logo = paths.frontPocketFacing
-        .edge('left')
-        .shiftFractionTowards(paths.frontPocketFacing.edge('bottom'), 0.5)
+    if (sa) {
+      paths.sa = paths.frontPocketFacing.offset(sa).attr('class', 'fabric sa')
     }
 
     points.gridAnchor = points.frontPocketTopLeft.clone()
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    points.title = points.logo.clone()
+    points.title = points.fpL
+      .shiftFractionTowards(points.fpB, 0.5)
+      .shift(225, points.fpL.dist(points.fpB) * 0.35)
     macro('title', {
       nr: 5,
       at: points.title,
-      title: 'pocketfrontfacing',
+      title: 'frontpocketfacing',
       align: 'center',
       scale: 0.25,
       rotation: 45,
