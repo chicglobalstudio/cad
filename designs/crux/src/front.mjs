@@ -37,25 +37,25 @@ export const front = {
 
     if (
       options.articulatedKnee &&
-      measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.9
+      measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.8
     ) {
       const sideSeamInverse = paths.sideSeamFront.reverse()
       const artKneeOffset = measurements.knee * options.articulatedKneeSize
       const artKneeDart = measurements.knee * options.articulatedKneeDartSize
 
       points.artKneeSideUp = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown - artKneeOffset
+        measurements.waistToKnee - waistDown //- artKneeOffset
       )
       points.artKneeSideUpDart = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown - artKneeOffset + artKneeDart
+        measurements.waistToKnee - waistDown + artKneeDart //- artKneeOffset
       )
+      console.log('here')
       points.artKneeSideDown = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown + artKneeOffset
+        measurements.waistToKnee - waistDown + artKneeOffset * 2
       )
       points.artKneeSideDownDart = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown + artKneeOffset - artKneeDart
+        measurements.waistToKnee - waistDown - artKneeDart + artKneeOffset * 2
       )
-
       points.artKneeSideInUp = points.artKneeSideUp.shift(
         sideSeamInverse.angleAt(points.artKneeSideUp) - options.articulatedKneeAngle,
         artKneeOffset
@@ -75,13 +75,13 @@ export const front = {
 
       const insideSeamInverse = paths.insideSeamFront.reverse()
 
-      points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside + artKneeOffset)
+      points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside /*+ artKneeOffset*/)
       points.artKneeInsideUpDart = insideSeamInverse.shiftAlong(
-        hemToKneeInside + artKneeOffset - artKneeDart
+        hemToKneeInside - artKneeDart //+ artKneeOffset
       )
-      points.artKneeInsideDown = insideSeamInverse.shiftAlong(hemToKneeInside - artKneeOffset)
+      points.artKneeInsideDown = insideSeamInverse.shiftAlong(hemToKneeInside - artKneeOffset * 2)
       points.artKneeInsideDownDart = insideSeamInverse.shiftAlong(
-        hemToKneeInside - artKneeOffset + artKneeDart
+        hemToKneeInside + artKneeDart - artKneeOffset * 2
       )
 
       points.artKneeInsideInUp = points.artKneeInsideUp.shift(

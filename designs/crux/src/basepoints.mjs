@@ -60,7 +60,7 @@ export const basepoints = {
       options.legLength === 'long'
         ? 0.95
         : options.legLength === 'capris'
-          ? 0.7
+          ? 0.725
           : options.legLength === 'shorts'
             ? 0.47
             : options.legLengthCustom

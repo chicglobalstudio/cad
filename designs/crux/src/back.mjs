@@ -63,28 +63,29 @@ export const back = {
       const artKneeDart = measurements.knee * options.articulatedKneeDartSize
       const kneeAngle = points.markerKneeSide.angle(points.markerKneeInside)
 
-      points.artKneeInside = points.markerKneeInside.shiftTowards(
-        points.markerKneeSide,
-        artKneeOffset * 1.5
-      )
-      points.artKneeSide = points.markerKneeSide.shiftTowards(
-        points.markerKneeInside,
-        artKneeOffset * 1.5
-      )
-      points.artKneeMiddle = points.markerKneeSide.shiftFractionTowards(
-        points.markerKneeInside,
-        0.5
-      )
+      points.artKneeInside = points.markerKneeInside
+        .shiftTowards(points.markerKneeSide, artKneeOffset * 1.5)
+        .shift(kneeAngle + 90, artKneeOffset * 0.25)
+      points.artKneeSide = points.markerKneeSide
+        .shiftTowards(points.markerKneeInside, artKneeOffset * 1.5)
+        .shift(kneeAngle + 90, artKneeOffset * 0.25)
+      points.artKneeMiddle = points.artKneeSide.shiftFractionTowards(points.artKneeInside, 0.5)
 
       points.artKneeMiddleUp = points.artKneeMiddle.shift(kneeAngle - 90, artKneeDart * 0.5)
       points.artKneeMiddleDown = points.artKneeMiddle.shift(kneeAngle + 90, artKneeDart * 0.5)
 
-      points.artKneeMiddleUpCpInside = points.artKneeMiddleUp.shift(kneeAngle, artKneeOffset)
-      points.artKneeMiddleUpCpSide = points.artKneeMiddleUp.shift(kneeAngle + 180, artKneeOffset)
-      points.artKneeMiddleDownCpInside = points.artKneeMiddleDown.shift(kneeAngle, artKneeOffset)
+      points.artKneeMiddleUpCpInside = points.artKneeMiddleUp.shift(kneeAngle, artKneeOffset * 0.5)
+      points.artKneeMiddleUpCpSide = points.artKneeMiddleUp.shift(
+        kneeAngle + 180,
+        artKneeOffset * 0.5
+      )
+      points.artKneeMiddleDownCpInside = points.artKneeMiddleDown.shift(
+        kneeAngle,
+        artKneeOffset * 0.5
+      )
       points.artKneeMiddleDownCpSide = points.artKneeMiddleDown.shift(
         kneeAngle + 180,
-        artKneeOffset
+        artKneeOffset * 0.5
       )
 
       paths.kneeDart = new Path()
@@ -190,8 +191,8 @@ export const back = {
         } else {
           paths.kneeLine = new Path()
             .move(points.markerKneeInside)
-            .line(points.artKneeInside)
-            .move(points.artKneeSide)
+            // .line(points.artKneeInside)
+            // .move(points.artKneeSide)
             .line(points.markerKneeSide)
         }
 
@@ -217,7 +218,7 @@ export const back = {
 
       // NEEDS FIXING!
       if (paths.backPocketSeam !== undefined) paths.backPocketSeam.unhide().addClass('lining')
-      if (paths.backPocketOpening !== undefined) paths.backPocketOpening.unhide().addClass('lining')
+      // if (paths.backPocketOpening !== undefined) paths.backPocketOpening.unhide().addClass('lining')
     }
 
     points.gridAnchor = points.pO.clone()

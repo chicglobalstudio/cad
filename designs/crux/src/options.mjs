@@ -74,7 +74,7 @@ export const articulatedKnee = {
         ? 'style'
         : false,
 }
-export const articulatedKneeSize = 0.125
+export const articulatedKneeSize = 0.15
 export const articulatedKneeDartSize = 0.026
 export const articulatedKneeAngle = 70
 
