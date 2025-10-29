@@ -4,7 +4,7 @@ export const curvedDarts = { bool: true, menu: 'style' }
 export const curvedDartControlAngle = 2
 export const curvedDartTopControlOffset = 0.2
 export const curvedDartBottomControlOffset = 0.4
-export const dartPosition = 0.5
+export const dartPosition = 0.55
 
 // Unused, but needed in cornelius:
 export const bandBelowKnee = 0.25

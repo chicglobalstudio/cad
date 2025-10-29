@@ -27,7 +27,7 @@ export const backPocket = {
     log,
     part,
   }) => {
-    console.log({ bpps: J(paths) })
+    console.log({ bppaths: J(paths), bppoints: J(points) })
     // createBackPocketSeams(part)
 
     const backAngle = store.get('backAngle')
@@ -78,12 +78,12 @@ export const backPocket = {
     paths.backPocketLeftBottomCurve.hide()
     paths.backPocketRightBottomCurve.hide()
 
-    paths.opening = new Path()
-      .move(points.bpT)
-      .curve(points.bpT2L, points.bpL2T, points.bpL)
-      .curve(points.bpL2B, points.bpB2L, points.bpB)
-      .curve(points.bpB2R, points.bpR2B, points.bpR)
-      .curve(points.bpR2T, points.bpT2R, points.bpT)
+    // paths.opening = new Path()
+    //   .move(points.bpT)
+    //   .curve(points.bpT2L, points.bpL2T, points.bpL)
+    //   .curve(points.bpL2B, points.bpB2L, points.bpB)
+    //   .curve(points.bpB2R, points.bpR2B, points.bpR)
+    //   .curve(points.bpR2T, points.bpT2R, points.bpT)
 
     console.log({
       points: JSON.parse(JSON.stringify(points)),
@@ -93,19 +93,19 @@ export const backPocket = {
     if (options.backPocketType === 'standard') {
       paths.waistSeamPocketPart.hide()
       paths.backPocketSeamOutline.hide()
-      points.backOpeningLeft = paths.waistSeamPocketPart
-        .reverse()
-        .shiftFractionAlong(0.06)
-        .addCircle(4)
-      points.backOpeningRight = paths.waistSeamPocketPart.shiftFractionAlong(0.06).addCircle(4)
+      points.backOpeningLeft = paths.waistSeamPocketPart.reverse().shiftFractionAlong(0.06)
+      // .addCircle(4)
+      points.backOpeningRight = paths.waistSeamPocketPart.shiftFractionAlong(0.06) //.addCircle(4)
       points.bpT2L = points.backOpeningLeft.shift(
         250,
         points.backOpeningLeft.dist(points.bpL) * 0.3
-      )
+      ) //.addCircle(8)
       points.bpT2R = points.backOpeningRight.shift(
         290,
         points.backOpeningRight.dist(points.bpR) * 0.3
-      )
+      ) //.addCircle(8)
+      points.bpL = points.bpL.shiftFractionTowards(points.bpL2B, 0.3)
+      points.bpR = points.bpR.shiftFractionTowards(points.bpR2B, 0.3)
       points.bpL2T = points.bpL2T.shiftFractionTowards(points.bpL, 0.75)
       points.bpR2T = points.bpR2T.shiftFractionTowards(points.bpR, 0.75)
     } else if (options.backPocketType === 'hole' || options.backPocketType === 'diamond') {

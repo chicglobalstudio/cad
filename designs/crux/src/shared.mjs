@@ -842,21 +842,21 @@ export function createBackPocketOpening(
 export const backPocketPresets = {
   standard: {
     backPocketWidth: 0.14,
-    backPocketHeight: 0.39,
+    backPocketHeight: 0.42,
     backPocketCurve: 0.52,
     backPocketOpening: 0.4,
     backPocketOpeningSquareness: 0.0,
-    backPocketOpeningAspect: -0.75,
-    backPocketOpeningOffset: -0.1,
+    backPocketOpeningAspect: -0.6,
+    backPocketOpeningOffset: 0.15,
   },
   hole: {
     backPocketWidth: 0.14,
     backPocketHeight: 0.4,
     backPocketCurve: 0.52,
-    backPocketOpening: 0.2,
+    backPocketOpening: 0.23,
     backPocketOpeningSquareness: 0.0,
-    backPocketOpeningAspect: 0.9,
-    backPocketOpeningOffset: 0.3,
+    backPocketOpeningAspect: 0.85,
+    backPocketOpeningOffset: 0.4,
   },
   square: {
     backPocketWidth: 0.14,
@@ -871,16 +871,16 @@ export const backPocketPresets = {
     backPocketWidth: 0.14,
     backPocketHeight: 0.35,
     backPocketCurve: 0.04,
-    backPocketOpening: 0.2,
+    backPocketOpening: 0.23,
     backPocketOpeningSquareness: 0.72,
     backPocketOpeningAspect: 0.8,
-    backPocketOpeningOffset: 0.3,
+    backPocketOpeningOffset: 0.4,
   },
 }
 export const frontPocketPresets = {
   standard: {
     frontPocketWidth: 0.18,
-    frontPocketHeight: 0.55,
+    frontPocketHeight: 0.44,
     frontPocketCurve: 0.52,
     frontPocketOpening: 0.3,
     frontPocketOpeningSquareness: 0.0,
@@ -889,7 +889,7 @@ export const frontPocketPresets = {
   },
   hole: {
     frontPocketWidth: 0.18,
-    frontPocketHeight: 0.55,
+    frontPocketHeight: 0.44,
     frontPocketCurve: 0.52,
     frontPocketOpening: 0.25,
     frontPocketOpeningSquareness: 0.0,
@@ -898,7 +898,7 @@ export const frontPocketPresets = {
   },
   square: {
     frontPocketWidth: 0.18,
-    frontPocketHeight: 0.55,
+    frontPocketHeight: 0.48,
     frontPocketCurve: 0.0,
     frontPocketOpening: 0.45,
     frontPocketOpeningSquareness: 0.0,
@@ -909,9 +909,9 @@ export const frontPocketPresets = {
     frontPocketWidth: 0.18,
     frontPocketHeight: 0.45,
     frontPocketCurve: 0.04,
-    frontPocketOpening: 0.2,
+    frontPocketOpening: 0.245,
     frontPocketOpeningSquareness: 0.72,
     frontPocketOpeningAspect: 0.6,
-    frontPocketOpeningOffset: 0.49,
+    frontPocketOpeningOffset: 0.5,
   },
 }

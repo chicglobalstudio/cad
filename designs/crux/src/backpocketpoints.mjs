@@ -61,7 +61,7 @@ export const backPocketPoints = {
 
     points.backPocketTopLeft = paths.curveLeftOfDart.shiftFractionAlong(oBackPocketWidth * 4)
     points.backPocketTopRight = paths.curveRightOfDart
-      .reverse()
+      // .reverse()
       .shiftFractionAlong(oBackPocketWidth * 4)
     points.backPocketTopMiddle = points.backPocketTopLeft.shiftFractionTowards(
       points.backPocketTopRight,
