@@ -41,7 +41,13 @@ export const waistbandLower = {
   ...pctBasedOn('waistToHips'),
   menu: 'style',
 }
-export const waistReduction = 0.01
+// export const waistReduction = 0.01
+export const waistReduction = {
+  pct: 0,
+  min: 0,
+  max: 10,
+  menu: 'fit',
+}
 export const waistBandWidth = {
   pct: 5,
   min: 1,
