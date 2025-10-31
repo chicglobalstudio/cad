@@ -174,6 +174,7 @@ export const front = {
 
     if (options.frontPocketInside) {
       if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+        paths.sideSeamFront = paths.sideSeamFront.split(points.frontPocketOpeningSideSeam)[0]
         paths.seam = new Path()
           .move(points.frontPocketTopMiddle)
           .join(paths.waistSeamFrontMiddle)

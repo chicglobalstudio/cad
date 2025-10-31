@@ -69,6 +69,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     aCPj,
     a4to11 = null
 
+  const waistbandTargetBack = store.get('waistbandTargetBack')
   const length = store.get('sideSeamFront')
   const halfInch = store.get('halfInch')
   let pLength,
@@ -97,32 +98,25 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
 
   let p4Length = length
   let iteration = 0
-  let p2to4 =
-    store.get('waistbandTargetBack') +
-    (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.6
+  let p2to4 = waistbandTargetBack + (measurements.seatBack * 0.5 - waistbandTargetBack) * 0.6
   // console.log({
   //   p2to4:
-  //     store.get('waistbandTargetBack') +
-  //     (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
-  //   wtb: store.get('waistbandTargetBack'),
+  //     waistbandTargetBack +
+  //     (measurements.seatBack * 0.5 - waistbandTargetBack) * 0.8,
+  //   wtb: waistbandTargetBack,
   //   sb: measurements.seatBack * 0.5,
   // })
   let sLength = length,
     wLength = p2to4
   let sDiff = 0,
     wDiff = 0
-  // console.log({i:JSON.parse(JSON.stringify(utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)))})
-  // points.p4temp0 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[0].addCircle(5)
-  // points.p4temp1 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[1].addCircle(9)
+  // console.log({i:JSON.parse(JSON.stringify(utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)))})
+  // points.p4temp0 = utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)[0].addCircle(5)
+  // points.p4temp1 = utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)[1].addCircle(9)
   // points.pU.addCircle(2)
 
   points.p4 = utils.circlesIntersect(points.p2, p2to4, center, p4Length)[1]
-  points.p4orig = utils.circlesIntersect(
-    points.p2,
-    store.get('waistbandTargetBack'),
-    center,
-    p4Length
-  )[1]
+  points.p4orig = utils.circlesIntersect(points.p2, waistbandTargetBack, center, p4Length)[1]
 
   // console.log(points.p4)
   // console.log(points.p4orig)
@@ -186,7 +180,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       part,
       paths.waistBandBack,
       paths.waistBandBack.length() * options.dartPosition,
-      (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) *
+      (measurements.seatBack * 0.5 - waistbandTargetBack) *
         0.8 *
         (options.waistbandType === 'standard' ? 1 : 0.7),
       (measurements.waistToSeat - store.get('waistDown')) * -0.65
@@ -201,11 +195,11 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     wLength = curveWithDart.left.length() + curveWithDart.right.length()
 
     sDiff = sLength - length
-    wDiff = wLength - store.get('waistbandTargetBack')
+    wDiff = wLength - waistbandTargetBack
 
     // console.log({
     //   i: iteration,
-    //   l: store.get('waistbandTargetBack'),
+    //   l: waistbandTargetBack,
     //   cdl: curveWithDart.left.length(),
     //   cdr: curveWithDart.right.length(),
     // })
@@ -229,6 +223,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
     // log.error('Could not find a point for "4" within 100 iterations')
   }
 }
+
 export function rotateDistanceForP4a(part, point, distance, center, origin) {
   const { options, Path, points, paths, store, utils, log } = part.shorthand()
 
@@ -236,6 +231,7 @@ export function rotateDistanceForP4a(part, point, distance, center, origin) {
     aCPj,
     a4to11 = null
 
+  const waistbandTargetBack = store.get('waistbandTargetBack')
   const length = store.get('sideSeamFront')
   const halfInch = store.get('halfInch')
   let pLength,
@@ -266,12 +262,12 @@ export function rotateDistanceForP4a(part, point, distance, center, origin) {
   let p4Length = length
   let iteration = 0
 
-  // console.log({i:JSON.parse(JSON.stringify(utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)))})
-  // points.p4temp0 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[0].addCircle(5)
-  // points.p4temp1 = utils.circlesIntersect(points.p2,store.get('waistbandTargetBack'), center,p4Length)[1].addCircle(9)
+  // console.log({i:JSON.parse(JSON.stringify(utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)))})
+  // points.p4temp0 = utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)[0].addCircle(5)
+  // points.p4temp1 = utils.circlesIntersect(points.p2,waistbandTargetBack, center,p4Length)[1].addCircle(9)
   // points.pU.addCircle(2)
   do {
-    p = utils.circlesIntersect(points.p2, store.get('waistbandTargetBack'), center, p4Length)[1]
+    p = utils.circlesIntersect(points.p2, waistbandTargetBack, center, p4Length)[1]
     points.p4 = p.clone()
     // points['p4_'+iteration] = p.clone().addCircle(4)
 
@@ -338,6 +334,7 @@ export function rotateDistanceForP4a(part, point, distance, center, origin) {
     // log.error('Could not find a point for "4" within 100 iterations')
   }
 }
+
 /**
  * Method to add a dart onto a curve
  * The dart is added at an 90 degree angle with the curve for a certain depth and Width

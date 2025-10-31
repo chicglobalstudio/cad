@@ -110,6 +110,28 @@ export const backPocketCargoWidth = {
   ...pctBasedOn('waistToFloor'),
   menu: (settings, mergedOptions) => (mergedOptions.backPocketCargo ? 'style.pockets' : false),
 }
+
+export const frontPocketType = {
+  dflt: 'standard',
+  // list: ['standard', 'hole', 'square', 'diamond', 'custom'],
+  list: ['standard', 'hole', 'square', 'diamond'],
+  menu: 'style.pockets',
+}
+export const frontPocketInside = {
+  bool: false,
+  menu: 'style.pockets',
+}
+export const frontPocketCargo = {
+  bool: false,
+  menu: (settings, mergedOptions) => (mergedOptions.frontPocketInside ? false : 'style.pockets'),
+}
+export const frontPocketCargoWidth = {
+  pct: 2,
+  min: 0.3,
+  max: 5,
+  ...pctBasedOn('waistToFloor'),
+  menu: (settings, mergedOptions) => (mergedOptions.frontPocketCargo ? 'style.pockets' : false),
+}
 // export const backPocketWidth = {
 //   pct: 14,
 //   min: 5,
@@ -168,28 +190,6 @@ export const backPocketCargoWidth = {
 //   menu: (settings, mergedOptions) =>
 //     mergedOptions.backPocketType === 'custom' ? 'style.pockets.backpocket.custom' : false,
 // }
-
-export const frontPocketType = {
-  dflt: 'standard',
-  // list: ['standard', 'hole', 'square', 'diamond', 'custom'],
-  list: ['standard', 'hole', 'square', 'diamond'],
-  menu: 'style.pockets',
-}
-export const frontPocketInside = {
-  bool: false,
-  menu: 'style.pockets',
-}
-export const frontPocketCargo = {
-  bool: false,
-  menu: (settings, mergedOptions) => (mergedOptions.frontPocketInside ? false : 'style.pockets'),
-}
-export const frontPocketCargoWidth = {
-  pct: 2,
-  min: 0.3,
-  max: 5,
-  ...pctBasedOn('waistToFloor'),
-  menu: (settings, mergedOptions) => (mergedOptions.frontPocketCargo ? 'style.pockets' : false),
-}
 // export const frontPocketWidth = {
 //   pct: 18,
 //   min: 5,

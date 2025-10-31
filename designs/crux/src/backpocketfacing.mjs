@@ -21,50 +21,52 @@ export const backPocketFacing = {
     macro,
     part,
   }) => {
-    const facingOffset = Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x) * -1
+    if (options.backPocketType === 'square') {
+      return part.hide()
+    }
+
+    const facingOffset =
+      (sa
+        ? Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x)
+        : points.bpL.x - points.backPocketTopLeft.x) * -1
+    console.log({
+      calc: Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x),
+      sa4: sa * 4,
+      p: points.bpL.x - points.backPocketTopLeft.x,
+    })
 
     console.log({ bpf_paths: J(paths) })
 
-    if (options.backPocketType === 'standard' || options.backPocketType === 'square') {
-      paths.backPocketSeam.hide()
-      // points.p1 = paths.backPocketOpening.ops[2].to.addCircle(9)
-      // points.p1 = paths.backPocketOpening.ops[3].to.addCircle(5)
-      paths.backPocketOpeningFacing = paths.backPocketOpening.offset(facingOffset * -1)
-      // paths.backPocketOpeningFacingTemp = paths.backPocketOpeningFacing.clone().addClass('canvas stroke-xl')
+    if (options.backPocketType === 'standard') {
+      paths.facingOpening = new Path()
+        .move(points.bpR)
+        .curve(points.bpR2B, points.bpB2R, points.bpB)
+        .curve(points.bpB2L, points.bpL2B, points.bpL)
+        .hide()
 
-      let intersects = paths.backPocketSeam.intersects(paths.backPocketOpeningFacing)
-      console.log({ intersects: J(intersects) })
-
-      if (intersects.length > 0) {
-        paths.backPocketOpeningFacing = paths.backPocketOpeningFacing.split(intersects[0])[1].hide()
-      }
-      if (intersects.length > 1) {
-        paths.backPocketOpeningFacing = paths.backPocketOpeningFacing.split(intersects[1])[0].hide()
-      }
-      points.bpof0 = paths.backPocketOpeningFacing.start().clone() //.addCircle(3)
-      points.bpof1 = paths.backPocketOpeningFacing.end().clone() //.addCircle(5)
-
-      paths.backPocketOpeningFacing.unhide()
-      // paths.backPocketOpeningFacingSA1 = paths.backPocketOpeningFacing.offset(-13).addClass('lining stroke-xl')
-      console.log({ bpf_q_paths: J(paths) })
-      if (options.backPocketType !== 'square') {
-        paths.backPocketFacing = new Path()
-          .move(points.bpof0)
-          .join(paths.backPocketOpeningFacing)
-          // .line(points.backPocketOpeningSideSeam)
-          .join(paths.opening)
-          .line(points.bpof0)
-          .close()
-        // .hide()
-      }
-      // paths.backPocketOpeningFacingSA2 = paths.backPocketOpeningFacing.offset(15).addClass('contrast stroke-xl')
+      // paths.backPocketSeamTemp = paths.backPocketSeam.clone().unhide().addClass('canvas stroke-l')
+      paths.openingOffset = paths.facingOpening.offset(facingOffset).reverse()
+      paths.backPocketFacing = paths.waistSeamPocketPartRight
+        .clone()
+        .join(paths.opening)
+        .join(paths.waistSeamPocketPartLeft)
+        .join(paths.openingOffset)
+        .line(paths.waistSeamPocketPartRight.start())
+        .close()
+      // .unhide().addClass('note stroke-l')
     } else {
-      paths.backPocketFacing = paths.backPocketOpening
-        .reverse()
-        .offset(facingOffset)
-        .reverse()
+      paths.openingOffset = paths.opening.clone().offset(facingOffset).reverse()
+
+      // paths.backPocketSeamTemp = paths.openingOffset.clone().unhide().addClass('canvas stroke-xl')
+      // paths.openingTemp = paths.opening.clone().unhide().addClass('note stroke-xl')
+      paths.backPocketFacing = paths.opening
+        .clone()
+        .line(paths.openingOffset.start())
+        .join(paths.openingOffset)
+        .line(paths.opening.start())
         .close()
     }
+    paths.backPocketSeam.hide()
 
     if (sa) {
       paths.sa = paths.backPocketFacing.offset(sa).attr('class', 'fabric sa')

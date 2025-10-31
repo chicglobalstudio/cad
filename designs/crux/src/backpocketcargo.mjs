@@ -19,7 +19,7 @@ export const backPocketCargo = {
     macro,
     part,
   }) => {
-    if (!options.frontPocketCargo) {
+    if (!options.backPocketCargo) {
       return part.hide()
     }
 

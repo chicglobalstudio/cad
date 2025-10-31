@@ -44,14 +44,41 @@ export const back = {
 
     // createBackPocketSeams(part)
 
-    paths.seam = paths.waistSeamBack
-      .join(paths.crotchSeamBack)
-      .join(paths.gussetBack)
-      .join(paths.insideSeamBack)
-      .join(paths.legSeamBack)
-      .join(paths.sideSeamBack)
-      .close()
-      .attr('class', 'fabric')
+    if (options.backPocketInside && options.backPocketType !== 'square') {
+      paths.waistSeamPocketPart.hide()
+      // if (options.backPocketType === 'standard') {
+
+      paths.seam = paths.waistSeamRight
+        .join(paths.opening)
+        .join(paths.waistSeamLeft)
+        .join(paths.crotchSeamBack)
+        .join(paths.gussetBack)
+        .join(paths.insideSeamBack)
+        .join(paths.legSeamBack)
+        .join(paths.sideSeamBack)
+        .close()
+        .attr('class', 'fabric')
+      // }
+      paths.seamSA = paths.seam.clone()
+    } else {
+      paths.seam = paths.waistSeamBack
+        .join(paths.crotchSeamBack)
+        .join(paths.gussetBack)
+        .join(paths.insideSeamBack)
+        .join(paths.legSeamBack)
+        .join(paths.sideSeamBack)
+        .close()
+        .attr('class', 'fabric')
+
+      paths.seamSA = paths.waistSeamBackSA
+        .join(paths.crotchSeamBack)
+        .join(paths.gussetBack)
+        .join(paths.insideSeamBack)
+        .join(paths.legSeamBack)
+        .join(paths.sideSeamBack)
+        .close()
+        .hide()
+    }
 
     if (
       options.articulatedKnee &&
@@ -217,8 +244,11 @@ export const back = {
       })
 
       // NEEDS FIXING!
-      if (paths.backPocketSeam !== undefined) paths.backPocketSeam.unhide().addClass('lining')
-      // if (paths.backPocketOpening !== undefined) paths.backPocketOpening.unhide().addClass('lining')
+      if (options.backPocketInside) {
+        paths.backPocketSeamMarker.unhide().addClass('lining')
+      } else {
+        paths.backPocketSeam.unhide().addClass('lining')
+      }
     }
 
     points.gridAnchor = points.pO.clone()
@@ -246,15 +276,6 @@ export const back = {
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
     if (sa) {
-      paths.seamSA = paths.waistSeamBackSA
-        .join(paths.crotchSeamBack)
-        .join(paths.gussetBack)
-        .join(paths.insideSeamBack)
-        .join(paths.legSeamBack)
-        .join(paths.sideSeamBack)
-        .close()
-        .hide()
-
       paths.sa = paths.seamSA.offset(sa).attr('class', 'fabric sa')
     }
 

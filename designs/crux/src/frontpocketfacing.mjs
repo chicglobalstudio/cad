@@ -21,7 +21,17 @@ export const frontPocketFacing = {
     macro,
     part,
   }) => {
-    const facingOffset = Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x - sa) * -1
+    // const facingOffset = Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x - sa) * -1
+
+    const facingOffset =
+      (sa
+        ? Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x)
+        : points.fpL.x - points.frontPocketTopLeft.x) * -1
+    console.log({
+      calc: Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x),
+      sa4: sa * 4,
+      p: points.fpL.x - points.frontPocketTopLeft.x,
+    })
 
     console.log({ fpf_paths: J(paths) })
     paths.frontPocketSeam.hide()
@@ -42,11 +52,14 @@ export const frontPocketFacing = {
       }
       if (intersects.length > 1) {
         paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
-          .split(intersects[1])[0]
+          .split(intersects[intersects.length - 1])[0]
           .hide()
       }
+
       points.fpof0 = paths.frontPocketOpeningFacing.start().clone() //.addCircle(3)
       points.fpof1 = paths.frontPocketOpeningFacing.end().clone() //.addCircle(5)
+
+      // paths.frontPocketSeam.unhide()
 
       paths.frontPocketOpeningFacing.unhide()
       // paths.frontPocketOpeningFacingSA1 = paths.frontPocketOpeningFacing.offset(-13).addClass('lining stroke-xl')

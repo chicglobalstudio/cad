@@ -107,7 +107,7 @@ export const basepoints = {
       90,
       measurements.waistToFloor - measurements.inseam - measurements.waistToHips
     )
-    points.wHipsTemp = points.wHips.clone().addCircle(9)
+    // points.wHipsTemp = points.wHips.clone().addCircle(9)
     // points.wHipsLeft = points.wHips.shift(180, measurements.hips / 8) // .addCircle(6)
     // points.wHipsRight = points.wHips.shift(0, measurements.hips / 8) // .addCircle(6)
 
@@ -115,7 +115,7 @@ export const basepoints = {
       90,
       measurements.waistToHips * (1 - options.waistbandLower)
     )
-    points.newWaistBandTemp = points.newWaistBand.clone().addCircle(4)
+    // points.newWaistBandTemp = points.newWaistBand.clone().addCircle(4)
 
     // points.floorMiddle = points.pD.shift(270, waistbandToFloor) //.addCircle(3)
     points.floorMiddle = points.pD.shift(270, measurements.waistToFloor) //.addCircle(3)
