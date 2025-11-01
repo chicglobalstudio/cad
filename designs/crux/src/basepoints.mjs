@@ -69,7 +69,11 @@ export const basepoints = {
       waistToHipsFront * (1 - options.waistbandLower) +
       hipsFront * 0.5 * (1 - options.waistReduction)
     const waistbandTargetBack =
-      waistToHipsBack * (1 - options.waistbandLower) + hipsBack * 0.5 * (1 - options.waistReduction)
+      waistToHipsBack * (1 - options.waistbandLower) +
+      hipsBack *
+        0.5 *
+        (1 - options.waistReduction) *
+        (options.waistbandType === 'standard' ? 1 : 1.05)
     store.set('waistbandTargetFront', waistbandTargetFront)
     store.set('waistbandTargetBack', waistbandTargetBack)
     store.set('hipsFront', hipsFront)

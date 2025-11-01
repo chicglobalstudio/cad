@@ -182,7 +182,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       paths.waistBandBack.length() * options.dartPosition,
       (measurements.seatBack * 0.5 - waistbandTargetBack) *
         0.8 *
-        (options.waistbandType === 'standard' ? 1 : 0.7),
+        /*(options.waistbandType === 'standard' ? 1 : 0.7)*/ 1,
       (measurements.waistToSeat - store.get('waistDown')) * -0.65
     )
 
