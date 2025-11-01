@@ -1,6 +1,5 @@
 import { front } from './front.mjs'
 import { back } from './back.mjs'
-import { Point } from '@freesewing/core'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
 
@@ -10,6 +9,7 @@ export const waistband = {
   draft: ({
     options,
     Path,
+    Point,
     points,
     paths,
     Snippet,
@@ -49,49 +49,73 @@ export const waistband = {
         points.bottomLeft = points.topLeft.shift(270, waistLength)
         points.bottomMiddle = points.topMiddle.shift(270, waistLength)
         points.bottomRight = points.topRight.shift(270, waistLength)
+        points.flyMiddle = points.topMiddle.shift(270, flyWidth)
+        points.flyRight = points.topRight.shift(270, flyWidth)
 
-        paths.seam = new Path()
-          .move(points.topLeft)
-          .line(points.bottomLeft)
-          .line(points.bottomRight)
-          .line(points.topRight)
-          .line(points.topLeft)
-          .close()
-          .attr('class', 'fabric')
+        points.sideLeft = points.topLeft.shift(270, waistLengthFront)
+        snippets.sideLeft = new Snippet('notch', points.sideLeft)
+        points.backLeft = points.topLeft.shift(270, waistLengthFront + waistLengthBack)
+        snippets.backLeft = new Snippet('notch', points.backLeft)
+        points.sideRight = points.topRight.shift(270, waistLengthFront + flyWidth)
+        snippets.sideRight = new Snippet('notch', points.sideRight)
 
-        paths.fold = new Path()
-          .move(points.topMiddle)
-          .line(points.bottomMiddle)
-          .attr('class', 'fabric dashed')
-          .setText('fold', 'text-s center')
+        points.logo = points.topMiddle.shiftFractionTowards(points.bottomMiddle, 0.3)
+        snippets.logo = new Snippet('logo', points.logo)
+
+        macro('cutonfold', { from: points.bottomLeft, to: points.bottomRight })
 
         break
       case 'ribknit':
+        const frontWidth = Math.max(flyWidth, waistBandWidth)
+        points.topMiddle = new Point(waistBandWidth, 0)
+        points.topRight = new Point(waistBandWidth * 2, 0)
+        points.bottomLeft = points.topLeft.shift(270, frontWidth + flyWidth)
+        points.bottomMiddle = points.topMiddle.shift(270, frontWidth + flyWidth)
+        points.bottomRight = points.topRight.shift(270, frontWidth + flyWidth)
+        points.flyMiddle = points.topMiddle.shift(270, flyWidth)
+        points.flyRight = points.topLeft.shift(270, flyWidth)
+
         break
     }
+    paths.seam = new Path()
+      .move(points.topLeft)
+      .line(points.bottomLeft)
+      .line(points.bottomRight)
+      .line(points.topRight)
+      .line(points.topLeft)
+      .close()
+      .attr('class', 'fabric')
+    paths.fold = new Path()
+      .move(points.topMiddle)
+      .line(points.bottomMiddle)
+      .attr('class', 'fabric dashed')
+      .setText('fold', 'text-s center')
+    paths.fly = new Path()
+      .move(points.flyMiddle)
+      .line(points.flyRight)
+      .attr('class', 'fabric dashed')
 
     points.gridAnchor = points.topMiddle.clone()
 
-    store.cutlist.addCut({ cut: 1, from: 'fabric', onFole: true })
+    store.cutlist.addCut({ cut: 1, from: 'fabric', onFold: options.waistbandType !== 'ribknit' })
+    snippets.flyRight = new Snippet('notch', points.flyRight)
 
-    points.logo = points.topMiddle.shiftFractionTowards(points.bottomMiddle, 0.3)
-    snippets.logo = new Snippet('logo', points.logo)
-
-    points.title = points.topMiddle.shiftFractionTowards(points.bottomMiddle, 0.7)
+    points.title = points.topMiddle
+      .shiftFractionTowards(points.topLeft, 0.7)
+      .shiftFractionTowards(points.bottomMiddle, 0.5)
     macro('title', {
       nr: 10,
       at: points.title,
       title: 'waistband',
       align: 'center',
       rotation: 90,
-      scale: 0.7,
+      scale: 0.4,
     })
-
-    macro('cutonfold', { from: points.bottomLeft, to: points.bottomRight })
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
+    console.log({ poi: J(points), pat: J(paths) })
 
     return part
   },

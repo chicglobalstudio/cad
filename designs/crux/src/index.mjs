@@ -13,6 +13,7 @@ import { frontPocketFacing } from './frontpocketfacing.mjs'
 import { frontPocketCargo } from './frontpocketcargo.mjs'
 import { gusset } from './gusset.mjs'
 import { waistband } from './waistband.mjs'
+import { waistbanda } from './waistbanda.mjs'
 import { basepoints } from './basepoints.mjs'
 import { i18n } from '../i18n/index.mjs'
 
@@ -34,6 +35,7 @@ const Crux = new Design({
     backPocketCargo,
     backPocketFacing,
     waistband,
+    waistbanda,
   ],
 })
 
@@ -66,6 +68,7 @@ export {
   backPocketCargo,
   backPocketFacing,
   waistband,
+  waistbanda,
   Crux,
   i18n,
   about,
