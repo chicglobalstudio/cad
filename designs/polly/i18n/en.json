@@ -111,7 +111,7 @@
     },
     "proportionPreview": {
       "t": "Proportion preview",
-      "d": "Draws a digital homunculus to show you the scale and proportions of the finished doll. Note: this doesn't yet reflect the anthro legs."
+      "d": "Draws a digital homunculus to show you the scale and proportions of the finished doll. Note: Scales on this are approximate"
     }
   }
 }
