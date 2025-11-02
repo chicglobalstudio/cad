@@ -32,6 +32,8 @@ export const backGodet = {
     store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'contrast' })
     if (options.lined) store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'lining' })
 
+    snippets.bGodetTop = new Snippet('notch', points.bsTop)
+
     const bgd = points[bottom].dx(points[left])
     points.bgTitle = points[bottom].translate((bgd * 2) / 5, bgd / 2)
 

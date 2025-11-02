@@ -71,6 +71,8 @@ export const front = {
 
     if (options.lined) store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
+    snippets.fGodetTop = new Snippet('notch', points.fsTop)
+
     const fd = points.sfBottom.dist(points.cfBottom)
     points.fTitle = points.sfBottom.translate(fd / 2, -(fd * 2) / 3)
 

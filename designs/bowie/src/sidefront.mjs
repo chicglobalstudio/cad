@@ -55,6 +55,9 @@ export const sideFront = {
     store.cutlist.addCut({ cut: 2 })
     if (options.lined) store.cutlist.addCut({ cut: 2, from: 'lining' })
 
+    snippets.fGodetTop = new Snippet('notch', points.fsTop)
+    snippets.sfwBottom = new Snippet('bnotch', points.sfwBottom)
+
     const sfd = points.sfBottom.dist(points.sideBottom)
     points.sfTitle = points.fsTop.translate(-sfd / 2, (sfd * 2) / 3)
 

@@ -14,6 +14,7 @@
     "frontWaistband": "Front Waistband"
   },
   "s": {
+    "lining": "lining fabric",
     "waistbandElasticLength.t": "Elastic:",
     "waistbandElasticLength.d": "You need {{{ length }}} of elastic to finish the waistband opening."
   },

@@ -99,6 +99,10 @@ export const frontWaistband = {
     store.cutlist.addCut({ cut: 1, onFold: !expand })
     store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
+    points.fGodetTop = paths.frontWaistbandBottom.intersectsX(points.fsTop.x)[0]
+    snippets.fGodetTop = new Snippet('notch', points.fGodetTop)
+    snippets.sfwBottom = new Snippet('bnotch', points[sfwBottom])
+
     const cfd = points.sfTop.dist(points.cfTop)
     points.fwTitle = points.cfTop.translate(-cfd / 2, cfd / 2)
 

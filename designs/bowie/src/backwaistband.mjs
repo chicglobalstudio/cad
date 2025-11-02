@@ -129,6 +129,10 @@ export const backWaistband = {
     store.cutlist.addCut({ cut: 1, onFold: !expand })
     store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
+    points.bGodetTop = paths.backWaistbandBottom.intersectsX(points.bsTop.x)[0]
+    snippets.bGodetTop = new Snippet('notch', points.bGodetTop)
+    snippets.sbwBottom = new Snippet('bnotch', points[sbwBottom])
+
     const cbd = points.cbTop.dist(points.sbTop)
     points.bwTitle = points.cbTop.translate(cbd / 2, (cbd * 2) / 5)
 

@@ -55,6 +55,9 @@ export const sideBack = {
     store.cutlist.addCut({ cut: 2 })
     if (options.lined) store.cutlist.addCut({ cut: 2, from: 'lining' })
 
+    snippets.bGodetTop = new Snippet('notch', points.bsTop)
+    snippets.sbwBottom = new Snippet('bnotch', points.sbwBottom)
+
     const sbd = points.sbBottom.dist(points.sideBottom)
     points.sbTitle = points.bsTop.translate(sbd / 2, (sbd * 2) / 3)
 

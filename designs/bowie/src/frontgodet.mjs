@@ -32,6 +32,8 @@ export const frontGodet = {
     store.cutlist.addCut({ cut: 2, onFold: !expand, from: 'contrast' })
     if (options.lined) store.cutlist.addCut({ cut: 1, onFold: !expand, from: 'lining' })
 
+    snippets.fGodetTop = new Snippet('notch', points.fsTop)
+
     const fgd = points[bottom].dx(points[left])
     points.fgTitle = points[bottom].translate((fgd * 2) / 5, fgd / 2)
 
