@@ -68,6 +68,13 @@ export const legLengthCustom = {
   ...pctBasedOn('waistToFloor'),
   menu: (settings, mergedOptions) => (mergedOptions.legLength === 'custom' ? 'style' : false),
 }
+export const shortHemLength = {
+  pct: 3,
+  min: 1,
+  max: 10,
+  ...pctBasedOn('waistToFloor'),
+  menu: (settings, mergedOptions) => (mergedOptions.legLength === 'shorts' ? 'style' : false),
+}
 
 export const articulatedKnee = {
   bool: true,

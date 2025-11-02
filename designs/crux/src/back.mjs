@@ -44,6 +44,42 @@ export const back = {
 
     // createBackPocketSeams(part)
 
+    if (options.legLength === 'shorts') {
+      const shortHemLength = measurements.waistToFloor * options.shortHemLength
+
+      const hemHelperIn = points.hemInBack.shift(90, shortHemLength).shift(180, 400)
+      const hemHelperSide = points.hemSideBack.shift(90, shortHemLength).shift(0, 400)
+      const hemInUp = paths.insideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      const hemSideUp = paths.sideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemSideUp = paths.sideSeamBack
+        .intersectsBeam(hemHelperIn, hemHelperSide)[0]
+        .addCircle(9)
+
+      paths.hemIn = paths.insideSeamBack.split(hemInUp)[1].hide()
+      paths.hemSide = paths.sideSeamBack.split(hemSideUp)[0].hide()
+
+      macro('mirror', {
+        clone: false,
+        mirror: [points.hemIn, points.hemSide],
+        paths: ['hemIn', 'hemSide'],
+      })
+
+      paths.legSeamBack = paths.hemIn
+        .reverse()
+        .clone()
+        .unhide()
+        .line(paths.hemSide.end())
+        .join(paths.hemSide.reverse())
+
+      if (complete) {
+        paths.fold = new Path()
+          .move(points.hemIn)
+          .line(points.hemSide)
+          .attr('class', 'fabric dashed')
+          .setText('fold', 'text-s center')
+      }
+    }
+
     if (options.backPocketInside && options.backPocketType !== 'square') {
       paths.waistSeamPocketPart.hide()
       // if (options.backPocketType === 'standard') {

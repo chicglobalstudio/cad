@@ -76,11 +76,21 @@ export const frontPocketFacing = {
 
       // paths.frontPocketOpeningFacingSA2 = paths.frontPocketOpeningFacing.offset(15).addClass('contrast stroke-xl')
     } else {
+      // paths.frontPocketOpeningFacing = paths.frontPocketOpening.offset(facingOffset * -1)
+
       paths.frontPocketFacing = paths.frontPocketOpening
         .reverse()
         .offset(facingOffset)
         .reverse()
         .close()
+
+      paths.frontPocketOpening.unhide()
+      if (options.frontPocketInside) {
+        paths.frontPocketOpeningSA = paths.frontPocketOpening
+          .reverse()
+          .offset(sa)
+          .attr('class', 'fabric sa')
+      }
     }
 
     if (sa) {

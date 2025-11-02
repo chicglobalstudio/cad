@@ -1,3 +1,4 @@
+import { startTransition } from 'react'
 import { frontPocketPoints } from './frontpocketpoints.mjs'
 import { createFrontPocketSeams } from './shared.mjs'
 
@@ -172,6 +173,42 @@ export const front = {
 
     paths.sideSeamFrontFull = paths.sideSeamFront.clone().hide()
 
+    if (options.legLength === 'shorts') {
+      const shortHemLength = measurements.waistToFloor * options.shortHemLength
+
+      const hemHelperIn = points.hemIn.shift(90, shortHemLength).shift(180, 400)
+      const hemHelperSide = points.hemSide.shift(90, shortHemLength).shift(0, 400)
+      const hemInUp = paths.insideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      const hemSideUp = paths.sideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemSideUp = paths.sideSeamFront
+        .intersectsBeam(hemHelperIn, hemHelperSide)[0]
+        .addCircle(9)
+
+      paths.hemIn = paths.insideSeamFront.split(hemInUp)[1].hide()
+      paths.hemSide = paths.sideSeamFront.split(hemSideUp)[0].hide()
+
+      macro('mirror', {
+        clone: false,
+        mirror: [points.hemIn, points.hemSide],
+        paths: ['hemIn', 'hemSide'],
+      })
+
+      paths.legSeamFront = paths.hemIn
+        .reverse()
+        .clone()
+        .unhide()
+        .line(paths.hemSide.end())
+        .join(paths.hemSide.reverse())
+
+      if (complete) {
+        paths.fold = new Path()
+          .move(points.hemIn)
+          .line(points.hemSide)
+          .attr('class', 'fabric dashed')
+          .setText('fold', 'text-s center')
+      }
+    }
+
     if (options.frontPocketInside) {
       if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
         paths.sideSeamFront = paths.sideSeamFront.split(points.frontPocketOpeningSideSeam)[0]
@@ -188,6 +225,7 @@ export const front = {
           .join(paths.frontPocketOpening.reverse())
           .close()
           .attr('class', 'fabric')
+        // .hide()
       } else {
         paths.seam = new Path()
           .move(points.waistSeamFrontStart)
