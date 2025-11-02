@@ -7,6 +7,7 @@ import { draft_darts } from './paths/draft_darts.mjs'
 import { draft_armSeam } from './paths/draft_armSeam.mjs'
 
 import { scaleAllPoints } from '../../shared.mjs'
+import { draft_anthro_leg } from './paths/draft_anthro_leg.mjs'
 
 function draftPollyPreview({
   Path,
@@ -90,6 +91,88 @@ function draftPollyPreview({
   points.legPegInner_cp2 = new Point(514.4, 1081.8)
   points.legPegInner_ep = new Point(480.9, 1040.2)
 
+  //Paths: anthro leg
+  // Path: legOutline
+  points.legOutline_p1 = new Point(489.1, 630)
+  points.legOutline_p2_cp1 = new Point(504.6, 666.9)
+  points.legOutline_p2_cp2 = new Point(519.3, 701.7)
+  points.legOutline_p2_ep = new Point(527.6, 733.7)
+  points.legOutline_p3_cp1 = new Point(534.6, 759.6)
+  points.legOutline_p3_cp2 = new Point(533.8, 804.7)
+  points.legOutline_p3_ep = new Point(527.9, 846.6)
+  points.legOutline_p4_cp1 = new Point(525, 868.6)
+  points.legOutline_p4_cp2 = new Point(519.2, 881.6)
+  points.legOutline_p4_ep = new Point(526.6, 903.6)
+  points.legOutline_p5_cp1 = new Point(531.7, 918.1)
+  points.legOutline_p5_cp2 = new Point(534.6, 945.3)
+  points.legOutline_p5_ep = new Point(543.4, 956.6)
+  points.legOutline_p6_cp1 = new Point(549.7, 965.5)
+  points.legOutline_p6_cp2 = new Point(579.4, 986.6)
+  points.legOutline_p6_ep = new Point(578.8, 1015.5)
+  points.legOutline_p7_cp1 = new Point(578.4, 1048.3)
+  points.legOutline_p7_cp2 = new Point(548.8, 1054.3)
+  points.legOutline_p7_ep = new Point(526.8, 1059)
+  points.legOutline_p8_cp1 = new Point(508.3, 1063)
+  points.legOutline_p8_cp2 = new Point(477.1, 1052.4)
+  points.legOutline_p8_ep = new Point(471.5, 1043.9)
+  points.legOutline_p9_cp1 = new Point(457.7, 1022.6)
+  points.legOutline_p9_cp2 = new Point(460.1, 1002.1)
+  points.legOutline_p9_ep = new Point(453.6, 981.3)
+  points.legOutline_p10_cp1 = new Point(439.1, 936.9)
+  points.legOutline_p10_cp2 = new Point(420.2, 896.3)
+  points.legOutline_p10_ep = new Point(410.3, 853.2)
+  points.legOutline_p11_cp1 = new Point(400.4, 810.1)
+  points.legOutline_p11_cp2 = new Point(391.2, 743.7)
+  points.legOutline_p11_ep = new Point(393.2, 721.6)
+
+  // Path: footUpperSeam
+  points.footUpperSeam_p1 = new Point(474.5, 963.1)
+  points.footUpperSeam_p2_cp1 = new Point(489.6, 952.4)
+  points.footUpperSeam_p2_cp2 = new Point(510.9, 948.3)
+  points.footUpperSeam_p2_ep = new Point(529.5, 951.5)
+  points.footUpperSeam_p3_cp1 = new Point(538.3, 953.4)
+  points.footUpperSeam_p3_cp2 = new Point(549.2, 962.8)
+  points.footUpperSeam_p3_ep = new Point(551.5, 965.1)
+
+  // Path: soleSeam
+  points.soleSeam_p1 = new Point(472, 1039.4)
+  points.soleSeam_p2_cp1 = new Point(492.8, 1044.6)
+  points.soleSeam_p2_cp2 = new Point(536.5, 1043.6)
+  points.soleSeam_p2_ep = new Point(560.5, 1036.4)
+  points.soleSeam_p3_cp1 = new Point(564.9, 1034.5)
+  points.soleSeam_p3_cp2 = new Point(569.3, 1031.6)
+  points.soleSeam_p3_ep = new Point(573.9, 1030.4)
+
+  // Path: toeDart
+  points.toeDart_p1 = new Point(514.6, 961.4)
+  points.toeDart_p2_cp1 = new Point(523, 981.6)
+  points.toeDart_p2_cp2 = new Point(529.5, 1003.9)
+  points.toeDart_p2_ep = new Point(532, 1041.5)
+
+  // Path: thighDart
+  points.thighDart_p1 = new Point(472.7, 631.6)
+  points.thighDart_p2_cp1 = new Point(486.1, 642.7)
+  points.thighDart_p2_cp2 = new Point(521.5, 731.7)
+  points.thighDart_p2_ep = new Point(525.9, 773.6)
+
+  // Path: frontSeam
+  points.frontSeam_p1 = new Point(412.6, 651)
+  points.frontSeam_p2_cp1 = new Point(426.5, 679.5)
+  points.frontSeam_p2_cp2 = new Point(434.3, 701)
+  points.frontSeam_p2_ep = new Point(443.5, 726.5)
+  points.frontSeam_p3_cp1 = new Point(456.4, 760.2)
+  points.frontSeam_p3_cp2 = new Point(468.4, 794.6)
+  points.frontSeam_p3_ep = new Point(477.4, 829.9)
+  points.frontSeam_p4_cp1 = new Point(487.3, 870.5)
+  points.frontSeam_p4_cp2 = new Point(483.5, 912.7)
+  points.frontSeam_p4_ep = new Point(500.4, 953.1)
+
+  // Path: kneeContour
+  points.kneeContour_p1 = new Point(451.3, 902.3)
+  points.kneeContour_p2_cp1 = new Point(467, 902.2)
+  points.kneeContour_p2_cp2 = new Point(494.4, 895.9)
+  points.kneeContour_p2_ep = new Point(513.1, 886.6)
+
   scaleAllPoints(part, options.totalSize * (11.73 / 13.35))
 
   //Style: match head scale option
@@ -150,6 +233,74 @@ function draftPollyPreview({
     'hipCurveNotch_cp2',
     'body_p4_cp1',
     'body_p4_cp2',
+
+    'legOutline_p1',
+    'legOutline_p2_cp1',
+    'legOutline_p2_cp2',
+    'legOutline_p2_ep',
+    'legOutline_p3_cp1',
+    'legOutline_p3_cp2',
+    'legOutline_p3_ep',
+    'legOutline_p4_cp1',
+    'legOutline_p4_cp2',
+    'legOutline_p4_ep',
+    'legOutline_p5_cp1',
+    'legOutline_p5_cp2',
+    'legOutline_p5_ep',
+    'legOutline_p6_cp1',
+    'legOutline_p6_cp2',
+    'legOutline_p6_ep',
+    'legOutline_p7_cp1',
+    'legOutline_p7_cp2',
+    'legOutline_p7_ep',
+    'legOutline_p8_cp1',
+    'legOutline_p8_cp2',
+    'legOutline_p8_ep',
+    'legOutline_p9_cp1',
+    'legOutline_p9_cp2',
+    'legOutline_p9_ep',
+    'legOutline_p10_cp1',
+    'legOutline_p10_cp2',
+    'legOutline_p10_ep',
+    'legOutline_p11_cp1',
+    'legOutline_p11_cp2',
+    'legOutline_p11_ep',
+    'footUpperSeam_p1',
+    'footUpperSeam_p2_cp1',
+    'footUpperSeam_p2_cp2',
+    'footUpperSeam_p2_ep',
+    'footUpperSeam_p3_cp1',
+    'footUpperSeam_p3_cp2',
+    'footUpperSeam_p3_ep',
+    'soleSeam_p1',
+    'soleSeam_p2_cp1',
+    'soleSeam_p2_cp2',
+    'soleSeam_p2_ep',
+    'soleSeam_p3_cp1',
+    'soleSeam_p3_cp2',
+    'soleSeam_p3_ep',
+    'toeDart_p1',
+    'toeDart_p2_cp1',
+    'toeDart_p2_cp2',
+    'toeDart_p2_ep',
+    'thighDart_p1',
+    'thighDart_p2_cp1',
+    'thighDart_p2_cp2',
+    'thighDart_p2_ep',
+    'frontSeam_p1',
+    'frontSeam_p2_cp1',
+    'frontSeam_p2_cp2',
+    'frontSeam_p2_ep',
+    'frontSeam_p3_cp1',
+    'frontSeam_p3_cp2',
+    'frontSeam_p3_ep',
+    'frontSeam_p4_cp1',
+    'frontSeam_p4_cp2',
+    'frontSeam_p4_ep',
+    'kneeContour_p1',
+    'kneeContour_p2_cp1',
+    'kneeContour_p2_cp2',
+    'kneeContour_p2_ep',
   ]
   for (let p of hipShiftPoints) {
     points[p] = points[p].shift(0, options.totalSize * options.hipExtraWidth * 106)
@@ -170,6 +321,45 @@ function draftPollyPreview({
     points[p] = points[p].shiftFractionTowards(points.legTip, 1 - options.legFlare)
   }
 
+  //style: anthro foot scale
+  const footFlarePoints = [
+    'footUpperSeam_p1',
+    'footUpperSeam_p2_cp1',
+    'footUpperSeam_p2_cp2',
+    'footUpperSeam_p2_ep',
+    'footUpperSeam_p3_cp1',
+    'footUpperSeam_p3_cp2',
+    'footUpperSeam_p3_ep',
+    'soleSeam_p1',
+    'soleSeam_p2_cp1',
+    'soleSeam_p2_cp2',
+    'soleSeam_p2_ep',
+    'soleSeam_p3_cp1',
+    'soleSeam_p3_cp2',
+    'soleSeam_p3_ep',
+    'toeDart_p1',
+    'toeDart_p2_cp1',
+    'toeDart_p2_cp2',
+    'toeDart_p2_ep',
+    'legOutline_p5_cp2',
+    'legOutline_p5_ep',
+
+    'legOutline_p6_cp1',
+    'legOutline_p6_cp2',
+    'legOutline_p6_ep',
+    'legOutline_p7_cp1',
+    'legOutline_p7_cp2',
+    'legOutline_p7_ep',
+    'legOutline_p8_cp1',
+    'legOutline_p8_cp2',
+    'legOutline_p8_ep',
+    'legOutline_p9_cp1',
+    'legOutline_p9_cp2',
+  ]
+  for (let p of footFlarePoints) {
+    points[p] = points[p].shiftFractionTowards(points.frontSeam_p4_ep, 1 - options.footUpperSize)
+  }
+
   //style: torso length
   const torsoExtraPoints = ['crotchCenter']
   const torsoLengthPoints = hipShiftPoints.concat(torsoExtraPoints)
@@ -179,7 +369,11 @@ function draftPollyPreview({
   }
 
   draft_head(Path, Point, paths, points, measurements, options, utils, macro, part)
-  draft_leg(Path, Point, paths, points, measurements, options, utils, macro, part)
+  if (options.legType == 'cylinder') {
+    draft_leg(Path, Point, paths, points, measurements, options, utils, macro, part)
+  } else if (options.legType == 'anthro') {
+    draft_anthro_leg(Path, Point, paths, points, measurements, options, utils, macro, part)
+  }
   draft_body(Path, Point, paths, points, measurements, options, utils, macro, part)
   draft_arm(Path, Point, paths, points, measurements, options, utils, macro, part)
   draft_darts(Path, Point, paths, points, measurements, options, utils, macro, part)
