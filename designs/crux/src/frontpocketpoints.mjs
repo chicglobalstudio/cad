@@ -46,6 +46,8 @@ export const frontPocketPoints = {
     const oFrontPocketOpeningAspect = frontPocketType.frontPocketOpeningAspect
     const oFrontPocketOpeningOffset = frontPocketType.frontPocketOpeningOffset
 
+    paths.sideSeamFrontOriginal = paths.sideSeamFront.clone().hide()
+
     points.frontPocketBottomRight = paths.sideSeamFront
       .reverse()
       .shiftAlong(measurements.waistToKnee * oFrontPocketHeight)

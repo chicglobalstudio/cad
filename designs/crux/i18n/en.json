@@ -24,5 +24,100 @@
   "s": {
     
   },
-  "o": { }
+  "o": { 
+    "hemLength": {
+      "t": "Hem length",
+      "d": "Length/Width of the hem"
+    },
+    "hemType": {
+      "t": "Hem type",
+      "d": "The type of hem"
+    },
+    "hemType.hem": {
+      "t": "Traditional hem",
+      "d": "Folded back hem"
+    },
+    "hemType.elastic": {
+      "t": "Elastic hem",
+      "d": "Folded back hem with elastic inside"
+    },
+    "hemType.ribknit": {
+      "t": "Rib knit hem",
+      "d": "Hem is replaced with rib knit"
+    },
+    "waistbandType": {
+      "t": "Waistband type",
+      "d": "The type of waistband"
+    },
+    "waistbandType.standard": {
+      "t": "Standard waistband",
+      "d": "Waistband made of main fabric"
+    },
+    "waistbandType.elastic": {
+      "t": "Elastic waistband",
+      "d": "Waistband with elastic inside"
+    },
+    "waistbandType.ribknit": {
+      "t": "Rib knit waistband",
+      "d": "Waistband is replaced with rib knit"
+    },
+    "waistBandWidth": {
+      "t": "Waistband width",
+      "d": "The width of the waistband"
+    },
+    "waistbandLower": {
+      "t": "Waistband position",
+      "d": "Percentage between waist and hips"
+    },
+    "articulatedKnee": {
+      "t": "Articulated knee",
+      "d": "Type of pants leg"
+    },
+    "articulatedKneeYes": {
+      "t": "Articulated knee",
+      "d": "Make the knee articulated"
+    },
+    "articulatedKneeNo": {
+      "t": "Standard pants leg",
+      "d": "Do not make the knee articulated"
+    },
+    "curvedDarts": {
+      "t": "Curved darts",
+      "d": "Type of darts"
+    },
+    "curvedDartsYes": {
+      "t": "Curved darts",
+      "d": "Use curved darts"
+    },
+    "curvedDartsNo": {
+      "t": "Straight darts",
+      "d": "Use straight darts"
+    },
+        "legLength": {
+      "t": "Leg length",
+      "d": "Leg length type"
+    },
+    "legLength.long": {
+      "t": "Long",
+      "d": "Standard long pant legs"
+    },
+    "legLength.capris": {
+      "t": "Capris",
+      "d": "Pant legs just below the knee"
+    },
+    "legLength.shorts": {
+      "t": "Short",
+      "d": "Shorts, just above the knee"
+    },
+    "legLength.custom": {
+      "t": "Custom",
+      "d": "Set your own pant leg length "
+    },
+    "legLengthCustom": {
+      "t": "Custom leg length",
+      "d": "Set your own pant leg length "
+    }
+
+
+  }
 }

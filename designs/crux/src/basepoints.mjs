@@ -58,7 +58,7 @@ export const basepoints = {
     const waistToHipsBack = measurements.waistBack - hipsBack
     const legLength =
       options.legLength === 'long'
-        ? 0.95
+        ? 0.95 - (options.hemType === 'ribknit' ? options.hemLength : 0)
         : options.legLength === 'capris'
           ? 0.725
           : options.legLength === 'shorts'

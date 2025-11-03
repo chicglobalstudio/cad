@@ -49,7 +49,7 @@ export const waistReduction = {
   menu: 'fit',
 }
 export const waistBandWidth = {
-  pct: 5,
+  pct: 3.2,
   min: 1,
   max: 10,
   ...pctBasedOn('waistToFloor'),
@@ -68,12 +68,17 @@ export const legLengthCustom = {
   ...pctBasedOn('waistToFloor'),
   menu: (settings, mergedOptions) => (mergedOptions.legLength === 'custom' ? 'style' : false),
 }
-export const shortHemLength = {
+export const hemType = {
+  dflt: 'hem',
+  list: ['hem', 'elastic', 'ribknit'],
+  menu: (settings, mergedOptions) => (mergedOptions.legLength === 'long' ? 'style' : false),
+}
+export const hemLength = {
   pct: 3,
   min: 1,
   max: 10,
   ...pctBasedOn('waistToFloor'),
-  menu: (settings, mergedOptions) => (mergedOptions.legLength === 'shorts' ? 'style' : false),
+  menu: (settings, mergedOptions) => (mergedOptions.legLength === 'capris' ? false : 'style'),
 }
 
 export const articulatedKnee = {

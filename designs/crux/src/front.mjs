@@ -173,16 +173,13 @@ export const front = {
 
     paths.sideSeamFrontFull = paths.sideSeamFront.clone().hide()
 
-    if (options.legLength === 'shorts') {
-      const shortHemLength = measurements.waistToFloor * options.shortHemLength
-
-      const hemHelperIn = points.hemIn.shift(90, shortHemLength).shift(180, 400)
-      const hemHelperSide = points.hemSide.shift(90, shortHemLength).shift(0, 400)
+    if (options.hemType === 'hem' || options.hemType === 'elastic') {
+      const hemLength = measurements.waistToFloor * options.hemLength
+      const hemAngle = points.hemIn.angle(points.hemSide)
+      const hemHelperIn = points.hemIn.shift(hemAngle + 90, hemLength).shift(hemAngle + 180, 400)
+      const hemHelperSide = points.hemSide.shift(hemAngle + 90, hemLength).shift(hemAngle, 400)
       const hemInUp = paths.insideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
       const hemSideUp = paths.sideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
-      points.hemSideUp = paths.sideSeamFront
-        .intersectsBeam(hemHelperIn, hemHelperSide)[0]
-        .addCircle(9)
 
       paths.hemIn = paths.insideSeamFront.split(hemInUp)[1].hide()
       paths.hemSide = paths.sideSeamFront.split(hemSideUp)[0].hide()
@@ -200,13 +197,14 @@ export const front = {
         .line(paths.hemSide.end())
         .join(paths.hemSide.reverse())
 
-      if (complete) {
-        paths.fold = new Path()
-          .move(points.hemIn)
-          .line(points.hemSide)
-          .attr('class', 'fabric dashed')
-          .setText('fold', 'text-s center')
-      }
+      // if (complete) {
+      paths.fold = new Path()
+        .move(points.hemIn)
+        .line(points.hemSide)
+        .attr('class', 'fabric dashed')
+        .setText('fold', 'text-s center')
+      // }
+    } else if (options.hemType === 'ribknit') {
     }
 
     if (options.frontPocketInside) {
@@ -336,7 +334,8 @@ export const front = {
       })
 
       if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
-        points.markerKneeSide = paths.sideSeamFrontFull
+        // points.markerKneeSide = paths.sideSeamFrontFull
+        points.markerKneeSide = paths.sideSeamFrontOriginal
           .reverse()
           .shiftAlong(
             measurements.waistToKnee -
