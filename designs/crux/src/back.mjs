@@ -1,5 +1,5 @@
 import { backPocketPoints } from './backpocketpoints.mjs'
-import { createBackPocketSeams, pointOnPath } from './shared.mjs'
+import { /*createBackPocketSeams,*/ pointOnPath } from './shared.mjs'
 
 function createKneePath(part, waistDown) {
   const { Path, points, paths, measurements } = part.shorthand()
@@ -265,18 +265,18 @@ export const back = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
-        macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
+        // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
-      macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
+      // macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
       // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
 
-      macro('ld', {
-        d: 10,
-        id: 'po',
-        from: points.indicatorWaistbandSide,
-        to: points.backPocketBottomRight,
-        force: true,
-      })
+      // macro('ld', {
+      //   d: 10,
+      //   id: 'po',
+      //   from: points.indicatorWaistbandSide,
+      //   to: points.backPocketBottomRight,
+      //   force: true,
+      // })
 
       // NEEDS FIXING!
       if (options.backPocketInside) {

@@ -27,13 +27,13 @@ export const frontPocketFacing = {
       (sa
         ? Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x)
         : points.fpL.x - points.frontPocketTopLeft.x) * -1
-    console.log({
-      calc: Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x),
-      sa4: sa * 4,
-      p: points.fpL.x - points.frontPocketTopLeft.x,
-    })
+    // console.log({
+    //   calc: Math.min(sa * 4, points.fpL.x - points.frontPocketTopLeft.x),
+    //   sa4: sa * 4,
+    //   p: points.fpL.x - points.frontPocketTopLeft.x,
+    // })
 
-    console.log({ fpf_paths: J(paths) })
+    // console.log({ fpf_paths: J(paths) })
     paths.frontPocketSeam.hide()
 
     if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
@@ -43,7 +43,7 @@ export const frontPocketFacing = {
       // paths.frontPocketOpeningFacingTemp = frontPocketOpeningFacing.clone().addClass('canvas stroke-xl')
 
       let intersects = paths.frontPocketSeam.intersects(paths.frontPocketOpeningFacing)
-      console.log({ intersects: J(intersects) })
+      // console.log({ intersects: J(intersects) })
 
       if (intersects.length > 0) {
         paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
@@ -63,7 +63,7 @@ export const frontPocketFacing = {
 
       paths.frontPocketOpeningFacing.unhide()
       // paths.frontPocketOpeningFacingSA1 = paths.frontPocketOpeningFacing.offset(-13).addClass('lining stroke-xl')
-      console.log({ fpf_q_paths: J(paths) })
+      // console.log({ fpf_q_paths: J(paths) })
 
       paths.frontPocketFacing = new Path()
         .move(points.fpof0)

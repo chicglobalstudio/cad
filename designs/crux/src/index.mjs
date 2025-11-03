@@ -1,6 +1,6 @@
 import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
-import { test } from './test.mjs'
+// import { test } from './test.mjs'
 import { back } from './back.mjs'
 import { backPocketPoints } from './backpocketpoints.mjs'
 import { backPocket } from './backpocket.mjs'
@@ -20,7 +20,6 @@ import { i18n } from '../i18n/index.mjs'
 // Setup our new design
 const Crux = new Design({
   data: about,
-  // parts: [back, front, pocketBack, pocketBackFacing, pocketFront, pocketFrontCargo, pocketFrontFacing, gusset, basepoints],
   parts: [
     front,
     back,
@@ -39,21 +38,6 @@ const Crux = new Design({
   ],
 })
 
-// Named exports
-// export {
-//   back,
-//   front,
-//   pocketBack,
-//   pocketBackFacing,
-//   pocketFront,
-//   pocketFrontCargo,
-//   pocketFrontFacing,
-//   gusset,
-//   basepoints,
-//   Crux,
-//   i18n,
-//   about,
-// }
 export {
   front,
   back,

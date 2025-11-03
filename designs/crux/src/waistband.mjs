@@ -31,13 +31,13 @@ export const waistband = {
     const waistLength = waistLengthBack + waistLengthFront + flyWidth * 0.5
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
 
-    console.log({
-      waistLengthBack: waistLengthBack,
-      waistLengthFront: waistLengthFront,
-      flyWidth: flyWidth,
-      waistLength: waistLength,
-      waistBandWidth: waistBandWidth,
-    })
+    // console.log({
+    //   waistLengthBack: waistLengthBack,
+    //   waistLengthFront: waistLengthFront,
+    //   flyWidth: flyWidth,
+    //   waistLength: waistLength,
+    //   waistBandWidth: waistBandWidth,
+    // })
 
     points.topLeft = new Point(0, 0)
 
@@ -115,7 +115,7 @@ export const waistband = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
-    console.log({ poi: J(points), pat: J(paths) })
+    // console.log({ poi: J(points), pat: J(paths) })
 
     return part
   },

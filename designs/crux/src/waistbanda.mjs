@@ -24,8 +24,8 @@ export const waistbanda = {
       return part.hide()
     }
 
-    const waistLengthBack = store.get('waistLengthBack')
-    const waistLengthFront = store.get('waistLengthFront')
+    // const waistLengthBack = store.get('waistLengthBack')
+    // const waistLengthFront = store.get('waistLengthFront')
     const flyWidth = store.get('flyWidth')
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
     const frontWidth = Math.max(flyWidth, waistBandWidth)
@@ -71,7 +71,7 @@ export const waistbanda = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
-    console.log({ poi: J(points), pat: J(paths) })
+    // console.log({ poi: J(points), pat: J(paths) })
 
     return part
   },

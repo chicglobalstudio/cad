@@ -2,7 +2,7 @@ import { backPocketPoints } from './backpocketpoints.mjs'
 // import { back } from './back.mjs'
 // import { front } from './front.mjs'
 // import { gusset } from './gusset.mjs'
-import { createBackPocketSeams, pointOnPath } from './shared.mjs'
+import { /*createBackPocketSeams,*/ pointOnPath } from './shared.mjs'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
 
@@ -97,10 +97,10 @@ export const backPocket = {
     //   .curve(points.bpB2R, points.bpR2B, points.bpR)
     //   .curve(points.bpR2T, points.bpT2R, points.bpT)
 
-    console.log({
-      points: JSON.parse(JSON.stringify(points)),
-      paths: JSON.parse(JSON.stringify(paths)),
-    })
+    // console.log({
+    //   points: JSON.parse(JSON.stringify(points)),
+    //   paths: JSON.parse(JSON.stringify(paths)),
+    // })
 
     if (options.backPocketInside && options.backPocketType !== 'square') {
       paths.backPocketSeam = paths.curveRightOfDart
@@ -156,10 +156,10 @@ export const backPocket = {
             .line(points.backPocketTopRight)
             .attr('class', 'fabric dashed')
             .setText('fold', 'text-s center')
-          console.log({
-            ps: JSON.parse(JSON.stringify(points)),
-            pa: JSON.parse(JSON.stringify(paths)),
-          })
+          // console.log({
+          //   ps: JSON.parse(JSON.stringify(points)),
+          //   pa: JSON.parse(JSON.stringify(paths)),
+          // })
         }
       }
       paths.backPocketSeamSA = paths.backPocketSeam.clone().hide()
@@ -168,7 +168,7 @@ export const backPocket = {
     // return part
 
     // if (paths.backPocketOpeningSeam) paths.backPocketOpeningSeam.unhide()
-    console.log({ bpp: J(paths) })
+    // console.log({ bpp: J(paths) })
     paths.backPocketSeam.unhide()
     // return part?
     if (paths.backPocketSeam === undefined) {
@@ -197,8 +197,8 @@ export const backPocket = {
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
-    console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft) })
-    console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight) })
+    // console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft) })
+    // console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight) })
 
     snippets.backPocketTopLeft = new Snippet(
       'notch',

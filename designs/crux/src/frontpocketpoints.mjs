@@ -1,14 +1,14 @@
 import { cbqc } from '@freesewing/core'
-import { pointOnPath } from './shared.mjs'
+// import { pointOnPath } from './shared.mjs'
 
 import {
-  pathsInsidePath,
-  backPocketPresets,
+  // pathsInsidePath,
+  // backPocketPresets,
   frontPocketPresets,
-  createBackPocketOpening,
+  // createBackPocketOpening,
   createFrontPocketOpening,
 } from './shared.mjs'
-import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
+// import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
 import { basepoints } from './basepoints.mjs'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
@@ -256,7 +256,7 @@ export const frontPocketPoints = {
 
     store.set('frontPocketSeamCargoLength', paths.frontPocketSeamMarker.length())
 
-    console.log({ froPaths: J(paths), froPoints: J(points) })
+    // console.log({ froPaths: J(paths), froPoints: J(points) })
 
     return part
   },

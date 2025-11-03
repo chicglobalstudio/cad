@@ -24,7 +24,7 @@ export const frontPocketCargo = {
     if (!options.frontPocketCargo) {
       return part.hide()
     }
-    console.log({ store: J(store) })
+    // console.log({ store: J(store) })
 
     const cargoLength = store.get('frontPocketSeamCargoLength')
     const cargoWidth = measurements.waistToFloor * options.frontPocketCargoWidth
@@ -53,11 +53,14 @@ export const frontPocketCargo = {
 
       diff = paths.left.length() - cargoLength
 
-      console.log({
-        i: iteration,
-        d: diff,
-      })
+      // console.log({
+      //   i: iteration,
+      //   d: diff,
+      // })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
+    if (iteration >= 100) {
+      log.error('Could not create the cargo strip')
+    }
 
     points.bottomRight = points.bottom.shift(90, cargoWidth * 2).shift(0, cargoWidth * 0.5)
     points.bottomCpUpRight = points.bottom.shift(90, cargoWidth * 0.5).shift(0, cargoWidth * 0.5)

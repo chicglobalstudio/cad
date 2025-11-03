@@ -72,22 +72,22 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   const waistbandTargetBack = store.get('waistbandTargetBack')
   const length = store.get('sideSeamFront')
   const halfInch = store.get('halfInch')
-  let pLength,
-    dLength,
-    pDistance,
-    dOffset = 0
+  // let pLength,
+  //   dLength,
+  //   pDistance,
+  //   dOffset = 0
 
   let pivotAngle, originalAngle, angleChange
 
   const dCenter = point.dist(center)
 
-  let direction = 1
+  // let direction = 1
 
   let angle = Math.atan(Math.abs(distance) / dCenter) * (180 / Math.PI)
   if (distance < 0) {
     angle = 360 - angle
     distance *= -1
-    direction = -1
+    // direction = -1
   }
 
   // let p = point.rotate(angle, center)
@@ -220,7 +220,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   } while ((sDiff > 0.1 || sDiff < -0.1 || wDiff > 0.1 || wDiff < -0.1) && iteration < 100)
 
   if (iteration >= 100) {
-    // log.error('Could not find a point for "4" within 100 iterations')
+    log.error('Could not find a point for "4" within 100 iterations')
   }
 }
 

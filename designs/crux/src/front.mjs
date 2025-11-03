@@ -1,6 +1,4 @@
-import { startTransition } from 'react'
 import { frontPocketPoints } from './frontpocketpoints.mjs'
-import { createFrontPocketSeams } from './shared.mjs'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
 
@@ -21,20 +19,20 @@ export const front = {
     macro,
     part,
   }) => {
-    console.log({
-      fp_paths: J(paths),
-    })
+    // console.log({
+    //   fp_paths: J(paths),
+    // })
 
     paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
 
     const waistDown = store.get('waistDown')
     const waistToKnee = measurements.waistToKnee - waistDown
     const hemToKneeInside = paths.sideSeamFront.length() - waistToKnee //- waistDown
-    console.log({
-      l: paths.sideSeamFront.length(),
-      wtk: waistToKnee,
-      htki: hemToKneeInside,
-    })
+    // console.log({
+    //   l: paths.sideSeamFront.length(),
+    //   wtk: waistToKnee,
+    //   htki: hemToKneeInside,
+    // })
 
     if (
       options.articulatedKnee &&
@@ -362,7 +360,7 @@ export const front = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
-        macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
+        // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
       if (paths.frontPocketSeamMarker !== undefined)

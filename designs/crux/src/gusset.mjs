@@ -2,7 +2,7 @@ import { basepoints } from './basepoints.mjs'
 
 function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide) {
   const { Path, points, paths, log } = part.shorthand()
-  console.log({ a: JSON.parse(JSON.stringify(points[side])) })
+  // console.log({ a: JSON.parse(JSON.stringify(points[side])) })
 
   let iter = 0
   let diff = 0
@@ -15,16 +15,16 @@ function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide)
 
     diff = target - paths[side].length()
 
-    console.log({ p: JSON.parse(JSON.stringify(points)) })
+    // console.log({ p: JSON.parse(JSON.stringify(points)) })
 
-    console.log({
-      i: iter,
-      d: diff.toFixed(3),
-      ca: controlAngle.toFixed(3),
-      cs: controlSide.toFixed(3),
-      p: points[side].x.toFixed(3) + ',' + points[side].y.toFixed(3),
-      cp: points[side + 'Cp'].x.toFixed(3) + ',' + points[side + 'Cp'].y.toFixed(3),
-    })
+    // console.log({
+    //   i: iter,
+    //   d: diff.toFixed(3),
+    //   ca: controlAngle.toFixed(3),
+    //   cs: controlSide.toFixed(3),
+    //   p: points[side].x.toFixed(3) + ',' + points[side].y.toFixed(3),
+    //   cp: points[side + 'Cp'].x.toFixed(3) + ',' + points[side + 'Cp'].y.toFixed(3),
+    // })
 
     controlSide += diff * 0.7
     points[side] = points[side].shift(controlAngle + 180, diff * 0.3)
@@ -68,7 +68,7 @@ export const gusset = {
     const deltaX = points.gussetFrontLeg.x - points.gussetBackLeg.x
     const deltaY = points.gussetFrontLeg.y - points.gussetBackLeg.y
 
-    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     points.gussetBackToP3cp = paths.gussetCrotchBack.ops[1].cp1
     points.gussetP3ToBackcp = paths.gussetCrotchBack.ops[1].cp2
@@ -203,7 +203,7 @@ export const gusset = {
     // controlAngle = points.gussetRight.angle(points.gussetLeft) + 90
     // adjustGussetSide(part, 'newGussetLeft', 'newGussetBottom', targetLeft, controlAngle, controlLeft)
 
-    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     macro('transform', {
       transform: 'rotate',
@@ -223,7 +223,7 @@ export const gusset = {
     paths.mirroredGussetRight = paths.mirroredGussetRight.reverse().hide()
     paths.mirroredGussetLeft = paths.mirroredGussetLeft.reverse().hide()
 
-    console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ po: JSON.parse(JSON.stringify(points)), pa: JSON.parse(JSON.stringify(paths)) })
 
     paths.seam = new Path()
       .move(points.gussetBottom)
@@ -288,7 +288,7 @@ export const gusset = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
-    console.log({ za: JSON.parse(JSON.stringify(paths)) })
+    // console.log({ za: JSON.parse(JSON.stringify(paths)) })
 
     return part
   },

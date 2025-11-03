@@ -29,13 +29,13 @@ export const backPocketFacing = {
       (sa
         ? Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x)
         : points.bpL.x - points.backPocketTopLeft.x) * -1
-    console.log({
-      calc: Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x),
-      sa4: sa * 4,
-      p: points.bpL.x - points.backPocketTopLeft.x,
-    })
+    // console.log({
+    //   calc: Math.min(sa * 4, points.bpL.x - points.backPocketTopLeft.x),
+    //   sa4: sa * 4,
+    //   p: points.bpL.x - points.backPocketTopLeft.x,
+    // })
 
-    console.log({ bpf_paths: J(paths) })
+    // console.log({ bpf_paths: J(paths) })
 
     if (options.backPocketType === 'standard') {
       paths.facingOpening = new Path()

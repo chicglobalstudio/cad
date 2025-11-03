@@ -1,14 +1,14 @@
 import { cbqc } from '@freesewing/core'
-import { pointOnPath } from './shared.mjs'
+// import { pointOnPath } from './shared.mjs'
 
 import {
-  pathsInsidePath,
+  // pathsInsidePath,
   backPocketPresets,
-  frontPocketPresets,
+  // frontPocketPresets,
   createBackPocketOpening,
-  createFrontPocketOpening,
+  // createFrontPocketOpening,
 } from './shared.mjs'
-import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
+// import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
 import { basepoints } from './basepoints.mjs'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
@@ -47,17 +47,17 @@ export const backPocketPoints = {
     const oBackPocketOpeningAspect = backPocketType.backPocketOpeningAspect
     const oBackPocketOpeningOffset = backPocketType.backPocketOpeningOffset
 
-    console.log({
-      oBackPocketWidth: oBackPocketWidth,
-      oBackPocketHeight: oBackPocketHeight,
-      oBackPocketCurve: oBackPocketCurve,
-      oBackPocketOpening: oBackPocketOpening,
-      oBackPocketOpeningSquareness: oBackPocketOpeningSquareness,
-      oBackPocketOpeningAspect: oBackPocketOpeningAspect,
-      oBackPocketOpeningOffset: oBackPocketOpeningOffset,
-      ll: paths.curveLeftOfDart.length(),
-      lr: paths.curveRightOfDart.length(),
-    })
+    // console.log({
+    //   oBackPocketWidth: oBackPocketWidth,
+    //   oBackPocketHeight: oBackPocketHeight,
+    //   oBackPocketCurve: oBackPocketCurve,
+    //   oBackPocketOpening: oBackPocketOpening,
+    //   oBackPocketOpeningSquareness: oBackPocketOpeningSquareness,
+    //   oBackPocketOpeningAspect: oBackPocketOpeningAspect,
+    //   oBackPocketOpeningOffset: oBackPocketOpeningOffset,
+    //   ll: paths.curveLeftOfDart.length(),
+    //   lr: paths.curveRightOfDart.length(),
+    // })
 
     store.set('backPocketHeight', measurements.waistToKnee * oBackPocketHeight)
 
@@ -162,10 +162,10 @@ export const backPocketPoints = {
       .split(points.backPocketTopLeft)[0]
       .split(points.backPocketTopRight)[1]
 
-    console.log({
-      backPocketType: options.backPocketType,
-      test: options.backPocketType === 'square',
-    })
+    // console.log({
+    //   backPocketType: options.backPocketType,
+    //   test: options.backPocketType === 'square',
+    // })
 
     if (options.backPocketType === 'square') {
       points.backPocketTopLeft = points.backPocketTopLeft.shiftTowards(
@@ -332,10 +332,10 @@ export const backPocketPoints = {
       paths.waistSeamPocketPart.hide()
     }
 
-    console.log({
-      bpp_points: JSON.parse(JSON.stringify(points)),
-      bpp_paths: JSON.parse(JSON.stringify(paths)),
-    })
+    // console.log({
+    //   bpp_points: JSON.parse(JSON.stringify(points)),
+    //   bpp_paths: JSON.parse(JSON.stringify(paths)),
+    // })
     return part
   },
 }
