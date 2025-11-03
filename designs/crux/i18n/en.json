@@ -93,7 +93,7 @@
       "t": "Straight darts",
       "d": "Use straight darts"
     },
-        "legLength": {
+    "legLength": {
       "t": "Leg length",
       "d": "Leg length type"
     },
@@ -111,12 +111,141 @@
     },
     "legLength.custom": {
       "t": "Custom",
-      "d": "Set your own pant leg length "
+      "d": "Set your own pant leg length"
     },
     "legLengthCustom": {
       "t": "Custom leg length",
-      "d": "Set your own pant leg length "
+      "d": "Set your own pant leg length"
+    },
+    "frontPocketType": {
+      "t": "Front pocket type",
+      "d": "The type of front pocket"
+    },
+    "frontPocketType.standard": {
+      "t": "Standard",
+      "d": "Curved front pocket"
+    },
+    "frontPocketType.hole": {
+      "t": "Hole",
+      "d": "Curved front pocket with a hole opening"
+    },
+    "frontPocketType.diamond": {
+      "t": "Diamond",
+      "d": "Front pocket with a diamond shaped hole"
+    },
+    "frontPocketType.square": {
+      "t": "Square",
+      "d": "Square front pocket"
+    },
+    "backPocketType": {
+      "t": "Back pocket type",
+      "d": "The type of back pocket"
+    },
+    "backPocketType.standard": {
+      "t": "Standard",
+      "d": "Curved back pocket"
+    },
+    "backPocketType.hole": {
+      "t": "Hole",
+      "d": "Curved back pocket with a hole opening"
+    },
+    "backPocketType.diamond": {
+      "t": "Diamond",
+      "d": "Back pocket with a diamond shaped hole"
+    },
+    "backPocketType.square": {
+      "t": "Square",
+      "d": "Square back pocket"
+    },
+    "frontPocketCargo": {
+      "t": "Cargo front pocket",
+      "d": "Add extra space"
+    },
+    "frontPocketCargoYes": {
+      "t": "Cargo front pocket",
+      "d": "Add a strip of fabric to add depth to the front pocket"
+    },
+    "frontPocketCargoNo": {
+      "t": "Normal patch pocket",
+      "d": "No extra fabric added"
+    },
+    "backPocketCargo": {
+      "t": "Cargo back pocket",
+      "d": "Add extra space"
+    },
+    "backPocketCargoYes": {
+      "t": "Cargo back pocket",
+      "d": "Add a strip of fabric to add depth to the back pocket"
+    },
+    "backPocketCargoNo": {
+      "t": "Normal patch pocket",
+      "d": "No extra fabric added"
+    },
+    "frontPocketInside": {
+      "t": "Front pocket on the inside",
+      "d": "Invert the front pocket"
+    },
+    "frontPocketInsideYes": {
+      "t": "Move the pocket to the inside",
+      "d": "The patch pocket now becomes an internal pocket"
+    },
+    "frontPocketInsideNo": {
+      "t": "Normal patch pocket",
+      "d": "The pocket is on the outside"
+    },
+    "backPocketInside": {
+      "t": "Back pocket on the inside",
+      "d": "Invert the back pocket"
+    },
+    "backPocketInsideYes": {
+      "t": "Move the pocket to the inside",
+      "d": "The patch pocket now becomes an internal pocket"
+    },
+    "backPocketInsideNo": {
+      "t": "Normal patch pocket",
+      "d": "The pocket is on the outside"
+    },
+    "frontPocketCargoWidth": {
+      "t": "Front pocket cargo width",
+      "d": "Adjust the width of the extra strip of fabric"
+    },
+    "backPocketCargoWidth": {
+      "t": "Back pocket cargo width",
+      "d": "Adjust the width of the extra strip of fabric"
+    },
+    "fullness": {
+      "t": "Fullness",
+      "d": "Add extra fullness to the pant legs"
+    },
+    "waistReduction": {
+      "t": "Waist reduction",
+      "d": "Make the waist band smaller than calculated"
+    },
+    "HipsShift": {
+      "t": "Hip shift",
+      "d": "Shifts fabric from the front to the back. This is to compensate if you need extra space around the hips in the back of the front. Negative numbers move it to the back."
+    },
+    "gussetDepth": {
+      "t": "Gusset depth",
+      "d": "How far down the leg the gusset extends"
+    },
+    "gussetWidthFront": {
+      "t": "Gusset Width in the front",
+      "d": "How far up the front seam the gusset extends"
+    },
+    "gussetWidthBack": {
+      "t": "Gusset Width in the back",
+      "d": "How far up the back seam the gusset extends"
+    },
+    "gussetExtraSpace": {
+      "t": "Extra Gusset space",
+      "d": "Adds extra space between the fron and the back in the gusset"
+    },
+    "flyWidth": {
+      "t": "Fly width",
+      "d": "The width of the fly"
     }
+
 
 
   }

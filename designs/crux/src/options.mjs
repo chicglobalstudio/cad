@@ -15,10 +15,10 @@ export const waistbandBelowWaist = 0
 export const pctZtoR = 0.35
 export const pctRtoZin = 0.75
 export const pctRtoZup = 0.25
-export const pctRtoKin = { pct: 200, min: 0, max: 200, menu: 'advanced' }
-export const pctRtoKdown = { pct: 50, min: 0, max: 50, menu: 'advanced' }
-export const pctKtoRout = { pct: 8, min: 0, max: 50, menu: 'advanced' }
-export const pctKtoRup = { pct: 20, min: 0, max: 50, menu: 'advanced' }
+export const pctRtoKin = 2 //{ pct: 200, min: 0, max: 200, menu: 'advanced' }
+export const pctRtoKdown = 0.5 //{ pct: 50, min: 0, max: 50, menu: 'advanced' }
+export const pctKtoRout = 0.08 //{ pct: 8, min: 0, max: 50, menu: 'advanced' }
+export const pctKtoRup = 0.2 //{ pct: 20, min: 0, max: 50, menu: 'advanced' }
 export const pctKtoH = 0.7
 export const pctAtoT = 0.22
 

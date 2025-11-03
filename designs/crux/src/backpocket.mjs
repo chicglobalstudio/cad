@@ -43,6 +43,8 @@ export const backPocket = {
         'backPocketSeam',
         'backPocketLeftBottomCurve',
         'backPocketRightBottomCurve',
+        'waistSeamPocketPartLeft',
+        'waistSeamPocketPartRight',
         'curveLeftOfDart',
         'curveRightOfDart',
         'curveDart',
