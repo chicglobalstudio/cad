@@ -1,7 +1,5 @@
 import { frontPocketPoints } from './frontpocketpoints.mjs'
 
-const J = (o) => JSON.parse(JSON.stringify(o))
-
 export const front = {
   name: 'crux.front',
   from: frontPocketPoints,
@@ -19,20 +17,11 @@ export const front = {
     macro,
     part,
   }) => {
-    // console.log({
-    //   fp_paths: J(paths),
-    // })
-
     paths.flyFold.unhide().attr('class', 'fabric dashed').setText('basteHere', 'text-xs center')
 
     const waistDown = store.get('waistDown')
     const waistToKnee = measurements.waistToKnee - waistDown
     const hemToKneeInside = paths.sideSeamFront.length() - waistToKnee //- waistDown
-    // console.log({
-    //   l: paths.sideSeamFront.length(),
-    //   wtk: waistToKnee,
-    //   htki: hemToKneeInside,
-    // })
 
     if (
       options.articulatedKnee &&
@@ -42,11 +31,9 @@ export const front = {
       const artKneeOffset = measurements.knee * options.articulatedKneeSize
       const artKneeDart = measurements.knee * options.articulatedKneeDartSize
 
-      points.artKneeSideUp = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown //- artKneeOffset
-      )
+      points.artKneeSideUp = sideSeamInverse.shiftAlong(measurements.waistToKnee - waistDown)
       points.artKneeSideUpDart = sideSeamInverse.shiftAlong(
-        measurements.waistToKnee - waistDown + artKneeDart //- artKneeOffset
+        measurements.waistToKnee - waistDown + artKneeDart
       )
       console.log('here')
       points.artKneeSideDown = sideSeamInverse.shiftAlong(
@@ -74,10 +61,8 @@ export const front = {
 
       const insideSeamInverse = paths.insideSeamFront.reverse()
 
-      points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside /*+ artKneeOffset*/)
-      points.artKneeInsideUpDart = insideSeamInverse.shiftAlong(
-        hemToKneeInside - artKneeDart //+ artKneeOffset
-      )
+      points.artKneeInsideUp = insideSeamInverse.shiftAlong(hemToKneeInside)
+      points.artKneeInsideUpDart = insideSeamInverse.shiftAlong(hemToKneeInside - artKneeDart)
       points.artKneeInsideDown = insideSeamInverse.shiftAlong(hemToKneeInside - artKneeOffset * 2)
       points.artKneeInsideDownDart = insideSeamInverse.shiftAlong(
         hemToKneeInside + artKneeDart - artKneeOffset * 2
@@ -221,7 +206,6 @@ export const front = {
           .join(paths.frontPocketOpening.reverse())
           .close()
           .attr('class', 'fabric')
-        // .hide()
       } else {
         paths.seam = new Path()
           .move(points.waistSeamFrontStart)
@@ -255,9 +239,6 @@ export const front = {
     snippets.gussetFront = new Snippet('notch', points.gussetFront)
     snippets.gussetFrontLeg = new Snippet('notch', points.gussetFrontLeg)
 
-    // macro('pd', { d: 10, id: 'w', path: paths.waistSeamFront, force: true })
-    // macro('pd', { d: 10, id: 's', path: paths.sideSeamFront, force: true })
-
     if (complete) {
       const frontPath = paths.flyFold.join(paths.crotchSeamFront)
 
@@ -273,7 +254,6 @@ export const front = {
           paths.waistSeamFront.angleAt(points.indicatorWaistbandInside) + 90,
           measurements.waistToHips - waistDown
         )
-        // console.log('-----------------------------------------------------')
         if (
           options.frontPocketInside &&
           (options.frontPocketType === 'standard' || options.frontPocketType === 'square')
@@ -332,7 +312,6 @@ export const front = {
       })
 
       if (measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.97) {
-        // points.markerKneeSide = paths.sideSeamFrontFull
         points.markerKneeSide = paths.sideSeamFrontOriginal
           .reverse()
           .shiftAlong(
@@ -360,7 +339,6 @@ export const front = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
-        // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
 
       if (paths.frontPocketSeamMarker !== undefined)
@@ -385,8 +363,8 @@ export const front = {
     })
 
     macro('grainline', {
-      from: points.pocketBL.shiftFractionTowards(points.pocketTL, -1),
-      to: points.pocketBL.shiftFractionTowards(points.pocketTL, 0.4),
+      from: points.pocketBL.shiftFractionTowards(points.pocketTL, -0.8),
+      to: points.pocketBL.shiftFractionTowards(points.pocketTL, 0.65),
     })
 
     if (sa) {

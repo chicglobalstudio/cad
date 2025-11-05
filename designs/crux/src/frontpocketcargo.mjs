@@ -1,31 +1,13 @@
 import { frontPocket } from './frontpocket.mjs'
 
-const J = (o) => JSON.parse(JSON.stringify(o))
-
 export const frontPocketCargo = {
   name: 'crux.frontpocketcargo',
   after: [frontPocket],
   options: {},
-  draft: ({
-    options,
-    Point,
-    points,
-    Path,
-    paths,
-    Snippet,
-    snippets,
-    sa,
-    store,
-    measurements,
-    complete,
-    macro,
-    part,
-  }) => {
+  draft: ({ options, Point, points, Path, paths, sa, store, measurements, macro, part }) => {
     if (!options.frontPocketCargo) {
       return part.hide()
     }
-    // console.log({ store: J(store) })
-
     const cargoLength = store.get('frontPocketSeamCargoLength')
     const cargoWidth = measurements.waistToFloor * options.frontPocketCargoWidth
 
@@ -52,11 +34,6 @@ export const frontPocketCargo = {
         .curve(points.bottomCpUpLeft, points.bottom, points.bottom)
 
       diff = paths.left.length() - cargoLength
-
-      // console.log({
-      //   i: iteration,
-      //   d: diff,
-      // })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
     if (iteration >= 100) {
       log.error('Could not create the cargo strip')
@@ -85,12 +62,8 @@ export const frontPocketCargo = {
       align: 'center',
       scale: 0.25,
       rotation: 90,
+      classes: { nr: 'text-xl note font-bold' },
     })
-
-    // macro('grainline', {
-    //   from: points.frontPocketBottomLeftUp.shift(0, 10),
-    //   to: points.frontPocketTopLeft.shift(0, 10),
-    // })
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')

@@ -1,14 +1,5 @@
 import { cbqc } from '@freesewing/core'
 import { frontpoints as corneliusFrontpoints } from '@freesewing/cornelius'
-// import { pointOnPath } from './shared.mjs'
-
-// import {
-//   pathsInsidePath,
-//   backPocketPresets,
-//   // frontPocketPresets,
-//   createBackPocketOpening,
-//   // createFrontPocketOpening,
-// } from './shared.mjs'
 import { rotateDistanceForP3, rotateDistanceForP4 } from './backutils.mjs'
 import * as options from './options.mjs'
 
@@ -45,13 +36,9 @@ export const basepoints = {
     store,
     log,
     macro,
-    complete,
     utils,
     part,
   }) => {
-    // console.log({ m: JSON.parse(JSON.stringify(measurements)) })
-    // console.log({ options: JSON.parse(JSON.stringify(options)) })
-
     const hipsFront = measurements.hips * 0.5 + options.hipsShift * measurements.hips
     const hipsBack = measurements.hips * 0.5 - options.hipsShift * measurements.hips
     const waistToHipsFront = measurements.waist - measurements.waistBack - hipsFront
@@ -79,50 +66,31 @@ export const basepoints = {
     store.set('hipsFront', hipsFront)
     store.set('hipsBack', hipsBack)
     store.set('legLength', legLength)
-    // console.log({
-    //   waistbandTargetFront: waistbandTargetFront,
-    //   waistbandTargetBack: waistbandTargetBack,
-    // })
 
-    // console.log({
-    //   wf: measurements.waist - measurements.waistBack,
-    //   hif: hipsFront,
-    //   hib: hipsBack,
-    //   w2h: measurements.waist - measurements.waistBack - hipsBack,
-    //   t: waistToHipsFront * (1 - options.waistbandLower) + hipsFront,
-    // })
-
-    const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
+    // const inseam = measurements.inseam - (measurements.waistToFloor - measurements.waistToKnee)
     // const waistDown = measurements.waistToHips * options.waistbandBelowWaist
     const waistDown = measurements.waistToHips * options.waistbandLower
     const waistbandToFloor = measurements.waistToFloor - waistDown
     const seatFront = measurements.seat - measurements.seatBack
     store.set('waistDown', waistDown)
 
-    // console.log({ seat: store.get('seat'), seatFront: seatFront })
     points.pE = points.pA.shift(180, seatFront / 4)
     points.pF = points.pA.shift(180, seatFront / 2)
     points.pD = points.pO.shift(180, seatFront / 4)
     points.pH = points.pC.shift(180, seatFront / 4)
     points.pG = points.pO.shift(180, seatFront / 2)
 
-    // points.pE.addCircle(6)
     points.wHips = points.pE.shift(
       90,
       measurements.waistToFloor - measurements.inseam - measurements.waistToHips
     )
-    // points.wHipsTemp = points.wHips.clone().addCircle(9)
-    // points.wHipsLeft = points.wHips.shift(180, measurements.hips / 8) // .addCircle(6)
-    // points.wHipsRight = points.wHips.shift(0, measurements.hips / 8) // .addCircle(6)
 
     points.newWaistBand = points.wHips.shift(
       90,
       measurements.waistToHips * (1 - options.waistbandLower)
     )
-    // points.newWaistBandTemp = points.newWaistBand.clone().addCircle(4)
 
-    // points.floorMiddle = points.pD.shift(270, waistbandToFloor) //.addCircle(3)
-    points.floorMiddle = points.pD.shift(270, measurements.waistToFloor) //.addCircle(3)
+    points.floorMiddle = points.pD.shift(270, measurements.waistToFloor)
     points.floorSide = points.floorMiddle.shift(0, measurements.heel / 4)
     points.floorIn = points.floorMiddle.shift(180, measurements.heel / 4)
 
@@ -137,7 +105,6 @@ export const basepoints = {
     do {
       pUtemp = pUtemp.shift(180, diff)
       pUcpAtemp = pUtemp.shiftFractionTowards(points.pAextraCPu, options.pctUtoA)
-      // console.log('-------------')
 
       paths.sideSeamFront = new Path()
         .move(points.floorSide)
@@ -150,7 +117,6 @@ export const basepoints = {
 
       diff = points.frontWaistSide.dist(points.frontWaistCenter) - waistbandTargetFront
       iteration++
-      // console.log({ i: iteration, d: diff })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
     if (iteration >= 100) {
       log.error('Could not create the sdie seam')
@@ -175,7 +141,6 @@ export const basepoints = {
       waistAngle -= 180
     }
 
-    // paths.waistSeamFront = paths.waistSeam
     paths.waistSeamFront = new Path()
       .move(points.frontWaistSide)
       .line(points.frontWaistCenter)
@@ -218,8 +183,6 @@ export const basepoints = {
       .curve(points.pZcpR, points.pRcpZ, points.pR)
       .hide()
 
-    // macro('pd',{d:10,path:paths.crotchSeamFront,force:true})
-
     points.pRcpK = points.pR
       .shiftFractionTowards(points.pF, options.pctRtoKin)
       .shiftFractionTowards(points.pK, options.pctRtoKdown)
@@ -235,15 +198,6 @@ export const basepoints = {
       .curve(points.pRcpK, points.floorInCpR, points.floorIn)
       .hide()
     store.set('insideSeamFront', paths.insideSeamFront.length())
-    // points.hemIn = paths.insideSeamFront.shiftAlong(waistToFloor * options.legLength)
-    // paths.insideSeamFront = paths.insideSeamFront.split(points)
-    // points.hemInCpR = points.hemIn
-    // .shiftFractionTowards(points.pH, -1 * (options.pctKtoRout + options.fullness))
-    // .shiftFractionTowards(points.pR, options.pctKtoRup)
-    // paths.insideSeamFront = new Path()
-    // .move(points.pR)
-    // .curve(points.pRcpK, points.hemInCpR, points.hemIn)
-    // .hide()
 
     paths.insideSeamFrontTemp = paths.insideSeamFront.clone().unhide().setClass('lining').hide() // ExtraLine
 
@@ -271,10 +225,6 @@ export const basepoints = {
     iteration = 0
     const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
     do {
-      // console.log({
-      //   iteration: iteration,
-      //   d: diff,
-      // })
       const angleSide = points.floorSide.angle(points.frontWaistCenterTemp)
       points.frontWaistCenterTemp = points.frontWaistCenterTemp.shift(angleSide + 90, diff)
       paths.waistSeamFrontTemp = new Path()
@@ -289,16 +239,10 @@ export const basepoints = {
 
       diff = paths.waistSeamFrontTemp.length() - waistbandTargetFront
       iteration++
-      // console.log({
-      //   iteration: iteration,
-      //   d: diff,
-      // })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
-
-    // console.log({
-    //   angleSide: angleSide,
-    //   newAngle: points.floorSide.angle(points.frontWaistCenterTemp),
-    // })
+    if (iteration >= 100) {
+      log.error('Could not find the waist center point within 100 iterations')
+    }
 
     paths.sideSeamFrontTemp = paths.sideSeamFrontTemp.rotate(
       points.floorSide.angle(points.frontWaistCenterTemp) - angleSide,
@@ -313,29 +257,10 @@ export const basepoints = {
     points.waistSeamFrontStart = paths.waistSeamFront.start()
 
     store.set('sideSeamFront', paths.sideSeamFront.length())
-    // console.log({
-    //   w2f: measurements.waistToFloor,
-    //   sl: paths.sideSeamFront.length(),
-    //   wb2f: waistbandToFloor,
-    //   wd: waistDown,
-    // })
 
-    // points.hemMiddle = points.pD.shift(270, waistToFloor * options.legLength) //.addCircle(3)
-    // points.hemSide = points.hemMiddle.shift(0, measurements.heel / 4)
-    // points.hemIn = points.hemMiddle.shift(180, measurements.heel / 4)
     points.hemSide = paths.sideSeamFront.reverse().shiftAlong(waistbandToFloor * legLength)
-    // points.hemSideCpA = points.hemSide.shift(points.floorSide.angle(points.floorSideCpA),points.floorSide.dist(points.floorSideCpA))
-    // console.log('=============')
-    // paths.sideSeamFront = new Path()
-    //   .move(points.hemSide)
-    //   .curve(points.hemSideCpA, points.pAextraCPj, points.pAextra)
-    //   .curve(points.pAextraCPu, points.pUcpA, points.pU)
-    //   .hide()
     paths.sideSeamFront = paths.sideSeamFront.split(points.hemSide)[1].hide()
     store.set('sideSeamFrontHem', paths.sideSeamFront.length())
-
-    // console.log({ po: JSON.parse(JSON.stringify(points)) })
-    // console.log({ pa: JSON.parse(JSON.stringify(paths)) })
 
     points.hemIn = paths.insideSeamFront.intersectsY(points.hemSide.y)[0]
 
@@ -357,12 +282,6 @@ export const basepoints = {
       store.get('insideSeamFront') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront)
     )
 
-    // console.log({
-    //   a: store.get('insideSeamFront') * options.gussetDepth * 0.25,
-    //   b: store.get('insideSeamFront') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
-    //   c: store.get('insideSeamFront') * options.gussetDepth * 0.5 * options.gussetWidthFront,
-    // })
-
     paths.gussetFront = new Path()
       .move(points.gussetFront)
       .curve(points.gussetFrontCp, points.gussetFrontLeg, points.gussetFrontLeg)
@@ -376,18 +295,10 @@ export const basepoints = {
     paths.insideSeamFront = isfa[1].hide()
     paths.gussetLegFront = isfa[0].hide()
 
-    // paths.gussetFrontOutline = new Path()
-    // .move(points.gussetFront)
-    // .join(paths.gussetCrotchFront)
-    // .join(paths.gussetLegFront)
-    // .addClass('lining')
-
     let tempP = null
 
-    // const seat = store.get('seat')
     const seat = measurements.seatBack
 
-    // points.p2 = points.frontWaistMiddle.shift(90, seat / 11 + halfInch)
     points.p2 = points.frontWaistMiddle.shift(90, seat / 12 /* + halfInch*/)
     points.p10 = points.floorIn.shiftTowards(points.floorMiddle, -halfInch)
     rotateDistanceForP3(part, points.pR.clone(), halfInch * 2, points.floorIn)
@@ -395,44 +306,16 @@ export const basepoints = {
     points.p11 = points.floorSide.shiftTowards(points.pH, -halfInch)
 
     rotateDistanceForP4(part, points.pU, -1 * (waist / 2 + halfInch), points.p11, points.p2)
-    // console.log('=====================')
-    // console.log(paths.sideSeamBack.length())
-    // points.hemInBack = points.hemIn.shiftTowards(points.hemMiddle, -halfInch)
-    // points.hemInBack = paths.insideSeamBack.shiftAlong(waistToFloor * options.legLength)
-    // points.hemInBack = paths.insideSeamBack.intersectsY(points.hemSide.y)[0]
-    // points.hemSideBack = paths.sideSeamBack.intersectsY(points.hemSide.y)[0]
     points.hemInBack = paths.insideSeamBack.shiftAlong(store.get('insideSeamFrontHem'))
     points.hemSideBack = paths.sideSeamBack.shiftAlong(
       store.get('sideSeamFront') - store.get('sideSeamFrontHem')
     )
-
-    // const curveWithDart = addDartToCurve(
-    //     part,
-    //     paths.waistBandBack,
-    //     paths.waistBandBack.length() * 0.45,
-    //     (measurements.seatBack * 0.5 - store.get('waistbandTargetBack')) * 0.8,
-    //     (measurements.waistToSeat - waistDown) *-.7
-    //   )
-
-    //   console.log({
-    //     curveWithDart: JSON.parse(JSON.stringify(curveWithDart)),
-    //     d: measurements.waistToSeat ,
-    //     d1: waistDown,
-    //     d2: measurements.waistToSeat - waistDown
-    //   })
-
-    // macro('pd',{d:10,id:'left',path:paths.curveLeftOfDart,force:true})
-    // macro('ld',{d:10,id:'dart',from:paths.curveDart.start(),to:paths.curveDart.end(),force:true})
-    // macro('pd',{d:10,id:'right',path:paths.curveRightOfDart,force:true})
-
-    // macro('pd',{d:-10,id:'wbs',path:paths.waistBandBack,force:true})
 
     paths.insideSeamBackTemp = paths.insideSeamBack.clone().addClass('canvas').hide() // ExtraLine
 
     store.set('insideSeamBack', paths.insideSeamBack.length())
     paths.sideSeamBack = paths.sideSeamBack.split(points.hemSideBack)[1].hide()
     paths.insideSeamBack = paths.insideSeamBack.split(points.hemInBack)[0].hide()
-    // console.log(paths.sideSeamBack.length())
 
     points.p2a = points.p2.shiftTowards(points.p4, halfInch)
 
@@ -446,10 +329,6 @@ export const basepoints = {
       .shiftFractionTowards(points.pF, options.pctRtoZin)
       .shiftFractionTowards(points.p5, options.pctRtoZup / 4)
 
-    // points.p2cp5 = points.p2.shift(
-    //   points.p2.angle(points.p4) - 90,
-    //   points.p2.dist(points.p5) * options.pctZtoR
-    // )
     points.p2cp5 = points.p2.shiftFractionTowards(points.p5, options.pctZtoR)
     points.p5cp2 = points.p5.shift(
       points.p5.angle(points.p5cp3) + 180,
@@ -468,12 +347,6 @@ export const basepoints = {
 
     paths.legSeamBack = new Path().move(points.hemInBack).line(points.hemSideBack).hide()
     store.set('legSeamBack', paths.legSeamBack.length())
-
-    // paths.waistSeamBack = new Path()
-    //   .move(points.p4)
-    //   .line(points.p2)
-    //   .hide()
-    //   .addText('target: ' + waistbandTargetBack, 'note center')
 
     paths.waistSeamBackSA = new Path()
       .move(points.p4)
@@ -501,12 +374,6 @@ export const basepoints = {
       store.get('insideSeamBack') * options.gussetDepth * 0.75 * (1 - options.gussetWidthBack * 4)
     )
 
-    // console.log({
-    //   a: store.get('insideSeamBack') * options.gussetDepth * 0.25,
-    //   b: store.get('insideSeamBack') * options.gussetDepth * 0.5 * (1 - options.gussetWidthFront),
-    //   c: store.get('insideSeamBack') * options.gussetDepth * 0.5 * options.gussetWidthFront,
-    // })
-
     paths.gussetBack = new Path()
       .move(points.gussetBack)
       .curve(points.gussetBackCp, points.gussetBackLeg, points.gussetBackLeg)
@@ -519,210 +386,6 @@ export const basepoints = {
     const isba = paths.insideSeamBack.split(points.gussetBackLeg)
     paths.insideSeamBack = isba[1].hide()
     paths.gussetLegBack = isba[0].hide()
-
-    // if (false) {
-    //   const backPocketType =
-    //     options.backPocketType === 'custom' ? options : backPocketPresets[options.backPocketType]
-    //   const oBackPocketWidth = backPocketType.backPocketWidth
-    //   const oBackPocketHeight = backPocketType.backPocketHeight
-    //   const oBackPocketCurve = backPocketType.backPocketCurve
-    //   const oBackPocketOpening = backPocketType.backPocketOpening
-    //   const oBackPocketOpeningSquareness = backPocketType.backPocketOpeningSquareness
-    //   const oBackPocketOpeningAspect = backPocketType.backPocketOpeningAspect
-    //   const oBackPocketOpeningOffset = backPocketType.backPocketOpeningOffset
-
-    //   console.log({
-    //     oBackPocketWidth: oBackPocketWidth,
-    //     oBackPocketHeight: oBackPocketHeight,
-    //     oBackPocketCurve: oBackPocketCurve,
-    //     oBackPocketOpening: oBackPocketOpening,
-    //     oBackPocketOpeningSquareness: oBackPocketOpeningSquareness,
-    //     oBackPocketOpeningAspect: oBackPocketOpeningAspect,
-    //     oBackPocketOpeningOffset: oBackPocketOpeningOffset,
-    //     ll: paths.curveLeftOfDart.length(),
-    //     lr: paths.curveRightOfDart.length(),
-    //   })
-
-    //   points.backPocketTopLeft = paths.curveLeftOfDart.shiftFractionAlong(oBackPocketWidth * 4)
-    //   points.backPocketTopRight = paths.curveRightOfDart
-    //     .reverse()
-    //     .shiftFractionAlong(oBackPocketWidth * 4)
-    //   points.backPocketTopMiddle = points.backPocketTopLeft.shiftFractionTowards(
-    //     points.backPocketTopRight,
-    //     0.5
-    //   )
-    //   const oBackPocketAngle = points.backPocketTopRight.angle(points.backPocketTopLeft)
-    //   store.set('backAngle', oBackPocketAngle)
-
-    //   points.backPocketBottomLeft = points.backPocketTopLeft.shift(
-    //     oBackPocketAngle + 90,
-    //     measurements.waistToKnee * oBackPocketHeight
-    //   )
-    //   points.backPocketBottomRight = points.backPocketTopRight.shift(
-    //     oBackPocketAngle + 90,
-    //     measurements.waistToKnee * oBackPocketHeight
-    //   )
-    //   points.backPocketBottomMiddle = points.backPocketBottomLeft.shiftFractionTowards(
-    //     points.backPocketBottomRight,
-    //     0.5
-    //   )
-
-    //   const backPocketWidth = points.backPocketBottomLeft.dist(points.backPocketBottomRight)
-    //   const backPocketCurveSize = oBackPocketCurve * backPocketWidth * 0.5
-    //   const backPocketControlSize = backPocketCurveSize * cbqc
-
-    //   points.backPocketBottomLeftUp = points.backPocketBottomLeft.shift(
-    //     oBackPocketAngle - 90,
-    //     backPocketCurveSize
-    //   )
-    //   points.backPocketBottomRightUp = points.backPocketBottomRight.shift(
-    //     oBackPocketAngle - 90,
-    //     backPocketCurveSize
-    //   )
-    //   points.backPocketBottomLeftRight = points.backPocketBottomLeft.shift(
-    //     oBackPocketAngle - 180,
-    //     backPocketCurveSize
-    //   )
-    //   points.backPocketBottomRightLeft = points.backPocketBottomRight.shift(
-    //     oBackPocketAngle,
-    //     backPocketCurveSize
-    //   )
-
-    //   points.backPocketBottomLeftToUpCp = points.backPocketBottomLeft.shift(
-    //     oBackPocketAngle - 90,
-    //     backPocketControlSize
-    //   )
-    //   points.backPocketBottomLeftToRightCp = points.backPocketBottomLeft.shift(
-    //     oBackPocketAngle - 180,
-    //     backPocketControlSize
-    //   )
-    //   points.backPocketBottomRightToUpCp = points.backPocketBottomRight.shift(
-    //     oBackPocketAngle - 90,
-    //     backPocketControlSize
-    //   )
-    //   points.backPocketBottomRightToLeftCp = points.backPocketBottomRight.shift(
-    //     oBackPocketAngle,
-    //     backPocketControlSize
-    //   )
-
-    //   paths.backPocketLeftBottomCurve = new Path()
-    //     .move(points.backPocketBottomLeftUp)
-    //     .curve(
-    //       points.backPocketBottomLeftToUpCp,
-    //       points.backPocketBottomLeftToRightCp,
-    //       points.backPocketBottomLeftRight
-    //     )
-    //     .hide()
-
-    //   paths.backPocketRightBottomCurve = new Path()
-    //     .move(points.backPocketBottomRightLeft)
-    //     .curve(
-    //       points.backPocketBottomRightToLeftCp,
-    //       points.backPocketBottomRightToUpCp,
-    //       points.backPocketBottomRightUp
-    //     )
-    //     .hide()
-
-    //   const backCBQG = cbqc * (1 - oBackPocketOpeningSquareness)
-
-    //   createBackPocketOpening(
-    //     part,
-    //     oBackPocketAngle,
-    //     backPocketWidth,
-    //     backCBQG,
-    //     oBackPocketOpening,
-    //     oBackPocketOpeningOffset,
-    //     oBackPocketOpeningAspect
-    //   )
-
-    //   // console.log({
-    //   //   s0: paths.waistSeamBack.split(points.backPocketTopLeft)[0],
-    //   //   s1: paths.waistSeamBack.split(points.backPocketTopLeft)[1],
-    //   // })
-
-    //   paths.backPocketSeam = paths.waistSeamBack
-    //     .clone()
-    //     .split(points.backPocketTopLeft)[0]
-    //     .split(points.backPocketTopRight)[1]
-    //     .line(points.backPocketBottomLeftUp)
-    //     .join(paths.backPocketLeftBottomCurve)
-    //     .line(points.backPocketBottomRightLeft)
-    //     .join(paths.backPocketRightBottomCurve)
-    //     .line(points.backPocketTopRight)
-    //     .close()
-    //     .hide()
-
-    //   // paths.backPocketSeamOutline = paths.backPocketSeam.clone().hide()
-    //   paths.backPocketSeamOutline = paths.waistSeamBackSA
-    //     .clone()
-    //     .split(points.backPocketTopLeft)[0]
-    //     .split(points.backPocketTopRight)[1]
-    //     .line(points.backPocketBottomLeftUp)
-    //     .join(paths.backPocketLeftBottomCurve)
-    //     .line(points.backPocketBottomRightLeft)
-    //     .join(paths.backPocketRightBottomCurve)
-    //     .line(points.backPocketTopRight)
-    //     .close()
-    //     .hide()
-
-    //   const backSegments = pathsInsidePath(paths.backPocketSeam, paths.backPocketOpening)
-    //   console.log('aaa')
-    //   console.log({
-    //     bs: JSON.parse(JSON.stringify(backSegments)),
-    //   })
-
-    //   store.set(
-    //     'backPocketSeamCargoLength',
-    //     new Path()
-    //       .move(
-    //         pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft)
-    //           ? points.backPocketTopLeft
-    //           : points.waistSeamBackStart
-    //       )
-    //       .line(points.backPocketBottomLeftUp)
-    //       .join(paths.backPocketLeftBottomCurve)
-    //       .line(points.backPocketBottomRightLeft)
-    //       .join(paths.backPocketRightBottomCurve)
-    //       .line(
-    //         pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight)
-    //           ? points.backPocketTopRight
-    //           : points.backPocketBackOpeningSeam
-    //       )
-    //       .length()
-    //   )
-
-    //   // const colors = [
-    //   //   'note',
-    //   //   'lining',
-    //   //   'canvas',
-    //   //   'mark',
-    //   //   'various',
-    //   //   'contrast',
-    //   //   'interfacing',
-    //   //   'canvas',
-    //   //   'mark',
-    //   // ]
-    //   // if (backSegments.length > 0) {
-    //   //   for (let i = 0; i < backSegments.length; i++) {
-    //   //     paths['segment1_' + i] = backSegments[i].parent
-    //   //       .clone()
-    //   //       .addClass('stroke-lg ' + colors[i])
-    //   //       .unhide()
-    //   //       .addText('segment'+i,'stroke-lg text-xl center bold ' + colors[i])
-    //   //     paths['segment2_' + i] = backSegments[i].path
-    //   //       .clone()
-    //   //       .addClass('stroke-lg ' + colors[i])
-    //   //       .unhide()
-    //   //       .addText(i.toFixed(0),'stroke-lg text-xl center bold ' + colors[i])
-    //   //   }
-    //   // }
-
-    //   store.set('backPocketSegments', backSegments)
-    //   console.log({
-    //     points: JSON.parse(JSON.stringify(points)),
-    //     paths: JSON.parse(JSON.stringify(paths)),
-    //   })
-    // }
 
     return part
   },

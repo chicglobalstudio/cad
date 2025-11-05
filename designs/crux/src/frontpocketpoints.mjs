@@ -1,17 +1,7 @@
 import { cbqc } from '@freesewing/core'
-// import { pointOnPath } from './shared.mjs'
 
-import {
-  // pathsInsidePath,
-  // backPocketPresets,
-  frontPocketPresets,
-  // createBackPocketOpening,
-  createFrontPocketOpening,
-} from './shared.mjs'
-// import { rotateDistanceForP3, rotateDistanceForP4, addDartToCurve } from './backutils.mjs'
+import { frontPocketPresets, createFrontPocketOpening } from './shared.mjs'
 import { basepoints } from './basepoints.mjs'
-
-const J = (o) => JSON.parse(JSON.stringify(o))
 
 export const frontPocketPoints = {
   name: 'crux.frontpocketpoints',
@@ -21,22 +11,7 @@ export const frontPocketPoints = {
     from: true,
     inherited: true,
   },
-  draft: ({
-    options,
-    measurements,
-    Point,
-    Path,
-    points,
-    paths,
-    store,
-    log,
-    macro,
-    complete,
-    utils,
-    part,
-  }) => {
-    // const frontPocketType =
-    //   options.frontPocketType === 'custom' ? options : frontPocketPresets[options.frontPocketType]
+  draft: ({ options, measurements, Point, Path, points, paths, store, part }) => {
     const frontPocketType = frontPocketPresets[options.frontPocketType]
     const oFrontPocketWidth = frontPocketType.frontPocketWidth
     const oFrontPocketHeight = frontPocketType.frontPocketHeight
@@ -64,40 +39,13 @@ export const frontPocketPoints = {
       points.frontPocketTopLeft.x,
       points.frontPocketBottomRight.y
     )
-    // points.sideSeamEdgeRight = paths.sideSeamFront.edge('right')
-    // const rightMostEdge =
-    //   points.frontPocketBottomRight.y > points.sideSeamEdgeRight.y
-    //     ? Math.max(points.frontPocketBottomRight.x, points.sideSeamEdgeRight.x)
-    //     : points.frontPocketBottomRight.x
-    // const pocketMaxWidth = Math.min(
-    //   points.frontPocketBottomRight.x - points.frontPocketBottomLeft.x,
-    //   points.sideSeamEdgeRight.x - points.frontPocketBottomLeft.x
-    // )
-    // console.log({
-    //   pocketMaxWidth: pocketMaxWidth,
-    //   pocketBottomRight: points.frontPocketBottomRight.x,
-    //   pocketBottomLeft: points.frontPocketBottomLeft.x,
-    //   sideSeamEdgeRight: points.sideSeamEdgeRight.x,
-    //   pocketBottomLeft: points.frontPocketBottomLeft.x,
-    // })
-
-    // paths.frontPocketSideSeam = paths.sideSeamFront.split(points.frontPocketBottomRight)[1]
     const pocketMaxWidth = points.frontPocketBottomRight.x - points.frontPocketBottomLeft.x
 
     const frontPocketWidth = points.frontPocketBottomLeft.dist(points.frontPocketBottomRight)
-    // const pocketCurveSize = frontPocketWidth * oFrontPocketCurve
     const pocketCurveSize = Math.min(frontPocketWidth * oFrontPocketCurve, pocketMaxWidth * 0.52)
     const pocketControlSize = pocketCurveSize * cbqc
     const mycbqc = cbqc * (1 - oFrontPocketOpeningSquareness)
 
-    // console.log({
-    //   frontPocketWidth: frontPocketWidth,
-    //   pocketMaxWidth: pocketMaxWidth,
-    //   pocketCurveSize: pocketCurveSize,
-    //   pocketControlSize: pocketControlSize,
-    //   curveSize: frontPocketWidth * oFrontPocketCurve,
-    //   curveMaxSize: pocketMaxWidth * 0.55,
-    // })
     points.frontPocketBottomLeftUp = points.frontPocketBottomLeft.shift(90, pocketCurveSize)
     points.frontPocketBottomLeftRight = points.frontPocketBottomLeft.shift(0, pocketCurveSize)
     points.frontPocketBottomLeftToUpCp = points.frontPocketBottomLeft.shift(90, pocketControlSize)
@@ -106,21 +54,14 @@ export const frontPocketPoints = {
       points.frontPocketBottomRight.x + 10,
       points.frontPocketBottomRight.y
     )
-    // points.frontPocketBottomRightHelper = new Point(
-    //   rightMostEdge + 10,
-    //   points.frontPocketBottomRight.y
-    // )
-    // points.frontPocketBottomRightUp = points.frontPocketBottomRight.shift(90, pocketCurveSize)
     points.frontPocketBottomRightUp = pocketBottomRightHelper.shift(90, pocketCurveSize)
     points.frontPocketBottomRightLeft = pocketBottomRightHelper.shift(180, pocketCurveSize)
     points.frontPocketBottomRightToLeftCp = pocketBottomRightHelper.shift(180, pocketControlSize)
-    // points.frontPocketBottomRightToUpCp = pocketBottomRightHelper.shift(90, pocketControlSize)
 
     if (points.frontPocketBottomRightToLeftCp.x > points.frontPocketBottomRight.x) {
       points.frontPocketBottomRightUp = points.frontPocketBottomRight.copy()
       points.frontPocketBottomRightLeft = points.frontPocketBottomRight.copy()
       points.frontPocketBottomRightToLeftCp = points.frontPocketBottomRight.copy()
-      //   points.frontPocketBottomRightToUpCp = points.frontPocketBottomRight.copy()
     }
     paths.frontPocketLeftBottomCurve = new Path()
       .move(points.frontPocketBottomLeftUp)
@@ -131,15 +72,6 @@ export const frontPocketPoints = {
       )
       .hide()
 
-    // paths.frontPocketRightBottomCurve = new Path()
-    //   .move(points.frontPocketBottomRightLeft)
-    //   .curve(
-    //     points.frontPocketBottomRightToLeftCp,
-    //     points.frontPocketBottomRightToUpCp,
-    //     points.frontPocketBottomRightUp
-    //   )
-    //   .hide()
-
     createFrontPocketOpening(
       part,
       frontPocketWidth,
@@ -149,11 +81,9 @@ export const frontPocketPoints = {
       oFrontPocketOpeningAspect
     )
 
-    // switch (options.frontPocketType) {
-    //   case 'standard':
-    points.frontPocketBottomRight = paths.sideSeamFront.reverse().shiftAlong(
-      measurements.waistToKnee * oFrontPocketHeight - frontPocketWidth * 0.45 //oFrontPocketOpeningOffset
-    )
+    points.frontPocketBottomRight = paths.sideSeamFront
+      .reverse()
+      .shiftAlong(measurements.waistToKnee * oFrontPocketHeight - frontPocketWidth * 0.45)
     splits = paths.sideSeamFront.split(points.frontPocketBottomRight)
     paths.sideSeamFrontLower = splits[0].hide()
     paths.sideSeamFrontUpper = splits[1].hide()
@@ -163,10 +93,6 @@ export const frontPocketPoints = {
     )
 
     if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
-      // if(options.frontPocketType === 'square'){
-      //     points.frontPocketTopMiddle.x = points.fpL.x
-      //     points.fpL2T.y =points.frontPocketTopMiddle.y
-      // }
       splits = paths.waistSeamFrontOutside.split(points.frontPocketTopMiddle)
       paths.waistSeamFrontOutside = splits[0].hide()
       paths.waistSeamFrontMiddle = splits[1].hide()
@@ -242,7 +168,6 @@ export const frontPocketPoints = {
           points.frontPocketOpeningSideSeam,
           points.frontPocketOpeningSideSeam
         )
-        // .line(points.frontPocketOpeningSideSeam)
         .hide()
     } else if (options.frontPocketType === 'hole' || options.frontPocketType === 'diamond') {
       paths.frontPocketOpening = new Path()
@@ -255,8 +180,6 @@ export const frontPocketPoints = {
     }
 
     store.set('frontPocketSeamCargoLength', paths.frontPocketSeamMarker.length())
-
-    // console.log({ froPaths: J(paths), froPoints: J(points) })
 
     return part
   },

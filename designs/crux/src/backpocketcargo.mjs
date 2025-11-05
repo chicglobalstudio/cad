@@ -4,21 +4,7 @@ export const backPocketCargo = {
   name: 'crux.backpocketcargo',
   after: [backPocket],
   options: {},
-  draft: ({
-    options,
-    Point,
-    points,
-    Path,
-    paths,
-    Snippet,
-    snippets,
-    sa,
-    store,
-    measurements,
-    complete,
-    macro,
-    part,
-  }) => {
+  draft: ({ options, Point, points, Path, paths, sa, store, measurements, macro, part }) => {
     if (!options.backPocketCargo) {
       return part.hide()
     }
@@ -49,11 +35,6 @@ export const backPocketCargo = {
         .curve(points.bottomCpUpLeft, points.bottom, points.bottom)
 
       diff = paths.left.length() - cargoLength
-
-      // console.log({
-      //   i: iteration,
-      //   d: diff,
-      // })
     } while (iteration < 100 && (diff > 0.1 || diff < -0.1))
     if (iteration >= 100) {
       log.error('Could not create the cargo strip')
@@ -82,12 +63,8 @@ export const backPocketCargo = {
       align: 'center',
       scale: 0.25,
       rotation: 90,
+      classes: { nr: 'text-xl note font-bold' },
     })
-
-    // macro('grainline', {
-    //   from: points.backPocketBottomLeftUp.shift(0, 10),
-    //   to: points.backPocketTopLeft.shift(0, 10),
-    // })
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')

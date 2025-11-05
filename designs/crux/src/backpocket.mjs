@@ -1,35 +1,13 @@
 import { backPocketPoints } from './backpocketpoints.mjs'
-// import { back } from './back.mjs'
-// import { front } from './front.mjs'
-// import { gusset } from './gusset.mjs'
-import { /*createBackPocketSeams,*/ pointOnPath } from './shared.mjs'
+import { pointOnPath } from './shared.mjs'
 
 const J = (o) => JSON.parse(JSON.stringify(o))
 
 export const backPocket = {
   name: 'crux.backpocket',
   from: backPocketPoints,
-  // after: [back, front, gusset],
   options: {},
-  draft: ({
-    options,
-    Point,
-    points,
-    Path,
-    paths,
-    Snippet,
-    snippets,
-    sa,
-    store,
-    measurements,
-    complete,
-    macro,
-    log,
-    part,
-  }) => {
-    console.log({ bppaths: J(paths), bppoints: J(points) })
-    // createBackPocketSeams(part)
-
+  draft: ({ options, points, Path, paths, Snippet, snippets, sa, store, macro, log, part }) => {
     const backAngle = store.get('backAngle')
 
     macro('transform', {
@@ -88,19 +66,8 @@ export const backPocket = {
     paths.curveLeftOfDart.hide()
     paths.backPocketSeamOutline.hide()
     paths.waistSeamPocketPart.hide()
+
     if (options.backPocketType !== 'square') paths.opening.hide()
-
-    // paths.opening = new Path()
-    //   .move(points.bpT)
-    //   .curve(points.bpT2L, points.bpL2T, points.bpL)
-    //   .curve(points.bpL2B, points.bpB2L, points.bpB)
-    //   .curve(points.bpB2R, points.bpR2B, points.bpR)
-    //   .curve(points.bpR2T, points.bpT2R, points.bpT)
-
-    // console.log({
-    //   points: JSON.parse(JSON.stringify(points)),
-    //   paths: JSON.parse(JSON.stringify(paths)),
-    // })
 
     if (options.backPocketInside && options.backPocketType !== 'square') {
       paths.backPocketSeam = paths.curveRightOfDart
@@ -128,8 +95,6 @@ export const backPocket = {
         .line(points.backPocketTopRight)
         .close()
         .hide()
-
-      // paths.backPocketSeam = paths.backPocketSeamOutline.clone().unhide()
     } else {
       if (options.backPocketType === 'hole' || options.backPocketType === 'diamond') {
         paths.opening.unhide()
@@ -156,49 +121,21 @@ export const backPocket = {
             .line(points.backPocketTopRight)
             .attr('class', 'fabric dashed')
             .setText('fold', 'text-s center')
-          // console.log({
-          //   ps: JSON.parse(JSON.stringify(points)),
-          //   pa: JSON.parse(JSON.stringify(paths)),
-          // })
         }
       }
       paths.backPocketSeamSA = paths.backPocketSeam.clone().hide()
     }
 
-    // return part
-
-    // if (paths.backPocketOpeningSeam) paths.backPocketOpeningSeam.unhide()
-    // console.log({ bpp: J(paths) })
     paths.backPocketSeam.unhide()
-    // return part?
     if (paths.backPocketSeam === undefined) {
       log.error('Pocket seam is missing!')
 
       return part.hide()
     }
 
-    // const colors = ['note', 'lining', 'canvas', 'mark', 'various']
-    // if (segments.length > 0) {
-    //   for (let i = 0; i < segments.length; i++) {
-    //     paths['segment1_' + i] = segments[i].parent
-    //       .clone()
-    //       .addClass('stroke-lg ' + colors[i])
-    //       .unhide()
-    //     paths['segment2_' + i] = segments[i].path
-    //       .clone()
-    //       .addClass('stroke-lg ' + colors[i])
-    //       .unhide()
-    //   }
-    // }
-
-    // console.log({ poo: JSON.parse(JSON.stringify(points)), poa: JSON.parse(JSON.stringify(paths)) })
-
     points.gridAnchor = points.backPocketTopLeft.clone()
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
-
-    // console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopLeft) })
-    // console.log({ pointOnPath: pointOnPath(part, paths.backPocketSeam, points.backPocketTopRight) })
 
     snippets.backPocketTopLeft = new Snippet(
       'notch',
@@ -225,7 +162,6 @@ export const backPocket = {
       title: 'pocketback',
       align: 'center',
       scale: 0.5,
-      // rotation: 180 - store.get('backAngle'),
     })
 
     macro('grainline', {

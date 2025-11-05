@@ -1,31 +1,13 @@
 import { waistband } from './waistband.mjs'
 
-const J = (o) => JSON.parse(JSON.stringify(o))
-
 export const waistbanda = {
   name: 'crux.waistbanda',
   after: waistband,
-  draft: ({
-    options,
-    Path,
-    Point,
-    points,
-    paths,
-    Snippet,
-    snippets,
-    sa,
-    store,
-    measurements,
-    complete,
-    macro,
-    part,
-  }) => {
+  draft: ({ options, Path, Point, points, paths, sa, store, measurements, macro, part }) => {
     if (options.waistbandType !== 'ribknit') {
       return part.hide()
     }
 
-    // const waistLengthBack = store.get('waistLengthBack')
-    // const waistLengthFront = store.get('waistLengthFront')
     const flyWidth = store.get('flyWidth')
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
     const frontWidth = Math.max(flyWidth, waistBandWidth)
@@ -71,7 +53,6 @@ export const waistbanda = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
-    // console.log({ poi: J(points), pat: J(paths) })
 
     return part
   },

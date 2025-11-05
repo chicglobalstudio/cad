@@ -1,8 +1,6 @@
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 
-const J = (o) => JSON.parse(JSON.stringify(o))
-
 export const waistband = {
   name: 'crux.waistband',
   after: [front, back],
@@ -17,27 +15,14 @@ export const waistband = {
     sa,
     store,
     measurements,
-    complete,
     macro,
     part,
   }) => {
-    console.log({
-      wb_store: J(store),
-    })
-
     const waistLengthBack = store.get('waistLengthBack')
     const waistLengthFront = store.get('waistLengthFront')
     const flyWidth = store.get('flyWidth')
     const waistLength = waistLengthBack + waistLengthFront + flyWidth * 0.5
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
-
-    // console.log({
-    //   waistLengthBack: waistLengthBack,
-    //   waistLengthFront: waistLengthFront,
-    //   flyWidth: flyWidth,
-    //   waistLength: waistLength,
-    //   waistBandWidth: waistBandWidth,
-    // })
 
     points.topLeft = new Point(0, 0)
 
@@ -115,7 +100,6 @@ export const waistband = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
-    // console.log({ poi: J(points), pat: J(paths) })
 
     return part
   },

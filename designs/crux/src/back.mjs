@@ -1,5 +1,5 @@
 import { backPocketPoints } from './backpocketpoints.mjs'
-import { /*createBackPocketSeams,*/ pointOnPath } from './shared.mjs'
+import { pointOnPath } from './shared.mjs'
 
 function createKneePath(part, waistDown) {
   const { Path, points, paths, measurements } = part.shorthand()
@@ -35,14 +35,7 @@ export const back = {
     part,
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
-    // const waistAngle = paths.waistSeamBack.angleAt(points.mWaist)
     const waistDown = store.get('waistDown')
-
-    // points.mHips = points.mWaist.shift(waistAngle + 90, measurements.waistToHips) //.addCircle(15)
-    // points.wHipsLeft = points.mHips.shift(waistAngle + 180, measurements.hips / 8) //.addCircle(6)
-    // points.wHipsRight = points.mHips.shift(waistAngle, measurements.hips / 8) //.addCircle(6)
-
-    // createBackPocketSeams(part)
 
     if (options.hemType === 'hem' || options.hemType === 'elastic') {
       const hemLength = measurements.waistToFloor * options.hemLength
@@ -81,7 +74,6 @@ export const back = {
 
     if (options.backPocketInside && options.backPocketType !== 'square') {
       paths.waistSeamPocketPart.hide()
-      // if (options.backPocketType === 'standard') {
 
       paths.seam = paths.waistSeamRight
         .join(paths.opening)
@@ -93,7 +85,6 @@ export const back = {
         .join(paths.sideSeamBack)
         .close()
         .attr('class', 'fabric')
-      // }
       paths.seamSA = paths.seam.clone()
     } else {
       paths.seam = paths.waistSeamBack
@@ -160,8 +151,6 @@ export const back = {
         .close()
     }
 
-    // paths.sideSeamBack.attr('class', 'canvas stroke-xl').unhide()
-
     snippets.gussetBack = new Snippet('notch', points.gussetBack)
     snippets.gussetBackLeg = new Snippet('notch', points.gussetBackLeg)
 
@@ -179,15 +168,7 @@ export const back = {
     )
     snippets.backPocketBottomMiddle = new Snippet('notch', points.backPocketBottomMiddle)
 
-    // macro('pd', { id: 'W1', d: 10, path: paths.curveLeftOfDart, force: true })
-    // macro('pd', { id: 'W2', d: 10, path: paths.curveRightOfDart, force: true })
-    // macro('pd', { id: 'c', d: 10, path: paths.crotchSeamBack, force: true })
-    // macro('pd', { id: 's', d: 10, path: paths.sideSeamBack, force: true })
-    // paths.waistSeamBack.unhide()
-
     if (complete) {
-      // paths.insideSeamBackTemp.unhide()
-
       points.indicatorWaistbandSide = paths.waistSeamBackSA.shiftFractionAlong(0.2)
       points.indicatorWaistbandInside = paths.waistSeamBackSA.shiftFractionAlong(0.8)
 
@@ -251,11 +232,7 @@ export const back = {
         if (paths.kneeLine === undefined) {
           createKneePath(part, waistDown)
         } else {
-          paths.kneeLine = new Path()
-            .move(points.markerKneeInside)
-            // .line(points.artKneeInside)
-            // .move(points.artKneeSide)
-            .line(points.markerKneeSide)
+          paths.kneeLine = new Path().move(points.markerKneeInside).line(points.markerKneeSide)
         }
 
         paths.kneeLine.unhide().attr('class', 'contrast help')
@@ -265,20 +242,7 @@ export const back = {
           path: paths.kneeLine,
           text: 'kneeLine',
         })
-        // macro('pd', { d: 10, id: 'kneeLine', path: paths.kneeLine, force: true })
       }
-      // macro('pd', { d: 10, id: 'hipsLine', path: paths.hipsLine, force: true })
-      // macro('pd', { d: 10, id: 'seatLine', path: paths.seatLine, force: true })
-
-      // macro('ld', {
-      //   d: 10,
-      //   id: 'po',
-      //   from: points.indicatorWaistbandSide,
-      //   to: points.backPocketBottomRight,
-      //   force: true,
-      // })
-
-      // NEEDS FIXING!
       if (options.backPocketInside) {
         paths.backPocketSeamMarker.unhide().addClass('lining')
       } else {
@@ -302,8 +266,8 @@ export const back = {
     const angle = points.p11.angle(points.p4)
     const dist = points.p11.dist(points.p4) * 0.7
     macro('grainline', {
-      from: points.pA.shift(angle, dist * 0.15),
-      to: points.pA.shift(angle + 180, dist * 0.55),
+      from: points.pA.shift(angle, dist * 0.25),
+      to: points.pA.shift(angle + 180, dist * 0.4),
     })
     points.scaleboxAnchor = points.pD.shiftFractionTowards(points.pA, 0.8)
     macro('scalebox', { at: points.scaleboxAnchor, rotation: 180 - store.get('backAngle') })
