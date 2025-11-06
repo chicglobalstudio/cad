@@ -44,6 +44,7 @@ export const backPocketFacing = {
     paths.waistSeamPocketPartRight.hide()
     delete snippets['backPocketTopLeft']
     delete snippets['backPocketTopRight']
+    delete snippets['backPocketBottomMiddle']
 
     if (sa) {
       paths.sa = paths.backPocketFacing.offset(sa).attr('class', 'fabric sa')

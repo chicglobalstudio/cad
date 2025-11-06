@@ -3,11 +3,17 @@ import { basepoints } from './basepoints.mjs'
 export const flyShield = {
   name: 'crux.flyshield',
   from: basepoints,
-  draft: ({ points, paths, sa, store, macro, part }) => {
+  draft: ({ points, Path, paths, sa, store, macro, part }) => {
+    for (const i in paths) {
+      if ('fly' !== i) delete paths[i]
+    }
+    for (const i in points) {
+      if (['pZ', 'flyTop', 'flyBottom', 'flyTopRight', 'pFBcpZ', 'pZcpFB'].indexOf(i) === -1)
+        delete points[i]
+    }
     points.flyTopRight = paths.fly.start()
 
     const angle = points.flyTopRight.angle(points.pZ)
-    console.log({ angle: angle })
     macro('transform', {
       transform: 'rotate',
       angle: 270 - angle,
@@ -39,80 +45,15 @@ export const flyShield = {
     macro('cutonfold', { from: points.flyTop, to: points.flyBottom, offset: 7 })
 
     if (sa) {
-      paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+      paths.sa = paths.seam.offset(sa)
+      const intersects = paths.sa.intersectsBeam(points.flyTop, points.flyBottom)
+      points.saStart = paths.sa.start().addCircle(3)
+      paths.sa = new Path()
+        .move(points.flyBottom)
+        .join(paths.sa.split(intersects[1])[1].join(paths.sa.split(intersects[0])[0]))
+        .line(points.flyTop)
+        .attr('class', 'fabric sa')
     }
-
-    let tempP = paths.sideSeamBack.intersectsY(points.p3.y)[0]
-    macro('hd', {
-      id: 1,
-      from: points.p2,
-      to: points.p4,
-      y: points.p2.y - sa - 25,
-    })
-    macro('hd', {
-      id: 2,
-      from: points.p10,
-      to: points.p11,
-      y: points.p10.y + sa + 15,
-    })
-    macro('vd', {
-      id: 3,
-      from: points.p3,
-      to: points.p2,
-      x: points.p3.x - sa - 15,
-    })
-    macro('vd', {
-      id: 4,
-      from: points.p4,
-      to: points.p2,
-      x: points.p2.x - sa - 15,
-    })
-    macro('vd', {
-      id: 5,
-      from: points.p10,
-      to: points.p3,
-      x: points.p3.x - sa - 15,
-    })
-    macro('ld', {
-      id: 6,
-      from: points.topOfVent,
-      to: points.p11,
-      d: sa + 15,
-    })
-    macro('ld', {
-      id: 7,
-      from: points.p2,
-      to: points.p4,
-      d: sa + 15,
-    })
-    macro('ld', {
-      id: 8,
-      from: points.p5,
-      to: tempP,
-    })
-    macro('ld', {
-      id: 9,
-      from: points.p3,
-      to: tempP,
-    })
-    macro('ld', {
-      id: 10,
-      from: points.p5,
-      to: points.p2,
-      d: +sa + 20,
-    })
-    macro('ld', {
-      id: 11,
-      from: points.p4,
-      to: points.p11,
-      d: -15,
-    })
-    macro('ld', {
-      id: 12,
-      from: tempP,
-      to: points.p4,
-      d: -sa - 20,
-    })
 
     return part
   },
