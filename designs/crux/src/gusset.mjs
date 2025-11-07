@@ -1,4 +1,5 @@
 import { basepoints } from './basepoints.mjs'
+import { dim } from './shared.mjs'
 
 function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide) {
   const { Path, points, paths, log } = part.shorthand()
@@ -246,6 +247,13 @@ export const gusset = {
         .close()
         .attr('class', 'fabric sa')
     }
+
+    dim(part, [
+      ['h', 'gussetLeft', 'mirroredGussetBottom', 'mirroredGussetBottom', -15],
+      ['h', 'mirroredGussetBottom', 'gussetRight', 'mirroredGussetBottom', -15],
+      ['v', 'gussetBottom', 'gussetRight', 'gussetRight', 15],
+      ['v', 'gussetRight', 'mirroredGussetBottom', 'gussetRight', 15],
+    ])
 
     return part
   },

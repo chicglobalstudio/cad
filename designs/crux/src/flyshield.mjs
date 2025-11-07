@@ -1,4 +1,5 @@
 import { basepoints } from './basepoints.mjs'
+import { dim } from './shared.mjs'
 
 export const flyShield = {
   name: 'crux.flyshield',
@@ -67,6 +68,13 @@ export const flyShield = {
         .line(points.flyTop)
         .attr('class', 'fabric sa')
     }
+
+    dim(part, [
+      ['h', 'flyTop', 'flyTopCenter', 'flyTopCenter', -15],
+      ['h', 'flyBottom', 'pZ', 'pZ', 15],
+      ['v', 'pZextra', 'flyTopCenter', 'flyTopCenter', 15],
+      ['v', 'pZ', 'flyBottom', 'flyBottom', -15],
+    ])
 
     return part
   },

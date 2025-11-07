@@ -1,5 +1,6 @@
 import { front } from './front.mjs'
 import { back } from './back.mjs'
+import { dim } from './shared.mjs'
 
 export const waistband = {
   name: 'crux.waistband',
@@ -13,6 +14,8 @@ export const waistband = {
     Snippet,
     snippets,
     sa,
+    expand,
+    units,
     store,
     measurements,
     macro,
@@ -23,6 +26,31 @@ export const waistband = {
     const flyWidth = store.get('flyWidth')
     const waistLength = waistLengthBack + waistLengthFront + flyWidth * 0.5
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
+    const frontWidth = Math.max(flyWidth, waistBandWidth)
+
+    if (!expand) {
+      // Expand is off, do not draw the part but flag this to the user
+      store.flag.note({
+        msg: `devon:cutWaistband`,
+        replace: {
+          width: units(waistBandWidth * 2),
+          length: units(
+            options.waistbandType === 'ribknit' ? frontWidth + flyWidth : waistLength * 2
+          ),
+        },
+        suggest: {
+          text: 'flag:show',
+          icon: 'expand',
+          update: {
+            settings: ['expand', 1],
+          },
+        },
+      })
+      // Also hint about expand
+      store.flag.preset('expand')
+
+      return part.hide()
+    }
 
     points.topLeft = new Point(0, 0)
 
@@ -51,7 +79,6 @@ export const waistband = {
 
         break
       case 'ribknit':
-        const frontWidth = Math.max(flyWidth, waistBandWidth)
         points.topMiddle = new Point(waistBandWidth, 0)
         points.topRight = new Point(waistBandWidth * 2, 0)
         points.bottomLeft = points.topLeft.shift(270, frontWidth + flyWidth)
@@ -99,6 +126,25 @@ export const waistband = {
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+    }
+
+    macro('rmahd')
+    macro('rmavd')
+
+    dim(part, [['h', 'topLeft', 'topRight', 'topRight', -15]])
+    if (options.waistbandType === 'ribknit') {
+      dim(part, [
+        ['v', 'bottomRight', 'topRight', 'topRight', 15],
+        ['v', 'bottomLeft', 'flyRight', 'topLeft', -15],
+      ])
+    } else {
+      dim(part, [
+        ['v', 'bottomRight', 'topRight', 'topRight', 35],
+        ['v', 'bottomRight', 'flyRight', 'topRight', 25],
+        ['v', 'bottomRight', 'sideRight', 'topRight', 15],
+        ['v', 'sideLeft', 'topLeft', 'topLeft', -15],
+        ['v', 'backLeft', 'topLeft', 'topLeft', -25],
+      ])
     }
 
     return part
