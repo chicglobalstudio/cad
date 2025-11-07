@@ -166,9 +166,9 @@ export const basepoints = {
       points.frontWaistCenter.angle(points.pZ),
       flyWidth * cbqc
     )
-
+    points.flyTopCenter = points.frontWaistCenter.clone()
     paths.fly = new Path()
-      .move(points.frontWaistCenter)
+      .move(points.flyTopCenter)
       .line(points.flyTop)
       .line(points.flyBottom)
       .curve(points.pFBcpZ, points.pZcpFB, points.pZ)

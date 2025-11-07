@@ -197,11 +197,14 @@ export const gusset = {
     points.gl1 = points.gussetTopMiddle.shift(45, gussetWidth * 0.5).shift(270, gussetWidth * 0.3)
     points.gl2 = points.gussetTopMiddle.shift(225, gussetWidth * 0.5).shift(270, gussetWidth * 0.3)
 
+    paths.gussetLeft = paths.gussetLeft.reverse()
+    paths.mirroredGussetLeft = paths.mirroredGussetLeft.reverse()
+
     if (complete) {
       paths.gussetRight.addText('front', 'center')
-      paths.mirroredGussetRight.addText('front', 'center')
+      paths.mirroredGussetRight.addText('front', 'center').unhide()
       paths.gussetLeft.addText('back', 'center')
-      paths.mirroredGussetLeft.addText('back', 'center')
+      paths.mirroredGussetLeft.addText('back', 'center').unhide()
     }
 
     snippets.right = new Snippet('notch', points.gussetRight)
@@ -232,6 +235,16 @@ export const gusset = {
 
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+
+      paths.sa = new Path()
+        .move(points.gussetBottom.shiftOutwards(points.mirroredGussetBottom, sa * 2))
+        .join(paths.mirroredGussetLeft.offset(sa))
+        .join(paths.gussetLeft.offset(sa))
+        .line(points.mirroredGussetBottom.shiftOutwards(points.gussetBottom, sa * 2))
+        .join(paths.gussetRight.offset(sa))
+        .join(paths.mirroredGussetRight.offset(sa))
+        .close()
+        .attr('class', 'fabric sa')
     }
 
     return part

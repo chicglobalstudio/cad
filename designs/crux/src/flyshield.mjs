@@ -5,32 +5,46 @@ export const flyShield = {
   from: basepoints,
   draft: ({ points, Path, paths, sa, store, macro, part }) => {
     for (const i in paths) {
-      if ('fly' !== i) delete paths[i]
+      delete paths[i]
     }
     for (const i in points) {
-      if (['pZ', 'flyTop', 'flyBottom', 'flyTopRight', 'pFBcpZ', 'pZcpFB'].indexOf(i) === -1)
+      if (['pZ', 'flyTop', 'flyBottom', 'flyTopCenter', 'pFBcpZ', 'pZcpFB'].indexOf(i) === -1)
         delete points[i]
     }
-    points.flyTopRight = paths.fly.start()
 
-    const angle = points.flyTopRight.angle(points.pZ)
+    const angle = points.flyTopCenter.angle(points.pZ)
     macro('transform', {
       transform: 'rotate',
       angle: 270 - angle,
-      c: points.flyTopRight,
+      c: points.flyTopCenter,
       clone: false,
       points: ['pZ', 'flyTop', 'flyBottom', 'pFBcpZ', 'pZcpFB'],
-      paths: ['fly'],
     })
+    points.flyTop.y = points.flyTopCenter.y
 
-    paths.seam = paths.fly.clone().line(paths.fly.start()).close().attr('class', 'fabric').unhide()
+    if (sa) {
+      points.flyTopCenter = points.flyTopCenter.shift(90, sa).shift(0, sa)
+      points.flyTop = points.flyTop.shift(90, sa)
+      points.pZextra = points.pZ.shift(0, sa)
+    } else {
+      points.pZextra = points.pZ.clone()
+    }
+    paths.seam = new Path()
+      .move(points.flyTopCenter)
+      .line(points.flyTop)
+      .line(points.flyBottom)
+      .curve(points.pFBcpZ, points.pZcpFB, points.pZ)
+      .line(points.pZextra)
+      .close()
+      .attr('class', 'fabric')
+      .unhide()
 
     points.gridAnchor = points.pZ.clone()
 
     store.cutlist.addCut({ cut: 1, onFold: true, from: 'fabric' })
 
     points.title = points.pZ.shiftFractionTowards(
-      points.flyTop.shiftFractionTowards(points.flyTopRight, 0.6),
+      points.flyTop.shiftFractionTowards(points.flyTopCenter, 0.6),
       0.5
     )
     macro('title', {
@@ -38,7 +52,7 @@ export const flyShield = {
       at: points.title,
       title: 'flyshield',
       align: 'center',
-      scale: 0.35,
+      scale: 0.5,
       rotation: 90,
       classes: { nr: 'text-xl note font-bold' },
     })
@@ -47,7 +61,6 @@ export const flyShield = {
     if (sa) {
       paths.sa = paths.seam.offset(sa)
       const intersects = paths.sa.intersectsBeam(points.flyTop, points.flyBottom)
-      points.saStart = paths.sa.start().addCircle(3)
       paths.sa = new Path()
         .move(points.flyBottom)
         .join(paths.sa.split(intersects[1])[1].join(paths.sa.split(intersects[0])[0]))
