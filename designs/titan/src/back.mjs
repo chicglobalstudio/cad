@@ -73,13 +73,14 @@ function titanBack({
   /*
    * Helper method to calculate the length of the cross seam
    */
-  const crossSeamDelta = () =>
+  const crossSeamCurve = () =>
     new Path()
       .move(points.waistIn)
       .line(points.crossSeamCurveStart)
       .curve(points.crossSeamCurveCp1, points.crossSeamCurveCp2, points.fork)
-      .length() -
-    measurements.crossSeamBack * (1 + options.crossSeamEase)
+
+  const crossSeamDelta = () =>
+    crossSeamCurve().length() - measurements.crossSeamBack * (1 + options.crossSeamEase)
   /*
    * Helper method to (re)draw the cross seam
    */
@@ -255,6 +256,9 @@ function titanBack({
 
       drawCrossSeam()
       delta = crossSeamDelta()
+
+      log.info('run ' + run + ': Back cross seam delta is ' + delta)
+      log.info('Back cross seam length is ' + crossSeamCurve().length())
       // Uncomment the line below this to see all iterations
       // paths[`try${run}`] = drawPath().setClass('lining dotted')
     } while (Math.abs(delta) > 1 && run < 30 && Math.abs(delta) < Math.abs(previous_delta))
@@ -493,6 +497,11 @@ function titanBack({
     from: points.grainlineTop,
     to: points.styleWaistOut,
     y: points.styleWaistIn.y - sa - 15,
+  })
+  macro('pd', {
+    id: 'pCrossSeamBack',
+    path: crossSeamCurve().reverse(),
+    d: sa + 15,
   })
   if (points.seatOut.x > points.styleWaistOut.x) {
     macro('hd', {

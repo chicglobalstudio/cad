@@ -74,13 +74,14 @@ function titanFront({
   /*
    * Helper method to calculate the length of the crotch seam
    */
-  const crotchSeamDelta = () =>
+  const crotchSeamCurve = () =>
     new Path()
       .move(points.waistIn)
       .line(points.crotchSeamCurveStart)
       .curve(points.crotchSeamCurveCp2, points.crotchSeamCurveCp1, points.fork)
-      .length() -
-    measurements.crossSeamFront * (1 + options.crossSeamEase)
+
+  const crotchSeamDelta = () =>
+    crotchSeamCurve().length() - measurements.crossSeamFront * (1 + options.crossSeamEase)
   /*
    * Helper method to (re)draw the crotch seam
    */
@@ -287,6 +288,9 @@ function titanFront({
 
       drawCrotchSeam()
       delta = crotchSeamDelta()
+
+      log.info('run ' + run + ': front cross seam delta is ' + delta)
+      log.info('front cross seam length is ' + crotchSeamCurve().length())
       // Uncomment the line below this to see all iterations
       // paths[`try${run}`] = drawPath().setClass('lining dotted')
     } while (Math.abs(delta) > 1 && run < 30 && Math.abs(delta) < Math.abs(previous_delta))
@@ -540,6 +544,11 @@ function titanFront({
     from: points.grainlineTop,
     to: points.fork,
     y: points.styleWaistIn.y - sa - 60,
+  })
+  macro('pd', {
+    id: 'pCrossSeamFront',
+    path: crotchSeamCurve(),
+    d: sa + 15,
   })
 
   return part
