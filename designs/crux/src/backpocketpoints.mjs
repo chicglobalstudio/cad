@@ -143,8 +143,6 @@ export const backPocketPoints = {
         .hide()
 
       paths.backPocketSeamOutline = paths.backPocketSeam.clone().hide()
-
-      console.log({ bppsquare: J(paths) })
     } else {
       paths.backPocketSeamMarker = new Path()
         .move(points.backPocketTopLeft)

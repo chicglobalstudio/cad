@@ -1,4 +1,5 @@
 import { frontPocketPoints } from './frontpocketpoints.mjs'
+import { dim } from './shared.mjs'
 
 export const frontPocket = {
   name: 'crux.frontpocket',
@@ -56,6 +57,34 @@ export const frontPocket = {
           .offset(sa)
           .attr('class', 'fabric sa')
       }
+    }
+
+    if (options.frontPocketType !== 'square') {
+      dim(part, [
+        ['h', 'frontPocketTopLeft', 'frontPocketBottomRight', 'frontPocketTopLeft', -35],
+        ['h', 'frontPocketTopLeft', 'frontPocketOpeningSideSeam', 'frontPocketTopLeft', -25],
+        ['h', 'frontPocketTopLeft', 'frontPocketTopMiddle', 'frontPocketTopLeft', -15],
+        ['v', 'frontPocketBottomRightLeft', 'fpB', 'fpB', 20],
+        // ['v', 'frontPocketBottomRightLeft', 'frontPocketBottomLeft', 'frontPocketTopLeft', -15],
+        ['v', 'frontPocketBottomRightLeft', 'frontPocketTopLeft', 'frontPocketTopLeft', -25],
+        // ['h', 'bpL', 'bpR', 'bpB', 15],
+        // ['h', 'bpOstop', 'bpOstart', 'bpOstop', -15],
+        // [
+        //   'h',
+        //   'backPocketBottomLeftRight',
+        //   'backPocketBottomRightLeft',
+        //   'backPocketBottomRight',
+        //   15,
+        // ],
+        // ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
+        // ['v', 'backPocketBottomRightLeft', 'backPocketTopRight', 'backPocketTopRight', 25],
+      ])
+    } else {
+      dim(part, [
+        ['h', 'backPocketTopLeftHem', 'backPocketTopRightHem', 'backPocketTopRightHem', -15],
+        ['v', 'backPocketBottomRightLeft', 'backPocketTopRightHem', 'backPocketTopRightHem', 25],
+        ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
+      ])
     }
 
     return part

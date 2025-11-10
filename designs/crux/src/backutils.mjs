@@ -1,3 +1,5 @@
+const J = (o) => JSON.parse(JSON.stringify(o))
+
 export function rotateDistanceForP3(part, point, distance, center) {
   const { options, Path, points, paths, store, log } = part.shorthand()
 

@@ -1,7 +1,5 @@
 import { backPocketPoints } from './backpocketpoints.mjs'
-import { pointOnPath } from './shared.mjs'
-
-const J = (o) => JSON.parse(JSON.stringify(o))
+import { dim, pointOnPath } from './shared.mjs'
 
 export const backPocket = {
   name: 'crux.backpocket',
@@ -104,9 +102,10 @@ export const backPocket = {
             90,
             store.get('backPocketHeight') * 0.1
           )
-          points.backPocketTopRightHem = points.backPocketTopRight
-            .shift(90, store.get('backPocketHeight') * 0.1)
-            .addCircle(9)
+          points.backPocketTopRightHem = points.backPocketTopRight.shift(
+            90,
+            store.get('backPocketHeight') * 0.1
+          )
 
           paths.backPocketSeam = new Path()
             .move(points.backPocketTopLeftHem)
@@ -177,6 +176,33 @@ export const backPocket = {
           .offset(sa)
           .attr('class', 'fabric sa')
       }
+    }
+
+    if (options.backPocketType !== 'square') {
+      points.bpOstart = paths.opening.start()
+      points.bpOstop = paths.opening.end()
+
+      dim(part, [
+        ['h', 'backPocketTopLeft', 'backPocketTopRight', 'backPocketTopRight', -25],
+        ['h', 'bpL', 'bpR', 'bpB', 15],
+        ['h', 'bpOstop', 'bpOstart', 'bpOstop', -15],
+        [
+          'h',
+          'backPocketBottomLeftRight',
+          'backPocketBottomRightLeft',
+          'backPocketBottomRight',
+          15,
+        ],
+        ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
+        ['v', 'backPocketBottomRightLeft', 'backPocketTopRight', 'backPocketTopRight', 25],
+        ['v', 'backPocketBottomMiddle', 'bpB', 'bpB', 20],
+      ])
+    } else {
+      dim(part, [
+        ['h', 'backPocketTopLeftHem', 'backPocketTopRightHem', 'backPocketTopRightHem', -15],
+        ['v', 'backPocketBottomRightLeft', 'backPocketTopRightHem', 'backPocketTopRightHem', 25],
+        ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
+      ])
     }
 
     return part

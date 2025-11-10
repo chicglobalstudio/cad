@@ -24,7 +24,7 @@ export const waistband = {
     const waistLengthBack = store.get('waistLengthBack')
     const waistLengthFront = store.get('waistLengthFront')
     const flyWidth = store.get('flyWidth')
-    const waistLength = waistLengthBack + waistLengthFront + flyWidth * 0.5
+    const waistLength = waistLengthBack + waistLengthFront + flyWidth * 0.5 + sa * 0.5
     const waistBandWidth = measurements.waistToFloor * options.waistBandWidth
     const frontWidth = Math.max(flyWidth, waistBandWidth)
 
@@ -62,14 +62,14 @@ export const waistband = {
         points.bottomLeft = points.topLeft.shift(270, waistLength)
         points.bottomMiddle = points.topMiddle.shift(270, waistLength)
         points.bottomRight = points.topRight.shift(270, waistLength)
-        points.flyMiddle = points.topMiddle.shift(270, flyWidth)
-        points.flyRight = points.topRight.shift(270, flyWidth)
+        points.flyMiddle = points.topMiddle.shift(270, flyWidth + sa)
+        points.flyRight = points.topRight.shift(270, flyWidth + sa)
 
         points.sideLeft = points.topLeft.shift(270, waistLengthFront)
         snippets.sideLeft = new Snippet('notch', points.sideLeft)
         points.backLeft = points.topLeft.shift(270, waistLengthFront + waistLengthBack)
         snippets.backLeft = new Snippet('notch', points.backLeft)
-        points.sideRight = points.topRight.shift(270, waistLengthFront + flyWidth)
+        points.sideRight = points.topRight.shift(270, waistLengthFront + flyWidth + sa)
         snippets.sideRight = new Snippet('notch', points.sideRight)
 
         points.logo = points.topMiddle.shiftFractionTowards(points.bottomMiddle, 0.3)
@@ -81,11 +81,11 @@ export const waistband = {
       case 'ribknit':
         points.topMiddle = new Point(waistBandWidth, 0)
         points.topRight = new Point(waistBandWidth * 2, 0)
-        points.bottomLeft = points.topLeft.shift(270, frontWidth + flyWidth)
-        points.bottomMiddle = points.topMiddle.shift(270, frontWidth + flyWidth)
-        points.bottomRight = points.topRight.shift(270, frontWidth + flyWidth)
-        points.flyMiddle = points.topMiddle.shift(270, flyWidth)
-        points.flyRight = points.topLeft.shift(270, flyWidth)
+        points.bottomLeft = points.topLeft.shift(270, frontWidth + flyWidth + sa)
+        points.bottomMiddle = points.topMiddle.shift(270, frontWidth + flyWidth + sa)
+        points.bottomRight = points.topRight.shift(270, frontWidth + flyWidth + sa)
+        points.flyMiddle = points.topMiddle.shift(270, flyWidth + sa)
+        points.flyRight = points.topLeft.shift(270, flyWidth + sa)
 
         break
     }

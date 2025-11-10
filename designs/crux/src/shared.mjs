@@ -1,3 +1,5 @@
+export const J = (o) => JSON.parse(JSON.stringify(o))
+
 export function dim(part, d) {
   let { macro, points, sa } = part.shorthand()
 
