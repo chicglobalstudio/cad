@@ -1,0 +1,26 @@
+{
+  "id": "katherine",
+  "code": "Timur Duehr",
+  "design": "Timur Duehr",
+  "description": "A FreeSewing pattern for a Victorian corselet skirt",
+  "name": "Katherine Victorian skirt",
+  "difficulty": 4,
+  "tags": [
+    "bottoms",
+    "skirts",
+    "corselets"
+  ],
+  "techniques": [
+    "curved-seam",
+    "hem",
+    "lining",
+    "zipper",
+    "boning",
+    "precision",
+    "interfacing",
+    "pleating"
+  ],
+  "version": "4.4.0",
+  "pkg": "@freesewing/katherine",
+  "collection": true
+}
