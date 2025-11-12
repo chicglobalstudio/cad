@@ -6,6 +6,48 @@
     "base": "Base",
     "front": "Front"
   },
-  "s": { },
-  "o": {}
+  "s": {
+    "biasBinding": "Finish with bias tape",
+    "centerFront": "Center Front",
+    "selfBinding": "Finish with self binding",
+    "waist": "Waist line"
+  },
+  "o": {
+    "biasBinding": {
+      "t": "Bias Binding",
+      "d": "Bind top edge of corselet with bias tape instead of main fabric."
+    },
+    "biasBindingNo": {
+      "t": "Use Main Fabric",
+      "d": "Include pattern for binding top of corselet cut from main fabric."
+    },
+    "biasBindingYes": {
+      "t": "Use Bias Tape",
+      "d": "Only add reference mark for corselet top edge binding."
+    },
+    "bindingWidth": {
+      "t": "Binding width",
+      "d": "Width of binding for the corselet top seam"
+    },
+    "corseletFrontDrop": {
+      "t": "Corselet Front Drop",
+      "d": "Front of corselet distance below waist"
+    },
+    "corseletFrontRise": {
+      "t": "Corselet Front Rise",
+      "d": "Distance of corselet front above waist"
+    },
+    "corseletTopEase": {
+      "t": "Corselet Top Ease",
+      "d": "Extra room in corselet to adjust for curvature between waist and underbust"
+    },
+    "frontWidth": {
+      "t": "Front width",
+      "d": "Main width of skirt front section at top"
+    },
+    "sideRise": {
+      "t": "Side Rise",
+      "d": "Height above waist of top of corselet at the side"
+    }
+  }
 }

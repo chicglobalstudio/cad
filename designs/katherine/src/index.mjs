@@ -1,9 +1,9 @@
 import { Design, mergeI18n } from '@freesewing/core'
 import { i18n as sarahI18n } from '@freesewing/sarah'
 import { i18n as katherineI18n } from '../i18n/index.mjs'
-import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { base } from './base.mjs'
+import { front } from './front.mjs'
 
 import about from '../about.json' with { type: 'json' }
 
@@ -17,4 +17,4 @@ const Katherine = new Design({
 const i18n = mergeI18n([sarahI18n, katherineI18n])
 
 // Named exports
-export { front, back, base, Katherine, i18n, about }
+export { back, base, front, Katherine, i18n, about }
