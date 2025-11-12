@@ -128,6 +128,14 @@ function draftPollyLeg({
     x: points.hipCurveSnippet.x,
   })
 
+  //grainline
+  points.grainlineFrom = points.curve5_ep.shift(-90, 50 * options.totalSize * options.legLength)
+  points.grainlineTo = points.curve5_ep.shift(-90, 250 * options.totalSize * options.legLength)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 
