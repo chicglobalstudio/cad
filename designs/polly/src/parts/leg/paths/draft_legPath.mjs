@@ -133,6 +133,25 @@ function draft_legPath(
 
   points.legBottomCenter = points.legEndLeft_ep.shiftFractionTowards(points.legEndRight_ep, 0.5)
 
+  //Style: leg flare
+
+  const legRotationAngle = (45 * (1 - options.legFlare)) / 1.5
+  const legControlDistance = paths.hipCurve.length() * options.legLength * 0.3 * options.legFlare
+
+  points.legEndLeft_ep = points.legEndLeft_ep.rotate(legRotationAngle, points.legTopLeft_ep)
+  points.legEndLeftCurve = points.legEndLeft_ep.shift(legRotationAngle, legControlDistance)
+
+  points.legEndRight_ep = points.legEndRight_ep.rotate(-legRotationAngle, points.legTopRight_ep)
+  points.legEndRightCurve = points.legEndRight_ep.shift(-legRotationAngle + 180, legControlDistance)
+  if (options.legFlare > 1) {
+    paths.legBottom = new Path()
+      .move(points.legEndLeft_ep)
+      .curve(points.legEndLeftCurve, points.legEndRightCurve, points.legEndRight_ep)
+  } else {
+    paths.legBottom = new Path().move(points.legEndLeft_ep).line(points.legEndRight_ep)
+  }
+  log.info('leg bottom length is ' + paths.legBottom.length())
+  /*
   points.legEndLeft_ep = points.legEndLeft_ep.shiftFractionTowards(
     points.legBottomCenter,
     1 - options.legFlare
@@ -141,13 +160,14 @@ function draft_legPath(
     points.legBottomCenter,
     1 - options.legFlare
   )
+  */
 
-  store.set('legBottomLength', points.legEndRight_ep.dist(points.legEndLeft_ep))
+  store.set('legBottomLength', paths.legBottom.length())
 
   paths.legPath = new Path()
     // inkex.paths.move: m 337.139 747.8
     .move(points.legEndLeft_ep)
-    .line(points.legEndRight_ep)
+    .join(paths.legBottom)
     // inkex.paths.curve: c -9.01574 -88.3579 -18.3812 -179.55 -23.5982 -268.243
     .line(points.legTopRight_ep)
     .join(paths.hipCurve)
