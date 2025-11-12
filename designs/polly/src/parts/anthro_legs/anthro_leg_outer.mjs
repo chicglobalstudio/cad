@@ -14,6 +14,8 @@ function draftPollyAnthroLegOuter({
   sa,
   log,
   store,
+  Snippet,
+  snippets,
 }) {
   if (options.legType != 'anthro') return part
 
@@ -125,26 +127,37 @@ function draftPollyAnthroLegOuter({
   log.debug('Anthro leg outer ankle length is ' + paths.ankleUpperPath.length())
   store.set('ankleUpperLength', paths.ankleUpperPath.length())
 
-  paths.thighCurveBack = new Path()
+  paths.hipCurveBack = new Path()
     .move(points.thighBack_ep)
     // inkex.paths.Curve: C 572.27 424.101 524.79 353.02 496.658 288.326
     .curve(points.backDartOuter_cp1, points.backDartOuter_cp2, points.backDartOuter_ep)
 
-  paths.thighCurveMiddle = new Path()
+  paths.hipCurveMiddle = new Path()
     .move(points.backDartInner_ep)
     .curve(points.frontDartOuter_cp1, points.frontDartOuter_cp2, points.frontDartOuter_ep)
 
-  paths.thighCurveFront = new Path().move(points.frontDartInner_ep).line(points.thighFront_ep)
+  paths.hipCurveFront = new Path().move(points.frontDartInner_ep).line(points.thighFront_ep)
 
-  const outerThighCurveLength =
-    paths.thighCurveFront.length() + paths.thighCurveMiddle.length() + paths.thighCurveBack.length()
-  store.set('outerThighCurveLength', outerThighCurveLength)
+  const outerHipCurveLength =
+    paths.hipCurveFront.length() + paths.hipCurveMiddle.length() + paths.hipCurveBack.length()
+  store.set('outerHipCurveLength', outerHipCurveLength)
 
   paths.heelPath = new Path()
     .move(points.ankleSide_ep)
     // inkex.paths.curve: c 19.7062 2.3692 84.7058 44.6968 101.909 68.1943
     .curve(points.ankleBack_cp1, points.ankleBack_cp2, points.ankleBack_ep)
   store.set('heelLength', paths.heelPath.length())
+
+  paths.frontPath = new Path()
+    .move(points.thighFront_ep)
+    // inkex.paths.curve: c 1.5388 40.3177 13.4507 129.368 30.8622 191.708
+    .curve(points.kneeCurveFront_cp1, points.kneeCurveFront_cp2, points.kneeCurveFront_ep)
+    // inkex.paths.curve: c 24.645 88.2382 114.432 231.059 103.248 254.716
+    .curve(points.path2_p6_cp1, points.path2_p6_cp2, points.path2_p6_ep)
+    // inkex.paths.curve: c -12.2765 25.9678 -43.0219 47.666 -61.1303 66.0434
+    .curve(points.ankleFront_cp1, points.ankleFront_cp2, points.ankleFront_ep)
+
+  log.debug('Thigh outer length is ' + paths.frontPath.length())
 
   paths.path2 = new Path()
     // inkex.paths.Move: M 363.572 147.61
@@ -153,13 +166,8 @@ function draftPollyAnthroLegOuter({
     .curve(points.frontDartPoint_cp1, points.frontDartPoint_cp2, points.frontDartPoint_ep)
     // inkex.paths.Curve: C 257.092 328.27 236.787 242.651 210.823 156.127
     .curve(points.frontDartInner_cp1, points.frontDartInner_cp2, points.frontDartInner_ep)
-    .join(paths.thighCurveFront)
-    // inkex.paths.curve: c 1.5388 40.3177 13.4507 129.368 30.8622 191.708
-    .curve(points.kneeCurveFront_cp1, points.kneeCurveFront_cp2, points.kneeCurveFront_ep)
-    // inkex.paths.curve: c 24.645 88.2382 114.432 231.059 103.248 254.716
-    .curve(points.path2_p6_cp1, points.path2_p6_cp2, points.path2_p6_ep)
-    // inkex.paths.curve: c -12.2765 25.9678 -43.0219 47.666 -61.1303 66.0434
-    .curve(points.ankleFront_cp1, points.ankleFront_cp2, points.ankleFront_ep)
+    .join(paths.hipCurveFront)
+    .join(paths.frontPath)
     .join(paths.ankleUpperPath)
     .join(paths.heelPath)
     // inkex.paths.curve: c 65.4257 -95.0818 104.427 -154.27 158.324 -234.662
@@ -168,32 +176,35 @@ function draftPollyAnthroLegOuter({
     .curve(points.kneeCurveBack_cp1, points.kneeCurveBack_cp2, points.kneeCurveBack_ep)
     // inkex.paths.curve: c 32.8323 -47.3347 51.0131 -100.157 83.4007 -151.364
     .curve(points.thighBack_cp1, points.thighBack_cp2, points.thighBack_ep)
-    .join(paths.thighCurveBack)
+    .join(paths.hipCurveBack)
     // inkex.paths.curve: c -33.8375 37.1065 -91.65 98.7773 -122.701 183.209
     .curve(points.backDartPoint_cp1, points.backDartPoint_cp2, points.backDartPoint_ep)
     // inkex.paths.curve: c 9.73929 -63.2331 43.7433 -161.715 61.8561 -228.834
     .curve(points.backDartInner_cp1, points.backDartInner_cp2, points.backDartInner_ep)
-    .join(paths.thighCurveMiddle)
+    .join(paths.hipCurveMiddle)
     // inkex.paths.zoneClose: z
     .close()
+
+  snippets.hockNotch = new Snippet('notch', points.path2_p6_ep)
+  snippets.kneeNotch = new Snippet('notch', paths.frontPath.shiftFractionAlong(0.5))
 
   if (options.helpText) {
     macro('banner', {
       id: 'seamLegsBack',
-      path: paths.thighCurveBack,
+      path: paths.hipCurveBack,
       text: 'polly:seamLegsBack',
       spaces: 2,
     })
 
     macro('banner', {
       id: 'seamLegsFrontCenter',
-      path: paths.thighCurveMiddle,
+      path: paths.hipCurveMiddle,
       text: 'polly:seamLegsFront',
       spaces: 2,
     })
     macro('banner', {
       id: 'seamLegsFrontFront',
-      path: paths.thighCurveFront,
+      path: paths.hipCurveFront,
       text: 'polly:seamLegsFront',
       spaces: 2,
     })

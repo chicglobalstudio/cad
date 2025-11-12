@@ -123,13 +123,24 @@ function draftPollyBody_front({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
-  points.title = points.neckCenter_ep.shiftFractionTowards(points.crotchCenter, 0.5)
-  macro('title', { at: points.title, nr: 1, title: 'body_front', scale: options.totalSize })
-
   macro('pd', {
     id: 'neckCurveJoined',
     path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()).reverse(),
     d: paperlessDistance,
+  })
+
+  //Title
+  points.title = points.neckCenter_ep
+    .shiftFractionTowards(points.crotchCenter, 0.5)
+    .shiftFractionTowards(points.waistControl_cp1, -0.7)
+  macro('title', { at: points.title, nr: 1, title: 'body_front', scale: options.totalSize })
+
+  //grainline
+  points.grainlineFrom = points.neckCenter_ep.shiftFractionTowards(points.crotchCenter, 0.2)
+  points.grainlineTo = points.neckCenter_ep.shiftFractionTowards(points.crotchCenter, 0.5)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
   })
 
   return part
