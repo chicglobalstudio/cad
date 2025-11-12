@@ -547,7 +547,7 @@ export function createBackPocketOpening(
 
 export const backPocketPresets = {
   standard: {
-    backPocketWidth: 0.14,
+    backPocketWidth: 0.15,
     backPocketHeight: 0.42,
     backPocketCurve: 0.52,
     backPocketOpening: 0.4,
@@ -556,7 +556,7 @@ export const backPocketPresets = {
     backPocketOpeningOffset: 0.15,
   },
   hole: {
-    backPocketWidth: 0.14,
+    backPocketWidth: 0.15,
     backPocketHeight: 0.4,
     backPocketCurve: 0.52,
     backPocketOpening: 0.23,
@@ -565,7 +565,7 @@ export const backPocketPresets = {
     backPocketOpeningOffset: 0.4,
   },
   square: {
-    backPocketWidth: 0.14,
+    backPocketWidth: 0.15,
     backPocketHeight: 0.4,
     backPocketCurve: 0.0,
     backPocketOpening: 0.9,
@@ -574,7 +574,7 @@ export const backPocketPresets = {
     backPocketOpeningOffset: -0.5,
   },
   diamond: {
-    backPocketWidth: 0.14,
+    backPocketWidth: 0.15,
     backPocketHeight: 0.35,
     backPocketCurve: 0.04,
     backPocketOpening: 0.23,

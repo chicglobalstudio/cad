@@ -93,6 +93,9 @@ export const frontPocketPoints = {
     )
 
     if (options.frontPocketType === 'standard' || options.frontPocketType === 'square') {
+      if (options.frontPocketType === 'square') {
+        points.frontPocketTopMiddle.x = points.fpL.x
+      }
       splits = paths.waistSeamFrontOutside.split(points.frontPocketTopMiddle)
       paths.waistSeamFrontOutside = splits[0].hide()
       paths.waistSeamFrontMiddle = splits[1].hide()

@@ -1,5 +1,5 @@
 import { frontPocketPoints } from './frontpocketpoints.mjs'
-import { dim } from './shared.mjs'
+import { J, dim } from './shared.mjs'
 
 export const frontPocket = {
   name: 'crux.frontpocket',
@@ -59,32 +59,40 @@ export const frontPocket = {
       }
     }
 
-    if (options.frontPocketType !== 'square') {
-      dim(part, [
-        ['h', 'frontPocketTopLeft', 'frontPocketBottomRight', 'frontPocketTopLeft', -35],
-        ['h', 'frontPocketTopLeft', 'frontPocketOpeningSideSeam', 'frontPocketTopLeft', -25],
-        ['h', 'frontPocketTopLeft', 'frontPocketTopMiddle', 'frontPocketTopLeft', -15],
-        ['v', 'frontPocketBottomRightLeft', 'fpB', 'fpB', 20],
-        // ['v', 'frontPocketBottomRightLeft', 'frontPocketBottomLeft', 'frontPocketTopLeft', -15],
-        ['v', 'frontPocketBottomRightLeft', 'frontPocketTopLeft', 'frontPocketTopLeft', -25],
-        // ['h', 'bpL', 'bpR', 'bpB', 15],
-        // ['h', 'bpOstop', 'bpOstart', 'bpOstop', -15],
-        // [
-        //   'h',
-        //   'backPocketBottomLeftRight',
-        //   'backPocketBottomRightLeft',
-        //   'backPocketBottomRight',
-        //   15,
-        // ],
-        // ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
-        // ['v', 'backPocketBottomRightLeft', 'backPocketTopRight', 'backPocketTopRight', 25],
-      ])
-    } else {
-      dim(part, [
-        ['h', 'backPocketTopLeftHem', 'backPocketTopRightHem', 'backPocketTopRightHem', -15],
-        ['v', 'backPocketBottomRightLeft', 'backPocketTopRightHem', 'backPocketTopRightHem', 25],
-        ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
-      ])
+    switch (options.frontPocketType) {
+      case 'standard':
+        dim(part, [
+          ['h', 'frontPocketTopLeft', 'frontPocketOpeningSideSeam', 'frontPocketTopLeft', -35],
+        ])
+      case 'hole':
+      case 'diamond':
+        dim(part, [
+          ['h', 'frontPocketTopLeft', 'frontPocketBottomRight', 'frontPocketTopLeft', -25],
+          [
+            'h',
+            'frontPocketBottomLeftUp',
+            'frontPocketBottomLeftRight',
+            'frontPocketBottomRightLeft',
+            15,
+          ],
+          ['h', 'frontPocketTopLeft', 'frontPocketTopMiddle', 'frontPocketTopLeft', -15],
+          ['v', 'frontPocketBottomRightLeft', 'frontPocketTopLeft', 'frontPocketTopLeft', -25],
+          ['v', 'frontPocketBottomRightLeft', 'frontPocketBottomLeftUp', 'frontPocketTopLeft', -15],
+        ])
+
+        if (options.frontPocketInside === false) {
+          dim(part, [['v', 'frontPocketBottomRightLeft', 'fpB', 'fpB', 20]])
+        }
+        break
+      case 'square':
+        dim(part, [
+          ['h', 'frontPocketTopLeft', 'frontPocketBottomRight', 'frontPocketTopLeft', -25],
+          ['h', 'frontPocketTopLeft', 'frontPocketTopMiddle', 'frontPocketTopLeft', -15],
+          ['v', 'frontPocketBottomRightLeft', 'fpB', 'fpB', 40],
+          ['v', 'frontPocketBottomLeftRight', 'frontPocketTopLeft', 'frontPocketTopLeft', -15],
+        ])
+
+        break
     }
 
     return part

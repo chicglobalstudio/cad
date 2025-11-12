@@ -184,7 +184,6 @@ export const backPocket = {
 
       dim(part, [
         ['h', 'backPocketTopLeft', 'backPocketTopRight', 'backPocketTopRight', -25],
-        ['h', 'bpL', 'bpR', 'bpB', 15],
         ['h', 'bpOstop', 'bpOstart', 'bpOstop', -15],
         [
           'h',
@@ -195,8 +194,13 @@ export const backPocket = {
         ],
         ['v', 'backPocketBottomRightUp', 'backPocketTopRight', 'backPocketTopRight', 15],
         ['v', 'backPocketBottomRightLeft', 'backPocketTopRight', 'backPocketTopRight', 25],
-        ['v', 'backPocketBottomMiddle', 'bpB', 'bpB', 20],
       ])
+      if (options.backPocketInside === false) {
+        dim(part, [
+          ['h', 'bpL', 'bpR', 'bpB', 15],
+          ['v', 'backPocketBottomMiddle', 'bpB', 'bpB', 20],
+        ])
+      }
     } else {
       dim(part, [
         ['h', 'backPocketTopLeftHem', 'backPocketTopRightHem', 'backPocketTopRightHem', -15],

@@ -1,6 +1,5 @@
 import { frontPocket } from './frontpocket.mjs'
-
-const J = (o) => JSON.parse(JSON.stringify(o))
+import { J, dim } from './shared.mjs'
 
 export const frontPocketFacing = {
   name: 'crux.frontpocketfacing',
@@ -80,6 +79,48 @@ export const frontPocketFacing = {
       rotation: 40,
     })
     macro('rmgrainline')
+    macro('rmahd')
+    macro('rmavd')
+
+    console.log({ points: J(points) })
+    switch (options.frontPocketType) {
+      case 'standard':
+        points.frontFacingLeftEdge = paths.frontPocketOpeningFacing.edge('left')
+        points.frontFacingBottomEdge = paths.frontPocketOpeningFacing.edge('bottom')
+        dim(part, [['h', 'frontFacingLeftEdge', 'fpof1', 'frontPocketTopLeft', -35]])
+        dim(part, [
+          ['h', 'frontFacingLeftEdge', 'frontPocketOpeningSideSeam', 'frontPocketTopLeft', -25],
+          ['h', 'frontFacingLeftEdge', 'frontFacingBottomEdge', 'frontFacingBottomEdge', 15],
+          ['h', 'frontFacingLeftEdge', 'frontPocketTopMiddle', 'frontPocketTopLeft', -15],
+          ['v', 'frontFacingBottomEdge', 'fpB', 'fpB', 20],
+          ['v', 'frontFacingBottomEdge', 'fpof0', 'frontPocketTopLeft', -25],
+          ['v', 'frontFacingBottomEdge', 'frontFacingLeftEdge', 'frontPocketTopLeft', -15],
+        ])
+
+        break
+      case 'hole':
+      case 'diamond':
+        points.frontFacingLeftEdge = paths.frontPocketFacing.edge('left')
+        points.frontFacingRightEdge = paths.frontPocketFacing.edge('right')
+        points.frontFacingTopEdge = paths.frontPocketFacing.edge('top')
+        points.frontFacingBottomEdge = paths.frontPocketFacing.edge('bottom')
+        dim(part, [
+          ['h', 'fpL', 'fpR', 'frontFacingTopEdge', -15],
+          ['h', 'frontFacingLeftEdge', 'frontFacingRightEdge', 'frontFacingTopEdge', -25],
+          ['v', 'fpB', 'fpT', 'frontFacingRightEdge', 15],
+          ['v', 'frontFacingBottomEdge', 'frontFacingTopEdge', 'frontFacingRightEdge', 25],
+        ])
+        break
+      case 'square':
+        dim(part, [
+          ['h', 'fpof0', 'frontPocketOpeningSideSeamCp', 'fpof0', -25],
+          ['h', 'fpof0', 'frontPocketTopMiddle', 'fpof0', -15],
+          ['v', 'fpof1', 'fpB', 'fpof1', 15],
+          ['v', 'fpof1', 'fpof0', 'fpof0', -15],
+        ])
+
+        break
+    }
 
     return part
   },
