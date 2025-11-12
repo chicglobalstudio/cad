@@ -57,8 +57,19 @@ function draftPollyBody_back({
     })
   }
 
-  points.title = points.armpitBottom_ep.shiftFractionTowards(points.crotchCenter_ep, 0.5)
+  //Title
+  points.title = points.armpitBottom_ep
+    .shiftFractionTowards(points.crotchCenter_ep, 0.5)
+    .shiftFractionTowards(points.hipOuter_ep, 0.7)
   macro('title', { at: points.title, nr: 2, title: 'body_back', scale: options.totalSize })
+
+  //grainline
+  points.grainlineFrom = points.neckCenter_ep.shiftFractionTowards(points.armpitNotch_ep, 0.5)
+  points.grainlineTo = points.hipBack_ep.shiftFractionTowards(points.armpitBottom_ep, 0.3)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
 
   if (sa) {
     paths.saBasis = paths.path85.reverse()
