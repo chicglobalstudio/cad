@@ -4,6 +4,7 @@
   "p": {
     "back": "Back",
     "base": "Base",
+    "corseletFront": "Corselet Front",
     "front": "Front"
   },
   "s": {
@@ -43,7 +44,11 @@
     },
     "frontWidth": {
       "t": "Front width",
-      "d": "Main width of skirt front section at top"
+      "d": "Width of skirt front section"
+    },
+    "sideDrop": {
+      "t": "Side Drop",
+      "d": "Distance below hips where the side points end."
     },
     "sideRise": {
       "t": "Side Rise",
