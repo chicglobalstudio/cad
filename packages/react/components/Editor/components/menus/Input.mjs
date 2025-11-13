@@ -271,6 +271,7 @@ export const MenuSliderInput = ({
               min,
               max,
               state,
+              Design,
             }}
           />
         </div>
@@ -342,9 +343,15 @@ export const MenuEditOption = (props) => {
     (validVal, units) => {
       if (validVal !== null && validVal !== false) {
         if (type === 'pct' && units === 'cm')
-          return handleChange(config.fromAbs(Number(validVal) * 1000, settings))
+          return handleChange(
+            config.fromAbs(Number(validVal) * 1000, settings),
+            mergeOptions(settings, Design.patternConfig.options)
+          )
         if (type === 'pct' && units === 'inch')
-          return handleChange(config.fromAbs(Number(validVal) * 2540, settings))
+          return handleChange(
+            config.fromAbs(Number(validVal) * 2540, settings),
+            mergeOptions(settings, Design.patternConfig.options)
+          )
         return handleChange(validVal)
       }
     },
