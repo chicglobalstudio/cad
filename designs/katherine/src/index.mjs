@@ -3,6 +3,7 @@ import { i18n as sarahI18n } from '@freesewing/sarah'
 import { i18n as katherineI18n } from '../i18n/index.mjs'
 import { back } from './back.mjs'
 import { base } from './base.mjs'
+import { corseletSideFront } from './corseletsidefront.mjs'
 import { corseletFront } from './corseletfront.mjs'
 import { front } from './front.mjs'
 import { frontDetail } from './frontdetail.mjs'
@@ -13,7 +14,7 @@ import about from '../about.json' with { type: 'json' }
 // Setup our new design
 const Katherine = new Design({
   data: about,
-  parts: [back, base, corseletFront, front, frontDetail, frontYoke],
+  parts: [back, base, corseletFront, corseletSideFront, front, frontDetail, frontYoke],
 })
 
 // Merge translations
@@ -24,6 +25,7 @@ export {
   back,
   base,
   corseletFront,
+  corseletSideFront,
   front,
   frontDetail,
   frontYoke,
