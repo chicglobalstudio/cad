@@ -1,6 +1,18 @@
 # Change log for: @freesewing/simon
 
 
+## 4.4.0 (2025-11-06)
+
+### Added
+
+ - Add a short sleeves option (#581)
+
+## 4.3.0 (2025-09-26)
+
+### Added
+
+ - Mark chest and waist line on the pattern
+
 ## 4.0.0 (2025-04-01)
 
 ### Changed
