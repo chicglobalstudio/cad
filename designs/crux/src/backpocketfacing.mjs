@@ -1,4 +1,5 @@
 import { backPocket } from './backpocket.mjs'
+import { dim } from './shared.mjs'
 
 export const backPocketFacing = {
   name: 'crux.backpocketfacing',
@@ -51,6 +52,8 @@ export const backPocketFacing = {
     }
 
     macro('rmgrainline')
+    macro('rmahd')
+    macro('rmavd')
 
     if (sa) {
       paths.backPocketFacingSA = paths.backPocketFacing.offset(sa).attr('class', 'fabric sa')
@@ -69,6 +72,18 @@ export const backPocketFacing = {
       scale: 0.25,
       classes: { nr: 'text-xl note font-bold' },
     })
+
+    if (options.backPocketType !== 'square') {
+      points.bpOstart = paths.opening.start()
+      points.bpOstop = paths.opening.end()
+      points.offBottom = paths.openingOffset.edge('bottom')
+
+      dim(part, [
+        ['h', 'backPocketTopLeft', 'backPocketTopRight', 'backPocketTopRight', -25],
+        ['h', 'bpOstop', 'bpOstart', 'bpOstop', -15],
+        ['v', 'offBottom', 'backPocketTopRight', 'backPocketTopRight', 15],
+      ])
+    }
 
     return part
   },

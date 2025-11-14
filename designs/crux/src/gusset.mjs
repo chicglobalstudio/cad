@@ -29,9 +29,6 @@ function adjustGussetSide(part, side, bottom, target, controlAngle, controlSide)
 export const gusset = {
   name: 'crux.gusset',
   from: basepoints,
-  options: {
-    gussetExtraSpace: { pct: 0, min: 0, max: 100, menu: 'fit' },
-  },
   draft: ({
     options,
     Path,

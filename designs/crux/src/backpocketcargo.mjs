@@ -1,4 +1,5 @@
 import { backPocket } from './backpocket.mjs'
+import { dim } from './shared.mjs'
 
 export const backPocketCargo = {
   name: 'crux.backpocketcargo',
@@ -69,6 +70,11 @@ export const backPocketCargo = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
+
+    dim(part, [
+      ['h', 'topLeft', 'topRight', 'top', -15],
+      ['v', 'bottom', 'top', 'topRight', 15],
+    ])
 
     return part
   },

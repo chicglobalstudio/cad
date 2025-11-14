@@ -1,4 +1,5 @@
 import { frontPocket } from './frontpocket.mjs'
+import { dim } from './shared.mjs'
 
 export const frontPocketCargo = {
   name: 'crux.frontpocketcargo',
@@ -68,6 +69,11 @@ export const frontPocketCargo = {
     if (sa) {
       paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
     }
+
+    dim(part, [
+      ['h', 'topLeft', 'topRight', 'top', -15],
+      ['v', 'bottom', 'top', 'topRight', 15],
+    ])
 
     return part
   },
