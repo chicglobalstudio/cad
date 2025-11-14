@@ -90,6 +90,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   points.p4orig = utils.circlesIntersect(points.p2, waistbandTargetBack, center, p4Length)[1]
   points.p2cp4 = points.p2.shift(points.p2.angle(points.pX) + 90, points.p2.dist(points.pX) * 0.2)
 
+  let curveWithDart
   do {
     points.p4 = points.p4.shiftTowards(center, sDiff)
     points.p4 = points.p4.shiftTowards(points.p2, wDiff)
@@ -144,7 +145,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       .curve(points.p4cp2, points.p2cp4, points.p2)
       .hide()
 
-    const curveWithDart = addDartToCurve(
+    curveWithDart = addDartToCurve(
       part,
       paths.waistBandBack,
       paths.waistBandBack.length() * options.dartPosition,
@@ -153,10 +154,6 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
         /*(options.waistbandType === 'standard' ? 1 : 0.7)*/ 1,
       (measurements.waistToSeat - store.get('waistDown')) * -0.65
     )
-
-    paths.curveLeftOfDart = curveWithDart.right.clone().hide()
-    paths.curveRightOfDart = curveWithDart.left.clone().hide()
-    paths.curveDart = curveWithDart.dart.clone().hide()
 
     sLength = paths.sideSeamBack.length()
     wLength = curveWithDart.left.length() + curveWithDart.right.length()
@@ -170,6 +167,13 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   if (iteration >= 100) {
     log.error('Could not find a point for "4" within 100 iterations')
   }
+
+  paths.curveLeftOfDart = curveWithDart.right.clone().hide()
+  paths.curveRightOfDart = curveWithDart.left.clone().hide()
+  paths.curveDart = curveWithDart.dart.clone().hide()
+
+  points.dartOpeningLeft = paths.curveLeftOfDart.start()
+  points.dartOpeningRight = paths.curveRightOfDart.end()
 }
 
 /**

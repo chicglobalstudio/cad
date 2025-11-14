@@ -1,4 +1,5 @@
 import { frontPocketPoints } from './frontpocketpoints.mjs'
+import { dim } from './shared.mjs'
 
 export const front = {
   name: 'crux.front',
@@ -161,16 +162,17 @@ export const front = {
       const hemAngle = points.hemIn.angle(points.hemSide)
       const hemHelperIn = points.hemIn.shift(hemAngle + 90, hemLength).shift(hemAngle + 180, 400)
       const hemHelperSide = points.hemSide.shift(hemAngle + 90, hemLength).shift(hemAngle, 400)
-      const hemInUp = paths.insideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
-      const hemSideUp = paths.sideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemInUp = paths.insideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemSideUp = paths.sideSeamFront.intersectsBeam(hemHelperIn, hemHelperSide)[0]
 
-      paths.hemIn = paths.insideSeamFront.split(hemInUp)[1].hide()
-      paths.hemSide = paths.sideSeamFront.split(hemSideUp)[0].hide()
+      paths.hemIn = paths.insideSeamFront.split(points.hemInUp)[1].hide()
+      paths.hemSide = paths.sideSeamFront.split(points.hemSideUp)[0].hide()
 
       macro('mirror', {
         clone: false,
         mirror: [points.hemIn, points.hemSide],
         paths: ['hemIn', 'hemSide'],
+        points: ['hemInUp', 'hemSideUp'],
       })
 
       paths.legSeamFront = paths.hemIn
@@ -377,6 +379,39 @@ export const front = {
       }
     }
 
+    points.seamRight = paths.seam.edge('right')
+    dim(part, [
+      ['h', 'flyTopCenter', 'waistSeamFrontStart', 'waistSeamFrontStart', -15],
+      ['h', 'flyTop', 'flyTopCenter', 'waistSeamFrontStart', -15],
+      ['h', 'flyBottom', 'flyTopCenter', 'waistSeamFrontStart', -25],
+      ['h', 'gussetFront', 'flyTopCenter', 'waistSeamFrontStart', -35],
+      ['h', 'waistSeamFrontStart', 'seamRight', 'waistSeamFrontStart', -15],
+      ['v', 'seamRight', 'waistSeamFrontStart', 'seamRight', 15],
+      ['v', 'flyBottom', 'flyTopCenter', 'flyTop', -15],
+      ['v', 'pZ', 'flyTopCenter', 'flyTop', -25],
+      ['v', 'gussetFront', 'flyTopCenter', 'flyTop', -35],
+      ['v', 'gussetFrontLeg', 'gussetFront', 'flyTop', -35],
+      ['v', 'hemIn', 'gussetFrontLeg', 'flyTop', -35],
+    ])
+    if (options.hemType === 'hem' || options.hemType === 'elastic') {
+      dim(part, [
+        ['v', 'hemInUp', 'hemIn', 'flyTop', -35],
+        ['v', 'hemSideUp', 'waistSeamFrontStart', 'seamRight', 25],
+      ])
+    } else {
+      dim(part, [['v', 'hemSide', 'waistSeamFrontStart', 'seamRight', 25]])
+    }
+    if (
+      options.articulatedKnee &&
+      measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.8
+    ) {
+      dim(part, [
+        ['v', 'hemIn', 'markerKneeInside', 'markerKneeInside', -25],
+        ['v', 'hemIn', 'artKneeInsideDownDart', 'artKneeInsideDownDart', -15],
+        ['v', 'hemSide', 'markerKneeSide', 'markerKneeSide', 25],
+        ['v', 'hemSide', 'artKneeSideDownDart', 'artKneeSideDownDart', 15],
+      ])
+    }
     return part
   },
 }

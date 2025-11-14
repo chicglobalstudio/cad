@@ -1,5 +1,5 @@
 import { backPocketPoints } from './backpocketpoints.mjs'
-import { pointOnPath } from './shared.mjs'
+import { dim, pointOnPath } from './shared.mjs'
 
 function createKneePath(part, waistDown) {
   const { Path, points, paths, measurements } = part.shorthand()
@@ -36,6 +36,7 @@ export const back = {
   }) => {
     points.mWaist = paths.waistSeamBack.shiftFractionAlong(0.5)
     const waistDown = store.get('waistDown')
+    const waistbandTargetBack = store.get('waistbandTargetBack')
 
     if (options.hemType === 'hem' || options.hemType === 'elastic') {
       const hemLength = measurements.waistToFloor * options.hemLength
@@ -44,16 +45,17 @@ export const back = {
         .shift(hemAngle + 90, hemLength)
         .shift(hemAngle + 180, 400)
       const hemHelperSide = points.hemSideBack.shift(hemAngle + 90, hemLength).shift(hemAngle, 400)
-      const hemInUp = paths.insideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
-      const hemSideUp = paths.sideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemInUp = paths.insideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
+      points.hemSideUp = paths.sideSeamBack.intersectsBeam(hemHelperIn, hemHelperSide)[0]
 
-      paths.hemIn = paths.insideSeamBack.split(hemInUp)[1].hide()
-      paths.hemSide = paths.sideSeamBack.split(hemSideUp)[0].hide()
+      paths.hemIn = paths.insideSeamBack.split(points.hemInUp)[1].hide()
+      paths.hemSide = paths.sideSeamBack.split(points.hemSideUp)[0].hide()
 
       macro('mirror', {
         clone: false,
         mirror: [points.hemInBack, points.hemSideBack],
         paths: ['hemIn', 'hemSide'],
+        points: ['hemInUp', 'hemSideUp'],
       })
 
       paths.legSeamBack = paths.hemIn
@@ -252,9 +254,14 @@ export const back = {
 
     points.gridAnchor = points.pO.clone()
 
-    points.logo = points.pE.clone()
+    points.logo = points.pE.shift(180, waistbandTargetBack * 0.25)
     snippets.logo = new Snippet('logo', points.logo)
-    points.title = points.logo.shift(270, 80)
+    points.scaleboxAnchor = points.logo.shift(270, waistbandTargetBack * 0.25)
+    macro('scalebox', { at: points.scaleboxAnchor, rotation: 180 - store.get('backAngle') })
+
+    points.title = points.pE
+      .shift(270, waistbandTargetBack * 0.7)
+      .shift(0, waistbandTargetBack * 0.3)
     macro('title', {
       nr: 2,
       at: points.title,
@@ -266,16 +273,40 @@ export const back = {
     const angle = points.p11.angle(points.p4)
     const dist = points.p11.dist(points.p4) * 0.7
     macro('grainline', {
-      from: points.pA.shift(angle, dist * 0.25),
-      to: points.pA.shift(angle + 180, dist * 0.4),
+      from: points.p4orig.shift(angle + 180, dist * 0.05),
+      to: points.p4orig.shift(angle + 180, dist * 0.6),
     })
-    points.scaleboxAnchor = points.pD.shiftFractionTowards(points.pA, 0.8)
-    macro('scalebox', { at: points.scaleboxAnchor, rotation: 180 - store.get('backAngle') })
 
     store.cutlist.addCut({ cut: 2, from: 'fabric' })
 
     if (sa) {
       paths.sa = paths.seamSA.offset(sa).attr('class', 'fabric sa')
+    }
+    dim(part, [
+      ['h', 'p2', 'p4', 'p2', -15],
+      ['h', 'gussetBack', 'p2', 'p2', -15],
+      ['h', 'p2', 'dartOpeningLeft', 'p2', -5],
+      ['h', 'dartOpeningRight', 'p4', 'p2', -5],
+      ['v', 'hemIn', 'gussetBackLeg', 'gussetBack', -35],
+      ['v', 'gussetBackLeg', 'gussetBack', 'gussetBack', -35],
+      ['v', 'gussetBack', 'p2', 'gussetBack', -35],
+      ['v', 'p4', 'p2', 'p4', 15],
+      ['v', 'hemSideBack', 'p4', 'p4', 15],
+    ])
+    if (options.hemType === 'hem' || options.hemType === 'elastic') {
+      dim(part, [
+        ['h', 'hemSideBack', 'p4', 'hemSideUp', 15],
+        ['h', 'hemInBack', 'hemSideBack', 'hemSideUp', 15],
+        ['h', 'gussetBackLeg', 'hemInBack', 'hemSideUp', 15],
+        ['v', 'hemInUp', 'hemIn', 'gussetBack', -35],
+        ['v', 'hemSideUp', 'hemSide', 'p4', 15],
+      ])
+    } else {
+      dim(part, [
+        ['h', 'hemSideBack', 'p4', 'hemSideBack', 15],
+        ['h', 'hemInBack', 'hemSideBack', 'hemSideBack', 15],
+        ['h', 'gussetBackLeg', 'hemInBack', 'hemSideBack', 15],
+      ])
     }
 
     return part

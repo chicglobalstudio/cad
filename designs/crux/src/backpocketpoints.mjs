@@ -23,12 +23,8 @@ export const backPocketPoints = {
 
     store.set('backPocketHeight', measurements.waistToKnee * oBackPocketHeight)
 
-    points.backPocketTopLeft = paths.curveLeftOfDart
-      .shiftFractionAlong(oBackPocketWidth * 4)
-      .addCircle(9)
-    points.backPocketTopRight = paths.curveRightOfDart
-      .shiftFractionAlong(1 - oBackPocketWidth * 4)
-      .addCircle(5)
+    points.backPocketTopLeft = paths.curveLeftOfDart.shiftFractionAlong(oBackPocketWidth * 4)
+    points.backPocketTopRight = paths.curveRightOfDart.shiftFractionAlong(1 - oBackPocketWidth * 4)
     points.backPocketTopMiddle = points.backPocketTopLeft.shiftFractionTowards(
       points.backPocketTopRight,
       0.5
@@ -181,7 +177,7 @@ export const backPocketPoints = {
       paths.waistSeamPocketPart.hide()
       paths.backPocketSeamOutline.hide()
       points.backOpeningLeft = paths.waistSeamPocketPart.reverse().shiftFractionAlong(0.06)
-      points.backOpeningRight = paths.waistSeamPocketPart.shiftFractionAlong(0.06) //.addCircle(4)
+      points.backOpeningRight = paths.waistSeamPocketPart.shiftFractionAlong(0.06)
       points.bpT2L = points.backOpeningLeft.shift(
         250,
         points.backOpeningLeft.dist(points.bpL) * 0.3
