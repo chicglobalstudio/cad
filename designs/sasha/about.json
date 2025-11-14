@@ -7,14 +7,14 @@
   "difficulty": 3,
   "tags": [
     "dresses"
-    ],
+  ],
   "techniques": [
     "curved-seam",
     "princess-seam",
     "hem",
     "bias-tape"
-    ],
-  "version": "4.2.0",
+  ],
+  "version": "4.4.0",
   "pkg": "@freesewing/sasha",
   "collection": true
 }

@@ -751,7 +751,10 @@ Path.prototype.reverse = function (cloneAttributes = false) {
     if (op.to) current = op.to
   }
   let rev = new Path().__withLog(this.log).move(current)
-  for (let section of sections.reverse()) rev.ops.push(section.ops[1])
+  for (let section of sections.reverse()) {
+    if (rev.end().sitsOn(section.ops[0].to)) rev.ops.push(section.ops[1])
+    else rev.ops.push(...section.ops)
+  }
   if (closed) rev.close()
   if (cloneAttributes) rev.attributes = this.attributes.clone()
 
@@ -1364,12 +1367,12 @@ function __addIntersectionsToArray(candidates, intersections) {
   if (typeof candidates === 'object') {
     if (typeof candidates.x === 'number') {
       if (
-        intersections.length > 0 &&
-        Math.abs(candidates.x - intersections[intersections.length - 1].x) < 1e-3 &&
-        Math.abs(candidates.y - intersections[intersections.length - 1].y) < 1e-3
+        !(
+          intersections.length > 0 &&
+          Math.abs(candidates.x - intersections[intersections.length - 1].x) < 1e-3 &&
+          Math.abs(candidates.y - intersections[intersections.length - 1].y) < 1e-3
+        )
       ) {
-        console.log('avoid adding duplicate point to intersections Array')
-      } else {
         intersections.push(candidates)
       }
     } else {
@@ -1378,7 +1381,6 @@ function __addIntersectionsToArray(candidates, intersections) {
         Math.abs(candidates[0].x - intersections[intersections.length - 1].x) < 1e-3 &&
         Math.abs(candidates[0].y - intersections[intersections.length - 1].y) < 1e-3
       ) {
-        console.log('avoid adding duplicate point to intersections Array')
         candidates.shift()
       }
       for (let candidate of candidates) intersections.push(candidate)
@@ -1583,9 +1585,13 @@ function __pathOffset(path, distance, log) {
         const segment = __asPath(bezier, path.log)
         if (segment) offset.push(segment)
       }
-    } else if (op.type === 'close') closed = true
+    } else if (op.type === 'close') {
+      let segment = __offsetLine(current, start, distance, path.log)
+      if (segment) offset.push(segment)
+      closed = true
+    }
     if (op.to) current = op.to
-    if (!start) start = current
+    if (!start || op.type === 'move') start = current
   }
 
   let result

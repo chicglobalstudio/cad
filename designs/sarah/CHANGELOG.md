@@ -1,6 +1,18 @@
 # Change log for: @freesewing/sarah
 
 
+## 4.4.0 (2025-11-06)
+
+### Fixed
+
+ - Fix cut-on-fold/grainline annotations to adhere to the expand setting (#527)
+
+## 4.2.0 (2025-08-16)
+
+### Added
+
+ - Initial release of Sarah, a basic skirt block based on the Aldrich drafting method
+
 ## 3.0.0 (2023-09-30)
 
 ### Changed
