@@ -5,9 +5,15 @@
     "back": "Back",
     "base": "Base",
     "corseletFront": "Corselet Front",
-    "front": "Front"
+    "front": "Front",
+    "frontDetail": "Front Detail"
   },
   "s": {
+    "centerFront": "Center Front",
+    "frontDetail.t": "Front Detail",
+    "frontDetail.d": "Cut 1 from main fabric {{{ w }}} wide, and {{{ l }}} long; matching grain and pattern to front",
+    "seamIncluded": "Includes seam allowances.",
+    "seamInstruction": "No seam allowance is needed for the top and bottom of this part",
     "biasBinding": "Finish with bias tape",
     "centerFront": "Center Front",
     "selfBinding": "Finish with self binding",
@@ -41,6 +47,10 @@
     "corseletTopEase": {
       "t": "Corselet Top Ease",
       "d": "Extra room in corselet to adjust for curvature between waist and underbust"
+    },
+    "frontDetailWidth": {
+      "t": "Front Detail Width",
+      "d": "Width of false placket on center front of skirt"
     },
     "frontWidth": {
       "t": "Front width",

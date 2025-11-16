@@ -5,17 +5,18 @@ import { back } from './back.mjs'
 import { base } from './base.mjs'
 import { corseletFront } from './corseletfront.mjs'
 import { front } from './front.mjs'
+import { frontDetail } from './frontdetail.mjs'
 
 import about from '../about.json' with { type: 'json' }
 
 // Setup our new design
 const Katherine = new Design({
   data: about,
-  parts: [base, front, back, corseletFront],
+  parts: [back, base, corseletFront, front, frontDetail],
 })
 
 // Merge translations
 const i18n = mergeI18n([sarahI18n, katherineI18n])
 
 // Named exports
-export { back, base, corseletFront, front, Katherine, i18n, about }
+export { back, base, corseletFront, front, frontDetail, Katherine, i18n, about }

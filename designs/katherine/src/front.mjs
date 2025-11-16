@@ -41,6 +41,30 @@ export const front = {
       },
       menu: 'style',
     },
+    frontDetailWidth: {
+      pct: 10,
+      min: 5,
+      max: 20,
+      toAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          (val *
+            (measurements.waist +
+              mergeOptions.waistDrop * (measurements.hips - measurements.waist))) /
+          4
+        )
+      },
+      fromAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          Math.round(
+            (10000 * val) /
+              (measurements.waist +
+                mergeOptions.waistDrop * (measurements.hips - measurements.waist)) /
+              4
+          ) / 10000
+        )
+      },
+      menu: 'style',
+    },
   },
   draft: ({
     absoluteOptions,
@@ -207,6 +231,26 @@ export const front = {
         .hide()
     }
 
+    const detailHalf =
+      (absoluteOptions.frontDetailWidth > absoluteOptions.frontWidth
+        ? absoluteOptions.frontWidth
+        : absoluteOptions.frontDetailWidth) / 2
+
+    if (absoluteOptions.frontDetailWidth < absoluteOptions.frontWidth) {
+      points.frontDetailTop = paths.frontTopInside.intersectsX(points.ccfTop.x - detailHalf)[0]
+    } else {
+      store.flag.warn({
+        msg: 'katherine:frontDetailWarn',
+      })
+      points.frontDetailTop = points.frontSideTop
+    }
+    points.frontDetailBottom = paths.frontBottom.intersectsX(points.frontDetailTop.x)[0]
+    paths.frontDetail = new Path()
+      .move(points.frontDetailTop)
+      .line(points.frontDetailBottom)
+      .addClass('mark help')
+      .addText('katherine:frontDetail.t', 'right mark')
+
     if (expand) {
       paths.centerFront.addClass('mark help')
 
@@ -216,6 +260,7 @@ export const front = {
         paths: [
           'frontBinding',
           'frontBottom',
+          'frontDetail',
           'frontSideBottom',
           'frontSideFlared',
           'frontSideTop',
