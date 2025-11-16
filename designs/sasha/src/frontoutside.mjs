@@ -111,7 +111,9 @@ export const frontOutside = {
     )
 
     const pocketWidth = -points.pocketStart.dx(points.pocketEnd)
+    const pocketOpeningHeight = points.pocketStart.dy(points.pocketEnd)
     store.set('pocketWidth', pocketWidth)
+    store.set('pocketOpeningHeight', pocketOpeningHeight)
 
     points.cpPocket = points.pocketEnd.shift(0, options.pocketCurve * pocketWidth)
 
@@ -183,37 +185,75 @@ export const frontOutside = {
     // TODO: specify path sections and use utils.curvesIntersect
     //let intersections = pathToCut.intersects(pathThatCuts)
     let intersections = pathThatCuts.intersects(pathToCut)
+    let startInd = 0 // index of the intersection
     let pathThatCuts_ext
 
     if (intersections.length < 2) {
-      console.log('not enough intersections, extending pathThatCuts')
-      // try again with pathThatCuts extended slightly
-      let longerHead = new Path()
-        .move(pathThatCuts.shiftAlong(10).shiftOutwards(pathThatCuts.start(), 10))
-        .line(pathThatCuts.start())
+      console.log('not enough intersections, trying again with pathThatCuts reversed')
+      // first, try reversing the cutting path
+      console.log('pathThatCuts before calling reverse', pathThatCuts)
+      intersections = pathThatCuts.reverse().intersects(pathToCut)
+      console.log('pathThatCuts after calling reverse before intersects', pathThatCuts)
+      startInd = 1
+      /*       // reverse the Array for consistency with the original path
+      console.log('intersections before reversing:',intersections)
+      intersections.reverse() // NOTE: overwrites the original Array
+      console.log('intersections after reversing:',intersections) */
 
-      let longerTail = new Path()
-        .move(pathThatCuts.end())
-        .line(
-          pathThatCuts.shiftAlong(pathThatCuts.length() - 10).shiftOutwards(pathThatCuts.end(), 10)
-        )
+      // check which intersection is closer to the start of the path
+      // NOTE: this depends on the order of both paths, so difficult to predict
+      if (
+        intersections.length > 1 &&
+        intersections[startInd].dist(pathThatCuts.start()) >
+          intersections[(startInd + 1) % 2].dist(pathThatCuts.start())
+      ) {
+        startInd = 0
+      }
 
-      //let pathThatCuts_ext = longerHead.combine(pathThatCuts).combine(longerTail).addClass('lining help stroke-xl')
-      let pathThatCuts_ext = longerHead
-        .join(pathThatCuts)
-        .join(longerTail)
-        .addClass('lining help stroke-xl')
-        .clean()
+      if (intersections.length < 2) {
+        console.log('not enough intersections, extending pathThatCuts')
+        // try again with pathThatCuts extended slightly
+        let longerHead = new Path()
+          .move(pathThatCuts.shiftAlong(10).shiftOutwards(pathThatCuts.start(), 10))
+          .line(pathThatCuts.start())
 
-      paths.pathThatCuts = pathThatCuts_ext // just to display the path
+        let longerTail = new Path()
+          .move(pathThatCuts.end())
+          .line(
+            pathThatCuts
+              .shiftAlong(pathThatCuts.length() - 10)
+              .shiftOutwards(pathThatCuts.end(), 10)
+          )
 
-      let intersections = pathThatCuts_ext.intersects(pathToCut)
-      // let pathThatCuts_ext = pathThatCuts
+        //let pathThatCuts_ext = longerHead.combine(pathThatCuts).combine(longerTail).addClass('lining help stroke-xl')
+        pathThatCuts_ext = longerHead
+          .join(pathThatCuts)
+          .join(longerTail)
+          .addClass('lining help stroke-xl')
+          .clean()
+
+        paths.pathThatCuts = pathThatCuts_ext // just to display the path
+
+        intersections = pathThatCuts_ext.intersects(pathToCut)
+        startInd = 0 // pathThatCuts_ext is not reversed
+      } else {
+        // TODO: be consistent about _ext vs _orig...
+        pathThatCuts_ext = pathThatCuts
+        // let pathThatCuts_ext = pathThatCuts
+      }
     } else {
       // TODO: be consistent about _ext vs _orig...
       pathThatCuts_ext = pathThatCuts
     }
 
+    // sanity check: which intersection is closer to the start of the path?
+    if (
+      intersections.length > 1 &&
+      intersections[startInd].dist(pathThatCuts_ext.start()) >
+        intersections[(startInd + 1) % 2].dist(pathThatCuts_ext.start())
+    ) {
+      startInd = 0
+    }
     console.log('pathToCut', pathToCut, 'pathThatCuts_ext', pathThatCuts_ext)
 
     if (!intersections) {
@@ -232,55 +272,92 @@ export const frontOutside = {
       console.log('could not chop path; more than two intersections found')
       log.info('could not chop path; more than two intersections found')
     } else {
-      console.log('attempting to chop path')
+      console.log(
+        'attempting to chop path using intersections',
+        intersections,
+        'and start ind',
+        startInd
+      )
       log.info('attempting to chop path')
 
-      points.firstX = intersections[0].addCircle(10, 'lining').addCircle(20, 'lining')
-      points.lastX = intersections[1].addCircle(10, 'fabric').addCircle(20, 'fabric')
+      // NOTE: intersections are returned in the order of the first path
+      points.firstX = intersections[startInd].addCircle(10, 'lining').addCircle(20, 'lining')
+      points.lastX = intersections[(startInd + 1) % 2]
+        .addCircle(10, 'fabric')
+        .addCircle(20, 'fabric')
 
-      let halves = pathToCut.split(intersections[0])
-      paths.begin = halves[0].addClass('lining help stroke-xl')
-      let halves2 = halves[1].split(intersections[1])
-      paths.middle = halves2[0].addClass('various help stroke-xl')
-      paths.end = halves2[1].addClass('canvas help stroke-xl')
-
-      let halves3 = pathThatCuts_ext.split(intersections[0])
+      // NOTE: attempting to split is the easiest way to find out whether a point sits on the path
+      let halvesOfToCut = pathToCut.split(intersections[startInd])
+      let halvesOfToCutA = halvesOfToCut[0].split(intersections[(startInd + 1) % 2])
+      let halvesOfToCutB = halvesOfToCut[1].split(intersections[(startInd + 1) % 2])
+      console.log(
+        'halvesOfToCut',
+        halvesOfToCut,
+        'halvesOfToCutA',
+        halvesOfToCutA,
+        'halvesOfToCutB',
+        halvesOfToCutB
+      )
+      /*       if (halvesOfToCutA[0]) {
+        console.log('halves2',halvesOfToCutA)
+        paths.begin = halvesOfToCutA[0].addClass('lining help stroke-xl')
+        paths.middle = halvesOfToCutA[1].addClass('various help stroke-xl')
+        paths.end = halvesOfToCut[1].addClass('canvas help stroke-xl')        
+      } else {
+        console.log('halves2',halvesOfToCutB)
+        paths.begin = halvesOfToCut[0].addClass('lining help stroke-xl')
+        paths.middle = halvesOfToCutB[0].addClass('various help stroke-xl')
+        paths.end = halvesOfToCutB[1].addClass('canvas help stroke-xl')
+      }
+      
+      let halvesOfThatCuts = pathThatCuts_ext.split(intersections[0])
+      console.log('halvesOfThatCuts',halvesOfThatCuts)      
       // other section is found either in the first half or the second
       // whichever split failed will return two null values (in an array)
-      let halves4 = halves3[0].split(intersections[1])
-      let halves5 = halves3[1].split(intersections[1])
+      let halvesOfThatCutsA = !halvesOfThatCuts[0] ? false : halvesOfThatCuts[0].split(intersections[1])
+      let halvesOfThatCutsB = !halvesOfThatCuts[1] ? false : halvesOfThatCuts[1].split(intersections[1])
 
       // NOTE: if pathThatCuts does not extend outside pathToCut, either
-      // - halves3[1] will be a Path with zero length, halves4[0] will be null, halves5 will be [null, null]
-      // - (speculative) halves3[0] will be a Path with zero length, halves5[1] will be null
+      // - halvesOfThatCuts[1] will be a Path with zero length, halvesOfThatCutsA[0] will be null, halvesOfThatCutsB will be [null, null]
+      // - (speculative) halvesOfThatCuts[0] will be a Path with zero length, halvesOfThatCutsB[1] will be null
 
       console.log(
-        'halves3',
-        halves3,
-        'halves4',
-        halves4,
-        'halves5',
-        halves5,
+        'halvesOfThatCutsA',
+        halvesOfThatCutsA,
+        'halvesOfThatCutsB',
+        halvesOfThatCutsB,
         'intersections',
         intersections
       )
 
-      if (halves5[0]) {
-        // use halves5 together with begin and end
-        paths.chopper = halves5[0].addClass('interface help stroke-xl')
+
+      console.log('begin',paths.begin,'middle',paths.middle,'end',paths.end)
+      if (halvesOfThatCutsB[0]) {
+        // use halvesOfThatCutsB together with begin and end
+        console.log('using pathThatCuts instead of middle')
+        paths.chopper = halvesOfThatCutsB[0].addClass('interface help stroke-xl')
+        console.log('chopper',paths.chopper)
 
         paths.chopped = paths.begin
           .join(paths.chopper)
           .join(paths.end)
           .addClass('fabric sa stroke-2xl')
+          //.hide()
       } else {
-        // use halves4 together with middle
-        paths.chopper = halves4[1].addClass('interface help stroke-xl')
+        console.log('using middle followed by pathThatCuts')
+        if (!halvesOfThatCutsA) {
+          console.log('splitting failed, use full cutting path')
+          paths.chopper = pathThatCuts_ext.addClass('interface help stroke-xl')
+        } else {
+          // use halvesOfThatCutsA together with middle
+          paths.chopper = halvesOfThatCutsA[1].addClass('interface help stroke-xl')
+        }
+        console.log('chopper',paths.chopper)
 
-        paths.chopped = paths.middle.join(paths.chopper).addClass('fabric sa stroke-2xl')
-      }
+        paths.chopped = paths.middle.join(paths.chopper).addClass('fabric sa stroke-2xl')//.hide()
+      } */
 
-      //      paths.middle = halves4[0].addClass('interface help stroke-xl')
+      //      paths.middle = halvesOfThatCutsA[0].addClass('interface help stroke-xl')
 
       console.log('parts chopped, about to recombine')
 
