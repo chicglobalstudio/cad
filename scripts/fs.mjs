@@ -258,8 +258,7 @@ export async function copyFolderRecursively(srcDir, dstDir) {
    */
   const files = (await globDir(srcDir, '**/*'))
     .sort()
-    //.map((target) => target.split(root).pop().slice(1).split('/'))
-    .map((target) => target.split(root).pop().split('/'))
+    .map((target) => target.split(root).pop().slice(1).split('/'))
     .map((target) => ({
       from: target,
       to: [...dstDir, ...target.slice(srcDir.length)],
@@ -268,7 +267,6 @@ export async function copyFolderRecursively(srcDir, dstDir) {
    * Copy files, create folders
    */
   for (const op of files) {
-    //console.log(op)
     const stat = fs.statSync(path.join(root, ...op.from))
     if (stat.isDirectory()) await mkdir(op.to)
     else await cp(op.from, op.to)
