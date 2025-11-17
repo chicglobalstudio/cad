@@ -235,7 +235,6 @@ export const front = {
         .close()
         .attr('class', 'fabric')
     }
-
     snippets.n5 = new Snippet('notch', points.pZ)
 
     snippets.gussetFront = new Snippet('notch', points.gussetFront)
@@ -342,7 +341,8 @@ export const front = {
           text: 'kneeLine',
         })
       }
-
+    }
+    if (!complete) {
       if (paths.frontPocketSeamMarker !== undefined)
         paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
       if (options.frontPocketInside == false) {
@@ -408,10 +408,11 @@ export const front = {
       dim(part, [
         ['v', 'hemIn', 'markerKneeInside', 'markerKneeInside', -25],
         ['v', 'hemIn', 'artKneeInsideDownDart', 'artKneeInsideDownDart', -15],
-        ['v', 'hemSide', 'markerKneeSide', 'markerKneeSide', 25],
+        ['v', 'hemSide', 'artKneeSideUpDart', 'artKneeSideUpDart', 25],
         ['v', 'hemSide', 'artKneeSideDownDart', 'artKneeSideDownDart', 15],
       ])
     }
+    console.log('-------')
     return part
   },
 }
