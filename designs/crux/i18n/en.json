@@ -20,14 +20,12 @@
     "hipsLine": "Approximate line of the hips",
     "seatLine": "Approximate line of the seat",
     "kneeLine": "Approximate line of the knee"
-
   },
   "s": {
     "cutWaistband.t": "The waist band is not shown",
     "cutWaistband.d": "The **waist band** is a strip of fabric {{{ width }}} wide and {{{ length }}} long.",
     "cutWaistbanda.t": "The extra waist band is not shown",
     "cutWaistbanda.d": "The **extra waist band** is a strip of fabric {{{ width }}} wide and {{{ length }}} long."
-
   },
   "o": { 
     "hemLength": {
@@ -250,8 +248,5 @@
       "t": "Fly width",
       "d": "The width of the fly"
     }
-
-
-
   }
 }
