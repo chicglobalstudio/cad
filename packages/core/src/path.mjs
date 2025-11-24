@@ -14,6 +14,8 @@ import {
   __asNumber,
   beamIntersectsCurve,
   beamIntersectsLine,
+  projectPointOntoLine,
+  projectPointOntoCurve,
 } from './utils.mjs'
 
 //////////////////////////////////////////////
@@ -120,6 +122,9 @@ const opAsrenderProp = (op) => {
   for (const p of ['from', 'to', 'cp1', 'cp2']) {
     if (op[p]) props[p] = op[p].asRenderProps()
   }
+
+  // preserve id attribute of noop command
+  if (op.id) props.id = op.id
 
   return props
 }
@@ -383,6 +388,114 @@ Path.prototype.divide = function () {
   }
 
   return paths
+}
+
+/**
+ * Finds and returns the point on this path that is closest to the given point. If multiple points have the same distance,
+ * which of these nearest points is chosen is not defined.
+ *
+ * Note: The line between the given point and the returned point will always be either perpendicular to this path
+ * or a corner or endpoint.
+ *
+ * @param {Point} p The point to project onto the path
+ * @return {Point} the closest point on the Path (will always exist assuming `this` is a valid, non-empty path)
+ */
+Path.prototype.projectPoint = function (p) {
+  if (!(p instanceof Point)) {
+    this.log.error('Called `Path.projectPoint(p)` but `p` is not a `Point` object')
+    return null
+  }
+  let closest = this.start()
+  let minDist = Infinity
+  let current = closest,
+    start = closest
+  for (let i in this.ops) {
+    let op = this.ops[i]
+    if (op.type === 'move') {
+      start = op.to
+    } else if (op.type === 'line') {
+      let proj = projectPointOntoLine(p, current, op.to)
+      let dist = proj.dist(p)
+      if (dist < minDist) {
+        minDist = dist
+        closest = proj
+      }
+    } else if (op.type === 'curve') {
+      let proj = projectPointOntoCurve(p, current, op.cp1, op.cp2, op.to)
+      let dist = proj.dist(p)
+      if (dist < minDist) {
+        minDist = dist
+        closest = proj
+      }
+    } else if (op.type === 'close') {
+      let proj = projectPointOntoLine(p, current, start)
+      let dist = proj.dist(p)
+      if (dist < minDist) {
+        minDist = dist
+        closest = proj
+      }
+    }
+    if (op.to) current = op.to
+  }
+  return closest
+}
+
+/**
+ * Returns the offset of the given point on this path, as if you measured along this path until
+ * you've reached the given point.
+ *
+ * Note: This method returns (approximately) the same value as `this.split(p)[0].length()` would.
+ *
+ * However, this method is likely faster and you need less handling of special cases. E.g., if the
+ * given point is identical to the start of this path, then this method would simply return `0`,
+ * whereas `this.split(p)[0]` would be `null`, requiring you to handle that edge case.
+ *
+ * This returns `null` if the given point doesn't lie on this path.
+ *
+ * @param {Point} p target point to measure until
+ * @return {number|null} length on the path until the target point, or null if the point is not on the path
+ */
+Path.prototype.measureAlong = function (p) {
+  if (!(p instanceof Point)) {
+    this.log.error('Called `Path.measureAlong(p)` but `p` is not a `Point` object')
+    return null
+  }
+  let offset = 0
+  let current = this.start()
+  let start = current
+  for (let i in this.ops) {
+    let op = this.ops[i]
+    if (op.type === 'move') {
+      start = op.to
+    } else if (op.type === 'line') {
+      if (pointOnLine(current, op.to, p)) {
+        offset += current.dist(p)
+        return offset
+      }
+      offset += current.dist(op.to)
+    } else if (op.type === 'curve') {
+      let bezier = new Bezier(
+        { x: current.x, y: current.y },
+        { x: op.cp1.x, y: op.cp1.y },
+        { x: op.cp2.x, y: op.cp2.y },
+        { x: op.to.x, y: op.to.y }
+      )
+      const result = bezier.project({ x: p.x, y: p.y })
+      if (result.d < 1) {
+        offset += bezier.split(result.t).left.length()
+        return offset
+      }
+      offset += bezier.length()
+    } else if (op.type === 'close') {
+      if (pointOnLine(current, start, p)) {
+        offset += current.dist(p)
+        return offset
+      }
+      offset += current.dist(start)
+    }
+    if (op.to) current = op.to
+  }
+  return null
 }
 
 /**
@@ -748,7 +861,10 @@ Path.prototype.reverse = function (cloneAttributes = false) {
     if (op.to) current = op.to
   }
   let rev = new Path().__withLog(this.log).move(current)
-  for (let section of sections.reverse()) rev.ops.push(section.ops[1])
+  for (let section of sections.reverse()) {
+    if (rev.end().sitsOn(section.ops[0].to)) rev.ops.push(section.ops[1])
+    else rev.ops.push(...section.ops)
+  }
   if (closed) rev.close()
   if (cloneAttributes) rev.attributes = this.attributes.clone()
 
@@ -1359,8 +1475,24 @@ export function pathsProxy(paths, log) {
 function __addIntersectionsToArray(candidates, intersections) {
   if (!candidates) return
   if (typeof candidates === 'object') {
-    if (typeof candidates.x === 'number') intersections.push(candidates)
-    else {
+    if (typeof candidates.x === 'number') {
+      if (
+        !(
+          intersections.length > 0 &&
+          Math.abs(candidates.x - intersections[intersections.length - 1].x) < 1e-3 &&
+          Math.abs(candidates.y - intersections[intersections.length - 1].y) < 1e-3
+        )
+      ) {
+        intersections.push(candidates)
+      }
+    } else {
+      if (
+        intersections.length > 0 &&
+        Math.abs(candidates[0].x - intersections[intersections.length - 1].x) < 1e-3 &&
+        Math.abs(candidates[0].y - intersections[intersections.length - 1].y) < 1e-3
+      ) {
+        candidates.shift()
+      }
       for (let candidate of candidates) intersections.push(candidate)
     }
   }
@@ -1563,9 +1695,13 @@ function __pathOffset(path, distance, log) {
         const segment = __asPath(bezier, path.log)
         if (segment) offset.push(segment)
       }
-    } else if (op.type === 'close') closed = true
+    } else if (op.type === 'close') {
+      let segment = __offsetLine(current, start, distance, path.log)
+      if (segment) offset.push(segment)
+      closed = true
+    }
     if (op.to) current = op.to
-    if (!start) start = current
+    if (!start || op.type === 'move') start = current
   }
 
   let result

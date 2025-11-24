@@ -202,6 +202,14 @@ const config = {
     ],
   ],
   themeConfig: {
+    //announcementBar: {
+    //  id: 'stampede_notice',
+    //  content:
+    //    'We are currently under heavy load, which is causing issues. Check back in a week or so.',
+    //  backgroundColor: '#663399',
+    //  textColor: '#ffffff',
+    //  isCloseable: false,
+    //},
     colorMode: {
       // Do not be tempted to change these
       disableSwitch: true,
@@ -242,7 +250,7 @@ const config = {
           title: 'Help & Support',
           items: [
             { label: 'About FreeSewing', to: '/docs/about/' },
-            { label: 'Getting Started', to: '/docs/about/guide/' },
+            { label: 'Getting Started', to: '/docs/about/' },
             { label: 'Frequently Asked Questions', href: '/docs/about/faq/' },
             { label: 'Documentation', href: '/docs/' },
             { label: 'Need Help?', href: '/support' },

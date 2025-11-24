@@ -117,6 +117,7 @@ Svg.prototype.__closeGroup = function () {
  * @return {string} escaped - The escaped text
  */
 Svg.prototype.__escapeText = function (text) {
+  if (Array.isArray(text)) return text.map((t) => t.replace(/"/g, '&#8220;')).join(' ')
   return text.replace(/"/g, '&#8220;')
 }
 
@@ -273,7 +274,7 @@ Svg.prototype.__renderPath = function (path) {
  * @return {string} svg - The SVG markup for the text on a Path object
  */
 Svg.prototype.__renderPathText = function (path) {
-  let text = path.attributes.get('data-text')
+  let text = path.attributes.getAsArray('data-text')
   if (!text) return ''
   else this.text = this.__insertText(text)
   let attributes = path.attributes.renderIfPrefixIs('data-text-')

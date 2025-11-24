@@ -1,4 +1,5 @@
 // Dependencies
+import Admonition from '@theme/Admonition'
 import {
   about,
   collection,
@@ -313,7 +314,7 @@ const linkBuilders = {
 }
 
 const noExample =
-  'https://images.pexels.com/photos/5626595/pexels-photo-5626595.jpeg?cs=srgb&fm=jpg&w=640&h=427'
+  'https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/a03ec4da-d29f-4dd6-1931-60aad603a800/public'
 
 /**
  * A component to show info about a FreeSewing design
@@ -367,6 +368,20 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
 
   return (
     <>
+      {about[design].block ? (
+        <div>
+          <Admonition type="warning" title={`${design} is a block, not a pattern`}>
+            <p>
+              A block is a basic shape on which other patterns are based. They are sometimes also
+              called slopers, although purists will argue that a block and a sloper are different
+              things.
+            </p>
+            <p>
+              Blocks are typically not made as-is but rather serve as a basis for other patterns.
+            </p>
+          </Admonition>
+        </div>
+      ) : null}
       <div className="tw:lg:hidden">{buttons}</div>
       <div className={`tw:grid tw:grid-cols-1 tw:lg:grid-cols-2 tw:gap-2`}>
         <div className="tw:relative">

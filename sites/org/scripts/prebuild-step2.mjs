@@ -99,6 +99,7 @@ function mmOption(option) {
 
 const designPageTemplate = (design) => `---
 title: ${i18n[design].en.t}
+description: ${i18n[design].en.d}
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
@@ -140,7 +141,20 @@ async function generateDesignsDocs() {
         .sort()
         .map(
           (opt) =>
-            `import ${capitalize(opt.toLowerCase())} from '@site/docs/docs/designs/${name}/options/${opt.toLowerCase()}/readme.mdx'`
+            `import ${capitalize(opt.toLowerCase())} from '@site/docs/docs/designs/${
+              [
+                ...new Set([
+                  name,
+                  ...Object.keys(designs[name].patternConfig.resolvedDependencies).map(
+                    (dep) => dep.split('.')[0]
+                  ),
+                ]),
+              ].find((n) =>
+                fs.existsSync(
+                  path.resolve(`./docs/docs/designs/${n}/options/${opt.toLowerCase()}/readme.mdx`)
+                )
+              ) || name
+            }/options/${opt.toLowerCase()}/readme.mdx'`
         )
       const content = [
         `---`,

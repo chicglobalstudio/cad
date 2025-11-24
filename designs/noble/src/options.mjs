@@ -5,7 +5,7 @@ export const shoulderToShoulderCorrection = 0.995
 export const bustDartCurve = 1
 export const bustDartLength = 0.9
 export const bustDartAngle = 0
-export const bustDartMinimumFabric = 0
+export const bustDartMinimumFabric = 0.000001
 export const waistDartCurve = 1
 // Percentages
 export const bustSpanEase = { pct: 0, min: -5, max: 20, ...pctBasedOn('bustSpan'), menu: 'fit' }
@@ -33,4 +33,33 @@ export const armholeDartPosition = {
   max: 90,
   // eslint-disable-next-line no-unused-vars
   menu: (settings, mergedOptions) => (mergedOptions.dartPosition === 'armhole' ? 'darts' : false),
+}
+export const armholeDartCurved = {
+  bool: true,
+  // eslint-disable-next-line no-unused-vars
+  menu: (settings, mergedOptions) => (mergedOptions.dartPosition === 'armhole' ? 'darts' : false),
+}
+export const armholeDartCurvePoint = {
+  pct: 20,
+  min: -20,
+  max: 90,
+  // eslint-disable-next-line no-unused-vars
+  menu: (settings, mergedOptions) =>
+    mergedOptions.dartPosition === 'armhole'
+      ? mergedOptions.armholeDartCurved
+        ? false
+        : 'darts'
+      : false,
+}
+export const armholeDartCurveWidth = {
+  pct: 70,
+  min: 10,
+  max: 90,
+  // eslint-disable-next-line no-unused-vars
+  menu: (settings, mergedOptions) =>
+    mergedOptions.dartPosition === 'armhole'
+      ? mergedOptions.armholeDartCurved
+        ? false
+        : 'darts'
+      : false,
 }
