@@ -16,7 +16,7 @@ import Frontpocketcargo from '@site/docs/docs/designs/crux/options/frontpocketca
 import Frontpocketcargowidth from '@site/docs/docs/designs/crux/options/frontpocketcargowidth/readme.mdx'
 import Frontpocketinside from '@site/docs/docs/designs/crux/options/frontpocketinside/readme.mdx'
 import Frontpockettype from '@site/docs/docs/designs/crux/options/frontpockettype/readme.mdx'
-import Fullness from '@site/docs/docs/designs/cornelius/options/fullness/readme.mdx'
+import Fullness from '@site/docs/docs/designs/crux/options/fullness/readme.mdx'
 import Gussetdepth from '@site/docs/docs/designs/crux/options/gussetdepth/readme.mdx'
 import Gussetextraspace from '@site/docs/docs/designs/crux/options/gussetextraspace/readme.mdx'
 import Gussetwidthback from '@site/docs/docs/designs/crux/options/gussetwidthback/readme.mdx'
@@ -36,246 +36,103 @@ import Waistbandtype from '@site/docs/docs/designs/crux/options/waistbandtype/re
 
 <Leglength />
 
-### Custom leg length {#leglengthcustom}
-
-**Set your own pant leg length**
-- Type: **Percentage**
-- Default: **95%**
-- Minimum: **40%**
-- Maximum: **100%**
-
-<Leglengthcustom />
-
-
-### Pockets {#pockets}
-#### Front pocket type {#frontpockettype}
-
-**The type of front pocket**
-- Type: **List**
-- Default: **standard**
-- options:
-  - standard
-  - hole
-  - square
-  - diamond
-
-<Frontpockettype />
-
-#### Front pocket on the inside {#frontpocketinside}
-
-**Invert the front pocket**
-- Type: **Boolean**
-- Default: **false**
-
-<Frontpocketinside />
-
-#### Back pocket type {#backpockettype}
-
-**The type of back pocket**
-- Type: **List**
-- Default: **standard**
-- options:
-  - standard
-  - hole
-  - square
-  - diamond
-
-<Backpockettype />
-
-### Waistband type {#waistbandtype}
-
-**The type of waistband**
-- Type: **List**
-- Default: **standard**
-- options:
-  - standard
-  - elastic
-  - ribknit
-
-<Waistbandtype />
-
-### Waistband position {#waistbandlower}
-
-**Percentage between waist and hips**
-- Type: **Percentage**
-- Default: **80%**
-- Minimum: **0%**
-- Maximum: **100%**
-
-<Waistbandlower />
-
-### Waistband width {#waistbandwidth}
-
-**The width of the waistband**
-- Type: **Percentage**
-- Default: **3.2%**
-- Minimum: **1%**
-- Maximum: **10%**
-
-<Waistbandwidth />
-
-### Curved darts {#curveddarts}
-
-**Type of darts**
-- Type: **Boolean**
-- Default: **true**
-
-<Curveddarts />
-
-## Conditional Options {#conditional}
-### Cargo front pocket {#frontpocketcargo}
-
-**Add extra space**
-- Type: **Boolean**
-- Default: **false**
-
-<Frontpocketcargo />
-
-### Front pocket cargo width {#frontpocketcargowidth}
-
-**Adjust the width of the extra strip of fabric**
-- Type: **Percentage**
-- Default: **2%**
-- Minimum: **0.3%**
-- Maximum: **5%**
-
-<Frontpocketcargowidth />
-
-### Back pocket on the inside {#backpocketinside}
-
-**Invert the back pocket**
-- Type: **Boolean**
-- Default: **false**
-
-<Backpocketinside />
-
-### Cargo back pocket {#backpocketcargo}
-
-**Add extra space**
-- Type: **Boolean**
-- Default: **false**
-
-<Backpocketcargo />
-
-### Back pocket cargo width {#backpocketcargowidth}
-
-**Adjust the width of the extra strip of fabric**
-- Type: **Percentage**
-- Default: **2%**
-- Minimum: **0.3%**
-- Maximum: **5%**
-
-<Backpocketcargowidth />
-
 ### Articulated knee {#articulatedknee}
-
-**Type of pants leg**
-- Type: **Boolean**
-- Default: **true**
 
 <Articulatedknee />
 
 ### Hem type {#hemtype}
 
-**The type of hem**
-- Type: **List**
-- Default: **hem**
-- options:
-  - hem
-  - elastic
-  - ribknit
-
 <Hemtype />
 
-### Hem length {#hemlength}
-
-**Length/Width of the hem**
-- Type: **Percentage**
-- Default: **3%**
-- Minimum: **1%**
-- Maximum: **10%**
+### Hem width {#hemlength}
 
 <Hemlength />
 
+### Pockets {#pockets}
+#### Front pocket type {#frontpockettype}
+
+<Frontpockettype />
+
+### Custom leg length {#leglengthcustom}
+
+<Leglengthcustom />
+
+#### Front pocket on the inside {#frontpocketinside}
+
+<Frontpocketinside />
+
+#### Cargo front pocket {#frontpocketcargo}
+
+<Frontpocketcargo />
+
+#### Front pocket cargo width {#frontpocketcargowidth}
+
+<Frontpocketcargowidth />
+
+
+#### Back pocket type {#backpockettype}
+
+<Backpockettype />
+
+#### Back pocket on the inside {#backpocketinside}
+
+<Backpocketinside />
+
+#### Cargo Back pocket {#backpocketcargo}
+
+<Backpocketcargo />
+
+#### Back pocket cargo width {#backpocketcargowidth}
+
+<Frontpocketcargowidth />
+
+### Waistband type {#waistbandtype}
+
+<Waistbandtype />
+
+### Waistband position {#waistbandlower}
+
+<Waistbandlower />
+
+### Waistband width {#waistbandwidth}
+
+<Waistbandwidth />
+
+### Curved darts {#curveddarts}
+
+<Curveddarts />
+
 ## Fit {#fit}
 ### Waist reduction {#waistreduction}
-
-**Make the waist band smaller than calculated**
-- Type: **Percentage**
-- Default: **0%**
-- Minimum: **0%**
-- Maximum: **10%**
 
 <Waistreduction />
 
 ### Gusset {#gusset}
 #### Extra Gusset space {#gussetextraspace}
 
-**Adds extra space between the fron and the back in the gusset**
-- Type: **Percentage**
-- Default: **0%**
-- Minimum: **0%**
-- Maximum: **100%**
-
 <Gussetextraspace />
 
 #### Gusset depth {#gussetdepth}
-
-**How far down the leg the gusset extends**
-- Type: **Percentage**
-- Default: **20%**
-- Minimum: **5%**
-- Maximum: **25%**
 
 <Gussetdepth />
 
 #### Gusset Width in the front {#gussetwidthfront}
 
-**How far up the front seam the gusset extends**
-- Type: **Percentage**
-- Default: **25%**
-- Minimum: **20%**
-- Maximum: **50%**
-
 <Gussetwidthfront />
 
 #### Gusset Width in the back {#gussetwidthback}
-
-**How far up the back seam the gusset extends**
-- Type: **Percentage**
-- Default: **15%**
-- Minimum: **5%**
-- Maximum: **20%**
 
 <Gussetwidthback />
 
 ### Fullness {#fullness}
 
-**Add extra fullness to the pant legs**
-- Type: **Percentage**
-- Default: **0%**
-- Minimum: **0%**
-- Maximum: **25%**
-
 <Fullness />
 
-### undefined {#hipsshift}
-
-**undefined**
-- Type: **Percentage**
-- Default: **0%**
-- Minimum: **-10%**
-- Maximum: **10%**
+### Hip shift {#hipsshift}
 
 <Hipsshift />
 
 ## Advanced {#advanced}
 ### Fly width {#flywidth}
-
-**The width of the fly**
-- Type: **Percentage**
-- Default: **3.8%**
-- Minimum: **2%**
-- Maximum: **6%**
 
 <Flywidth />

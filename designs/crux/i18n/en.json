@@ -242,7 +242,7 @@
     },
     "gussetExtraSpace": {
       "t": "Extra Gusset space",
-      "d": "Adds extra space between the fron and the back in the gusset"
+      "d": "Adds extra space between the front and the back in the gusset"
     },
     "flyWidth": {
       "t": "Fly width",
