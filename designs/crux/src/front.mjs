@@ -1,5 +1,5 @@
 import { frontPocketPoints } from './frontpocketpoints.mjs'
-import { dim } from './shared.mjs'
+import { J, dim } from './shared.mjs'
 
 export const front = {
   name: 'crux.front',
@@ -342,7 +342,7 @@ export const front = {
         })
       }
     }
-    if (!complete) {
+    if (complete) {
       if (paths.frontPocketSeamMarker !== undefined)
         paths.frontPocketSeamMarker.unhide().addClass('lining stroke-l')
       if (options.frontPocketInside == false) {
@@ -401,12 +401,13 @@ export const front = {
     } else {
       dim(part, [['v', 'hemSide', 'waistSeamFrontStart', 'seamRight', 25]])
     }
+    console.log({ points: J(points) })
     if (
       options.articulatedKnee &&
       measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.8
     ) {
       dim(part, [
-        ['v', 'hemIn', 'markerKneeInside', 'markerKneeInside', -25],
+        ['v', 'hemIn', 'artKneeInsideUpDart', 'artKneeInsideUpDart', -25],
         ['v', 'hemIn', 'artKneeInsideDownDart', 'artKneeInsideDownDart', -15],
         ['v', 'hemSide', 'artKneeSideUpDart', 'artKneeSideUpDart', 25],
         ['v', 'hemSide', 'artKneeSideDownDart', 'artKneeSideDownDart', 15],
