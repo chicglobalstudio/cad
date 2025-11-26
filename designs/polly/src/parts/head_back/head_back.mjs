@@ -51,6 +51,14 @@ function draftPollyHead_back({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
+  //grainline
+  points.grainlineFrom = points.headTip_ep.shift(-90, 60 * options.totalSize)
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.backCurveLower_cp2.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 

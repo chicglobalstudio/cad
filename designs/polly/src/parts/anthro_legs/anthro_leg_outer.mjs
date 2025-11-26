@@ -217,7 +217,9 @@ function draftPollyAnthroLegOuter({
     })
   }
 
-  points.title = points.backDartPoint_ep.shiftFractionTowards(points.ankleFront_ep, 0.5)
+  points.title = points.backDartPoint_ep
+    .shiftFractionTowards(points.ankleFront_ep, 0.5)
+    .shiftFractionTowards(points.thighBack_ep, 0.3)
   macro('title', {
     at: points.title,
     nr: '3a',
@@ -234,6 +236,14 @@ function draftPollyAnthroLegOuter({
   if (sa) {
     paths.sa = paths.path2.offset(sa).trim().attr('class', 'fabric sa')
   }
+
+  //grainline
+  points.grainlineFrom = points.frontDartPoint_cp1 //.shiftfractionTowards(points.backDartInner_ep, 0.5)
+  points.grainlineTo = points.grainlineFrom.shiftFractionTowards(points.ankleBack_ep, 0.9)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
 
   return part
 }

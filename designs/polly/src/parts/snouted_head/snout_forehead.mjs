@@ -19,6 +19,12 @@ function draftPollySnoutForehead({
     return part
   }
 
+  const drawForeheadCurve = () => {
+    return new Path()
+      .move(points.foreheadOuter_ep)
+      .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
+  }
+
   // Path: path1
   // m 745.898 707.97
   points.foreheadDart = new Point(745.9, 708)
@@ -49,6 +55,11 @@ function draftPollySnoutForehead({
 
   scaleAllPoints(part, options.totalSize * snoutHeadScale * options.headScale)
 
+  paths.foreheadTopSeam = drawForeheadCurve()
+
+  store.set('foreheadTopSeamLength', paths.foreheadTopSeam.length())
+  log.debug('Forehead only length is ' + paths.foreheadTopSeam.length())
+
   paths.path1 = new Path()
     // inkex.paths.move: m 745.898 707.97
     .move(points.foreheadDart)
@@ -56,18 +67,11 @@ function draftPollySnoutForehead({
     .curve(points.foreheadCenter_cp1, points.foreheadCenter_cp2, points.foreheadCenter_ep)
     // inkex.paths.curve: c -63.6665 23.1896 -130.072 49.972 -181.714 84.3707
     .curve(points.foreheadOuter_cp1, points.foreheadOuter_cp2, points.foreheadOuter_ep)
-    // inkex.paths.curve: c 27.7801 44.1584 72.0325 101.864 90.9318 160.324
-    .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
+    .join(paths.foreheadTopSeam)
     // inkex.paths.curve: c 14.274 44.1525 11.4458 107.872 15.2033 138.375
     .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
     // inkex.paths.curve: c 37.4439 -3.55449 84.7148 2.49341 128.636 1.80843
     .curve(points.noseCenter_cp1, points.noseCenter_cp2, points.noseCenter_ep)
-
-  paths.foreheadTopSeam = new Path()
-    .move(points.foreheadOuter_ep)
-    .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
-
-  store.set('foreheadTopSeamLength', paths.foreheadTopSeam.length())
 
   macro('mirror', {
     clone: true,

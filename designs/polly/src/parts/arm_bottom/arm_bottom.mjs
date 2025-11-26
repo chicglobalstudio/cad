@@ -59,6 +59,14 @@ function draftPollyArm_bottom({
 
   macro('title', { at: points.title, nr: 5, title: 'arm_bottom', scale: options.totalSize })
 
+  //grainline
+  points.grainlineFrom = points.armpitPointRight_cp1
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.armWideRight_ep.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 

@@ -107,6 +107,16 @@ function draftPollyAnthroFootUpper({
     scale: options.totalSize,
   })
 
+  //grainline
+
+  points.grainlineFrom = new Point(1.7 * points.dartCenter_cp1.x, points.ankleCenter_ep.y * 2)
+  points.grainlineTo = points.grainlineFrom.shift(-90, points.toePoint_ep.y * 0.6)
+
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 
