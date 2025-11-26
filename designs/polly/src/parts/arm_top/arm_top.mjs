@@ -86,6 +86,14 @@ function draftPollyArm_top({
     ////d: 15,
   })
 
+  //grainline
+  points.grainlineFrom = points.neckCenter_cp1.shift(-90, 30 * options.totalSize)
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.armBottom_cp1.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 

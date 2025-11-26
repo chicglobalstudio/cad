@@ -43,6 +43,16 @@ function draftPollyFace({
       id: 'neckCurveTotal',
       d: 20,
     })
+
+    //grainline
+    points.grainlineFrom = points.dartUpperTop_cp2
+      .shift(-90, 30 * options.totalSize)
+      .shift(-180, 130 * options.totalSize)
+    points.grainlineTo = new Point(points.grainlineFrom.x, points.dartLowerBottom_cp2.y)
+    macro('grainline', {
+      from: points.grainlineFrom,
+      to: points.grainlineTo,
+    })
   } else if (options.faceType == 'split') {
     draft_face_split(
       Path,
@@ -58,6 +68,14 @@ function draftPollyFace({
       store
     )
     paths.saBasis = paths.face_path.reverse().hide()
+
+    //grainline
+    points.grainlineFrom = points.dartUpperBottom_cp2.shift(-90, 30 * options.totalSize)
+    points.grainlineTo = new Point(points.grainlineFrom.x, points.dartLowerPoint_ep.y)
+    macro('grainline', {
+      from: points.grainlineFrom,
+      to: points.grainlineTo,
+    })
   } else {
     //We're drafting the face with the snout, nothing more to do here
     return part

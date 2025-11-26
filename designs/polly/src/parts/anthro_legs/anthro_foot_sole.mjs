@@ -59,7 +59,7 @@ function draftPollyAnthroFootSole({
 
   points.scalePoint = points.topCenter_ep.shiftFractionTowards(points.toeCenter_ep, 0.5)
 
-  points.title = new Point(80, 200)
+  points.title = new Point(100, 200)
 
   scaleAllPoints(part, options.totalSize * store.get('anthroLegScale'))
 
@@ -119,6 +119,14 @@ function draftPollyAnthroFootSole({
     nr: '4b',
     title: 'anthro_foot_sole',
     scale: options.totalSize * 0.7,
+  })
+
+  //grainline
+  points.grainlineFrom = points.heelOuter_ep.shift(-70, 25 * options.totalSize)
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.toeCenter_cp1.y * 0.8)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
   })
 
   return part

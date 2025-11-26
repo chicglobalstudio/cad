@@ -168,6 +168,14 @@ function draftPollyAnthroLegInner({
     //d: 15,
   })
 
+  //grainline
+  points.grainlineFrom = points.thighBack_cp1
+  points.grainlineTo = points.ankleLowestPoint_cp2.shiftFractionTowards(points.ankleTop_cp1, 0.5)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   if (sa) {
     paths.sa = paths.path8.offset(sa).attr('class', 'fabric sa')
   }
