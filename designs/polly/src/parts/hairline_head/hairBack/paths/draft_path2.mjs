@@ -22,6 +22,8 @@ function draft_path2(Path, Point, paths, points, measurements, options, utils, m
   points.path2_p7_cp2 = new Point(58.9, 924.7)
   points.path2_p7_ep = new Point(115.7, 1024.5)
 
+  points.grainlineFrom = new Point(394.2, 370)
+
   points.title = new Point(150, 800)
 
   scaleAllPoints(part, options.totalSize * options.hairlineHeadScale)

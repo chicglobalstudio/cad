@@ -24,13 +24,18 @@ function draftPollyHairforelocktriangle({
     at: points.title,
     nr: '7a',
     title: 'hairForelockTriangle',
-    scale: options.totalSize * 1,
+    scale: options.totalSize * 0.7,
   })
 
   if (sa) {
     paths.saBasis = paths.path3
     paths.sa = paths.saBasis.offset(sa).attr('class', 'fabric sa')
   }
+
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
 
   return part
 }

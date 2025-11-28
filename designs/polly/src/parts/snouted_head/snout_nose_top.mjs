@@ -56,8 +56,21 @@ function draftPollyNoseTop({
 
   paths.saBasis = paths.path2.join(paths.mirroredPath2.reverse())
 
-  points.title = points.noseTop.shiftFractionTowards(points.noseBottom_ep, 0.5)
-  macro('title', { at: points.title, nr: '7b', title: 'snout_nose_top', scale: options.totalSize })
+  points.title = points.noseTop.shiftFractionTowards(points.noseBottom_ep, 0.75)
+  macro('title', {
+    at: points.title,
+    nr: '7b',
+    title: 'snout_nose_top',
+    scale: options.totalSize * 0.5,
+  })
+
+  //grainline
+  points.grainlineFrom = points.noseTop.shiftFractionTowards(points.noseNotch_ep, 0.4)
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.noseNotch_ep.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
 
   if (sa) {
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')

@@ -30,6 +30,13 @@ function draftPollyNeckback({
     paths.sa = paths.saBasis.offset(sa).attr('class', 'fabric sa')
   }
 
+  //Grainline
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.neckOuter_cp2.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 

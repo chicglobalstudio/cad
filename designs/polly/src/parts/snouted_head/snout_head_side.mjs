@@ -58,10 +58,14 @@ function draftPollySnoutHeadSide({
   points.foreheadOuter_ep = new Point(115, 300.4)
   // Z
 
+  points.title = new Point(200, 750)
+
   points.neckScalePoint = new Point(470, 750)
 
+  points.grainlineFrom = new Point(145, 450)
+
   points.origin = new Point(0, 0)
-  for (let p in points) points[p] = points[p].rotate(-70, points.origin)
+  for (let p in points) points[p] = points[p].rotate(-50, points.origin)
 
   const snoutHeadScale = store.get('snoutHeadScale')
   scaleAllPoints(part, options.totalSize * snoutHeadScale * options.headScale)
@@ -115,7 +119,6 @@ function draftPollySnoutHeadSide({
     // inkex.paths.ZoneClose: Z
     .line(points.path5_p1)
 
-  points.title = points.noseEdge_ep.shiftFractionTowards(points.neckCenter_ep, 0.3)
   macro('title', { at: points.title, nr: '7c', title: 'snout_head_side', scale: options.totalSize })
   if (sa) {
     paths.sa = paths.path5.close().offset(sa).trim().attr('class', 'fabric sa')
@@ -125,6 +128,12 @@ function draftPollySnoutHeadSide({
     path: paths.neckCurve,
     id: 'neckCurvePd',
     d: 10,
+  })
+
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.neckCenter_cp1.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
   })
 
   return part

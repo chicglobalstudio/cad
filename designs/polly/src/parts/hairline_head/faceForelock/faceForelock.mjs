@@ -29,6 +29,12 @@ function draftPollyFaceforelock({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.dartBottom.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 
