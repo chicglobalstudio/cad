@@ -40,9 +40,13 @@ function draft_path6(
 
   points.neckAdjustmentCenter = new Point(860, 1100)
 
-  points.title = new Point(900, 650)
+  points.title = new Point(940, 690)
+
+  points.grainlineFrom = new Point(880, 440)
 
   scaleAllPoints(part, options.totalSize * options.hairlineHeadScale)
+
+  for (let p in points) points[p] = points[p].rotate(5, points.title)
 
   //Match neck seam length
   paths.neckCurve = drawNeckCurve()

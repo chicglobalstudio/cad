@@ -26,6 +26,13 @@ function draftPollyHairback({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
+  //Grainline
+  points.grainlineTo = new Point(points.grainlineFrom.x, points.path2_p7_cp2.y)
+  macro('grainline', {
+    from: points.grainlineFrom,
+    to: points.grainlineTo,
+  })
+
   return part
 }
 

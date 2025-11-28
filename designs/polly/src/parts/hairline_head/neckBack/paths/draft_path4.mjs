@@ -32,7 +32,9 @@ function draft_path4(
 
   points.neckAdjustmentCenter = new Point(670, 240)
 
-  points.title = points.hairCenter_ep.shiftFractionTowards(points.hairOuter, 0.5)
+  points.title = new Point(770, 124.4)
+
+  points.grainlineFrom = points.hairOuter.shiftFractionTowards(points.hairCenter_ep, 0.2)
 
   scaleAllPoints(part, options.totalSize * options.hairlineHeadScale)
 
