@@ -7,6 +7,7 @@ import { corseletSideFront } from './corseletsidefront.mjs'
 import { corseletFront } from './corseletfront.mjs'
 import { front } from './front.mjs'
 import { frontDetail } from './frontdetail.mjs'
+import { frontSidePanel } from './frontsidepanel.mjs'
 import { frontYoke } from './frontyoke.mjs'
 
 import about from '../about.json' with { type: 'json' }
@@ -14,7 +15,16 @@ import about from '../about.json' with { type: 'json' }
 // Setup our new design
 const Katherine = new Design({
   data: about,
-  parts: [back, base, corseletFront, corseletSideFront, front, frontDetail, frontYoke],
+  parts: [
+    back,
+    base,
+    corseletFront,
+    corseletSideFront,
+    front,
+    frontDetail,
+    frontSidePanel,
+    frontYoke,
+  ],
 })
 
 // Merge translations
@@ -28,6 +38,7 @@ export {
   corseletSideFront,
   front,
   frontDetail,
+  frontSidePanel,
   frontYoke,
   Katherine,
   i18n,
