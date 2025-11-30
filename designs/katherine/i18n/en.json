@@ -13,6 +13,7 @@
   },
   "s": {
     "biasBinding": "Finish with bias tape",
+    "centerBack": "Center Back",
     "centerFront": "Center Front",
     "frontDetail.t": "Front Detail",
     "frontDetail.d": "Cut 1 from main fabric {{{ w }}} wide, and {{{ l }}} long; matching grain and pattern to front",
@@ -22,6 +23,10 @@
     "waist": "Waist line"
   },
   "o": {
+    "backWidth": {
+      "t": "Back width",
+      "d": "Main width of skirt back section at top"
+    },
     "biasBinding": {
       "t": "Bias Binding",
       "d": "Bind top edge of corselet with bias tape instead of main fabric."
@@ -49,6 +54,10 @@
     "corseletTopEase": {
       "t": "Corselet Top Ease",
       "d": "Extra room in corselet to adjust for curvature between waist and underbust"
+    },
+    "extraBackWidth": {
+      "t": "Extra Back Width",
+      "d": "Additional width at back of skirt to be gathered by corselet"
     },
     "frontDetailWidth": {
       "t": "Front Detail Width",
