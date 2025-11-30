@@ -20,6 +20,7 @@ describe('Mirror Plugin Tests', () => {
       }
       macro('mirror', settings)
       macro('mirror', { ...settings, prefix: 'test' })
+      macro('mirror', { ...settings, prefix: 'reverse', reverse: true })
       macro('mirror', { ...settings, clone: false })
 
       return part
@@ -67,6 +68,16 @@ describe('Mirror Plugin Tests', () => {
     expect(pattern.parts[0].test.paths.testTest.ops[1].cp2.y).to.equal(30)
     expect(pattern.parts[0].test.paths.testTest.ops[1].to.x).to.equal(60)
     expect(pattern.parts[0].test.paths.testTest.ops[1].to.y).to.equal(50)
+  })
+  it('Should mirror paths in reverse', () => {
+    expect(pattern.parts[0].test.paths.reverseTest.ops[0].to.x).to.equal(60)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[0].to.y).to.equal(50)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].cp1.x).to.equal(40)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].cp1.y).to.equal(30)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].cp2.x).to.equal(20)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].cp2.y).to.equal(10)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].to.x).to.equal(2)
+    expect(pattern.parts[0].test.paths.reverseTest.ops[1].to.y).to.equal(1)
   })
   it('Should mirror paths without cloning them', () => {
     expect(pattern.parts[0].test.paths.test.ops[0].to.x).to.equal(2)

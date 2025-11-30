@@ -46,6 +46,7 @@ export const plugin = {
       paths = [],
       prefix = 'mirrored',
       nameFormat = undefined,
+      reverse = false,
     }) {
       const [start, end] = mirror
       const mirrorPoint = mirrorGen(start, end)
@@ -53,7 +54,8 @@ export const plugin = {
       for (const pathId of paths) {
         // Make sure the path exists
         if (this.paths[pathId]) {
-          const path = clone ? this.paths[pathId].clone() : this.paths[pathId]
+          let path = clone ? this.paths[pathId].clone() : this.paths[pathId]
+          path = reverse ? path.reverse() : path
 
           const newId = clone
             ? typeof nameFormat == 'function'
