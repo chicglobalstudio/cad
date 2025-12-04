@@ -5,8 +5,9 @@ import { back } from './back.mjs'
 import { backSidePanel } from './backsidepanel.mjs'
 import { backYoke } from './backyoke.mjs'
 import { base } from './base.mjs'
-import { corseletSideFront } from './corseletsidefront.mjs'
+import { binding } from './binding.mjs'
 import { corseletFront } from './corseletfront.mjs'
+import { corseletSideFront } from './corseletsidefront.mjs'
 import { front } from './front.mjs'
 import { frontDetail } from './frontdetail.mjs'
 import { frontSidePanel } from './frontsidepanel.mjs'
@@ -22,6 +23,7 @@ const Katherine = new Design({
     backSidePanel,
     backYoke,
     base,
+    binding,
     corseletFront,
     corseletSideFront,
     front,
@@ -40,6 +42,7 @@ export {
   backSidePanel,
   backYoke,
   base,
+  binding,
   corseletFront,
   corseletSideFront,
   front,

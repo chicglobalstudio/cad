@@ -149,6 +149,7 @@ export const front = {
       ._curve(points.cfSideTopCp, points.cfSideTop)
       .hide()
 
+    store.set('frontTopFull', paths.corseletFrontTopFull.length())
     points.csfWaist = paths.sideFront
       .intersectsY(points.sfWaist.y)[0]
       .shift(0, store.get('sarah.frontDartWidth'))

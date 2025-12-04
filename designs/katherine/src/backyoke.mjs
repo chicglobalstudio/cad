@@ -32,6 +32,8 @@ export const backYoke = {
     delete snippets.logo
 
     paths.backTopOutside.unhide()
+    store.set('backTopOutside', paths.backTopOutside.length())
+
     const po = options.paperlessOffset
 
     points.backYokeBottomRear = paths.sideBack.intersectsY(
