@@ -13,7 +13,8 @@
     "front": "Front",
     "frontDetail": "Front Detail",
     "frontSidePanel": "Front Side Panel",
-    "frontYoke": "Front Yoke"
+    "frontYoke": "Front Yoke",
+    "lacingBar": "Lacing Bar"
   },
   "s": {
     "biasBinding": "Finish with bias tape",
@@ -23,6 +24,8 @@
     "cutBinding.d": "~{{ l }} of double fold bias tape required for binding top of skirt.",
     "frontDetail.t": "Front Detail",
     "frontDetail.d": "Cut 1 from main fabric {{{ w }}} wide, and {{{ l }}} long; matching grain and pattern to front",
+    "lacingBar.t": "Lacing Bar",
+    "lacingBar.d": "Cut 4 from main fabric, and 2 from rigid fabric {{{ w }}} wide, and {{{ l }}} long",
     "seamIncluded": "Includes seam allowances.",
     "seamInstruction": "No seam allowance is needed for the top and bottom of this part",
     "selfBinding": "Finish with self binding",

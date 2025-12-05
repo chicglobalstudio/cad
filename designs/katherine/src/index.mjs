@@ -13,6 +13,7 @@ import { front } from './front.mjs'
 import { frontDetail } from './frontdetail.mjs'
 import { frontSidePanel } from './frontsidepanel.mjs'
 import { frontYoke } from './frontyoke.mjs'
+import { lacingBar } from './lacingbar.mjs'
 
 import about from '../about.json' with { type: 'json' }
 
@@ -32,6 +33,7 @@ const Katherine = new Design({
     frontDetail,
     frontSidePanel,
     frontYoke,
+    lacingBar,
   ],
 })
 
@@ -52,6 +54,7 @@ export {
   frontDetail,
   frontSidePanel,
   frontYoke,
+  lacingBar,
   Katherine,
   i18n,
   about,
