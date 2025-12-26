@@ -476,7 +476,7 @@ export const front = {
       menu: 'style',
     },
     crotchDrop: { pct: 2, min: 0, max: 15, menu: 'style' },
-    length: { pct: 100, min: 1, max: 120, menu: 'style' },
+    length: { pct: 100, min: 15, max: 120, menu: 'style' },
 
     // Advanced (from Titan)
     crossSeamCurveStart: { pct: 85, min: 60, max: 100, menu: 'advanced' },

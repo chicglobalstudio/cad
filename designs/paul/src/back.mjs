@@ -138,9 +138,14 @@ function draftPaulBack({
     options.yokeHorizontalCenter
   )
   points.dartPilot = points.dartCenter.shift(angle - 90, 666)
-  points.dartTip = utils
-    .beamsIntersect(points.dartCenter, points.dartPilot, points.cbSeat, points.seatOut)
-    .shiftFractionTowards(points.dartCenter, 1 - options.yokeHeight)
+  points.dartLeft = points.waistIn.shiftFractionTowards(points.cbSeat, options.yokeHeight)
+  points.dartRight = points.waistOut.shiftFractionTowards(points.seatOut, options.yokeHeight)
+  points.dartTip = utils.beamsIntersect(
+    points.dartCenter,
+    points.dartPilot,
+    points.dartLeft,
+    points.dartRight
+  )
 
   // // Back dart
   points.tmp1 = points.dartCenter.rotate(options.yokeAngle, points.dartTip)
@@ -149,12 +154,12 @@ function draftPaulBack({
   points.backDartRight = points.dartTip.shiftFractionTowards(points.tmp2, 1.05)
   let newBase =
     points.styleWaistIn.dist(points.backDartLeft) + points.styleWaistOut.dist(points.backDartRight)
-  let delta = base - newBase
-  // Adapt waist to new darted reality
-  for (let p of ['styleWaistIn', 'crossSeamCurveStart', 'crossSeamCurveCp1']) {
-    points[p] = points[p].shift(angle + 180, delta / 2)
-  }
-  points.styleWaistOut = points.styleWaistOut.shift(angle, delta / 2)
+  // let delta = base - newBase
+  // // Adapt waist to new darted reality
+  // for (let p of ['styleWaistIn', 'crossSeamCurveStart', 'crossSeamCurveCp1']) {
+  //   points[p] = points[p].shift(angle + 180, delta / 2)
+  // }
+  // points.styleWaistOut = points.styleWaistOut.shift(angle, delta / 2)
 
   // Keep the seat control point vertically between the (lowered) waist and seat line
   points.seatOutCp2.y = points.styleWaistOut.y + points.styleWaistOut.dy(points.seatOut) / 2
@@ -194,15 +199,12 @@ function draftPaulBack({
     .curve(points.crossSeamCurveCp1, points.crossSeamCurveCp2, points.fork)
     .hide()
 
-  let extraBack = 0
   try {
-    points.yokeOut = drawOutseam()
-      .reverse()
-      .shiftAlong(
-        points.styleWaistOut.dist(points.seatOut) * options.yokeHeight * options.yokeBalance
-      )
+    points.yokeOut = drawOutseam().intersectsY(
+      points.waistOut.shiftFractionTowards(points.cbSeat, options.yokeHeight).y
+    )[0]
   } catch {
-    points.yokeOut = drawOutseam().start()
+    points.yokeOut = drawOutseam().end()
   }
 
   points.yokePilotTarget = points.yokeOut.rotate(180 + options.yokeAngle, points.dartTip)
@@ -472,7 +474,7 @@ export const back = {
     backPockets: { bool: true, menu: 'construction' },
     yokeHorizontalCenter: { pct: 55, min: 48, max: 62, menu: 'style.yoke' },
     yokeAngle: { deg: 8.66, min: 0, max: 15, menu: 'style.yoke' },
-    yokeHeight: { pct: 25, min: 15, max: 75, menu: 'style.yoke' },
+    yokeHeight: { pct: 75, min: 25, max: 85, menu: 'style.yoke' },
     yokeBalance: { pct: 80, min: 50, max: 180, menu: 'style.yoke' },
     backPocketAsymmetry: { pct: 0, min: 0, max: 50, menu: 'style.backPockets' },
   },
