@@ -152,7 +152,8 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
       (measurements.seatBack * 0.5 - waistbandTargetBack) *
         0.8 *
         /*(options.waistbandType === 'standard' ? 1 : 0.7)*/ 1,
-      (measurements.waistToSeat - store.get('waistDown')) * -0.65
+      (measurements.waistToSeat - store.get('waistDown')) * -0.65,
+      true
     )
 
     sLength = paths.sideSeamBack.length()
@@ -171,6 +172,7 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
   paths.curveLeftOfDart = curveWithDart.right.clone().hide()
   paths.curveRightOfDart = curveWithDart.left.clone().hide()
   paths.curveDart = curveWithDart.dart.clone().hide()
+  paths.curveDartSA = curveWithDart.sa
 
   points.dartOpeningLeft = paths.curveLeftOfDart.start()
   points.dartOpeningRight = paths.curveRightOfDart.end()
@@ -185,10 +187,19 @@ export function rotateDistanceForP4(part, point, distance, center, origin) {
  * @param dartSize         The width of the dart opening at the curve
  * @param dartDepth        The depth of the dart
  *
- * @return                 Object with three path attributes; left, dart, right
+ * @return                 Object with three path attributes; left, dart, right, sa
  */
-export function addDartToCurve(part, curvePath, distance, dartSize, dartDepth) {
-  const { options } = part.shorthand()
+export function addDartToCurve(
+  part,
+  curvePath,
+  distance,
+  dartSize,
+  dartDepth,
+  addFoldPath = false
+) {
+  const { options, macro } = part.shorthand()
+
+  let saPath = undefined
 
   if (dartSize > curvePath.length()) {
     // Curve too small to fit dart!
@@ -266,10 +277,47 @@ export function addDartToCurve(part, curvePath, distance, dartSize, dartDepth) {
     dart = new part.Path().move(dartLeft).line(dartBottom).line(dartRight).hide()
   }
 
+  if (addFoldPath) {
+    const dartFarLeft = dartMiddle.shiftFractionTowards(dartLeft, 2)
+    const dartFarRight = dartMiddle.shiftFractionTowards(dartRight, 2)
+
+    const dartFarLeftInt = curveLeftOfDart.intersectsBeam(dartBottom, dartFarLeft)[0]
+    const dartFarRightInt = curveRightOfDart.intersectsBeam(dartBottom, dartFarRight)[0]
+
+    if (dartFarLeftInt !== undefined) {
+      part.paths['dartFoldLeft'] = curveLeftOfDart.split(dartFarLeftInt)[1]
+
+      macro('mirror', {
+        clone: false,
+        mirror: [dartBottom, dartLeft],
+        paths: ['dartFoldLeft'],
+      })
+      saPath = part.paths['dartFoldLeft'].reverse().hide()
+      delete part.paths['dartFoldLeft']
+    }
+    if (dartFarRightInt !== undefined) {
+      part.paths['dartFoldRight'] = curveRightOfDart.split(dartFarRightInt)[0]
+
+      macro('mirror', {
+        clone: false,
+        mirror: [dartBottom, dartRight],
+        paths: ['dartFoldRight'],
+      })
+
+      if (dartFarLeftInt !== undefined) {
+        saPath = saPath.join(part.paths['dartFoldRight'].reverse()).hide()
+      } else {
+        saPath = part.paths['dartFoldRight'].reverse().hide()
+      }
+      delete part.paths['dartFoldRight']
+    }
+  }
+
   const curveWithDart = {
     left: curveLeftOfDart,
     dart: dart,
     right: curveRightOfDart,
+    sa: saPath,
   }
 
   return curveWithDart

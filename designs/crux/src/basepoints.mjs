@@ -355,6 +355,7 @@ export const basepoints = {
     paths.waistSeamBackSA = new Path()
       .move(points.p4)
       .join(paths.curveRightOfDart)
+      .join(paths.curveDartSA)
       .join(paths.curveLeftOfDart)
       .hide()
     paths.waistSeamBack = new Path()
