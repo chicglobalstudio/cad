@@ -41,7 +41,11 @@ export const frontPocketPoints = {
     )
     const pocketMaxWidth = points.frontPocketBottomRight.x - points.frontPocketBottomLeft.x
 
-    const frontPocketWidth = points.frontPocketBottomLeft.dist(points.frontPocketBottomRight)
+    let frontPocketWidth = points.frontPocketBottomLeft.dist(points.frontPocketBottomRight)
+    const frontPocketLength = points.frontPocketBottomLeft.dist(points.frontPocketTopLeft)
+    if (frontPocketLength / frontPocketWidth < 1.35) {
+      frontPocketWidth = frontPocketLength / 1.35
+    }
     const pocketCurveSize = Math.min(frontPocketWidth * oFrontPocketCurve, pocketMaxWidth * 0.52)
     const pocketControlSize = pocketCurveSize * cbqc
     const mycbqc = cbqc * (1 - oFrontPocketOpeningSquareness)
