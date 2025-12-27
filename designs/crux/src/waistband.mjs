@@ -89,14 +89,12 @@ export const waistband = {
 
         break
     }
-    paths.seam = new Path()
-      .move(points.topLeft)
-      .line(points.bottomLeft)
-      .line(points.bottomRight)
+    paths.seamSA = new Path()
+      .move(points.bottomRight)
       .line(points.topRight)
       .line(points.topLeft)
-      .close()
-      .attr('class', 'fabric')
+      .line(points.bottomLeft)
+    paths.seam = paths.seamSA.clone().line(points.bottomRight).close().attr('class', 'fabric')
     paths.fold = new Path()
       .move(points.topMiddle)
       .line(points.bottomMiddle)
@@ -125,7 +123,11 @@ export const waistband = {
     })
 
     if (sa) {
-      paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+      paths.sa = new Path()
+        .move(points.bottomRight)
+        .join(paths.seamSA.offset(sa))
+        .line(points.bottomLeft)
+        .attr('class', 'fabric sa')
     }
 
     macro('rmahd')
