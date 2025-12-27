@@ -24,6 +24,7 @@ export const backPocket = {
         'curveLeftOfDart',
         'curveRightOfDart',
         'curveDart',
+        'curveDartSA',
         'waistSeamPocketPart',
         'opening',
       ],
@@ -61,6 +62,7 @@ export const backPocket = {
     paths.backPocketRightBottomCurve.hide()
     paths.curveRightOfDart.hide()
     paths.curveDart.hide()
+    paths.curveDartSA.hide()
     paths.curveLeftOfDart.hide()
     paths.backPocketSeamOutline.hide()
     paths.waistSeamPocketPart.hide()
@@ -83,6 +85,7 @@ export const backPocket = {
 
       paths.backPocketSeamSA = paths.curveRightOfDart
         .clone()
+        .join(paths.curveDartSA)
         .join(paths.curveLeftOfDart)
         .split(points.backPocketTopLeft)[0]
         .split(points.backPocketTopRight)[1]
