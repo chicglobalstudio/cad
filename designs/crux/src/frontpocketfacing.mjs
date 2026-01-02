@@ -32,7 +32,7 @@ export const frontPocketFacing = {
       points.fpof0 = paths.frontPocketOpeningFacing.start().clone()
       points.fpof1 = paths.frontPocketOpeningFacing.end().clone()
 
-      paths.frontPocketOpeningFacing.unhide()
+      paths.frontPocketOpeningFacing.unhide().addText('Finish', 'center text-sm')
       paths.frontPocketFacing = new Path()
         .move(points.fpof0)
         .join(paths.frontPocketOpeningFacing)

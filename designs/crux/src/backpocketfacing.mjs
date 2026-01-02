@@ -22,7 +22,10 @@ export const backPocketFacing = {
         .curve(points.bpB2L, points.bpL2B, points.bpL)
         .hide()
 
-      paths.openingOffset = paths.facingOpening.offset(facingOffset).reverse()
+      paths.openingOffset = paths.facingOpening
+        .offset(facingOffset)
+        .reverse()
+        .addText('Finish', 'center text-sm')
       paths.backPocketFacing = paths.waistSeamPocketPartRight
         .clone()
         .join(paths.opening)
