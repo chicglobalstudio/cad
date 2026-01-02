@@ -211,7 +211,6 @@ export const front = {
       } else {
         paths.seam = new Path()
           .move(points.waistSeamFrontStart)
-
           .join(paths.waistSeamFront)
           .join(paths.fly)
           .join(paths.crotchSeamFront)

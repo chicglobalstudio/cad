@@ -151,8 +151,6 @@ export const basepoints = {
       .hide()
       .addText('target: ' + waistbandTargetFront, 'note center')
 
-    store.set('waistLengthFront', paths.waistSeamFront.length())
-
     points.flyTop = points.frontWaistCenter.shift(
       (points.frontWaistCenter.angle(points.pZ) - 270) * 2 + 180,
       flyWidth
@@ -259,6 +257,8 @@ export const basepoints = {
     paths.waistSeamFrontTemp.hide()
     paths.sideSeamFrontTemp.hide()
     points.waistSeamFrontStart = paths.waistSeamFront.start()
+    store.set('waistLengthFront', paths.waistSeamFront.length())
+    // console.log({waistLengthFront: store.get('waistLengthFront')})
 
     store.set('sideSeamFront', paths.sideSeamFront.length())
 
@@ -364,9 +364,10 @@ export const basepoints = {
       .join(paths.curveDart)
       .join(paths.curveLeftOfDart)
       .hide()
-      .addText('target: ' + waistbandTargetBack, 'note center')
+    // .addText('target: ' + waistbandTargetBack, 'note center')
 
     store.set('waistLengthBack', paths.curveLeftOfDart.length() + paths.curveRightOfDart.length())
+    // console.log({waistLengthBack:store.get('waistLengthBack')})
 
     points.gussetBack = paths.crotchSeamBack.shiftFractionAlong(1 - options.gussetWidthBack)
     points.gussetBackLeg = paths.insideSeamBack.shiftAlong(
