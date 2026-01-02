@@ -65,7 +65,6 @@ export const waistBandWidth = {
   menu: 'style',
   order: '144',
 }
-// export const waistReduction = 0.01
 export const waistReduction = {
   pct: 0,
   min: 0,
