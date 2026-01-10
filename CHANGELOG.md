@@ -4,6 +4,214 @@
 ## Unreleased
 
 
+## 4.4.3 (2025-11-29)
+
+### sabrina
+
+#### Fixed
+
+ - Add missing @freesewing/plugin-path-utils dependency
+
+### sarah
+
+#### Fixed
+
+ - Add missing @freesewing/plugin-path-utils dependency
+
+### sunny
+
+#### Fixed
+
+ - Add missing @freesewing/plugin-path-utils dependency
+
+### react
+
+#### Fixed
+
+ - Add missing @freesewing/bonny dependency
+
+
+## 4.4.2 (2025-11-29)
+
+### i18n
+
+#### Changed
+
+ - Make package dependency-free
+
+
+## 4.4.1 (2025-11-29)
+
+### sarah
+
+#### Fixed
+
+ - E
+ - x
+ - p
+ - a
+ - n
+ - d
+ -  
+ - n
+ - o
+ - t
+ - i
+ - f
+ - i
+ - c
+ - a
+ - t
+ - i
+ - o
+ - n
+ -  
+ - s
+ - u
+ - p
+ - p
+ - o
+ - r
+ - t
+ -  
+ - (
+ - #
+ - 6
+ - 4
+ - 6
+ - )
+
+### plugin-annotations
+
+#### Fixed
+
+ - W
+ - o
+ - r
+ - k
+ - j
+ - a
+ - r
+ - o
+ - u
+ - n
+ - d
+ -  
+ - f
+ - o
+ - r
+ -  
+ - i
+ - 1
+ - 8
+ - n
+ -  
+ - w
+ - i
+ - t
+ - h
+ -  
+ - n
+ - a
+ - m
+ - e
+ - s
+ - p
+ - a
+ - c
+ - e
+ - d
+ -  
+ - m
+ - a
+ - t
+ - e
+ - r
+ - i
+ - a
+ - l
+ - s
+ -  
+ - (
+ - #
+ - 6
+ - 5
+ - 2
+ - )
+
+### core
+
+#### Added
+
+ - Added point projection methods for paths and curves
+
+### react
+
+#### Added
+
+ - Added linedrawing for Sarah
+ - Improved absolute option selection (#657)
+
+
+## 4.4.0 (2025-11-06)
+
+### hi
+
+#### Fixed
+
+ - Double the size of the eye (#613)
+
+### lumina
+
+#### Added
+
+ - Add seam markings (#571)
+
+### noble
+
+#### Fixed
+
+ - Fix front armhole issue (#176)
+ - Fix back dart issue (#583)
+
+### sarah
+
+#### Fixed
+
+ - Fix cut-on-fold/grainline annotations to adhere to the expand setting (#527)
+
+### simon
+
+#### Added
+
+ - Add a short sleeves option (#581)
+
+### sophie
+
+#### Added
+
+ - Initial release of Sophie, a slip dress design
+
+### umbra
+
+#### Added
+
+ - Integrate path-utils plugin (#579)
+
+### core
+
+#### Fixed
+
+ - Handle edge cases for closing paths during offset calculation (#612)
+
+### studio
+
+#### Added
+
+ - Add Bibi design template
+ - Add Noble design template
+
+
 ## 4.3.0 (2025-09-26)
 
 ### aaron

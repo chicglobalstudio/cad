@@ -1,6 +1,18 @@
 # Change log for: @freesewing/core
 
 
+## 4.4.1 (2025-11-29)
+
+### Added
+
+ - Added point projection methods for paths and curves
+
+## 4.4.0 (2025-11-06)
+
+### Fixed
+
+ - Handle edge cases for closing paths during offset calculation (#612)
+
 ## 4.3.0 (2025-09-26)
 
 ### Fixed
