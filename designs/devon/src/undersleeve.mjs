@@ -1,10 +1,13 @@
 import { sleeve } from './sleeve.mjs'
 import { dim } from './shared.mjs'
+import { Path } from 'glob'
 
 export const underSleeve = {
   name: 'devon.underSleeve',
   from: sleeve,
-  draft: ({ macro, points, paths, snippets, Snippet, sa, store, part }) => {
+  draft: ({ macro, points, paths, Path, snippets, Snippet, sa, store, complete, part }) => {
+    console.log(JSON.parse(JSON.stringify(paths)))
+
     // Extract seamline from sleeve
     delete paths.ts
     delete paths.topSleeve
@@ -45,6 +48,18 @@ export const underSleeve = {
       from: points.usGrainFrom,
       to: points.usGrainTo,
     })
+
+    // if( complete ) {
+    // paths.undersleeveArmhole = new Path()
+    //   .move(points.usTip)
+    //   .curve(points.usTipCpBottom, points.usLeftEdgeCpRight, points.usLeftEdgeRight)
+    //   .line(points.usLeftEdge)
+    // if(store.get('backYokeArmhole') < paths.undersleeveArmhole.length() ) {
+    //   points.backYokeSnippet = paths.undersleeveArmhole.reverse().shiftAlong(store.get('backYokeArmhole'))
+    //   snippets.backYokeSnippet = new Snippet('notch', points.backYokeSnippet)
+    // }
+
+    // }bhl
 
     dim(part, [
       ['h', 'usLeftEdge', 'backPitchPoint', 'usTip', -30],

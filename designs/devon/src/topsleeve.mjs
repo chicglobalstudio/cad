@@ -60,6 +60,13 @@ export const topSleeve = {
       points.s3 = paths.topSleeveText.shiftAlong(store.get('sss'))
 
       snippets.s3 = new Snippet('notch', points.s3)
+
+      if (store.get('frontYokeArmhole') + store.get('sss') < paths.topSleeveText.length()) {
+        points.frontYokeSnippet = paths.topSleeveText.shiftAlong(
+          store.get('frontYokeArmhole') + store.get('sss')
+        )
+        snippets.frontYokeSnippet = new Snippet('notch', points.frontYokeSnippet)
+      }
     }
 
     dim(part, [

@@ -26,6 +26,7 @@ export const backYoke = {
       .hide()
 
     paths.backYokeArmhole = paths.backArmholeComplete.split(points.backArmholeYoke)[1].hide()
+    store.set('backYokeArmhole', paths.backYokeArmhole.length())
 
     paths.seamBase = new Path()
       .move(points.cbYoke)
