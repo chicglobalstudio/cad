@@ -32,16 +32,11 @@ function draftPollyArm_top({
   paths.lowerArmCurve = paths.armCurve.split(points.raglanNotch)[0]
   paths.raglanCurve = paths.armCurve.split(points.raglanNotch)[1]
 
-  macro('pd', {
-    id: 'lowerArmCurve',
-    path: paths.lowerArmCurve.reverse(),
-    //d: 15,
-  })
-
   macro('mirror', {
     clone: true,
     mirror: [points.neckCenter_ep, points.armBottom_ep],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
   if (options.helpText) {
@@ -72,17 +67,41 @@ function draftPollyArm_top({
   points.title = points.neckCenter_ep.shiftFractionTowards(points.armBottom_ep, 0.5)
   macro('title', { at: points.title, nr: 6, title: 'arm_top', scale: options.totalSize })
 
-  macro('pd', {
-    id: 'neckCurveJoined',
-    path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()),
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'neckCurveJoined',
+      path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()),
+      ////d: 15,
+    })
+
+    macro('pd', {
+      id: 'lowerArmCurve',
+      path: paths.lowerArmCurve.reverse(),
+      //d: 15,
+    })
+  }
+
+  macro('vd', {
+    id: 'armHeight',
+    from: points.armBottom_ep,
+    to: points.mirroredNeckLeft_ep,
+    x: points.armWideLeft_ep.x - sa - 15,
     ////d: 15,
   })
 
   macro('vd', {
     id: 'heightToNotch',
     from: points.armBottom_ep,
-    to: points.raglanNotch,
-    x: points.armBottom_ep.x,
+    to: points.backRaglanNotch,
+    x: points.armBottom_cp1.x + sa + 15,
+    ////d: 15,
+  })
+
+  macro('hd', {
+    id: 'armWidth',
+    from: points.armWideLeft_ep,
+    to: points.mirroredArmWideLeft_ep,
+    y: points.mirroredArmBottom_ep.y + sa + 15,
     ////d: 15,
   })
 
