@@ -100,10 +100,14 @@ function draftPollyAnthroFootSole({
 
   paths.saHalf = paths.heelPath.join(paths.toePath)
 
+  //Define outer points for paperless reasons
+  points.toeWidestPoint = paths.toePath.shiftFractionAlong(0.5)
+
   macro('mirror', {
     clone: true,
     mirror: [points.topCenter_ep, points.toeCenter_ep],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
   if (sa) {
@@ -127,6 +131,21 @@ function draftPollyAnthroFootSole({
   macro('grainline', {
     from: points.grainlineFrom,
     to: points.grainlineTo,
+  })
+
+  //Paperless
+  macro('vd', {
+    id: 'footLength',
+    from: points.topCenter_ep,
+    to: points.toeCenter_ep,
+    x: points.toeOuter_cp1.x - sa - 15,
+  })
+
+  macro('hd', {
+    id: 'footWidth',
+    from: points.toeWidestPoint,
+    to: points.mirroredToeWidestPoint,
+    y: points.toeCenter_ep.y + sa + 15,
   })
 
   return part

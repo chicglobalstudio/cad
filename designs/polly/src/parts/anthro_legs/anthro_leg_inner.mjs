@@ -162,11 +162,28 @@ function draftPollyAnthroLegInner({
     scale: options.totalSize,
   })
 
-  macro('pd', {
-    id: 'ankleCurveLength',
-    path: paths.ankleUpperPath,
-    //d: 15,
+  //Paperless
+  macro('vd', {
+    id: 'legLength',
+    from: points.thighUpperPoint_ep,
+    to: points.ankleLowestPoint_ep,
+    x: points.hockBack_ep.x - sa - 15,
   })
+
+  macro('hd', {
+    id: 'legWidth',
+    from: points.hockBack_ep,
+    to: points.kneeCurve_ep,
+    y: points.ankleLowestPoint_ep.y + sa + 15,
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'ankleCurveLength',
+      path: paths.ankleUpperPath,
+      //d: 15,
+    })
+  }
 
   //grainline
   points.grainlineFrom = points.thighBack_cp1

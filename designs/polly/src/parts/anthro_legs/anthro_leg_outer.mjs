@@ -227,11 +227,28 @@ function draftPollyAnthroLegOuter({
     scale: options.totalSize,
   })
 
-  macro('pd', {
-    id: 'ankleCurveLength',
-    path: paths.ankleUpperPath,
-    //d: 15,
+  //Paperless
+  macro('vd', {
+    id: 'legLength',
+    from: points.frontDartOuter_ep,
+    to: points.ankleBack_ep,
+    x: points.thighFront_ep.x - sa - 15,
   })
+
+  macro('hd', {
+    id: 'legWidth',
+    from: points.thighFront_ep,
+    to: points.thighBack_ep,
+    y: points.ankleBack_ep.y + sa + 15,
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'ankleCurveLength',
+      path: paths.ankleUpperPath,
+      //d: 15,
+    })
+  }
 
   if (sa) {
     paths.sa = paths.path2.offset(sa).trim().attr('class', 'fabric sa')

@@ -79,16 +79,32 @@ function draftPollyBody_back({
   snippets.backRaglanNotch = new Snippet('bnotch', points.armpitNotch_ep)
   snippets.backCrotchNotch = new Snippet('notch', points.hipBack_ep)
 
-  macro('pd', {
-    id: 'armpitCurveBackLength',
-    path: paths.armpitCurveBack,
-    //d: 15,
+  //Paperless
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'armpitCurveBackLength',
+      path: paths.armpitCurveBack,
+      //d: 15,
+    })
+
+    macro('pd', {
+      id: 'neckCurveLength',
+      path: paths.neckCurve,
+      ////d: 15,
+    })
+  }
+  macro('vd', {
+    id: 'bodyLength',
+    from: points.shoulder_ep,
+    to: points.hipBack_ep,
+    x: points.hipOuter_ep.x - sa - 15,
   })
 
-  macro('pd', {
-    id: 'neckCurveLength',
-    path: paths.neckCurve,
-    ////d: 15,
+  macro('hd', {
+    id: 'bodyWidth',
+    from: points.hipOuter_ep,
+    to: points.crotchCenter_ep,
+    y: points.hipBack_ep.y + sa + 15,
   })
 
   return part

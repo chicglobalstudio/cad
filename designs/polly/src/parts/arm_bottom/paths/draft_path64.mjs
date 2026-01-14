@@ -80,8 +80,6 @@ function draft_path64(
   points.armWideRight_ep = new Point(137.4482, 569.7786)
 
   // c 10.2074 6.6545 26.6743 26.5798 59.7756 25.9802
-  points.armpitCenter_cp1 = new Point(29.2074, 352.6545)
-  points.armpitCenter_cp2 = new Point(45.6743, 372.5798)
   points.armpitCenter_ep = new Point(80, 371.9802)
   // z
 

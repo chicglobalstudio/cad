@@ -21,11 +21,7 @@ function draftPollyArm_bottom({
 }) {
   draft_path64(Path, Point, paths, points, measurements, options, utils, macro, part, store, log)
 
-  macro('pd', {
-    id: 'armCurveLength',
-    path: paths.armCurvePath.reverse(),
-    //d: 15,
-  })
+  points.armWidest = paths.armCurvePath.shiftFractionAlong(0.55)
 
   //snippets.backRaglanNotch = new Snippet('notch', points.armpitPointRight_ep)
   snippets.bottom = new Snippet('bnotch', points.curveBottom)
@@ -34,12 +30,36 @@ function draftPollyArm_bottom({
     clone: true,
     mirror: [points.armpitCenter_ep, points.curveBottom],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
-  macro('pd', {
-    id: 'armpitCurveLength',
-    path: paths.armpitPath.reverse().join(paths.mirroredArmpitPath).reverse(),
-    //d: 15,
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'armpitCurveLength',
+      path: paths.armpitPath.reverse().join(paths.mirroredArmpitPath).reverse(),
+      //d: 15,
+    })
+
+    macro('pd', {
+      id: 'armCurveLength',
+      path: paths.armCurvePath.reverse(),
+      //d: 15,
+    })
+  }
+
+  //Paperless
+  macro('vd', {
+    id: 'armLength',
+    from: points.armpitPointRight_ep,
+    to: points.curveBottom,
+    x: points.mirroredArmWidest.x - sa - 15,
+  })
+
+  macro('hd', {
+    id: 'armWidth',
+    from: points.mirroredArmWidest,
+    to: points.armWidest,
+    y: points.curveBottom.y + sa + 15,
   })
 
   if (options.helpText) {
