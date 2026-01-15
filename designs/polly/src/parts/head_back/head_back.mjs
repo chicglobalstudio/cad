@@ -40,12 +40,6 @@ function draftPollyHead_back({
     })
   }
 
-  macro('pd', {
-    path: paths.neckCurve.reverse(),
-    id: 'neckCurvePd',
-    d: 10,
-  })
-
   if (sa) {
     paths.saBasis = paths.path127.close()
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
@@ -58,6 +52,29 @@ function draftPollyHead_back({
     from: points.grainlineFrom,
     to: points.grainlineTo,
   })
+
+  //Paperless
+  macro('vd', {
+    id: 'headBackHeight',
+    from: points.headTip_ep,
+    to: points.neckOuter_ep,
+    x: points.ladderOpeningNotch.x + (sa + 15),
+  })
+
+  macro('hd', {
+    id: 'headBackWidth',
+    from: points.dartBottom_ep,
+    to: points.ladderOpeningNotch,
+    y: points.neckOuter_ep.y + (sa + 15),
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      path: paths.neckCurve.reverse(),
+      id: 'neckCurvePd',
+      d: 10,
+    })
+  }
 
   return part
 }

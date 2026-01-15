@@ -33,6 +33,22 @@ function draftPollyHairback({
     to: points.grainlineTo,
   })
 
+  //Paperless
+
+  macro('vd', {
+    id: 'hairBackHeight',
+    from: points.path2_p3_ep,
+    to: points.path2_p2_ep,
+    x: points.widestPoint.x + (sa + 15),
+  })
+
+  macro('hd', {
+    id: 'hairBackWidth',
+    from: points.path2_p6_ep,
+    to: points.widestPoint,
+    y: points.path2_p2_ep.y + (sa + 15),
+  })
+
   return part
 }
 

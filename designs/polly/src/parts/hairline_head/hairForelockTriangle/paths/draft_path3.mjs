@@ -41,6 +41,10 @@ function draft_path3(
     .move(points.lowerPoint_ep)
     .curve(points.crownCenter_cp1, points.crownCenter_cp2, points.crownCenter_ep)
 
+  paths.foreheadSeam = new Path()
+    .move(points.foreheadCenter_ep)
+    .curve(points.lowerPoint_cp1, points.lowerPoint_cp2, points.lowerPoint_ep)
+
   const sideSeamLower = store.get('lowerHeadSeam')
 
   const sideSeamLength = paths.sideSeam.length() + sideSeamLower
@@ -50,7 +54,7 @@ function draft_path3(
     .move(points.lowerPoint_ep)
     .join(paths.sideSeam)
     .join(paths.crownSeam)
-    .curve(points.lowerPoint_cp1, points.lowerPoint_cp2, points.lowerPoint_ep)
+    .join(paths.foreheadSeam)
     .close()
 }
 

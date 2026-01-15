@@ -28,10 +28,16 @@ function draft_path2(Path, Point, paths, points, measurements, options, utils, m
 
   scaleAllPoints(part, options.totalSize * options.hairlineHeadScale)
 
+  paths.centerSeam = new Path()
+    .move(points.path2_p2_ep)
+    .curve(points.path2_p3_cp1, points.path2_p3_cp2, points.path2_p3_ep)
+
+  points.widestPoint = paths.centerSeam.shiftFractionAlong(0.4)
+
   paths.path2 = new Path()
     .move(points.path2_p1)
     .curve(points.path2_p2_cp1, points.path2_p2_cp2, points.path2_p2_ep)
-    .curve(points.path2_p3_cp1, points.path2_p3_cp2, points.path2_p3_ep)
+    .join(paths.centerSeam)
     .curve(points.path2_p4_cp1, points.path2_p4_cp2, points.path2_p4_ep)
     .curve(points.path2_p5_cp1, points.path2_p5_cp2, points.path2_p5_ep)
     .curve(points.path2_p6_cp1, points.path2_p6_cp2, points.path2_p6_ep)
