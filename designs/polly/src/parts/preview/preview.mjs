@@ -368,9 +368,12 @@ function draftPollyPreview({
     points[p] = points[p].shift(90, -options.totalSize * options.torsoLength * 100)
   }
 
+  points.lowestPoint = points.legOutline_p7_ep
+
   draft_head(Path, Point, paths, points, measurements, options, utils, macro, part)
   if (options.legType == 'cylinder') {
     draft_leg(Path, Point, paths, points, measurements, options, utils, macro, part)
+    points.lowestPoint = points.legTip
   } else if (options.legType == 'anthro') {
     draft_anthro_leg(Path, Point, paths, points, measurements, options, utils, macro, part)
   }
@@ -379,27 +382,67 @@ function draftPollyPreview({
   draft_darts(Path, Point, paths, points, measurements, options, utils, macro, part)
   draft_armSeam(Path, Point, paths, points, measurements, options, utils, macro, part)
 
-  macro('ld', {
-    id: 'legLength',
-    from: points.hipCurveNotch_ep,
-    to: points.legTip,
+  //Pre-mirror paperless
+  if (options.paperlessCurves) {
+    macro('ld', {
+      id: 'legLength',
+      from: points.hipCurveNotch_ep,
+      to: points.lowestPoint,
+    })
+    macro('ld', {
+      id: 'faceDartDistance',
+      from: points.upperDart_p1,
+      to: points.lowerDart_p1,
+    })
+    macro('ld', {
+      id: 'armLength',
+      from: points.armpitNotch_ep,
+      to: points.armEnd_ep,
+    })
+  }
+
+  macro('vd', {
+    id: 'totalHeight',
+    from: points.headTop,
+    to: points.lowestPoint,
+    x: points.armEnd_ep.x + 30,
   })
-  macro('ld', {
-    id: 'faceDartDistance',
-    from: points.upperDart_p1,
-    to: points.lowerDart_p1,
-  })
-  macro('ld', {
-    id: 'armLength',
-    from: points.armpitNotch_ep,
-    to: points.armEnd_ep,
+  macro('vd', {
+    id: 'legHeight',
+    from: points.legOutline_p1,
+    to: points.lowestPoint,
+    x: points.armEnd_ep.x + 15,
   })
 
   macro('mirror', {
     clone: true,
     mirror: [points.headTop, points.crotchCenter],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
+
+  //Post-mirror paperless
+  macro('hd', {
+    id: 'totalWidth',
+    from: points.mirroredArmEnd_ep,
+    to: points.armEnd_ep,
+    y: points.lowestPoint.y + 15,
+  })
+
+  macro('hd', {
+    id: 'headWidth',
+    from: points.mirroredHead_p3_cp2,
+    to: points.head_p3_cp2,
+    y: points.mirroredHeadTop.y - 15,
+  })
+
+  if (options.paperlessCurves) {
+    macro('hd', {
+      id: 'hipWidth',
+      from: points.mirroredLegOutline_p1,
+      to: points.legOutline_p1,
+    })
+  }
 
   return part
 }
