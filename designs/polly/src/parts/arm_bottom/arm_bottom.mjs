@@ -52,14 +52,14 @@ function draftPollyArm_bottom({
     id: 'armLength',
     from: points.armpitPointRight_ep,
     to: points.curveBottom,
-    x: points.mirroredArmWidest.x - sa - 15,
+    x: points.mirroredArmWidest.x - (sa + 15),
   })
 
   macro('hd', {
     id: 'armWidth',
     from: points.mirroredArmWidest,
     to: points.armWidest,
-    y: points.curveBottom.y + sa + 15,
+    y: points.curveBottom.y + (sa + 15),
   })
 
   if (options.helpText) {

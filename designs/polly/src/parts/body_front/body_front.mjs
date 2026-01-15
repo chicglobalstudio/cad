@@ -65,51 +65,42 @@ function draftPollyBody_front({
   snippets.hipCornerNotch = new Snippet('notch', points.hipCorner_ep)
   snippets.armpitNotch = new Snippet('notch', points.armpitNotch_ep)
 
-  const paperlessDistance = 25 * options.totalSize
+  const paperlessDistance = 15 * options.totalSize + sa
 
+  /*
   if (options.paperlessCurves) {
     macro('pd', {
       id: 'armpitCurveLength',
       path: paths.armpitCurve.reverse(),
-      d: paperlessDistance,
+      d: ( sa + 15 ),
     })
     macro('pd', {
       id: 'hipCurveLength',
       path: paths.hipCurve,
-      d: paperlessDistance / 2,
+      d: ( sa + 15 ) / 2,
     })
   }
-
-  macro('pd', {
-    id: 'raglanCurveLength',
-    path: paths.raglanLength,
-    d: paperlessDistance,
-  })
-
-  macro('pd', {
-    id: 'sideSeamLength',
-    path: paths.sideSeamCurve,
-    d: paperlessDistance,
-  })
 
   macro('hd', {
     id: 'bottomHipWidth',
     from: points.crotchCenter,
     to: points.hipOuter_ep,
-    y: points.crotchCenter.y + paperlessDistance,
+    y: points.crotchCenter.y + ( sa + 15 ),
   })
 
   macro('vd', {
     id: 'sideLength',
     from: points.crotchCenter,
     to: points.neckOuter_ep,
-    x: points.hipOuter_ep.x + 2 * paperlessDistance,
+    x: points.hipOuter_ep.x + 2 * ( sa + 15 ),
   })
+    */
 
   macro('mirror', {
     clone: true,
     mirror: [points.neckCenter_ep, points.crotchCenter],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
   points.armpitNotchMirrored = paths.mirroredArmpitCurve.end()
@@ -123,10 +114,54 @@ function draftPollyBody_front({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
-  macro('pd', {
-    id: 'neckCurveJoined',
-    path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()).reverse(),
-    d: paperlessDistance,
+  //Paperless
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'neckCurveJoined',
+      path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()).reverse(),
+      d: sa + 15,
+    })
+
+    macro('pd', {
+      id: 'armpitCurveLength',
+      path: paths.armpitCurve.reverse(),
+      d: sa + 15,
+    })
+    macro('pd', {
+      id: 'hipCurveLength',
+      path: paths.hipCurve,
+      d: (sa + 15) / 2,
+    })
+    macro('pd', {
+      id: 'raglanCurveLength',
+      path: paths.raglanLength,
+      d: sa + 15,
+    })
+
+    macro('pd', {
+      id: 'sideSeamLength',
+      path: paths.sideSeamCurve,
+      d: sa + 15,
+    })
+
+    macro('hd', {
+      id: 'bottomHipWidth',
+      from: points.mirroredCrotchWidth_ep,
+      to: points.crotchWidth_ep,
+      y: points.crotchCenter.y + 15 / 2,
+    })
+  }
+  macro('hd', {
+    id: 'bodyWidth',
+    from: points.mirroredHipOuter_ep,
+    to: points.hipOuter_ep,
+    y: points.mirroredCrotchCenter.y + (sa + 15),
+  })
+  macro('vd', {
+    id: 'bodyHeight',
+    from: points.neckOuter_ep,
+    to: points.crotchCenter,
+    x: points.mirroredHipOuter_ep.x - 15 - sa,
   })
 
   //Title
