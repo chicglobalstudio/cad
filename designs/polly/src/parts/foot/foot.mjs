@@ -18,16 +18,23 @@ function draftPollyFoot({
 
     const circumference = store.get('legBottomLength')
 
-    points.radius = new Point(0, circumference / (2 * 3.14))
+    points.radius = new Point(circumference / (2 * 3.14), 0)
+
+    points.mirroredRadius = new Point(-circumference / (2 * 3.14), 0)
 
     paths.circle = new Path().move(points.radius).circleSegment(360, points.center).close()
 
     if (sa) paths.sa = paths.circle.offset(sa).attr('class', 'fabric sa')
 
     macro('title', { at: points.center, nr: 4, title: 'foot', scale: options.totalSize })
-  }
 
-  //console.log({ points: JSON.parse(JSON.stringify(points)), paths: JSON.parse(JSON.stringify(paths)) })
+    macro('hd', {
+      id: 'footWidth',
+      from: points.mirroredRadius,
+      to: points.radius,
+      y: circumference / (2 * 3.14) + (sa + 15),
+    })
+  }
 
   return part
 }

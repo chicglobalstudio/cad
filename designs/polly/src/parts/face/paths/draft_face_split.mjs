@@ -101,12 +101,19 @@ function draft_face_split(
     paths.sideSeamTop.length() + paths.sideSeamMiddle.length() + paths.sideSeamLower.length()
   log.debug('Split face side seam length is ' + totalSideSeamLength)
 
-  paths.face_path = new Path()
+  paths.centerPath = new Path()
     // inkex.paths.move: m 265.664 269.168
     .move(points.neckCenter)
 
     // inkex.paths.Curve: C 180.441 263.035 175.953 102.208 215.714 20.4365
     .curve(points.headTopCenter_cp1, points.headTopCenter_cp2, points.headTopCenter)
+
+  points.widestPoint = paths.centerPath.shiftFractionAlong(0.5)
+
+  paths.face_path = new Path()
+    .move(points.neckCenter)
+    .join(paths.centerPath)
+
     // inkex.paths.curve: c 33.4183 6.16857 101.086 42.8414 111.76 61.6315
     .join(paths.sideSeamTop)
     // inkex.paths.curve: c -24.9843 32.7325 -47.0607 58.82 -77.0744 83.8488

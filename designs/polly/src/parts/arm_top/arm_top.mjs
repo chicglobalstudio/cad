@@ -85,7 +85,7 @@ function draftPollyArm_top({
     id: 'armHeight',
     from: points.armBottom_ep,
     to: points.mirroredNeckLeft_ep,
-    x: points.armWideLeft_ep.x - sa - 15,
+    x: points.armWideLeft_ep.x - (sa + 15),
     ////d: 15,
   })
 
@@ -93,7 +93,7 @@ function draftPollyArm_top({
     id: 'heightToNotch',
     from: points.armBottom_ep,
     to: points.backRaglanNotch,
-    x: points.armBottom_cp1.x + sa + 15,
+    x: points.armBottom_cp1.x + (sa + 15),
     ////d: 15,
   })
 
@@ -101,7 +101,7 @@ function draftPollyArm_top({
     id: 'armWidth',
     from: points.armWideLeft_ep,
     to: points.mirroredArmWideLeft_ep,
-    y: points.mirroredArmBottom_ep.y + sa + 15,
+    y: points.mirroredArmBottom_ep.y + (sa + 15),
     ////d: 15,
   })
 

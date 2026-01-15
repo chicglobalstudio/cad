@@ -35,14 +35,9 @@ function draftPollyFace({
       clone: true,
       mirror: [points.headTopCenter, points.neckCenter],
       paths: Object.keys(paths),
+      points: Object.keys(points),
     })
     paths.saBasis = paths.face_path.join(paths.mirroredFace_path.reverse()).hide()
-
-    macro('pd', {
-      path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()).reverse(),
-      id: 'neckCurveTotal',
-      d: 20,
-    })
 
     //grainline
     points.grainlineFrom = points.dartUpperTop_cp2
@@ -86,17 +81,51 @@ function draftPollyFace({
   points.title = points.neckCenter.shiftFractionTowards(points.headTopCenter, 0.5)
   macro('title', { at: points.title, nr: 7, title: 'face', scale: options.totalSize })
 
-  macro('pd', {
-    path: paths.neckCurve.reverse(),
-    id: 'neckCurvePd',
-    d: 10,
+  //Paperless
+  if (options.paperlessCurves) {
+    macro('ld', {
+      id: 'faceDartDistance',
+      from: points.dartUpperPoint_ep,
+      to: points.dartLowerPoint_ep,
+    })
+  }
+  macro('vd', {
+    id: 'faceHeight',
+    from: points.headTopCenter,
+    to: points.neckEdge,
+    x: points.dartUpperBottom_ep.x + (sa + 15),
   })
+  if (options.faceType == 'mirrored') {
+    macro('hd', {
+      id: 'faceWidth',
+      from: points.mirroredDartUpperBottom_ep,
+      to: points.dartUpperBottom_ep,
+      y: points.neckEdge.y + (sa + 15),
+    })
 
-  macro('ld', {
-    id: 'faceDartDistance',
-    from: points.dartUpperPoint_ep,
-    to: points.dartLowerPoint_ep,
-  })
+    if (options.paperlessCurves) {
+      macro('pd', {
+        path: paths.neckCurve.join(paths.mirroredNeckCurve.reverse()),
+        id: 'neckCurveTotal',
+        d: 15,
+      })
+    }
+  } else {
+    macro('hd', {
+      id: 'faceWidth',
+      from: points.widestPoint,
+      to: points.dartUpperBottom_ep,
+      y: points.neckEdge.y + (sa + 15),
+    })
+
+    if (options.paperlessCurves) {
+      macro('pd', {
+        path: paths.neckCurve,
+        id: 'neckCurvePd',
+        d: 10,
+      })
+    }
+  }
 
   if (sa) {
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')

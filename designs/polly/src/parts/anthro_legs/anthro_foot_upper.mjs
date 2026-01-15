@@ -123,14 +123,14 @@ function draftPollyAnthroFootUpper({
     id: 'footLength',
     from: points.ankleOuter_ep,
     to: points.toePoint_ep,
-    x: points.ankleOuter_ep.x - sa - 15,
+    x: points.ankleOuter_ep.x - (sa + 15),
   })
 
   macro('hd', {
     id: 'footWidth',
     from: points.ankleOuter_ep,
     to: points.mirroredAnkleOuter_ep,
-    y: points.toePoint_ep.y + sa + 15,
+    y: points.toePoint_ep.y + (sa + 15),
   })
 
   return part

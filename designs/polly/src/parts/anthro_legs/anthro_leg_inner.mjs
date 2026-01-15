@@ -167,14 +167,14 @@ function draftPollyAnthroLegInner({
     id: 'legLength',
     from: points.thighUpperPoint_ep,
     to: points.ankleLowestPoint_ep,
-    x: points.hockBack_ep.x - sa - 15,
+    x: points.hockBack_ep.x - (sa + 15),
   })
 
   macro('hd', {
     id: 'legWidth',
     from: points.hockBack_ep,
     to: points.kneeCurve_ep,
-    y: points.ankleLowestPoint_ep.y + sa + 15,
+    y: points.ankleLowestPoint_ep.y + (sa + 15),
   })
 
   if (options.paperlessCurves) {

@@ -138,14 +138,14 @@ function draftPollyAnthroFootSole({
     id: 'footLength',
     from: points.topCenter_ep,
     to: points.toeCenter_ep,
-    x: points.toeOuter_cp1.x - sa - 15,
+    x: points.toeOuter_cp1.x - (sa + 15),
   })
 
   macro('hd', {
     id: 'footWidth',
     from: points.toeWidestPoint,
     to: points.mirroredToeWidestPoint,
-    y: points.toeCenter_ep.y + sa + 15,
+    y: points.toeCenter_ep.y + (sa + 15),
   })
 
   return part

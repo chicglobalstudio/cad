@@ -97,14 +97,14 @@ function draftPollyBody_back({
     id: 'bodyLength',
     from: points.shoulder_ep,
     to: points.hipBack_ep,
-    x: points.hipOuter_ep.x - sa - 15,
+    x: points.hipOuter_ep.x - (sa + 15),
   })
 
   macro('hd', {
     id: 'bodyWidth',
     from: points.hipOuter_ep,
     to: points.crotchCenter_ep,
-    y: points.hipBack_ep.y + sa + 15,
+    y: points.hipBack_ep.y + (sa + 15),
   })
 
   return part
