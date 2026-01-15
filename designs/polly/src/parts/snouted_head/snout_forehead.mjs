@@ -14,6 +14,8 @@ function draftPollySnoutForehead({
   sa,
   log,
   store,
+  Snippet,
+  snippets,
 }) {
   if (options.faceType != 'snout') {
     return part
@@ -62,6 +64,8 @@ function draftPollySnoutForehead({
   store.set('foreheadTopSeamLength', paths.foreheadTopSeam.length())
   log.debug('Forehead only length is ' + paths.foreheadTopSeam.length())
 
+  paths.noseTop = new Path().move(points.noseOuter_ep).line(points.noseCenter_ep)
+
   paths.path1 = new Path()
     // inkex.paths.move: m 745.898 707.97
     .move(points.foreheadDart)
@@ -73,15 +77,26 @@ function draftPollySnoutForehead({
     // inkex.paths.curve: c 14.274 44.1525 11.4458 107.872 15.2033 138.375
     .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
     // inkex.paths.curve: c 37.4439 -3.55449 84.7148 2.49341 128.636 1.80843
-    .curve(points.noseCenter_cp1, points.noseCenter_cp2, points.noseCenter_ep)
+    .join(paths.noseTop)
 
   macro('mirror', {
     clone: true,
     mirror: [points.foreheadDart, points.noseCenter_ep],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
   paths.saBasis = paths.path1.join(paths.mirroredPath1.reverse()).close()
+
+  if (options.helpText) {
+    paths.noseTopTextPath = paths.noseTop.join(paths.mirroredNoseTop.reverse())
+    macro('banner', {
+      id: 'noseTop',
+      path: paths.noseTopTextPath,
+      text: 'polly:noseTop',
+      spaces: 2,
+    })
+  }
 
   points.title = points.foreheadDart.shiftFractionTowards(points.noseCenter_ep, 0.5)
   macro('title', { at: points.title, nr: '7a', title: 'snout_forehead', scale: options.totalSize })
@@ -94,6 +109,23 @@ function draftPollySnoutForehead({
   macro('grainline', {
     from: points.grainlineFrom,
     to: points.grainlineTo,
+  })
+
+  snippets.noseNotch = new Snippet('notch', points.noseOuter_ep)
+  snippets.mirroredNoseNotch = new Snippet('notch', points.mirroredNoseOuter_ep)
+
+  //Paperless
+  macro('vd', {
+    id: 'foreheadHeight',
+    from: points.foreheadCenter_ep,
+    to: points.noseCenter_ep,
+    x: points.mirroredForeheadOuter_ep.x + (sa + 15),
+  })
+  macro('hd', {
+    id: 'foreheadWidth',
+    from: points.foreheadOuter_ep,
+    to: points.mirroredForeheadOuter_ep,
+    y: points.noseCenter_ep.y + (sa + 15),
   })
 
   return part

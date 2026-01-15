@@ -59,6 +59,15 @@ function draftPollyHairforelocktriangle({
     })
   }
 
+  if (options.helpText) {
+    macro('banner', {
+      id: 'hairline',
+      path: paths.foreheadSeam,
+      text: 'polly:hairline',
+      spaces: 2,
+    })
+  }
+
   return part
 }
 

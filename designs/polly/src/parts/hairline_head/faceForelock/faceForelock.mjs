@@ -58,6 +58,15 @@ function draftPollyFaceforelock({
     })
   }
 
+  if (options.helpText) {
+    macro('banner', {
+      id: 'hairline',
+      path: paths.hairCurve,
+      text: 'polly:hairline',
+      spaces: 2,
+    })
+  }
+
   return part
 }
 

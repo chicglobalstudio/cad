@@ -14,6 +14,8 @@ function draftPollySnoutHeadSide({
   sa,
   log,
   store,
+  Snippet,
+  snippets,
 }) {
   const drawNeckCurve = () => {
     return new Path()
@@ -100,6 +102,8 @@ function draftPollySnoutHeadSide({
   const totalSideSeamLength = foreheadTopSeamLength + paths.headSideSeam.length()
   log.debug('Snouted head side seam length is ' + totalSideSeamLength)
 
+  points.widestPoint = paths.headSideSeam.shiftFractionAlong(0.65)
+
   paths.path5 = new Path()
     // inkex.paths.move: m 114.957 300.386
     .move(points.path5_p1)
@@ -124,11 +128,30 @@ function draftPollySnoutHeadSide({
     paths.sa = paths.path5.close().offset(sa).trim().attr('class', 'fabric sa')
   }
 
-  macro('pd', {
-    path: paths.neckCurve,
-    id: 'neckCurvePd',
-    d: 10,
+  snippets.noseNotch = new Snippet('notch', points.noseEdge_ep)
+  snippets.noseBNotch = new Snippet('bnotch', points.noseNotch_ep)
+
+  //Paperless
+  macro('vd', {
+    id: 'snoutHeadHeight',
+    from: points.foreheadOuter_ep,
+    to: points.neckCenter_ep,
+    x: points.widestPoint.x + (sa + 15),
   })
+  macro('hd', {
+    id: 'snoutHeadWidth',
+    from: points.noseCenter_ep,
+    to: points.widestPoint,
+    y: points.neckCenter_ep.y + (sa + 15),
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      path: paths.neckCurve.reverse(),
+      id: 'neckCurvePd',
+      d: 10,
+    })
+  }
 
   points.grainlineTo = new Point(points.grainlineFrom.x, points.neckCenter_cp1.y)
   macro('grainline', {

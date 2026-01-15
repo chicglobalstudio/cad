@@ -14,6 +14,8 @@ function draftPollyNoseTop({
   sa,
   log,
   store,
+  Snippet,
+  snippets,
 }) {
   if (options.faceType != 'snout') {
     return part
@@ -38,11 +40,15 @@ function draftPollyNoseTop({
   const snoutHeadScale = store.get('snoutHeadScale')
   scaleAllPoints(part, options.totalSize * snoutHeadScale * options.headScale)
 
+  paths.noseTop = new Path()
+    .move(points.noseTop)
+    .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
+
   paths.path2 = new Path()
     // inkex.paths.move: m 555.047 253.164
     .move(points.noseTop)
     // inkex.paths.curve: c -33.5354 -0.36891 -95.8548 -11.805 -123.584 -21.0277
-    .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
+    .join(paths.noseTop)
     // inkex.paths.curve: c 6.73408 30.6763 11.6836 58.9012 16.2319 83.742
     .curve(points.noseNotch_cp1, points.noseNotch_cp2, points.noseNotch_ep)
     // inkex.paths.curve: c 35.9819 19.8903 76.3739 27.5295 106.983 28.037
@@ -52,6 +58,7 @@ function draftPollyNoseTop({
     clone: true,
     mirror: [points.noseTop, points.noseBottom_ep],
     paths: Object.keys(paths),
+    points: Object.keys(points),
   })
 
   paths.saBasis = paths.path2.join(paths.mirroredPath2.reverse())
@@ -64,12 +71,42 @@ function draftPollyNoseTop({
     scale: options.totalSize * 0.5,
   })
 
+  if (options.helpText) {
+    paths.noseTopTextPath = paths.noseTop.reverse().join(paths.mirroredNoseTop).reverse()
+    macro('banner', {
+      id: 'noseTop',
+      path: paths.noseTopTextPath,
+      text: 'polly:noseTop',
+      spaces: 2,
+    })
+  }
+
+  snippets.noseNotch = new Snippet('notch', points.noseOuter_ep)
+  snippets.noseBNotch = new Snippet('bnotch', points.noseNotch_ep)
+
+  snippets.mirroredNoseNotch = new Snippet('notch', points.mirroredNoseOuter_ep)
+  snippets.mirroredNoseBNotch = new Snippet('bnotch', points.mirroredNoseNotch_ep)
+
   //grainline
   points.grainlineFrom = points.noseTop.shiftFractionTowards(points.noseNotch_ep, 0.4)
   points.grainlineTo = new Point(points.grainlineFrom.x, points.noseNotch_ep.y)
   macro('grainline', {
     from: points.grainlineFrom,
     to: points.grainlineTo,
+  })
+
+  //Paperless
+  macro('vd', {
+    id: 'snoutNoseHeight',
+    from: points.mirroredNoseOuter_ep,
+    to: points.mirroredNoseBottom_ep,
+    x: points.mirroredNoseOuter_ep.x + (sa + 15),
+  })
+  macro('hd', {
+    id: 'snoutNoseWidth',
+    from: points.noseOuter_ep,
+    to: points.mirroredNoseOuter_ep,
+    y: points.mirroredNoseBottom_ep.y + (sa + 15),
   })
 
   if (sa) {
