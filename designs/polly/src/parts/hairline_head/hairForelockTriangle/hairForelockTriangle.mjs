@@ -37,6 +37,28 @@ function draftPollyHairforelocktriangle({
     to: points.grainlineTo,
   })
 
+  //Paperless
+
+  macro('vd', {
+    id: 'forelockHeight',
+    from: points.foreheadCenter_cp2,
+    to: points.lowerPoint_ep,
+    x: points.crownCenter_ep.x + (sa + 15),
+  })
+  macro('hd', {
+    id: 'forelockWidth',
+    from: points.lowerPoint_ep,
+    to: points.crownCenter_ep,
+    y: points.lowerPoint_ep.y + (sa + 15),
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'foreheadLength',
+      path: paths.foreheadSeam,
+    })
+  }
+
   return part
 }
 

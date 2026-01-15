@@ -35,6 +35,29 @@ function draftPollyFaceforelock({
     to: points.grainlineTo,
   })
 
+  //Paperless
+
+  macro('vd', {
+    id: 'faceForelockHeight',
+    from: points.foreheadCenter_ep,
+    to: points.neckOuter_ep,
+    x: points.dartTop_ep.x + (sa + 15),
+  })
+
+  macro('hd', {
+    id: 'faceForelockWidth',
+    from: points.neckInner_cp2,
+    to: points.dartTop_ep,
+    y: points.neckOuter_ep.y + (sa + 15),
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'hairCurveLength',
+      path: paths.hairCurve,
+    })
+  }
+
   return part
 }
 

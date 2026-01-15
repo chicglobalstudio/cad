@@ -68,10 +68,17 @@ function draft_path4(
   }
   //Neck adjustment is done!
 
+  paths.hairCurve = new Path()
+    .move(points.hairOuter)
+    .curve(points.hairCenter_cp1, points.hairCenter_cp2, points.hairCenter_ep)
+
+  points.neckCurveCenter = paths.neckCurve.shiftFractionAlong(0.5)
+  points.hairCurveCenter = paths.hairCurve.shiftFractionAlong(0.5)
+
   paths.path4 = new Path()
     .move(points.path4_p1)
     .line(points.hairOuter)
-    .curve(points.hairCenter_cp1, points.hairCenter_cp2, points.hairCenter_ep)
+    .join(paths.hairCurve)
     .line(points.neckBack)
     .join(paths.neckCurve)
     .line(points.path4_p1)

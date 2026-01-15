@@ -30,11 +30,37 @@ function draftPollyNeckback({
     paths.sa = paths.saBasis.offset(sa).attr('class', 'fabric sa')
   }
 
+  //Paperless
+  macro('vd', {
+    id: 'neckBackHeight',
+    from: points.hairCurveCenter,
+    to: points.neckOuter_ep,
+    x: points.hairOuter.x + (sa + 15),
+  })
+  macro('hd', {
+    id: 'neckBackWidth',
+    from: points.hairCenter_ep,
+    to: points.hairOuter,
+    y: points.neckOuter_ep.y + (sa + 15),
+  })
+
+  if (options.paperlessCurves) {
+    macro('pd', {
+      id: 'hairCurveLength',
+      path: paths.hairCurve,
+      //d: 15,
+    })
+    macro('pd', {
+      id: 'neckCurveLength',
+      path: paths.neckCurve.reverse(),
+      //d: 15,
+    })
+  }
+
   //Grainline
-  points.grainlineTo = new Point(points.grainlineFrom.x, points.neckOuter_cp2.y)
   macro('grainline', {
-    from: points.grainlineFrom,
-    to: points.grainlineTo,
+    to: points.neckCurveCenter,
+    from: points.hairCurveCenter,
   })
 
   return part
