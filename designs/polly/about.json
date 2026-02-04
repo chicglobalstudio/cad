@@ -5,9 +5,16 @@
   "description": "A FreeSewing pattern for a humanoid plush doll",
   "name": "Polly Plush",
   "difficulty": 3,
-  "tags": [],
-  "techniques": [],
   "version": "4.7.0",
+  "tags": [
+    "accessories",
+    "toys"
+  ],
+  "techniques": [
+    "curved-seam",
+    "dart",
+    "precision"  
+  ],
   "pkg": "@freesewing/polly",
   "collection": true
 }

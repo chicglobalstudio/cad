@@ -12,6 +12,8 @@ function draftPollyHairback({
   part,
   store,
   sa,
+  Snippet,
+  snippets,
 }) {
   if (options.faceType != 'hairline') {
     return part
@@ -32,6 +34,17 @@ function draftPollyHairback({
     from: points.grainlineFrom,
     to: points.grainlineTo,
   })
+
+  points.ladderOpeningNotch = paths.centerSeam.shiftFractionAlong(0.4)
+  snippets.ladderOpeningNotch = new Snippet('bnotch', points.ladderOpeningNotch)
+
+  if (options.helpText) {
+    paths.ladderOpeningPath = paths.centerSeam.split(points.ladderOpeningNotch)[0]
+    macro('banner', {
+      path: paths.ladderOpeningPath,
+      text: 'polly:openToTurn',
+    })
+  }
 
   //Paperless
 
