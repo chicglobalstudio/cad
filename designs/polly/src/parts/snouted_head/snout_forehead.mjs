@@ -22,9 +22,13 @@ function draftPollySnoutForehead({
   }
 
   const drawForeheadCurve = () => {
-    return new Path()
-      .move(points.foreheadOuter_ep)
-      .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
+    return (
+      new Path()
+        .move(points.foreheadOuter_ep)
+        .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
+        // inkex.paths.curve: c 14.274 44.1525 11.4458 107.872 15.2033 138.375
+        .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
+    )
   }
 
   // Path: path1
@@ -74,10 +78,9 @@ function draftPollySnoutForehead({
     // inkex.paths.curve: c -63.6665 23.1896 -130.072 49.972 -181.714 84.3707
     .curve(points.foreheadOuter_cp1, points.foreheadOuter_cp2, points.foreheadOuter_ep)
     .join(paths.foreheadTopSeam)
-    // inkex.paths.curve: c 14.274 44.1525 11.4458 107.872 15.2033 138.375
-    .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
     // inkex.paths.curve: c 37.4439 -3.55449 84.7148 2.49341 128.636 1.80843
     .join(paths.noseTop)
+    .hide()
 
   macro('mirror', {
     clone: true,
@@ -94,7 +97,14 @@ function draftPollySnoutForehead({
       id: 'noseTop',
       path: paths.noseTopTextPath,
       text: 'polly:noseTop',
-      spaces: 2,
+      spaces: 1,
+    })
+
+    macro('banner', {
+      id: 'templeCurve',
+      path: paths.foreheadTopSeam,
+      text: 'polly:templeCurve',
+      spaces: 1,
     })
   }
 

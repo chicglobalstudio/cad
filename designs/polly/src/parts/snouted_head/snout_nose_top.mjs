@@ -44,6 +44,10 @@ function draftPollyNoseTop({
     .move(points.noseTop)
     .curve(points.noseOuter_cp1, points.noseOuter_cp2, points.noseOuter_ep)
 
+  paths.noseEnd = new Path()
+    .move(points.noseNotch_ep)
+    .curve(points.noseBottom_cp1, points.noseBottom_cp2, points.noseBottom_ep)
+
   paths.path2 = new Path()
     // inkex.paths.move: m 555.047 253.164
     .move(points.noseTop)
@@ -51,8 +55,7 @@ function draftPollyNoseTop({
     .join(paths.noseTop)
     // inkex.paths.curve: c 6.73408 30.6763 11.6836 58.9012 16.2319 83.742
     .curve(points.noseNotch_cp1, points.noseNotch_cp2, points.noseNotch_ep)
-    // inkex.paths.curve: c 35.9819 19.8903 76.3739 27.5295 106.983 28.037
-    .curve(points.noseBottom_cp1, points.noseBottom_cp2, points.noseBottom_ep)
+    .join(paths.noseEnd)
 
   macro('mirror', {
     clone: true,
@@ -77,7 +80,15 @@ function draftPollyNoseTop({
       id: 'noseTop',
       path: paths.noseTopTextPath,
       text: 'polly:noseTop',
-      spaces: 2,
+      spaces: 1,
+    })
+
+    paths.noseEndTextPath = paths.noseEnd.join(paths.mirroredNoseEnd.reverse()).reverse()
+    macro('banner', {
+      id: 'noseEnd',
+      path: paths.noseEndTextPath,
+      text: 'polly:noseEnd',
+      spaces: 1,
     })
   }
 

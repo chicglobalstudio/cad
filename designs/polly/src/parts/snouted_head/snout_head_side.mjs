@@ -104,17 +104,24 @@ function draftPollySnoutHeadSide({
 
   points.widestPoint = paths.headSideSeam.shiftFractionAlong(0.65)
 
-  paths.path5 = new Path()
-    // inkex.paths.move: m 114.957 300.386
-    .move(points.path5_p1)
+  paths.noseEndSeam = new Path()
+    .move(points.noseNotch_ep)
+    .curve(points.noseCenter_cp1, points.noseCenter_cp2, points.noseCenter_ep)
+
+  paths.templeCurve = new Path()
+    .move(points.foreheadOuter_ep)
     // inkex.paths.curve: c -11.5922 20.8438 -78.4606 115.448 -65.7551 169.729
     .curve(points.foreheadCurve_cp1, points.foreheadCurve_cp2, points.foreheadCurve_ep)
     // inkex.paths.curve: c 12.7055 54.2807 49.8562 98.5364 73.5229 128.622
     .curve(points.noseEdge_cp1, points.noseEdge_cp2, points.noseEdge_ep)
+
+  paths.path5 = new Path()
+    // inkex.paths.move: m 114.957 300.386
+    .move(points.path5_p1)
+    .join(paths.templeCurve)
     // inkex.paths.curve: c -2.23248 21.4916 -8.36773 65.6378 -11.315 88.9067
     .curve(points.noseNotch_cp1, points.noseNotch_cp2, points.noseNotch_ep)
-    // inkex.paths.Curve: C 89.2103 714.539 54.7143 758.125 47.2202 790.2
-    .curve(points.noseCenter_cp1, points.noseCenter_cp2, points.noseCenter_ep)
+    .join(paths.noseEndSeam)
     // inkex.paths.Curve: C 166.975 848.443 269.655 818.988 385.445 783.273
     .curve(points.neckCenter_cp1, points.neckCenter_cp2, points.neckCenter_ep)
     // inkex.paths.Curve: C 366.712 730.973 390.717 670.911 433.19 651.675
@@ -150,6 +157,22 @@ function draftPollySnoutHeadSide({
       path: paths.neckCurve.reverse(),
       id: 'neckCurvePd',
       d: 10,
+    })
+  }
+
+  if (options.helpText) {
+    macro('banner', {
+      id: 'noseEnd',
+      path: paths.noseEndSeam,
+      text: 'polly:noseEnd',
+      spaces: 1,
+    })
+
+    macro('banner', {
+      id: 'templeCurve',
+      path: paths.templeCurve,
+      text: 'polly:templeCurve',
+      spaces: 1,
     })
   }
 
