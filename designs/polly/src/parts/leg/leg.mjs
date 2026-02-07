@@ -26,6 +26,9 @@ function draftPollyLeg({
   snippets.hipCurveNotch = new Snippet('bnotch', points.hipCurveSnippet)
   snippets.hipCornerNotch = new Snippet('notch', points.hipCornerNotch)
 
+  //2 mirrored from main fabric
+  store.cutlist.addCut()
+
   points.title = points.legEndRight_ep.shiftFractionTowards(points.legTopLeft_ep, 0.5)
   macro('title', { at: points.title, nr: 3, title: 'leg', scale: options.totalSize })
 

@@ -58,6 +58,9 @@ function draftPollyBody_back({
   }
 
   //Title
+  // add instructions to cut two mirrored from main fabric
+  store.cutlist.addCut()
+
   points.title = points.armpitBottom_ep
     .shiftFractionTowards(points.crotchCenter_ep, 0.5)
     .shiftFractionTowards(points.hipOuter_ep, 0.7)

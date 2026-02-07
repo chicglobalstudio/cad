@@ -26,6 +26,8 @@ function draftPollyFoot({
 
     if (sa) paths.sa = paths.circle.offset(sa).attr('class', 'fabric sa')
 
+    store.cutlist.addCut({ identical: true })
+
     macro('title', { at: points.center, nr: 4, title: 'foot', scale: options.totalSize })
 
     macro('hd', {

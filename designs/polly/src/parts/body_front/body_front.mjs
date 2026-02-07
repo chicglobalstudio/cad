@@ -165,6 +165,9 @@ function draftPollyBody_front({
   })
 
   //Title
+  // add instructions to cut one from main fabric
+  store.cutlist.addCut({ cut: 1 })
+
   points.title = points.neckCenter_ep
     .shiftFractionTowards(points.crotchCenter, 0.5)
     .shiftFractionTowards(points.waistControl_cp1, -0.7)

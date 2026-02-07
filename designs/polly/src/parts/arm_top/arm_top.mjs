@@ -64,6 +64,9 @@ function draftPollyArm_top({
     paths.sa = paths.saBasis.offset(sa).trim().attr('class', 'fabric sa')
   }
 
+  // add instructions to cut two mirrored from main fabric
+  store.cutlist.addCut()
+
   points.title = points.neckCenter_ep.shiftFractionTowards(points.armBottom_ep, 0.5)
   macro('title', { at: points.title, nr: 6, title: 'arm_top', scale: options.totalSize })
 

@@ -29,6 +29,9 @@ function draftPollyHead_back({
   points.ladderOpeningNotch = paths.backSeam.shiftFractionAlong(0.4)
   snippets.ladderOpeningNotch = new Snippet('bnotch', points.ladderOpeningNotch)
 
+  //2 mirrored from main fabric
+  store.cutlist.addCut()
+
   points.title = points.dartBottom_ep.shiftFractionTowards(points.neckCenter_ep, 0.5)
   macro('title', { at: points.title, nr: 8, title: 'head_back', scale: options.totalSize })
 

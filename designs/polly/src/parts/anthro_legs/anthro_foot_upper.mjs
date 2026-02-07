@@ -101,6 +101,9 @@ function draftPollyAnthroFootUpper({
     })
   }
 
+  // add instructions to cut two from main fabric
+  store.cutlist.addCut({ identical: true })
+
   macro('title', {
     at: points.title,
     nr: '4a',

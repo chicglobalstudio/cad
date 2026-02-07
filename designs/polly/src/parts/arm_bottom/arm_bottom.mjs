@@ -77,6 +77,9 @@ function draftPollyArm_bottom({
     paths.sa = paths.saBasis.offset(sa).attr('class', 'fabric sa')
   }
 
+  // add instructions to cut two mirrored from main fabric
+  store.cutlist.addCut()
+
   macro('title', { at: points.title, nr: 5, title: 'arm_bottom', scale: options.totalSize })
 
   //grainline
