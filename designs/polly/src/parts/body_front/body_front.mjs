@@ -30,11 +30,28 @@ function draftPollyBody_front({
     log
   )
 
+  snippets.hipCornerNotch = new Snippet('notch', points.hipCorner_ep)
+  snippets.armpitNotch = new Snippet('notch', points.armpitNotch_ep)
+
+  const paperlessDistance = 15 * options.totalSize + sa
+
+  macro('mirror', {
+    clone: true,
+    mirror: [points.neckCenter_ep, points.crotchCenter],
+    paths: Object.keys(paths),
+    points: Object.keys(points),
+  })
+
   if (options.helpText) {
-    paths.hipToCorner.unhide()
     macro('banner', {
       id: 'seamBetweenLegs',
-      path: paths.hipToCorner,
+      path: paths.hipToCorner.reverse(),
+      text: 'polly:seamBetweenLegs',
+      spaces: 2,
+    })
+    macro('banner', {
+      id: 'seamBetweenLegs2',
+      path: paths.mirroredHipToCorner.reverse().reverse(),
       text: 'polly:seamBetweenLegs',
       spaces: 2,
     })
@@ -43,13 +60,24 @@ function draftPollyBody_front({
       id: 'seamLegsFront',
       path: paths.cornerToSide,
       text: 'polly:seamLegsFront',
-      spaces: 2,
+      spaces: 1,
+    })
+    macro('banner', {
+      id: 'seamLegsFront2',
+      path: paths.mirroredCornerToSide.reverse(),
+      text: 'polly:seamLegsFront',
+      spaces: 1,
     })
 
-    paths.armpitCurve.unhide()
     macro('banner', {
       id: 'seamArmscye',
       path: paths.armpitCurve,
+      text: 'polly:seamArmscye',
+      spaces: 2,
+    })
+    macro('banner', {
+      id: 'seamArmscye2',
+      path: paths.mirroredArmpitCurve.reverse(),
       text: 'polly:seamArmscye',
       spaces: 2,
     })
@@ -60,48 +88,13 @@ function draftPollyBody_front({
       text: 'polly:seamRaglanFront',
       spaces: 2,
     })
-  }
-
-  snippets.hipCornerNotch = new Snippet('notch', points.hipCorner_ep)
-  snippets.armpitNotch = new Snippet('notch', points.armpitNotch_ep)
-
-  const paperlessDistance = 15 * options.totalSize + sa
-
-  /*
-  if (options.paperlessCurves) {
-    macro('pd', {
-      id: 'armpitCurveLength',
-      path: paths.armpitCurve.reverse(),
-      d: ( sa + 15 ),
-    })
-    macro('pd', {
-      id: 'hipCurveLength',
-      path: paths.hipCurve,
-      d: ( sa + 15 ) / 2,
+    macro('banner', {
+      id: 'seamRaglanFront2',
+      path: paths.mirroredRaglanLength.reverse(),
+      text: 'polly:seamRaglanFront',
+      spaces: 2,
     })
   }
-
-  macro('hd', {
-    id: 'bottomHipWidth',
-    from: points.crotchCenter,
-    to: points.hipOuter_ep,
-    y: points.crotchCenter.y + ( sa + 15 ),
-  })
-
-  macro('vd', {
-    id: 'sideLength',
-    from: points.crotchCenter,
-    to: points.neckOuter_ep,
-    x: points.hipOuter_ep.x + 2 * ( sa + 15 ),
-  })
-    */
-
-  macro('mirror', {
-    clone: true,
-    mirror: [points.neckCenter_ep, points.crotchCenter],
-    paths: Object.keys(paths),
-    points: Object.keys(points),
-  })
 
   points.armpitNotchMirrored = paths.mirroredArmpitCurve.end()
   snippets.armpitNotchMirrored = new Snippet('notch', points.armpitNotchMirrored)

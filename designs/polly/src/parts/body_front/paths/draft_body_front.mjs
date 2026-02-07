@@ -133,7 +133,6 @@ function draft_body_front(
     .curve(points.path190_p8_cp1, points.path190_p8_cp2, points.path190_p8_ep)
     // inkex.paths.curve: c 10.8441 2.6374 13.1967 7.75259 28.1992 18.0488
     .curve(points.hipOuter_cp1, points.hipOuter_cp2, points.hipOuter_ep)
-    .hide()
   store.set('hipCurveFront', paths.hipCurve.length())
   log.debug('Hip length front: ' + paths.hipCurve.length() + ' mm')
 
@@ -141,7 +140,6 @@ function draft_body_front(
     .move(points.crotchWidth_ep)
     .curve(points.path190_p6_cp1, points.path190_p6_cp2, points.path190_p6_ep)
     .curve(points.hipCorner_cp1, points.hipCorner_cp2, points.hipCorner_ep)
-    .hide()
   store.set('hipToCorner', paths.hipToCorner.length())
   log.debug('Hip to corner: ' + paths.hipToCorner.length() + ' mm')
 
@@ -151,7 +149,6 @@ function draft_body_front(
     .curve(points.armpitCurve_cp1, points.armpitCurve_cp2, points.armpitCurve_ep)
     // inkex.paths.curve: c -7.02217 -7.72509 -6.28038 -21.7507 -6.54688 -30.627
     .curve(points.armpitNotch_cp1, points.armpitNotch_cp2, points.armpitNotch_ep)
-    .hide()
   store.set('armpitCurveFront', paths.armpitCurve.length())
 
   //store neck curve length
