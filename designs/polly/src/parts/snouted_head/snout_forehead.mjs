@@ -106,6 +106,13 @@ function draftPollySnoutForehead({
       text: 'polly:templeCurve',
       spaces: 1,
     })
+
+    macro('banner', {
+      id: 'templeCurveMirrored',
+      path: paths.mirroredForeheadTopSeam.reverse(),
+      text: 'polly:templeCurve',
+      spaces: 1,
+    })
   }
 
   //1 from main fabric
