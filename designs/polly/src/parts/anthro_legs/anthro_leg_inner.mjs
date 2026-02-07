@@ -155,6 +155,9 @@ function draftPollyAnthroLegInner({
   snippets.hockNotch = new Snippet('notch', points.hockInner_ep)
   snippets.kneeNotch = new Snippet('notch', paths.thighFront.shiftFractionAlong(0.5))
 
+  // add instructions to cut two mirrored from main fabric
+  store.cutlist.addCut()
+
   macro('title', {
     at: points.title,
     nr: '3b',

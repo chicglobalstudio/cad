@@ -66,6 +66,9 @@ function draftPollyNoseTop({
 
   paths.saBasis = paths.path2.join(paths.mirroredPath2.reverse())
 
+  //1 from main fabric
+  store.cutlist.addCut({ cut: 1 })
+
   points.title = points.noseTop.shiftFractionTowards(points.noseBottom_ep, 0.75)
   macro('title', {
     at: points.title,

@@ -18,6 +18,8 @@ function draftPollyFace({
   store,
 }) {
   if (options.faceType == 'mirrored') {
+    // add instructions to cut one from main fabric
+    store.cutlist.addCut({ cut: 1 })
     draft_face_mirrored(
       Path,
       Point,
@@ -63,6 +65,9 @@ function draftPollyFace({
       store
     )
     paths.saBasis = paths.face_path.reverse().hide()
+
+    //Add instructions to cut 2 mirrored
+    store.cutlist.addCut()
 
     //grainline
     points.grainlineFrom = points.dartUpperBottom_cp2.shift(-90, 30 * options.totalSize)

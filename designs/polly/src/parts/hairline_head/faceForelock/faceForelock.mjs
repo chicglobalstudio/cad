@@ -22,6 +22,8 @@ function draftPollyFaceforelock({
 
   draft_path6(Path, Point, paths, points, measurements, options, utils, macro, part, store, log)
 
+  //2 mirrored from main fabric
+  store.cutlist.addCut()
   macro('title', { at: points.title, nr: '7b', title: 'faceForelock', scale: options.totalSize })
 
   if (sa) {

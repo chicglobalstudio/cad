@@ -20,6 +20,9 @@ function draftPollyHairforelocktriangle({
 
   draft_path3(Path, Point, paths, points, measurements, options, utils, macro, part, store, log)
 
+  //2 mirrored from hair fabric
+  store.cutlist.addCut({ from: 'contrast' })
+
   macro('title', {
     at: points.title,
     nr: '7a',

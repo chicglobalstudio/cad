@@ -23,6 +23,9 @@ function draftPollyNeckback({
 
   draft_path4(Path, Point, paths, points, measurements, options, utils, macro, part, store, log)
 
+  //2 mirrored from main fabric
+  store.cutlist.addCut()
+
   macro('title', { at: points.title, nr: '8b', title: 'neckBack', scale: options.totalSize * 0.5 })
 
   if (sa) {

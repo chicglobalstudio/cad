@@ -130,6 +130,9 @@ function draftPollySnoutHeadSide({
     // inkex.paths.ZoneClose: Z
     .line(points.path5_p1)
 
+  //2 mirrored from main fabric
+  store.cutlist.addCut()
+
   macro('title', { at: points.title, nr: '7c', title: 'snout_head_side', scale: options.totalSize })
   if (sa) {
     paths.sa = paths.path5.close().offset(sa).trim().attr('class', 'fabric sa')

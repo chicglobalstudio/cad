@@ -217,6 +217,9 @@ function draftPollyAnthroLegOuter({
     })
   }
 
+  // add instructions to cut two mirrored from main fabric
+  store.cutlist.addCut()
+
   points.title = points.backDartPoint_ep
     .shiftFractionTowards(points.ankleFront_ep, 0.5)
     .shiftFractionTowards(points.thighBack_ep, 0.3)

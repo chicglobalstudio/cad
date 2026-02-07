@@ -108,6 +108,9 @@ function draftPollySnoutForehead({
     })
   }
 
+  //1 from main fabric
+  store.cutlist.addCut({ cut: 1 })
+
   points.title = points.foreheadDart.shiftFractionTowards(points.noseCenter_ep, 0.5)
   macro('title', { at: points.title, nr: '7a', title: 'snout_forehead', scale: options.totalSize })
   if (sa) {

@@ -21,6 +21,8 @@ function draftPollyHairback({
 
   draft_path2(Path, Point, paths, points, measurements, options, utils, macro, part, store)
 
+  //2 mirrored from hair fabric
+  store.cutlist.addCut({ from: 'contrast' })
   macro('title', { at: points.title, nr: '8a', title: 'hairBack', scale: options.totalSize })
 
   if (sa) {
