@@ -322,6 +322,8 @@ function draftfront({
     )
     points.outerPlacketBottom.y = points.bellyEdge.y
     points.cfHem.y = points.bellyEdge.y
+    points.innerPlacketBottom.y = points.bellyEdge.y
+    points.centerPlacketBottom.y = points.bellyEdge.y
 
     if (!options.bustDart) {
       paths.sideSeam = new Path().move(points.hem).line(points.armhole).hide()
