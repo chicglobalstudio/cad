@@ -13,9 +13,8 @@
   "techniques": [
     "curved-seam",
     "dart",
-    "precision"  
+    "precision"
   ],
-  "version": "4.4.3",
   "pkg": "@freesewing/polly",
   "collection": true
 }
