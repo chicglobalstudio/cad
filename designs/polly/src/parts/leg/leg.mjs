@@ -155,13 +155,13 @@ export const leg = {
       pct: 100,
       min: 20,
       max: 200,
-      menu: 'style',
+      menu: (_settings, mergedOptions) => (mergedOptions?.legType == 'cylinder' ? 'style' : false),
     },
     legLength: {
       pct: 100,
       min: 50,
       max: 150,
-      menu: 'style',
+      menu: (_settings, mergedOptions) => (mergedOptions?.legType == 'cylinder' ? 'style' : false),
     },
 
     legType: {

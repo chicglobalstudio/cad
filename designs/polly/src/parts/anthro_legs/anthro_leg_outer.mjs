@@ -279,7 +279,7 @@ export const anthro_leg_outer = {
       pct: 100,
       min: 50,
       max: 150,
-      menu: 'style',
+      menu: (_settings, mergedOptions) => (mergedOptions?.legType == 'anthro' ? 'style' : false),
     },
   },
 }
