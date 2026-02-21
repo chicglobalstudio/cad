@@ -47,7 +47,6 @@ const Front = (props) => (
     <g
       id="layer1"
       fill="none"
-      stroke="#000"
       strokeDasharray="none"
       strokeLinecap="butt"
       strokeLinejoin="miter"
@@ -88,7 +87,6 @@ const Front = (props) => (
     <g
       id="layer2"
       fill="none"
-      stroke="#000"
       strokeDasharray="none"
       strokeLinecap="butt"
       strokeLinejoin="miter"
@@ -145,7 +143,6 @@ const Front = (props) => (
     <g
       id="layer5"
       fill="none"
-      stroke="#000"
       strokeDasharray="none"
       strokeLinecap="butt"
       strokeLinejoin="miter"
