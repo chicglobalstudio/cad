@@ -1,0 +1,13 @@
+{
+  "id": "ashley",
+  "code": "Your name here",
+  "design": "Your name here",
+  "description": "A FreeSewing pattern that needs a description",
+  "name": "Ashley Something",
+  "difficulty": 2,
+  "tags": [],
+  "techniques": [],
+  "version": "4.5.0",
+  "pkg": "@freesewing/ashley",
+  "collection": true
+}
