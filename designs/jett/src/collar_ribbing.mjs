@@ -36,10 +36,10 @@ function draftJettCollarRibbing({
     .line(points.centerBottom)
     .reverse()
     .hide()
-  paths.seam = paths.saBase.unhide().close()
+  paths.seam = paths.saBase.unhide().close().setClass('various')
 
   if (sa) {
-    paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
+    paths.sa = paths.saBase.offset(sa).setClass('various sa')
     paths.sa.line(paths.sa.start())
   }
 

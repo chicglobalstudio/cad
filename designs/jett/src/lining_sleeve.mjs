@@ -17,8 +17,17 @@ function draftJettLiningSleeve({
   sa,
   log,
   part,
+  expand,
 }) {
   //Remove all the bits from the sleeve that it doesn't need
+
+  if (!expand) {
+    return part.hide()
+  }
+  const armscyeShiftDifference = store.get('armscyeShiftDifference')
+  if (armscyeShiftDifference < 0.02 * measurements.biceps) {
+    return part.hide()
+  }
   macro('rmtitle')
   store.cutlist.addCut({ cut: false })
   store.cutlist.addCut({ cut: false, from: 'lining' })
