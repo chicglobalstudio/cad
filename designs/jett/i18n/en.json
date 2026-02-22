@@ -151,8 +151,8 @@
       "d": "Do not include belly adjustment"
     },
     "bellyAdjustmentX": {
-      "t": "FIXME",
-      "d": "FIXME -- Check with Gawain_CCBR"
+      "t": "Belly Adjustment X",
+      "d": "Determines the horizontal placement of the belly adjustment"
     },
     "armCutAngle": {
       "t": "Armhole cut angle",
