@@ -16,7 +16,11 @@ function draftJettLiningFront({
   sa,
   log,
   part,
+  expand,
 }) {
+  if (!expand) {
+    return part.hide()
+  }
   //Remove all the bits from the front that it doesn't need
   macro('rmtitle')
   for (const i in snippets) delete snippets[i]

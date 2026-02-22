@@ -16,6 +16,7 @@ function draftfront({
   store,
   log,
   utils,
+  expand,
 }) {
   store.set('Test', 'test')
 
@@ -369,6 +370,43 @@ function draftfront({
     snippets[b + '_button'] = new Snippet('button', closurePoints[b])
   }
 
+  //Shift armscye point for lining
+  const armShiftAngle = 90 * options.armholeShiftAngle
+  const armShiftDistance = options.liningArmscyeShift * measurements.chest
+  points.armholeShift = points.armhole.shift(armShiftAngle, armShiftDistance)
+  points.armholeCp2Shift = points.armholeCp2.shift(armShiftAngle, armShiftDistance)
+
+  points.armholeHollowCp1Shift = points.armholeHollowCp1.shift(
+    armShiftAngle,
+    armShiftDistance * 0.5
+  )
+  points.armholeHollowShift = points.armholeHollow.shift(armShiftAngle, armShiftDistance * 0.5)
+  points.armholeHollowCp2Shift = points.armholeHollowCp2.shift(
+    armShiftAngle,
+    armShiftDistance * 0.5
+  )
+  paths.armholeNormal = new Path()
+    .move(points.armhole)
+    .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
+    .curve(points.armholeHollowCp2, points.frontArmholePitchCp1, points.frontArmholePitch)
+    .hide()
+  paths.armholeLining = new Path()
+    .move(points.armholeShift)
+    .curve(points.armholeCp2Shift, points.armholeHollowCp1Shift, points.armholeHollowShift)
+    .curve(points.armholeHollowCp2Shift, points.frontArmholePitchCp1, points.frontArmholePitch)
+    .hide()
+
+  if (!expand) {
+    if (options.bustDart && options.draftForHighBust)
+      paths.liningOutline = new Path().move(points.dartTopEdge)
+    else paths.liningOutline = new Path().move(points.hem)
+
+    paths.liningOutline = paths.liningOutline
+      .line(points.armholeShift)
+      .join(paths.armholeLining)
+      .setClass('lining')
+  }
+
   //Redefine base seam and seam allowance to respect placket
   paths.saBase = new Path().move(points.outerPlacketBottom)
   if (options.useBellyAdjustment) {
@@ -587,12 +625,12 @@ function draftfront({
   macro('vd', {
     id: 'hChestToArmHollow',
     from: points.armhole,
-    to: points.backArmholePitch,
+    to: points.frontArmholePitch,
     x: points.armhole.x + sa + 15,
   })
   macro('vd', {
     id: 'hArmHollowToShoulder',
-    from: points.backArmholePitch,
+    from: points.frontArmholePitch,
     to: points.s3ArmholeSplit,
     x: points.armhole.x + sa + 15,
   })
