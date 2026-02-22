@@ -1,4 +1,5 @@
 import { back as brianBack } from '@freesewing/brian'
+import { back } from './back.mjs'
 
 function draftJettLiningBack({
   points,
@@ -16,7 +17,12 @@ function draftJettLiningBack({
   sa,
   log,
   part,
+  expand,
 }) {
+  if (!expand) {
+    return part.hide()
+  }
+
   paths.armscyeCurve = new Path()
     .move(points.armhole)
     .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
@@ -41,18 +47,15 @@ function draftJettLiningBack({
   points.hem.x = (measurements.hips * (1 + options.hipsEase)) / 4
 
   //Shift armscye point
+  const armShiftAngle = 90 * options.armholeShiftAngle
   const toShift = ['armhole', 'armholeCp2']
-  //maybe also 'armholeHollow', 'armholeHollowCp1', 'armholeHollowCp2' ?
+  const toShiftHalf = ['armholeHollowCp1', 'armholeHollow', 'armholeHollowCp2']
   const armShiftDistance = options.liningArmscyeShift * measurements.chest
-
-  for (const i of toShift) points[i] = points[i].shift(45, armShiftDistance)
-  store.cutlist.addCut({ cut: false })
-  store.cutlist.addCut({ cut: false, from: 'lining' })
-  store.cutlist.addCut({ cut: 1, from: 'lining', onFold: true })
+  for (const i of toShift) points[i] = points[i].shift(armShiftAngle, armShiftDistance)
+  for (const i of toShiftHalf) points[i] = points[i].shift(armShiftAngle, armShiftDistance * 0.5)
 
   //Shift to add center pleat
   const centerPleatDistance = options.centerPleatWidth * measurements.chest
-
   points.originalCenterNeck = points.cbNeck
   for (const i of ['cbHem', 'cbNeck', 'cbHips']) {
     points[i] = points[i].shift(180, centerPleatDistance)
@@ -92,12 +95,17 @@ function draftJettLiningBack({
     .join(paths.saBase)
     .close()
     .setClass('fabric')
+  if (sa) paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
 
   macro('cutonfold', {
     from: points.cbNeck,
     to: points.cbHem,
     grainline: true,
   })
+
+  store.cutlist.addCut({ cut: false })
+  store.cutlist.addCut({ cut: false, from: 'lining' })
+  store.cutlist.addCut({ cut: 1, from: 'lining', onFold: true })
 
   macro('title', { at: points.title, nr: 98, title: 'lining_back' })
 
@@ -108,12 +116,19 @@ export const lining_back = {
   name: 'jett.lining_back',
   measurements: [],
   from: brianBack,
+  after: back,
   options: {
     centerPleatWidth: {
       pct: 2,
       min: 0,
       max: 5,
       menu: 'advanced.lining',
+    },
+    armholeShiftAngle: {
+      menu: 'advanced.lining',
+      pct: 50,
+      min: 0,
+      max: 50,
     },
   },
   draft: draftJettLiningBack,

@@ -27,11 +27,13 @@ function draftJettLiningFront({
   paths.edgePlacketLine.hide()
 
   //Shift armscye point
+  const armShiftAngle = 90 * options.armholeShiftAngle
   const toShift = ['armhole', 'armholeCp2']
-  //maybe also 'armholeHollow', 'armholeHollowCp1', 'armholeHollowCp2'
+  const toShiftHalf = ['armholeHollowCp1', 'armholeHollow', 'armholeHollowCp2']
   const armShiftDistance = options.liningArmscyeShift * measurements.chest
+  for (const i of toShift) points[i] = points[i].shift(armShiftAngle, armShiftDistance)
+  for (const i of toShiftHalf) points[i] = points[i].shift(armShiftAngle, armShiftDistance * 0.5)
 
-  for (const i of toShift) points[i] = points[i].shift(45, armShiftDistance)
   store.cutlist.addCut({ cut: false })
   store.cutlist.addCut({ cut: false, from: 'lining' })
   store.cutlist.addCut({ from: 'lining' })
