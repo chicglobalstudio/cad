@@ -59,6 +59,7 @@ export {
   lining_front,
   lining_back,
   lining_sleeve,
+  about,
   i18n,
   Jett,
 }
