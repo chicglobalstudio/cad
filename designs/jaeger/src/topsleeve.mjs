@@ -1,8 +1,9 @@
-import { topSleeve as bentTopSleeve } from '@freesewing/bent'
+import { front } from '@freesewing/brian'
+import { topsleeve as libraryTopsleeve } from '@freesewing/library'
 import { sleeveVentLength, sleeveVentWidth } from './options.mjs'
 import { hidePresets } from '@freesewing/core'
 
-function jaegerTopSleeve({
+function jaegerTopsleeve({
   sa,
   store,
   utils,
@@ -128,7 +129,7 @@ function jaegerTopSleeve({
   macro('title', {
     at: points.title,
     nr: 4,
-    title: 'topSleeve',
+    title: 'topsleeve',
   })
 
   // Grainline
@@ -242,10 +243,11 @@ function jaegerTopSleeve({
   return part
 }
 
-export const topSleeve = {
-  name: 'jaeger.topSleeve',
-  from: bentTopSleeve,
+export const topsleeve = {
+  name: 'jaeger.topsleeve',
+  from: libraryTopsleeve,
   hide: hidePresets.HIDE_TREE,
   options: { sleeveVentLength, sleeveVentWidth },
-  draft: jaegerTopSleeve,
+  draft: jaegerTopsleeve,
+  after: front, // Brian's front
 }
