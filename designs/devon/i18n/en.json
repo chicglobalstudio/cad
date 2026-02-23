@@ -100,6 +100,9 @@
     "s3Armhole": {
       "t": "Shoulder seam shift: armhole side",
       "d": "Increase this option to shift the shoulder seam forward on the armhole side. Decreasing it shifts it backwards."
+<<<<<<< HEAD
+>>>>>>> devon-691
+=======
 >>>>>>> devon-691
     },
     "waistbandWidth": {
