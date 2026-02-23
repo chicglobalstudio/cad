@@ -96,17 +96,8 @@ function draftAshleyFront({
   points.flaredOutseam = points.outseamShiftUpwards
     .rotate(-options.outseamAngle * 100, points.seatOut)
     .shiftFractionTowards(points.seatOut, options.outseamShorter)
-  paths.flaredOutseamPreview = new Path()
-    .move(points.flaredOutseam)
-    .line(points.seatOut)
-    .setClass('various')
-    .hide()
+
   points.flaredInseam = points.inseamShiftUpwards.rotate(options.inseamAngle * 100, points.fork)
-  paths.flaredInseamPreview = new Path()
-    .move(points.flaredInseam)
-    .line(points.fork)
-    .setClass('various')
-    .hide()
 
   //Calculate how deep the pocket opening has to go
   const waistCircum = measurements.waist * (1 + options.waistEase)
@@ -135,7 +126,9 @@ function draftAshleyFront({
       ' down from the waist'
   )
 
-  log.info('The waistband is ' + options.waistbandWidth * measurements.waistToFloor + ' wide')
+  let waistbandWidth = options.waistbandWidth * measurements.waistToFloor
+
+  log.info('The waistband is ' + waistbandWidth + ' wide')
   log.info(
     "The front center point is below the body's waist by " +
       (options.waistbandWidth * measurements.waistToFloor +
@@ -177,7 +170,7 @@ function draftAshleyFront({
   //send the total waist width to the store
   store.set('front_waist_width', paths.waist.length())
 
-  const pocketCutoutDepth = Math.max(measurements.waist * options.pocketOpeningDepth, openingDepth)
+  const pocketCutoutDepth = measurements.waist * options.pocketOpeningDepth
   points.pocketBottomEdge = paths.outseam.shiftAlong(pocketCutoutDepth)
 
   points.pocketBottomEdgeCp1 = points.pocketBottomEdge.shift(
@@ -202,35 +195,59 @@ function draftAshleyFront({
     points.openingDepthDisplay = paths.pocketCutout.shiftAlong(openingDepth)
   }
 
+  points.floorOut = points.flaredOutseam
+  points.floorIn = points.flaredInseam
+
+  points.kneeInCp2 = points.flaredInseam.shiftFractionTowards(
+    points.fork,
+    options.hemControlPointRatio
+  )
+  points.kneeOutCp1 = points.flaredOutseam.shiftFractionTowards(
+    points.seatOut,
+    options.hemControlPointRatio
+  )
+
+  points.seatOutCp2 = points.seatOutCp2.shiftFractionTowards(
+    points.seatOut,
+    options.seatCurveControlRatio
+  )
+  points.forkCp1 = points.forkCp1.shiftFractionTowards(points.fork, options.seatCurveControlRatio)
+
+  paths.shortOutseam = drawOutseam()
+  paths.shortInseam = drawInseam()
+
+  let waistIn = points.styleWaistIn || points.waistIn
+  let waistOut = points.styleWaistOut || points.waistOut
+
+  if (waistOut.angle(points.seatOut) > points.seatOut.angle(points.flaredOutseam)) {
+    log.info('Front outseam is concave with given settings')
+    paths.shortOutseam = new Path().move(waistOut).line(points.flaredOutseam)
+  }
+
   //Cut the waist and the outseam to account for the pocket chunk
-  paths.trimmedOutseam = paths.shortOutseam.split(points.pocketBottomEdge)[1].hide()
+
+  points.pocketSideSeamIntercept = paths.shortOutseam.shiftAlong(pocketCutoutDepth)
+  points.pocketBottomEdge = points.pocketSideSeamIntercept
+  paths.trimmedOutseam = paths.shortOutseam.split(points.pocketSideSeamIntercept)[1].hide()
+
+  paths.pocketCutout = new Path()
+    .move(points.pocketBottomEdge)
+    .curve(points.pocketBottomEdgeCp1, points.pocketInnerEdgeCp2, points.pocketInnerEdge)
+    .reverse()
+
   paths.shortOutseam.hide()
   paths.shortInseam.hide()
   paths.trimmedWaist = paths.waist.split(points.pocketInnerEdge)[0].setClass('lining').hide()
   paths.waist.hide()
 
   //draw the seam
-  let waistIn = points.styleWaistIn || points.waistIn
-  let waistOut = points.styleWaistOut || points.waistOut
-  /*paths.seam = paths.trimmedOutseam
-    .join(paths.shortHem)
+  paths.seam = paths.trimmedOutseam
+    .line(points.flaredInseam)
     .join(paths.shortInseam)
     .curve(points.crotchSeamCurveCp1, points.crotchSeamCurveCp2, points.crotchSeamCurveStart)
     //.line(waistIn)
     .join(paths.trimmedWaist)
     .join(paths.pocketCutout)
-    .close()
-  */
-
-  paths.seam = new Path()
-    .move(points.flaredInseam)
-    .line(points.fork)
-    .curve(points.crotchSeamCurveCp1, points.crotchSeamCurveCp2, points.crotchSeamCurveStart)
-    .join(paths.trimmedWaist)
-    .join(paths.pocketCutout)
-    .line(points.seatOut)
-    .line(points.flaredOutseam)
-    .line(points.flaredInseam)
     .close()
 
   if (sa) {
@@ -486,8 +503,8 @@ export const front = {
       menu: 'style.panel',
     },
     pocketOpeningDepth: {
-      pct: 11,
-      min: 5,
+      pct: 7,
+      min: 3,
       max: 25,
       menu: 'style.panel',
     },
@@ -510,9 +527,9 @@ export const front = {
       menu: 'fit',
     },
 
-    /*fitKnee: {
-      bool: true
-    },*/
+    fitKnee: {
+      bool: false,
+    },
 
     outseamAngle: {
       pct: 15,
@@ -532,6 +549,20 @@ export const front = {
       min: 0,
       max: 50,
       menu: 'style',
+    },
+
+    hemControlPointRatio: {
+      pct: 50,
+      min: 0,
+      max: 100,
+      menu: 'advanced',
+    },
+
+    seatCurveControlRatio: {
+      pct: 50,
+      min: 0,
+      max: 100,
+      menu: 'advanced',
     },
   },
   draft: draftAshleyFront,

@@ -30,7 +30,7 @@ function draftAshleyPocket({
   pocketDepth = Math.min(pocketDepth, paths.shortOutseam.length())
 
   points.pocketSideSeamIntercept = paths.shortOutseam.shiftAlong(pocketDepth)
-  //snippets['pocketSideSeamIntercept'] = new Snippet('notch', points.pocketSideSeamIntercept)
+  snippets['pocketSideSeamIntercept'] = new Snippet('notch', points.pocketSideSeamIntercept)
 
   points.pocketInnerCorner = points.pocketFacingEdge.shift(
     paths.waist.angleAt(points.pocketFacingEdge) + 90,
