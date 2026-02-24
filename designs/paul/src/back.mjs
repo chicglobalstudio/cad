@@ -1,7 +1,7 @@
+import { hidePresets } from '@freesewing/core'
 import { pathUtilsPlugin } from '@freesewing/plugin-path-utils'
 import { back as titanBack } from '@freesewing/titan'
 import { front } from './front.mjs'
-import { hidePresets } from '@freesewing/core'
 import { safeSplit } from './utils.mjs'
 
 function draftPaulBack({
@@ -20,11 +20,12 @@ function draftPaulBack({
   utils,
   complete,
   part,
+  absoluteOptions,
 }) {
-  delete points.kneeOutCp1
-  delete points.kneeInCp1
-  delete points.kneeOutCp2
-  delete points.kneeInCp2
+  // delete points.kneeOutCp1
+  // delete points.kneeInCp1
+  // delete points.kneeOutCp2
+  // delete points.kneeInCp2
 
   delete paths.saBase
   delete paths.seam
@@ -130,6 +131,32 @@ function draftPaulBack({
   points.grainlineBottom = points.grainlineBottom.shift(90, dIn)
   points.styleWaistOut = points.floorOut.shiftOutwards(points.styleWaistOut, outseamDelta() * -1)
 
+  const drawTitanOutseam = () => {
+    if (points.waistOut.x > points.seatOut.x)
+      return new Path()
+        .move(points.floorOut)
+        .line(points.kneeOut)
+        .curve(points.kneeOutCp2, points.seatOut, points.waistOut)
+    else
+      return new Path()
+        .move(points.floorOut)
+        .line(points.kneeOut)
+        .curve(points.kneeOutCp2, points.seatOutCp1, points.seatOut)
+        .curve_(points.seatOutCp2, points.waistOut)
+  }
+
+  // determine max yoke offset
+  points.yokeMaxWaistOut = drawTitanOutseam()
+    .reverse()
+    .shiftAlong(measurements.waistToHips + absoluteOptions.waistbandWidth)
+
+  points.yokeMaxWaistIn = utils.beamsIntersect(
+    points.yokeMaxWaistOut,
+    points.yokeMaxWaistOut.shift(points.waistOut.angle(points.waistIn), 10),
+    points.waistIn,
+    points.crossSeamCurveStart
+  )
+
   // Mark back pocket
   let base = points.styleWaistIn.dist(points.styleWaistOut)
   let angle = points.styleWaistIn.angle(points.styleWaistOut)
@@ -138,8 +165,8 @@ function draftPaulBack({
     options.yokeHorizontalCenter
   )
   points.dartPilot = points.dartCenter.shift(angle - 90, 666)
-  points.dartLeft = points.waistIn.shiftFractionTowards(points.cbSeat, options.yokeHeight)
-  points.dartRight = points.waistOut.shiftFractionTowards(points.seatOut, options.yokeHeight)
+  points.dartLeft = points.yokeMaxWaistIn.shiftFractionTowards(points.cbSeat, options.yokeHeight)
+  points.dartRight = points.yokeMaxWaistOut.shiftFractionTowards(points.seatOut, options.yokeHeight)
   points.dartTip = utils.beamsIntersect(
     points.dartCenter,
     points.dartPilot,
@@ -154,12 +181,12 @@ function draftPaulBack({
   points.backDartRight = points.dartTip.shiftFractionTowards(points.tmp2, 1.05)
   let newBase =
     points.styleWaistIn.dist(points.backDartLeft) + points.styleWaistOut.dist(points.backDartRight)
-  // let delta = base - newBase
-  // // Adapt waist to new darted reality
-  // for (let p of ['styleWaistIn', 'crossSeamCurveStart', 'crossSeamCurveCp1']) {
-  //   points[p] = points[p].shift(angle + 180, delta / 2)
-  // }
-  // points.styleWaistOut = points.styleWaistOut.shift(angle, delta / 2)
+  let delta = base - newBase
+  // Adapt waist to new darted reality
+  for (let p of ['styleWaistIn', 'crossSeamCurveStart', 'crossSeamCurveCp1']) {
+    points[p] = points[p].shift(angle + 180, delta / 2)
+  }
+  points.styleWaistOut = points.styleWaistOut.shift(angle, delta / 2)
 
   // Keep the seat control point vertically between the (lowered) waist and seat line
   points.seatOutCp2.y = points.styleWaistOut.y + points.styleWaistOut.dy(points.seatOut) / 2
@@ -201,7 +228,7 @@ function draftPaulBack({
 
   try {
     points.yokeOut = drawOutseam().intersectsY(
-      points.waistOut.shiftFractionTowards(points.cbSeat, options.yokeHeight).y
+      points.yokeMaxWaistOut.shiftFractionTowards(points.cbSeat, options.yokeHeight).y
     )[0]
   } catch {
     points.yokeOut = drawOutseam().end()
@@ -310,7 +337,8 @@ function draftPaulBack({
   // This breaks the samples for reason not clear. See #
   // points.anchor = points.fork.clone()
 
-  // paths.template = drawPath().addClass('help')
+  paths.template = drawPath().addClass('help')
+  //
   paths.saBase = drawPath(true)
   paths.seam = paths.saBase
     .insop('dart', new Path().line(points.dartTip))
