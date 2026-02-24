@@ -6955,6 +6955,288 @@ export const designs = {
       }
     }
   },
+  "paul": {
+    "t": "Paul pants",
+    "d": "Paul is a pattern for jeans-like pants.",
+    "s": {
+      "crossSeamFitFailedBack.t": "Back cross seam compromised",
+      "crossSeamFitFailedBack.d": "No solution was found to fit the cross seam in the back part. As a compromise, we've used the best available solution instead.\n\nPlease verify your measurements before contacting support.",
+      "crossSeamFitFailedFront.t": "Front cross seam compromised",
+      "crossSeamFitFailedFront.d": "No solution was found to fit the cross seam in the front part. As a compromise, we've used the best available solution instead.\n\nPlease verify your measurements before contacting support.",
+      "lowFrontHeight.t": "Front waist too low",
+      "lowFrontHeight.d": "The front cross seam curve was adjusted as the front waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support.",
+      "lowBackHeight.t": "Back waist too low",
+      "lowBackHeight.d": "The back cross seam curve was adjusted as the back waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support.",
+      "cutBeltloops.t": "The belt loops are not shown",
+      "cutBeltloops.d": "The **Belt loops** are {{{ count }}} rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+      "cutWaistband.t": "The waistband is not shown",
+      "cutWaistband.d": "The **Waistband** is a rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+      "cutBackPocket.t": "The back pocket is not shown",
+      "cutBackPocket.d": "The **Back Pocket** is a piece of fabric than can be traced from the **Back** part.",
+      "fly.t": "Fly",
+      "fly.d": "Fly settings",
+      "yoke.t": "Yoke",
+      "yoke.d": "Yoke settings"
+    },
+    "p": {
+      "back": "Back",
+      "front": "Front",
+      "backPocket": "Back pocket",
+      "beltLoops": "Beltloops",
+      "flyExtension": "Fly extension",
+      "flyFacing": "Fly facing",
+      "flyPlacket": "Fly placket",
+      "gusset": "Gusset",
+      "pocketBag": "Front pocket bag",
+      "pocketFacing": "Front pocket facing",
+      "pocketTrim": "Front pocket entry facing",
+      "waistband": "Waistband",
+      "waistbandCurved": "Curved waistband",
+      "yoke": "Yoke"
+    },
+    "o": {
+      "kneeEase": {
+        "t": "Knee ease",
+        "d": "Controls the amount of ease at the knee"
+      },
+      "waistHeight": {
+        "t": "Waist height",
+        "d": "Controls the height of the waist, 100% = waist height, 0% = hip height"
+      },
+      "lengthBonus": {
+        "t": "Length bonus",
+        "d": "Controls the length of the trousers"
+      },
+      "crotchDrop": {
+        "t": "Crotch drop",
+        "d": "Lowers the crotch for a more relaxed fit"
+      },
+      "fitKnee": {
+        "t": "Fit the knee",
+        "d": "Fits the legs from based on the knee circumference, rather than seat circumference"
+      },
+      "fitKneeNo": {
+        "t": "Do not fit the knee",
+        "d": "Disregard the knee measurements and draft a pattern that tapers from upper leg to ankle"
+      },
+      "fitKneeYes": {
+        "t": "Do fit the knee",
+        "d": "Use the knee measurement to draft a pattern that tapers from upper leg to knee, to then continue straight down below the knee."
+      },
+      "legBalance": {
+        "t": "Leg balance",
+        "d": "Controls the ratio between front and back panel of the leg"
+      },
+      "crossSeamCurveStart": {
+        "t": "Start of the cross seam curve",
+        "d": "Controls how far into the cross seam we start to curve"
+      },
+      "crossSeamCurveBend": {
+        "t": "Cross seam bend",
+        "d": "Controls the curvature of the cross seam"
+      },
+      "crossSeamCurveAngle": {
+        "t": "Cross seam angle",
+        "d": "Controls the angle of the cross seam"
+      },
+      "crotchSeamCurveStart": {
+        "t": "Start of the crotch seam curve",
+        "d": "Controls how far into the crotch seam we start to curve"
+      },
+      "crotchSeamCurveBend": {
+        "t": "Crotch seam bend",
+        "d": "Controls the curvature of the crotch seam"
+      },
+      "crotchSeamCurveAngle": {
+        "t": "Crotch seam angle",
+        "d": "Controls the angle of the crotch seam"
+      },
+      "seatEase": {
+        "t": "Seat ease",
+        "d": "Controls the amount of ease at your seat"
+      },
+      "waistBalance": {
+        "t": "Waist balance",
+        "d": "Controls the horizontal position of the waist relative to the seat"
+      },
+      "waistbandWidth": {
+        "t": "Waistband width",
+        "d": "The width of the waistband"
+      },
+      "waistEase": {
+        "t": "Waist ease",
+        "d": "Controls the amount of ease at your waist"
+      },
+      "waistAngle": {
+        "t": "Waistband angle",
+        "d": "Change the angle of the waistband when viewed from the side"
+      },
+      "useWaistAngleFor": {
+        "t": "Use waistband angle for",
+        "d": "Apply the waistband angle to the front, back or both"
+      },
+      "useWaistAngleFor.both": {
+        "t": "Both",
+        "d": "Apply the waistband angle to the front and back"
+      },
+      "useWaistAngleFor.backOnly": {
+        "t": "Back",
+        "d": "Apply the waistband angle only to the back"
+      },
+      "useWaistAngleFor.frontOnly": {
+        "t": "Front",
+        "d": "Apply the waistband angle only to the front"
+      },
+      "grainlinePosition": {
+        "t": "Grainline position",
+        "d": "Controls the horizontal position of the leg relative to the seat"
+      },
+      "yokeHorizontalCenter": {
+        "t": "Yoke horizontal placement",
+        "d": "Controls the horizontal placement of the yoke"
+      },
+      "beltLoops": {
+        "t": "Belt loops",
+        "d": "Controls the amount of belt loops"
+      },
+      "flyCurve": {
+        "t": "Fly curve",
+        "d": "Controls the curvature of the fly J-seam"
+      },
+      "flyLength": {
+        "t": "Fly length",
+        "d": "Controls the length of the fly"
+      },
+      "length": {
+        "t": "Length",
+        "d": "Controls the length of the pants"
+      },
+      "flyWidth": {
+        "t": "Fly width",
+        "d": "Controls how far the J-seam of offset from the fly edge"
+      },
+      "waistbandCurve": {
+        "t": "Waistband curve",
+        "d": "Controls how curved the waistband is"
+      },
+      "ankleEase": {
+        "t": "Ankle ease",
+        "d": "Ease at the ankle"
+      },
+      "ankleShape": {
+        "t": "Ankle shape",
+        "d": "Controls how fast the width of the pants increases above the ankle"
+      },
+      "frontPockets": {
+        "t": "Front pockets",
+        "d": "If the pants should have front pockets"
+      },
+      "backPockets": {
+        "t": "Back pockets",
+        "d": "If the pants should have back pockets"
+      },
+      "backPocketAsymmetry": {
+        "t": "Back pocket asymmetry",
+        "d": "Controls the shape of the back pockets"
+      },
+      "pocketOpeningWidth": {
+        "t": "Pocket opening width",
+        "d": "How wide the opening of the front pockets should be"
+      },
+      "pocketOpeningHeight": {
+        "t": "Pocket opening height",
+        "d": "How high the opening of the front pockets should be"
+      },
+      "pocketCurveShape": {
+        "t": "Pocket curve shape",
+        "d": "Controls the curve of the front pocket opening"
+      },
+      "pocketDepth": {
+        "t": "Pocket depth",
+        "d": "Controls the amount of room in your pockets"
+      },
+      "gusset": {
+        "t": "Gusset",
+        "d": "Controls if a crotch gusset should be constructed"
+      },
+      "gussetNo": {
+        "t": "Without Gusset",
+        "d": "Don't construct a crotch gusset"
+      },
+      "gussetYes": {
+        "t": "With Gusset",
+        "d": "Add a crotch gusset"
+      },
+      "gussetSize": {
+        "t": "Gusset size",
+        "d": "Controls the size of the gusset"
+      },
+      "gussetWidth": {
+        "t": "Gusset width",
+        "d": "Controls the width of the gusset compared to its general size"
+      },
+      "gussetBalance": {
+        "t": "Gusset balance",
+        "d": "Controls how much of the front part is cut off to construct the gusset"
+      },
+      "yokeAngle": {
+        "t": "Yoke angle",
+        "d": "Controls the angle of the virtual yoke dart"
+      },
+      "yokeHeight": {
+        "t": "Yoke height",
+        "d": "Controls the height of the yoke"
+      },
+      "yokeBalance": {
+        "t": "Yoke balance",
+        "d": "Shifts the height of the yoke in- or outwards"
+      },
+      "buttons": {
+        "t": "Buttons",
+        "d": "Controls the number of buttons in the fly"
+      },
+      "flyStyle": {
+        "t": "Fly style",
+        "d": "Controls the construction of the fly"
+      },
+      "flyStyle.buttons": {
+        "t": "Buttons",
+        "d": "Use buttons for the fly (default)"
+      },
+      "flyStyle.visibleButtons": {
+        "t": "Visible Buttons",
+        "d": "Use visible buttons for the fly"
+      },
+      "flyStyle.zipper": {
+        "t": "Zipper",
+        "d": "Use a zipper for the fly"
+      },
+      "pocketBagCurve": {
+        "t": "Pocket bag curve",
+        "d": "Controls the curve of the pocket bag"
+      },
+      "pocketBagCurveShape": {
+        "t": "Pocket bag curve shape",
+        "d": "Controls the curve of the pocket bag"
+      },
+      "pocketBagSlant": {
+        "t": "Pocket bag slant",
+        "d": "Controls the slant of the pocket bag"
+      },
+      "pocketBagWidth": {
+        "t": "Pocket bag width",
+        "d": "Controls the width of the pocket bag"
+      },
+      "pocketFacing": {
+        "t": "Front pocket facing",
+        "d": "Enables facing the front pocket"
+      },
+      "pocketTrim": {
+        "t": "Front pocket entry facing",
+        "d": "Enables facing the front pocket entry"
+      }
+    }
+  },
   "penelope": {
     "t": "Penelope pencil skirt",
     "d": "Penelope is a pencil skirt with or without a vent in the back.",
