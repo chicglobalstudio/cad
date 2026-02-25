@@ -70,9 +70,6 @@ function draftAshleyBack({
   const originalHemLength = paths.shortHem.length()
   store.set('original_hem_back', originalHemLength)
 
-  paths.newInseam = paths.inseam.split(points.inseamShiftUpwards)[0]
-  paths.newOutseam = paths.outseam.split(points.outseamShiftUpwards)[1]
-
   paths.crossSeam = new Path()
     .move(points.styleWaistIn)
     .line(points.crossSeamCurveStart)
@@ -84,43 +81,32 @@ function draftAshleyBack({
     .rotate(options.outseamAngle * 100, points.seatOut)
     .shiftFractionTowards(points.seatOut, options.outseamShorter)
 
-  paths.flaredOutseamPreview = new Path()
-    .move(points.flaredOutseam)
-    .line(points.seatOut)
-    .setClass('various')
-    .hide()
   points.flaredInseam = points.inseamShiftUpwards.rotate(-options.inseamAngle * 100, points.fork)
-  paths.flaredInseamPreview = new Path()
-    .move(points.flaredInseam)
-    .line(points.fork)
-    .setClass('various')
-    .hide()
+
+  points.floorOut = points.flaredOutseam
+  points.floorIn = points.flaredInseam
 
   store.set('back_waist_width', paths.waist.length())
 
   snippets['backNotch'] = new Snippet('bnotch', paths.waist.shiftFractionAlong(0.33))
 
-  /*
-  paths.seam = paths.newInseam
-    .join(paths.shortHem)
-    .join(paths.newOutseam)
-    .join(paths.waist.reverse())
-    .join(paths.crossSeam)
-    .close()
-    .hide()
-    */
+  paths.newInseam = new Path().move(points.fork).curve_(points.forkCp2, points.flaredInseam)
+  paths.newOutseam = new Path().move(points.flaredOutseam)
 
-  paths.newOutseam.hide()
-  paths.newInseam.hide()
+  if (points.styleWaistOut.angle(points.seatOut) < points.seatOut.angle(points.flaredInseam)) {
+    paths.newOutseam = paths.newOutseam._curve(points.seatOutCp1, points.seatOut)
+  } else {
+    paths.newOutseam = paths.newOutseam.line(points.styleWaistOut)
+  }
+
   paths.shortHem.hide()
 
   paths.seam = new Path()
     .move(points.flaredOutseam)
-    .line(points.seatOut)
-    .line(points.styleWaistOut)
+    .join(paths.newOutseam)
     .join(paths.waist.reverse())
     .join(paths.crossSeam)
-    .line(points.flaredInseam)
+    .join(paths.newInseam)
     .line(points.flaredOutseam)
     .close()
 
@@ -207,10 +193,12 @@ function draftAshleyBack({
     x: points.inseamShiftUpwards.x - 15 - sa,
   })
 
+  /*
   macro('pd', {
     path: paths.newOutseam.reverse(),
     d: -15 - sa,
   })
+    */
 
   macro('vd', {
     id: 'vWaistToInseam',
@@ -271,11 +259,13 @@ function draftAshleyBack({
     y: points.fork.y - sa - 15,
   })
 
+  /*
   macro('pd', {
     id: 'lengthInseam',
     path: paths.newInseam,
     d: -15 - sa,
   })
+    */
 
   macro('pd', {
     id: 'lengthCrossSeam',
