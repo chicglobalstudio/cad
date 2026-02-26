@@ -83,6 +83,7 @@ function draftAshleyPocket({
   delete snippets['logo']
   delete snippets['waistLowestPoint']
   delete snippets['hemLowestPoint']
+  delete snippets['flyDepth']
 
   //Remove unused paperless macros (all the ones I added to the front, woof)
   macro('rmGrainline', 'grainline')
@@ -160,11 +161,6 @@ function draftAshleyPocket({
   }
 
   paths.pocketCutout = paths.pocketCutout.setClass('lining')
-
-  if (store.get('openingDepth') > 0) {
-    points.openingNotch = paths.pocketBottomEdge.reverse().shiftAlong(store.get('openingDepth'))
-    snippets['openingNotch'] = new Snippet('notch', points.openingNotch)
-  }
 
   points.lowestPocketPoint = points.pocketSideSeamInterceptHalfway
   let x = 0

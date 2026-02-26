@@ -1,4 +1,5 @@
-import { front, back as titanBack } from '@freesewing/titan'
+import { back as titanBack } from '@freesewing/titan'
+import { pctBasedOn } from '@freesewing/core'
 
 function draftAshleyBack({
   points,
@@ -57,8 +58,8 @@ function draftAshleyBack({
 
   delete paths.hint
 
-  paths.outseam = drawOutseam().setClass('lining').hide()
-  paths.inseam = drawInseam().setClass('lining').hide()
+  paths.outseam = drawOutseam().hide()
+  paths.inseam = drawInseam().hide()
 
   points.inseamShiftUpwards = paths.inseam.shiftFractionAlong(options.lengthInseam)
   const inseamShiftAmount = paths.inseam.length() * (1 - options.lengthInseam)
@@ -90,6 +91,7 @@ function draftAshleyBack({
 
   snippets['backNotch'] = new Snippet('bnotch', paths.waist.shiftFractionAlong(0.33))
 
+  //Redraw inseam and outseam paths
   paths.newInseam = new Path().move(points.fork).curve_(points.forkCp2, points.flaredInseam)
   paths.newOutseam = new Path().move(points.flaredOutseam)
 
@@ -98,6 +100,23 @@ function draftAshleyBack({
   } else {
     paths.newOutseam = paths.newOutseam.line(points.styleWaistOut)
   }
+
+  let waistOut = points.styleWaistOut || points.waistOut
+  points.yokeOutseamPoint = paths.newOutseam
+    .reverse()
+    .shiftAlong(measurements.waistToUpperLeg * 0.05)
+  points.yokeCrossPoint = paths.crossSeam.shiftAlong(
+    measurements.waistToUpperLeg * options.yokeDepth
+  )
+
+  paths.yokePreview = new Path()
+    .move(points.yokeCrossPoint)
+    .line(points.yokeOutseamPoint)
+    .line(waistOut)
+    .line(points.styleWaistIn)
+    .line(points.yokeCrossPoint)
+    .setClass('various')
+    .close()
 
   paths.shortHem.hide()
 
@@ -324,6 +343,15 @@ export const back = {
   from: titanBack,
   name: 'ashley.back',
   hide: { from: true },
-  options: {},
+  options: {
+    yokeDepth: {
+      pct: 25,
+      min: 5,
+      max: 50,
+      menu: 'style.yoke',
+      ...pctBasedOn('waistToUpperLeg'),
+    },
+  },
+  measurements: ['hips', 'crotchDepth'],
   draft: draftAshleyBack,
 }
