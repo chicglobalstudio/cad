@@ -5,16 +5,17 @@ import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { pocket } from './pocket.mjs'
 import { pocket_facing } from './pocket_facing.mjs'
+import { yoke } from './yoke.mjs'
 import about from '../about.json' with { type: 'json' }
 
 // Setup our new design
 const Ashley = new Design({
   data: about,
-  parts: [front, back, pocket, pocket_facing],
+  parts: [front, back, pocket, pocket_facing, yoke],
 })
 
 // Merge translations
 const i18n = mergeI18n([titanI18n, ashleyI18n])
 
 // Named exports
-export { front, back, pocket, pocket_facing, Ashley, i18n, about }
+export { front, back, pocket, pocket_facing, yoke, Ashley, i18n, about }

@@ -188,13 +188,6 @@ function draftAshleyFront({
     .curve(points.pocketBottomEdgeCp1, points.pocketInnerEdgeCp2, points.pocketInnerEdge)
     .reverse()
 
-  //Draw the pocket opening depth on the pocket path
-  if (openingDepth < 0) {
-    log.info('This garment does not need a front opening deeper than the waistband.')
-  } else {
-    points.openingDepthDisplay = paths.pocketCutout.shiftAlong(openingDepth)
-  }
-
   points.floorOut = points.flaredOutseam
   points.floorIn = points.flaredInseam
 
@@ -240,12 +233,24 @@ function draftAshleyFront({
   paths.trimmedWaist = paths.waist.split(points.pocketInnerEdge)[0].setClass('lining').hide()
   paths.waist.hide()
 
+  paths.crotchseam = new Path()
+    .move(points.fork)
+    .curve(points.crotchSeamCurveCp1, points.crotchSeamCurveCp2, points.crotchSeamCurveStart)
+    .line(waistIn)
+
+  //Draw the pocket opening depth on the pocket path
+  if (openingDepth < 0) {
+    log.info('This garment does not need a front opening deeper than the waistband.')
+  } else {
+    points.flyDepthDisplay = paths.crotchseam.reverse().shiftAlong(openingDepth)
+    snippets['flyDepth'] = new Snippet('notch', points.flyDepthDisplay)
+  }
+
   //draw the seam
   paths.seam = paths.trimmedOutseam
     .line(points.flaredInseam)
     .join(paths.shortInseam)
-    .curve(points.crotchSeamCurveCp1, points.crotchSeamCurveCp2, points.crotchSeamCurveStart)
-    //.line(waistIn)
+    .join(paths.crotchseam)
     .join(paths.trimmedWaist)
     .join(paths.pocketCutout)
     .close()
@@ -520,12 +525,6 @@ export const front = {
       max: 75,
       menu: 'style.panel.advanced',
     },
-    seatEase: {
-      pct: 7,
-      min: 2,
-      max: 12,
-      menu: 'fit',
-    },
 
     fitKnee: {
       bool: false,
@@ -547,7 +546,7 @@ export const front = {
     outseamShorter: {
       pct: 10,
       min: 0,
-      max: 50,
+      max: 30,
       menu: 'style',
     },
 
