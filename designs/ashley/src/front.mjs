@@ -145,6 +145,8 @@ function draftAshleyFront({
 
   log.info('The opening needs to go down the front piece by ' + openingDepth)
 
+  // *** POCKET ***
+
   //Draw the pocket cutout
   points.pocketInnerEdge = paths.waist.shiftFractionAlong(options.frontPanelPercentage)
   log.info('Waist front panel width is ' + paths.waist.length() * options.frontPanelPercentage * 2)
@@ -246,6 +248,87 @@ function draftAshleyFront({
     snippets['flyDepth'] = new Snippet('notch', points.flyDepthDisplay)
   }
 
+  // *** FLY ***
+
+  // Mark the bottom of the fly J-seam
+  const flyBottom = utils.curveIntersectsY(
+    points.crotchSeamCurveStart,
+    points.crotchSeamCurveCp2,
+    points.crotchSeamCurveCp1,
+    points.fork,
+    points.cfSeat.shiftFractionTowards(points.crotchSeamCurveCp2, options.flyLength).y
+  )
+  if (flyBottom) points.flyBottom = flyBottom
+  else log.error('Unable to locate the fly bottom. This draft will fail.')
+
+  // Define Fly components
+  points.flyExtensionBottom = utils.curveIntersectsY(
+    points.crotchSeamCurveStart,
+    points.crotchSeamCurveCp2,
+    points.crotchSeamCurveCp1,
+    points.fork,
+    points.cfSeat.shiftFractionTowards(points.crotchSeamCurveCp2, options.flyLength * 1.5).y
+  )
+
+  points.flyTop = points.styleWaistOut.shiftFractionTowards(
+    points.styleWaistIn,
+    1 - options.flyWidth
+  )
+
+  points.flyCorner = points.flyTop.shift(
+    points.styleWaistIn.angle(points.crotchSeamCurveStart),
+    points.styleWaistIn.dist(points.flyBottom)
+  )
+  points.flyCurveStart = points.flyCorner.shiftTowards(
+    points.flyTop,
+    points.flyBottom.dist(points.flyCorner)
+  )
+  points.flyCurveCp1 = points.flyBottom.shiftFractionTowards(points.flyCorner, options.flyCurve)
+  points.flyCurveCp2 = points.flyCurveStart.shiftFractionTowards(points.flyCorner, options.flyCurve)
+
+  let topStitchDist = (1 - options.flyWidth) * 8
+
+  points.flyTopSeamline = points.flyTop.shiftTowards(points.styleWaistIn, topStitchDist)
+
+  points.flyBottomSeamLine = utils.curveIntersectsY(
+    points.crotchSeamCurveStart,
+    points.crotchSeamCurveCp2,
+    points.crotchSeamCurveCp1,
+    points.fork,
+    points.flyBottom.shiftTowards(points.crotchSeamCurveStart, topStitchDist).y
+  )
+
+  paths.flyFacingLine = new Path()
+    .move(points.flyTop)
+    .line(points.flyCurveStart)
+    .curve(points.flyCurveCp2, points.flyCurveCp1, points.flyBottom)
+    .setClass('lining dashed')
+
+  let JseamCurve = paths.flyFacingLine.offset(-topStitchDist)
+
+  // Too small to draw for dolls
+  if (measurements.waist > 500) {
+    const splitElement = JseamCurve.split(points.flyBottomSeamLine)[0]
+
+    if (splitElement) {
+      paths.completeJseam = splitElement
+        .clone()
+        .setClass('dashed')
+        .addText('jseamStitchLine', 'center text-sm')
+
+      paths.flyRightLegExtension = paths.crotchseam
+        .clone()
+        .split(points.flyBottom)[1]
+        .offset(topStitchDist)
+        .line(points.styleWaistIn)
+        .reverse()
+        .line(points.flyExtensionBottom)
+        .reverse()
+        .setClass('fabric')
+        .addText('rightLegSeamline', 'center fill-note text-sm')
+    }
+  }
+
   //draw the seam
   paths.seam = paths.trimmedOutseam
     .line(points.flaredInseam)
@@ -269,39 +352,38 @@ function draftAshleyFront({
   })
 
   //Remove all broken paperless macros
+
   macro('rmVd', 'hHemToSideWaist')
+
   macro('rmVd', 'hHemToFork')
-  macro('rmVd', 'hForkToCfWaist')
-  macro('rmVd', 'hStartCrotchCurveToCfWaist')
   macro('rmHd', 'wHem')
   macro('rmHd', 'wHemLeftToPleat')
   macro('rmHd', 'wHemRightToPleat')
   macro('rmHd', 'wSideWaistToPleat')
+
+  /*macro('rmVd', 'hForkToCfWaist')
+  macro('rmVd', 'hStartCrotchCurveToCfWaist')
   macro('rmHd', 'wPleatToCfWaist')
   macro('rmHd', 'wPleastToFork')
   macro('rmHd', 'wPleastToCrotchProjection')
   macro('rmHd', 'hForkToCfWaist')
-  macro('rmHd', 'wPleastToStartCrotchCurve')
+  macro('rmHd', 'wPleastToStartCrotchCurve')*/
 
   macro('rmGrainline', 'grainline')
-  points.grainlineBottom = paths.shortHem.shiftFractionAlong(0.5)
-  points.grainlineTop = new Point(points.grainlineBottom.x, paths.waist.shiftFractionAlong(0.5).y)
+  points.grainlineBottom = new Point(
+    points.grainlineTop.x,
+    points.flaredInseam.shiftFractionTowards(points.flaredOutseam, 0.5).y
+  )
+  //points.grainlineTop = new Point(points.grainlineBottom.x, paths.waist.shiftFractionAlong(0.5).y)
   macro('grainline', {
     from: points.grainlineTop,
     to: points.grainlineBottom,
   })
 
-  points.hemLowestPoint = paths.shortHem.shiftFractionAlong(0.5)
+  points.hemLowestPoint = points.flaredInseam
   let x = 0
   let ary = paths.shortHem.intersectsY(points.hemLowestPoint.y + 1)
 
-  while (ary.length > 0 && x < measurements.waistToFloor) {
-    log.info('Hem intersects ' + ary.length + ' times at y ' + points.hemLowestPoint.y)
-
-    points.hemLowestPoint = ary[0]
-    x = x + 1
-    ary = paths.shortHem.intersectsY(points.hemLowestPoint.y + 1)
-  }
   //snippets['hemLowestPoint'] = new Snippet('notch', points.hemLowestPoint)
 
   points.waistLowestPoint = paths.trimmedWaist.shiftFractionAlong(0.5)
@@ -316,17 +398,87 @@ function draftAshleyFront({
   }
   //snippets['waistLowestPoint'] = new Snippet('notch', points.waistLowestPoint)
 
-  macro('pd', {
-    id: 'lengthHem',
-    path: paths.shortHem,
-    d: -15,
+  macro('hd', {
+    id: 'wTotal',
+    from: points.flaredOutseam,
+    to: points.fork,
+    y: points.flaredInseam.y + 45 + sa,
   })
+
+  macro('vd', {
+    id: 'hTotal',
+    from: points.styleWaistIn,
+    to: points.hemLowestPoint,
+    x: points.flaredOutseam.x - sa - 30,
+  })
+
   macro('hd', {
     id: 'wHem',
-    to: points.inseamShiftUpwards,
-    from: points.outseamShiftUpwards,
+    to: points.flaredInseam,
+    from: points.flaredOutseam,
     y: points.hemLowestPoint.y + 30 + sa,
   })
+  macro('vd', {
+    id: 'floorToOutseam',
+    from: points.hemLowestPoint,
+    to: points.flaredOutseam,
+    x: points.flaredOutseam.x - 15 - sa,
+  })
+
+  macro('ld', {
+    id: 'lengthHem',
+    to: points.flaredInseam,
+    from: points.flaredOutseam,
+    d: 15,
+  })
+
+  macro('vd', {
+    id: 'hInseam',
+    from: points.fork,
+    to: points.flaredInseam,
+    x: points.fork.x + 15 + sa,
+  })
+
+  macro('vd', {
+    id: 'hOutseam',
+    from: points.flaredOutseam,
+    to: points.pocketSideSeamIntercept,
+    x: points.flaredOutseam.x - 15 - sa,
+  })
+
+  macro('vd', {
+    id: 'hPocket',
+    from: points.pocketSideSeamIntercept,
+    to: points.pocketInnerEdge,
+    x: points.pocketSideSeamIntercept.x,
+  })
+  macro('hd', {
+    id: 'wPocket',
+    from: points.pocketSideSeamIntercept,
+    to: points.pocketInnerEdge,
+    y: points.pocketInnerEdge.y - 15 - sa,
+  })
+  macro('hd', {
+    id: 'wPocketToCenter',
+    from: points.pocketSideSeamIntercept,
+    to: points.grainlineTop,
+    y: points.pocketInnerEdge.y - 30 - sa,
+  })
+
+  macro('hd', {
+    id: 'wOutseamToCenter',
+    from: points.flaredOutseam,
+    to: points.grainlineBottom,
+    y: points.flaredOutseam.y - 15,
+  })
+  macro('hd', {
+    id: 'wInseamToCenter',
+    from: points.grainlineBottom,
+    to: points.flaredInseam,
+    y: points.flaredOutseam.y - 15,
+  })
+
+  /*
   macro('hd', {
     id: 'wHemLeft',
     to: points.inseamShiftUpwards,
@@ -338,19 +490,6 @@ function draftAshleyFront({
     to: points.hemLowestPoint,
     from: points.outseamShiftUpwards,
     y: points.hemLowestPoint.y + 15 + sa,
-  })
-
-  macro('vd', {
-    id: 'floorToOutseam',
-    from: points.hemLowestPoint,
-    to: points.outseamShiftUpwards,
-    x: points.outseamShiftUpwards.x - 15 - sa,
-  })
-  macro('vd', {
-    id: 'floorToInseam',
-    from: points.hemLowestPoint,
-    to: points.inseamShiftUpwards,
-    x: points.inseamShiftUpwards.x + 15 + sa,
   })
 
   macro('pd', {
@@ -377,12 +516,7 @@ function draftAshleyFront({
     to: points.hemLowestPoint,
     x: points.pocketBottomEdge.x,
   })
-  macro('vd', {
-    id: 'heightPocketInner',
-    from: points.pocketInnerEdge,
-    to: points.hemLowestPoint,
-    x: points.pocketInnerEdge.x,
-  })
+
   macro('vd', {
     id: 'heightWaistIn',
     from: points.styleWaistIn,
@@ -478,6 +612,7 @@ function draftAshleyFront({
     from: points.pocketInnerEdge,
     y: points.styleWaistIn.y - sa - 15,
   })
+  */
 
   return part
 }
@@ -563,6 +698,12 @@ export const front = {
       max: 100,
       menu: 'advanced',
     },
+
+    // Fly
+    flyCurve: { pct: 72, min: 50, max: 100, menu: 'advanced.fly' },
+    flyLength: { pct: 45, min: 30, max: 60, menu: 'advanced.fly' },
+    flyWidth: { pct: 15, min: 10, max: 20, menu: 'advanced.fly' },
+    kneeEase: { pct: 6 },
   },
   draft: draftAshleyFront,
 }
