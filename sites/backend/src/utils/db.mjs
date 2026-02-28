@@ -167,7 +167,8 @@ function buildOrderBy(orderBy) {
   const clauses = []
   for (const entry of entries) {
     for (const [field, dir] of Object.entries(entry)) {
-      clauses.push(`"${field}" ${dir.toUpperCase()}`)
+      const safeDir = dir.toUpperCase() === 'DESC' ? 'DESC' : 'ASC'
+      clauses.push(`"${field}" ${safeDir}`)
     }
   }
   return clauses.length > 0 ? `ORDER BY ${clauses.join(', ')}` : ''
@@ -375,7 +376,8 @@ function createModelProxy(db, modelName) {
 
       if (orderBy?._count) {
         const dir = Object.values(orderBy._count)[0]
-        query += ` ORDER BY _cnt ${dir.toUpperCase()}`
+        const safeDir = dir.toUpperCase() === 'DESC' ? 'DESC' : 'ASC'
+        query += ` ORDER BY _cnt ${safeDir}`
       }
 
       return db
