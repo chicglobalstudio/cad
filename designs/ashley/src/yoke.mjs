@@ -189,6 +189,20 @@ function draftAshleyYoke({
     delta = paths.waistCurve.length() - originalWaistLength
   }
 
+  paths.yokePreview = new Path()
+    .move(points.yokeOutseamPoint)
+    .line(points.styleWaistOut)
+    .line(points.waistCenter)
+    .line(points.styleWaistIn)
+    .line(points.yokeCrossPoint)
+    .line(points.hipCenter)
+    .close()
+    .setClass('sa various')
+  paths.yokeCenter = new Path()
+    .move(points.hipCenter)
+    .line(points.waistCenter)
+    .setClass('sa various')
+
   paths.yokeAngled = new Path()
     .move(points.yokeOutseamPoint)
     .line(points.styleWaistOut)
