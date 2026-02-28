@@ -3,11 +3,10 @@ import chalk from 'chalk'
 import dotenv from 'dotenv'
 import { asJson } from './utils/index.mjs'
 import { randomString } from './utils/crypto.mjs'
-import { measurements } from '../../../packages/config/src/measurements.mjs'
 import get from 'lodash.get'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { postConfig } from '../local-config.mjs'
-import { roles } from '../../../packages/config/src/roles.mjs'
+import { measurements, roles } from '@freesewing/config'
 dotenv.config()
 
 /*
