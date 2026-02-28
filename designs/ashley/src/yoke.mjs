@@ -18,38 +18,183 @@ function draftAshleyYoke({
   log,
   part,
 }) {
+  //Helper method to draw the yoke seam
+  const drawYokeSeam = () =>
+    new Path()
+      .move(points.yokeOutseamPoint)
+      .curve(points.yokeOutseamCp2, points.yokeCrossPointCp1, points.yokeCrossPoint)
+
+  //Helper method to draw the waist seam
+  const drawWaistSeam = () =>
+    new Path()
+      .move(points.styleWaistIn)
+      .curve(points.waistCrossPointCp1, points.waistOutseamCp2, points.styleWaistOut)
+
   for (const i in paths) paths[i].hide()
+  for (const s in snippets) delete snippets[s]
+  delete snippets.logo
   paths.yokePreview.unhide()
 
   points.waistCenter = points.styleWaistIn.shiftFractionTowards(points.styleWaistOut, 0.5)
   points.hipCenter = points.yokeCrossPoint.shiftFractionTowards(points.yokeOutseamPoint, 0.5)
 
+  const originalWaistLength = points.styleWaistIn.dist(points.styleWaistOut)
+  const originalHipLength = points.yokeCrossPoint.dist(points.yokeOutseamPoint)
+
+  log.info(
+    'Original waist length is ' +
+      originalWaistLength +
+      ', original hip length is ' +
+      originalHipLength
+  )
+
+  //Draw the original yoke before the dart manipulations
   paths.yokePreview = new Path()
     .move(points.yokeCrossPoint)
     .line(points.yokeOutseamPoint)
     .line(points.styleWaistOut)
     .line(points.styleWaistIn)
     .line(points.yokeCrossPoint)
-    .setClass('various')
+    .setClass('sa various')
     .close()
     .hide()
 
   const yokeAngle = options.yokeAngle * 100
 
+  //Rotate the endpoints around the center of the waist and the center of
+  //the yoke seam
   points.styleWaistOut = points.styleWaistOut.rotate(yokeAngle, points.waistCenter)
   points.styleWaistIn = points.styleWaistIn.rotate(-yokeAngle, points.waistCenter)
 
   points.yokeOutseamPoint = points.yokeOutseamPoint.rotate(yokeAngle, points.hipCenter)
   points.yokeCrossPoint = points.yokeCrossPoint.rotate(-yokeAngle, points.hipCenter)
 
-  paths.yokeCurved = new Path()
-    .move(points.yokeCrossPoint)
-    .line(points.hipCenter)
-    .line(points.yokeOutseamPoint)
+  //Maybe just shift the waist points inward?
+  let recoveryShift =
+    options.yokeRecoveryShift *
+    measurements.waist *
+    (options.yokeDepth * 2) *
+    (options.yokeAngle * 20)
+  points.styleWaistOut = points.styleWaistOut.shift(180, recoveryShift)
+  points.styleWaistIn = points.styleWaistIn.shift(180, recoveryShift)
+  points.waistCenter = points.waistCenter.shift(180, recoveryShift)
+
+  //Define and draw curved yoke line
+  //Set the initial control points for the hip curves
+  let hipShiftDistance = originalHipLength * 0.5 * options.yokeCurveControl
+  points.yokeOutseamCp2 = points.yokeOutseamPoint.shiftTowards(points.hipCenter, hipShiftDistance)
+  points.yokeCrossPointCp1 = points.yokeCrossPoint.shiftTowards(points.hipCenter, hipShiftDistance)
+
+  paths.yokeHipCurve = drawYokeSeam()
+
+  let delta = paths.yokeHipCurve.length() - originalHipLength
+  let iteration = 0
+  let curveAngle = 0
+  while (Math.abs(delta) > 0.1 && iteration < 5) {
+    log.info(
+      'Yoke curve delta ' +
+        iteration +
+        ': ' +
+        delta +
+        ', curve length ' +
+        paths.yokeHipCurve.length()
+    )
+    points.yokeOutseamCp2 = points.yokeOutseamCp2.shift(90, delta * 2)
+    points.yokeCrossPointCp1 = points.yokeCrossPointCp1.shift(90, delta * 2)
+
+    paths.yokeHipCurve = drawYokeSeam()
+    if (options.showPreviewLines)
+      paths['yokeCurvePreview' + iteration] = drawYokeSeam().setClass('note sa')
+
+    if (Math.abs(paths.yokeHipCurve.length() - originalHipLength) > Math.abs(delta)) {
+      store.flag.note({
+        msg: `ashley:yokeBroken`,
+      })
+      //iteration=10
+    }
+
+    curveAngle =
+      points.yokeOutseamPoint.angle(points.yokeOutseamCp2) -
+      points.yokeOutseamPoint.angle(points.yokeCrossPoint)
+    if (curveAngle < 0) {
+      //Control points have flipped upwards
+      log.info('Yoke curve flipped')
+      store.flag.note({
+        msg: `ashley:yokeFlipped`,
+      })
+      if (options.showPreviewLines)
+        paths['yokeCurvePreview' + iteration] = drawYokeSeam().setClass('various sa')
+
+      points.yokeOutseamCp2 = points.yokeOutseamCp2.rotate(
+        -curveAngle * 1.75,
+        points.yokeOutseamPoint
+      )
+      points.yokeCrossPointCp1 = points.yokeCrossPointCp1.rotate(
+        curveAngle * 1.75,
+        points.yokeCrossPoint
+      )
+    }
+    iteration = iteration + 1
+
+    delta = paths.yokeHipCurve.length() - originalHipLength
+  }
+
+  //Define and draw curved waist line
+  let waistShiftDistance = originalWaistLength * 0.5 * options.yokeCurveControl
+
+  points.waistOutseamCp2 = points.styleWaistOut.shiftTowards(points.waistCenter, waistShiftDistance)
+  points.waistCrossPointCp1 = points.styleWaistIn.shiftTowards(
+    points.waistCenter,
+    waistShiftDistance
+  )
+
+  paths.waistCurve = drawWaistSeam()
+
+  delta = paths.waistCurve.length() - originalWaistLength
+  iteration = 0
+
+  while (Math.abs(delta) > 0.1 && iteration < 5) {
+    log.info('Waist curve delta ' + iteration + ': ' + delta)
+    //log.info("Curve length " + paths.waistCurve.length())
+    points.waistOutseamCp2 = points.waistOutseamCp2.shift(90, delta * 3)
+    points.waistCrossPointCp1 = points.waistCrossPointCp1.shift(90, delta * 3)
+
+    paths.waistCurve = drawWaistSeam()
+    if (options.showPreviewLines)
+      paths['waistCurvePreview' + iteration] = drawWaistSeam().setClass('note sa')
+
+    curveAngle =
+      points.styleWaistOut.angle(points.waistOutseamCp2) -
+      points.styleWaistOut.angle(points.styleWaistIn)
+    if (curveAngle < 0) {
+      //Control points have flipped upwards
+      log.info('Waist curve flipped')
+      store.flag.note({
+        msg: `ashley:waistFlipped`,
+      })
+      if (options.showPreviewLines)
+        paths['waistCurvePreview' + iteration] = drawWaistSeam().setClass('various sa')
+
+      points.waistOutseamCp2 = points.waistOutseamCp2.rotate(
+        -curveAngle * 1.75,
+        points.styleWaistOut
+      )
+      points.waistCrossPointCp1 = points.waistCrossPointCp1.rotate(
+        curveAngle * 1.75,
+        points.styleWaistIn
+      )
+    }
+
+    iteration = iteration + 1
+    delta = paths.waistCurve.length() - originalWaistLength
+  }
+
+  paths.yokeAngled = new Path()
+    .move(points.yokeOutseamPoint)
     .line(points.styleWaistOut)
-    .line(points.waistCenter)
-    .line(points.styleWaistIn)
+    .join(paths.waistCurve.reverse())
     .line(points.yokeCrossPoint)
+    .join(paths.yokeHipCurve.reverse())
     .close()
     .setClass('lining')
 
@@ -65,6 +210,23 @@ export const yoke = {
       pct: 5,
       min: 0,
       max: 10,
+      menu: 'style.yoke',
+    },
+    yokeCurveControl: {
+      pct: 70,
+      min: 0,
+      max: 100,
+      menu: 'style.yoke',
+    },
+
+    yokeRecoveryShift: {
+      pct: 0.5,
+      min: 0,
+      max: 2,
+      menu: 'advanced',
+    },
+    showPreviewLines: {
+      bool: false,
       menu: 'style.yoke',
     },
   },
