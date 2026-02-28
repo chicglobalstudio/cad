@@ -22,4 +22,4 @@ RUN chown -R freesewing /backend
 
 ## Drop privleges and run app
 USER freesewing
-CMD ["pm2-runtime", "start", "./src/index.mjs"]
+CMD ["./node_modules/.bin/pm2-runtime", "start", "./src/index.mjs"]
