@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # A little helper file that you can source in your scripts
-# to get access to a bunch of configurartion values.
+# to get access to a bunch of configuration values.
 #
 # This provides the following variables:
 #
@@ -18,7 +18,7 @@
 FREESEWING_GIT_ROOT=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && cd .. && pwd )
 
 #
-# GitHub repository
+# Git repository
 #
 FREESEWING_GIT_REPO="freesewing/freesewing"
 FREESEWING_GIT_REPO_URL="https://codeberg.org/freesewing/freesewing"
