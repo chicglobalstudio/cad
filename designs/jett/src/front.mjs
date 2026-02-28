@@ -739,6 +739,13 @@ export const front = {
     waistEase: { pct: 10, min: 0, max: 50, menu: 'fit.belly' },
     bellyAdjustmentX: { pct: 40, min: 5, max: 95, menu: 'fit.belly' },
     useBellyAdjustment: { bool: false, menu: 'fit.belly' },
+
+    lengthBonus: {
+      pct: 8,
+      min: -4,
+      max: 60,
+      menu: 'style',
+    },
   },
   draft: draftfront,
 }

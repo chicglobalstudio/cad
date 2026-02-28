@@ -137,6 +137,12 @@ export const sleeve = {
   options: {
     cuffEase: { pct: 60, min: -8, max: 100, menu: 'fit' },
     libraryFitSleeve: true,
+    sleeveLengthBonus: {
+      pct: 6,
+      min: -60,
+      max: 20,
+      menu: 'style',
+    },
   },
   draft: draftsleeve,
 }
