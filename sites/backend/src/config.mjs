@@ -86,7 +86,7 @@ const baseConfig = {
     opack: process.env.BACKEND_AVATAR_OPACK || 'default-avatar',
   },
   db: {
-    url: process.env.BACKEND_DB_URL || './db.sqlite',
+    path: process.env.BACKEND_DB_PATH || './db.sqlite',
   },
   bookmarks: {
     types: ['set', 'cset', 'pattern', 'design', 'doc', 'custom'],
@@ -306,7 +306,7 @@ export const exports = config.exports
 export const imgConfig = config.img
 
 const vars = {
-  BACKEND_DB_URL: ['required', 'db.url'],
+  BACKEND_DB_PATH: ['required', 'db.path'],
   BACKEND_PORT: 'optional',
   BACKEND_WEBSITE_DOMAIN: 'optional',
   BACKEND_WEBSITE_SCHEME: 'optional',
