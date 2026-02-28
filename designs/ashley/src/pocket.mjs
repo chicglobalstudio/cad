@@ -79,6 +79,10 @@ function draftAshleyPocket({
   delete paths.flaredOutseamPreview
   delete paths.flaredInseamPreview
 
+  delete paths.flyRightLegExtension
+  delete paths.completeJseam
+  delete paths.flyFacingLine
+
   delete snippets['opening_notch']
   delete snippets['logo']
   delete snippets['waistLowestPoint']
@@ -86,7 +90,9 @@ function draftAshleyPocket({
   delete snippets['flyDepth']
 
   //Remove unused paperless macros (all the ones I added to the front, woof)
+
   macro('rmGrainline', 'grainline')
+
   macro('rmHd', 'wHem')
   macro('rmHd', 'hWaist')
   macro('rmHd', 'hCrossSeam')
@@ -114,12 +120,25 @@ function draftAshleyPocket({
   macro('rmPd', 'lengthCrossSeam')
   macro('rmPd', 'lengthWaist')
   macro('rmPd', 'lengthPocket')
-  if (options.frontPleat) {
-    macro('rmLd', 'pleatWidth')
-    macro('rmLd', 'pleatFromCenter')
-  }
   macro('rmHd', 'waistLowestRight')
   macro('rmHd', 'waistLowestLeft')
+
+  macro('rmHd', 'wTotal')
+  macro('rmHd', 'wInseamToCenter')
+  macro('rmHd', 'wOutseamToCenter')
+  macro('rmHd', 'wPleastToFork')
+  macro('rmHd', 'wPleastToCrotchProjection')
+  macro('rmHd', 'wPleastToStartCrotchCurve')
+  macro('rmHd', 'wPleatToCfWaist')
+  macro('rmVd', 'hTotal')
+  macro('rmVd', 'hInseam')
+  macro('rmVd', 'hPocket')
+  macro('rmHd', 'wPocket')
+  macro('rmHd', 'wPocketToCenter')
+  macro('rmVd', 'hOutseam')
+  macro('rmVd', 'hForkToCfWaist')
+  macro('rmVd', 'hStartCrotchCurveToCfWaist')
+  macro('rmLd', 'lengthHem')
 
   paths.outseamTop = paths.shortOutseam.split(points.pocketSideSeamIntercept)[0]
   delete paths.shortOutseam
@@ -190,6 +209,7 @@ function draftAshleyPocket({
     points.pocketSideSeamInterceptHalfway,
     0.5
   )
+
   macro('title', {
     nr: 7,
     title: 'pocket',
@@ -201,6 +221,7 @@ function draftAshleyPocket({
     path: paths.outseamTop.reverse(),
     d: -15 - sa,
   })
+
   macro('pd', {
     id: 'lengthWaist',
     path: paths.pocketWaistEdge.reverse(),
@@ -231,6 +252,7 @@ function draftAshleyPocket({
     to: points.styleWaistOut,
     y: points.styleWaistOut.y - sa - 15,
   })
+
   macro('hd', {
     id: 'hTop',
     from: points.styleWaistOut,
@@ -238,12 +260,14 @@ function draftAshleyPocket({
     y: points.styleWaistOut.y - sa - 15,
   })
 
+  /*
   macro('ld', {
     id: 'lengthOpening',
     from: points.pocketFacingEdge,
     to: points.openingNotch,
     d: 7,
   })
+    */
 
   points.rightmostPocketPoint = points.pocketSideSeamIntercept
   x = 0
@@ -297,7 +321,7 @@ export const pocket = {
     pocketDepth: {
       pct: 60,
       max: 80,
-      min: 20,
+      min: 40,
       menu: 'style',
       ...pctBasedOn('waistToKnee'),
     },
