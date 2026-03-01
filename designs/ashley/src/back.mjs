@@ -115,15 +115,23 @@ function draftAshleyBack({
     .line(waistOut)
     .line(points.styleWaistIn)
     .line(points.yokeCrossPoint)
-    .setClass('various')
+    .setClass('various sa')
     .close()
+    .hide()
 
   paths.shortHem.hide()
+  paths.waist.hide()
+  paths.crossSeam = new Path()
+    .move(points.yokeCrossPoint)
+    .line(points.crossSeamCurveStart)
+    .curve(points.crossSeamCurveCp1, points.crossSeamCurveCp2, points.fork)
+  paths.newOutseam.hide()
 
   paths.seam = new Path()
     .move(points.flaredOutseam)
     .join(paths.newOutseam)
-    .join(paths.waist.reverse())
+    .line(points.yokeOutseamPoint)
+    .line(points.yokeCrossPoint)
     .join(paths.crossSeam)
     .join(paths.newInseam)
     .line(points.flaredOutseam)
@@ -175,41 +183,50 @@ function draftAshleyBack({
   }
   //snippets['waistLowestPoint'] = new Snippet('notch', points.waistLowestPoint)
 
-  macro('pd', {
-    id: 'lengthHem',
-    path: paths.shortHem,
-    d: -15,
+  macro('rmGrainline', 'grainline')
+  points.grainlineBottom = paths.shortHem.shiftFractionAlong(0.5)
+  points.grainlineTop = new Point(points.grainlineBottom.x, paths.waist.shiftFractionAlong(0.5).y)
+  macro('grainline', {
+    from: points.grainlineTop,
+    to: points.grainlineBottom,
   })
+
   macro('hd', {
     id: 'wHem',
-    from: points.inseamShiftUpwards,
-    to: points.outseamShiftUpwards,
+    from: points.flaredInseam,
+    to: points.flaredOutseam,
     y: points.hemLowestPoint.y + 30 + sa,
+  })
+  macro('ld', {
+    id: 'lHem',
+    from: points.flaredInseam,
+    to: points.flaredOutseam,
+    d: 15,
   })
   macro('hd', {
     id: 'wHemLeft',
-    from: points.inseamShiftUpwards,
-    to: points.hemLowestPoint,
-    y: points.hemLowestPoint.y + 15 + sa,
+    from: points.flaredInseam,
+    to: points.grainlineBottom,
+    y: points.grainlineBottom.y + 15 + sa,
   })
   macro('hd', {
     id: 'wHemRight',
-    from: points.hemLowestPoint,
-    to: points.outseamShiftUpwards,
-    y: points.hemLowestPoint.y + 15 + sa,
+    from: points.grainlineBottom,
+    to: points.flaredOutseam,
+    y: points.grainlineBottom.y + 15 + sa,
   })
 
   macro('vd', {
     id: 'floorToOutseam',
-    from: points.hemLowestPoint,
-    to: points.outseamShiftUpwards,
-    x: points.outseamShiftUpwards.x + 15 + sa,
+    from: points.flaredInseam,
+    to: points.flaredOutseam,
+    x: points.flaredOutseam.x + 15 + sa,
   })
   macro('vd', {
     id: 'floorToInseam',
     from: points.hemLowestPoint,
-    to: points.inseamShiftUpwards,
-    x: points.inseamShiftUpwards.x - 15 - sa,
+    to: points.flaredInseam,
+    x: points.flaredInseam.x - 15 - sa,
   })
 
   /*
@@ -220,71 +237,45 @@ function draftAshleyBack({
     */
 
   macro('vd', {
-    id: 'vWaistToInseam',
-    from: points.styleWaistOut,
-    to: points.outseamShiftUpwards,
-    x: points.outseamShiftUpwards.x + 15 + sa,
+    id: 'hOutseam',
+    from: points.yokeOutseamPoint,
+    to: points.flaredOutseam,
+    x: points.flaredOutseam.x + 15 + sa,
   })
   macro('hd', {
-    id: 'hWaistToInseam',
-    from: points.styleWaistOut,
-    to: points.outseamShiftUpwards,
-    y: points.styleWaistOut.y - 15 - sa,
-  })
-  macro('vd', {
-    id: 'heightWaistOut',
-    from: points.styleWaistOut,
-    to: points.hemLowestPoint,
-    x: points.styleWaistOut.x,
-  })
-  macro('vd', {
-    id: 'heightWaistIn',
-    from: points.styleWaistIn,
-    to: points.hemLowestPoint,
-    x: points.styleWaistIn.x,
+    id: 'wOutseam',
+    from: points.yokeOutseamPoint,
+    to: points.flaredOutseam,
+    y: points.yokeCrossPoint.y - 15 - sa,
   })
 
-  macro('pd', {
+  macro('ld', {
     id: 'lengthWaist',
-    path: paths.waist,
+    from: points.yokeCrossPoint,
+    to: points.yokeOutseamPoint,
     d: -15 - sa,
   })
 
   macro('hd', {
     id: 'wWaist',
     to: points.styleWaistOut,
-    from: points.styleWaistIn,
-    y: points.styleWaistIn.y - 15 - sa,
-  })
-
-  macro('vd', {
-    id: 'vWaistLowestPoint',
-    to: points.waistLowestPoint,
-    from: points.hemLowestPoint,
-    x: points.waistLowestPoint.x,
+    from: points.yokeCrossPoint,
+    y: points.yokeCrossPoint.y - 15 - sa,
   })
 
   macro('vd', {
     id: 'vInseam',
-    from: points.inseamShiftUpwards,
+    from: points.flaredInseam,
     to: points.fork,
-    x: points.inseamShiftUpwards.x - sa - 15,
+    x: points.fork.x - sa - 15,
   })
 
   macro('hd', {
     id: 'hInseam',
-    from: points.inseamShiftUpwards,
+    from: points.flaredInseam,
     to: points.fork,
-    y: points.fork.y - sa - 15,
+    y: points.flaredInseam.y + sa + 15,
   })
-
-  /*
-  macro('pd', {
-    id: 'lengthInseam',
-    path: paths.newInseam,
-    d: -15 - sa,
-  })
-    */
 
   macro('pd', {
     id: 'lengthCrossSeam',
@@ -293,27 +284,15 @@ function draftAshleyBack({
   })
   macro('hd', {
     id: 'hCrossSeam',
-    to: points.styleWaistIn,
+    to: points.yokeCrossPoint,
     from: points.fork,
-    y: points.styleWaistIn.y - sa - 15,
+    y: points.yokeCrossPoint.y - sa - 15,
   })
   macro('vd', {
     id: 'vCrossSeam',
-    to: points.styleWaistIn,
+    to: points.yokeCrossPoint,
     from: points.fork,
     x: points.fork.x,
-  })
-  macro('hd', {
-    id: 'hWaistToLowestLeft',
-    from: points.styleWaistIn,
-    to: points.waistLowestPoint,
-    y: points.waistLowestPoint.y + 15,
-  })
-  macro('hd', {
-    id: 'hWaistToLowestRight',
-    from: points.waistLowestPoint,
-    to: points.styleWaistOut,
-    y: points.waistLowestPoint.y + 15,
   })
 
   points.logoAnchor = points.styleWaistOut.shiftFractionTowards(points.hemLowestPoint, 0.5)
@@ -324,14 +303,6 @@ function draftAshleyBack({
     nr: 1,
     title: 'back',
     at: points.titleAnchor,
-  })
-
-  macro('rmGrainline', 'grainline')
-  points.grainlineBottom = paths.shortHem.shiftFractionAlong(0.5)
-  points.grainlineTop = new Point(points.grainlineBottom.x, paths.waist.shiftFractionAlong(0.5).y)
-  macro('grainline', {
-    from: points.grainlineTop,
-    to: points.grainlineBottom,
   })
 
   macro('rmScaleBox')
