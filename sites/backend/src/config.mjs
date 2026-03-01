@@ -382,6 +382,9 @@ export function verifyConfig(silent = false) {
         // Allow falling back to defaults for required config
         if (configPath) val = get(config, configPath)
         if (typeof val === 'undefined') errors.push(key)
+      } else {
+        if (configPath) val = get(config, configPath)
+        else val = process.env[key]
       }
       if (type === 'requiredSecret')
         ok.push(`🔒 ${chalk.yellow(key)}: ` + chalk.grey('***redacted***'))
