@@ -6,5 +6,46 @@
     "back": "Back"
   },
   "s": { },
-  "o": { }
+  "o": { 
+    "pocketDepth": {
+      "t": "Pocket Depth",
+      "d": "How far below the waist the pockets should end. Measure from your waist to where your fingertips fall on your side."
+    },
+    "pocketOpeningDepth": {
+      "t": "Pocket Opening Depth",
+      "d": "How deep the pocket openings should be. They can't be shallower than the necessary front opening."
+    },
+    "pocketBottomCurve": {
+      "t": "Pocket Bottom Curve",
+      "d": "Adjusts the curve of the bottom of the pocket opening"
+    },
+    "pocketCurveControl": {
+      "t": "Pocket Curve Control",
+      "d": "Adjust the curve of the bottom of the pocket bag"
+    },
+    "pocketFacingUnderlap": {
+      "t": "Pocket Facing Underlap",
+      "d": "How far the pockets, pocket facings, and waist side pieces extend under the front panel"
+    },
+    "outseamAngle": {
+      "t": "Angle Outseam",
+      "d": "How far to rotate the outseam"
+    },
+    "inseamAngle": {
+      "t": "Angle Inseam",
+      "d": "How far to rotate the inseam"
+    },
+    "backPocketDepth": {
+      "t": "Back Pocket Depth",
+      "d": "The depth (vertical) of the back pocket"
+    },
+    "backPocketWidth": {
+      "t": "Back Pocket Width",
+      "d": "The width of the back pocket"
+    },
+    "backPocketTopHemAllowance": {
+      "t": "Back Pocket Hem Allowance",
+      "d": "How much extra fabric to fold over at the top of the back pocket"
+    }
+  }
 }

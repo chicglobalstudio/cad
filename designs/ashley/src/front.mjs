@@ -626,14 +626,13 @@ export const front = {
     lengthBonus: 0,
     lengthInseam: { pct: 25, min: 5, max: 100, menu: 'style', ...pctBasedOn('inseam') },
 
-    waistHeight: { pct: 50, min: -5, max: 100, menu: 'style' },
+    waistHeight: { pct: 25, min: -5, max: 100, menu: 'style' },
     waistbandWidth: {
       pct: 4,
       min: 1,
       max: 10,
-      //snap: elastics,
       ...pctBasedOn('waistToFloor'),
-      menu: 'style.panel',
+      menu: 'style',
     },
 
     frontPanelPercentage: {
