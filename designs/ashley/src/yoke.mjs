@@ -33,7 +33,7 @@ function draftAshleyYoke({
   for (const i in paths) paths[i].hide()
   for (const s in snippets) delete snippets[s]
   delete snippets.logo
-  paths.yokePreview.unhide()
+  //paths.yokePreview.unhide()
 
   points.waistCenter = points.styleWaistIn.shiftFractionTowards(points.styleWaistOut, 0.5)
   points.hipCenter = points.yokeCrossPoint.shiftFractionTowards(points.yokeOutseamPoint, 0.5)
@@ -49,6 +49,7 @@ function draftAshleyYoke({
   )
 
   //Draw the original yoke before the dart manipulations
+  /*
   paths.yokePreview = new Path()
     .move(points.yokeCrossPoint)
     .line(points.yokeOutseamPoint)
@@ -56,8 +57,8 @@ function draftAshleyYoke({
     .line(points.styleWaistIn)
     .line(points.yokeCrossPoint)
     .setClass('sa various')
-    .close()
     .hide()
+    */
 
   const yokeAngle = options.yokeAngle * 100
 
@@ -189,28 +190,48 @@ function draftAshleyYoke({
     delta = paths.waistCurve.length() - originalWaistLength
   }
 
-  paths.yokePreview = new Path()
-    .move(points.yokeOutseamPoint)
-    .line(points.styleWaistOut)
-    .line(points.waistCenter)
-    .line(points.styleWaistIn)
-    .line(points.yokeCrossPoint)
-    .line(points.hipCenter)
-    .close()
-    .setClass('sa various')
-  paths.yokeCenter = new Path()
-    .move(points.hipCenter)
-    .line(points.waistCenter)
-    .setClass('sa various')
+  if (options.showPreviewLines) {
+    paths.yokePreview = new Path()
+      .move(points.yokeOutseamPoint)
+      .line(points.styleWaistOut)
+      .line(points.waistCenter)
+      .line(points.styleWaistIn)
+      .line(points.yokeCrossPoint)
+      .line(points.hipCenter)
+      .close()
+      .setClass('sa various')
+    paths.yokeCenter = new Path()
+      .move(points.hipCenter)
+      .line(points.waistCenter)
+      .setClass('sa various')
+  }
 
-  paths.yokeAngled = new Path()
+  paths.seam = new Path()
     .move(points.yokeOutseamPoint)
     .line(points.styleWaistOut)
     .join(paths.waistCurve.reverse())
     .line(points.yokeCrossPoint)
     .join(paths.yokeHipCurve.reverse())
     .close()
-    .setClass('lining')
+    .setClass('fabric')
+
+  if (sa) {
+    paths.sa = paths.seam.offset(sa).setClass('sa')
+  }
+
+  store.cutlist.removeCut()
+  store.cutlist.addCut({ cut: 2 })
+
+  snippets['backNotch1'] = new Snippet('bnotch', paths.yokeHipCurve.shiftFractionAlong(1 / 3))
+  snippets['backNotch2'] = new Snippet('bnotch', paths.yokeHipCurve.shiftFractionAlong(2 / 3))
+
+  points.titleAnchor = points.yokeCrossPoint.shiftFractionTowards(points.waistCrossPointCp1, 0.5)
+  macro('title', {
+    nr: 98,
+    title: 'yoke',
+    at: points.titleAnchor,
+    scale: 0.4,
+  })
 
   return part
 }
@@ -228,9 +249,6 @@ export const yoke = {
     },
     yokeCurveControl: {
       pct: 70,
-      min: 0,
-      max: 100,
-      menu: 'style.yoke',
     },
 
     yokeRecoveryShift: {

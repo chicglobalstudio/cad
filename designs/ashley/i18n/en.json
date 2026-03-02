@@ -24,8 +24,8 @@
       "d": "Adjust the curve of the bottom of the pocket bag"
     },
     "pocketFacingUnderlap": {
-      "t": "Pocket Facing Underlap",
-      "d": "How far the pockets, pocket facings, and waist side pieces extend under the front panel"
+      "t": "Pocket Bag Inner Width",
+      "d": "How far the pocket bag extends horizontally beyond the pocket opening, on the inside of the shorts."
     },
     "outseamAngle": {
       "t": "Angle Outseam",
@@ -46,6 +46,10 @@
     "backPocketTopHemAllowance": {
       "t": "Back Pocket Hem Allowance",
       "d": "How much extra fabric to fold over at the top of the back pocket"
+    },
+    "frontPanelPercentage": {
+      "t": "Pocket opening width",
+      "d": "How wide to draft the opening of the front pocket"
     }
   }
 }

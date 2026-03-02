@@ -170,15 +170,6 @@ function draftAshleyPocket({
     .shiftFractionAlong(0.5)
     .shiftFractionTowards(points.grainlineBottom, 0.3)
 
-  const grainlineAngle = points.grainlineTop.angle(points.grainlineBottom) + 90
-
-  for (let p in points) {
-    points[p] = points[p].rotate(-grainlineAngle, points.grainlineTop)
-  }
-  for (let p in paths) {
-    paths[p] = paths[p].rotate(-grainlineAngle, points.grainlineTop)
-  }
-
   paths.pocketCutout = paths.pocketCutout.setClass('lining')
 
   points.lowestPocketPoint = points.pocketSideSeamInterceptHalfway
@@ -322,14 +313,14 @@ export const pocket = {
       pct: 60,
       max: 80,
       min: 40,
-      menu: 'style',
+      menu: 'style.pocket',
       ...pctBasedOn('waistToKnee'),
     },
     pocketCurveControl: {
       pct: 35,
       max: 80,
       min: 10,
-      menu: 'style.panel.advanced',
+      menu: 'style.pocket.advanced',
     },
   },
   draft: draftAshleyPocket,
