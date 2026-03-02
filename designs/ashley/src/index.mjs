@@ -9,12 +9,27 @@ import { pocket_back } from './pocket_back.mjs'
 import { yoke } from './yoke.mjs'
 import { flyFacing } from './fly-facing.mjs'
 import { flyExtension } from './fly-extension.mjs'
+import { waistband } from './waistband.mjs'
 import about from '../about.json' with { type: 'json' }
+import { waistbandCurved } from './waistband-curved.mjs'
+import { beltLoops } from './beltloops.mjs'
 
 // Setup our new design
 const Ashley = new Design({
   data: about,
-  parts: [front, back, pocket, pocket_facing, pocket_back, flyFacing, flyExtension, yoke],
+  parts: [
+    front,
+    back,
+    pocket,
+    pocket_facing,
+    pocket_back,
+    yoke,
+    flyFacing,
+    waistband,
+    flyExtension,
+    waistbandCurved,
+    beltLoops,
+  ],
 })
 
 // Merge translations
@@ -29,6 +44,9 @@ export {
   pocket_back,
   flyFacing,
   flyExtension,
+  waistband,
+  waistbandCurved,
+  beltLoops,
   yoke,
   Ashley,
   i18n,

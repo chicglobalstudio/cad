@@ -92,6 +92,7 @@ function draftAshleyFront({
   paths.shortOutseam = paths.outseam.split(points.outseamShiftUpwards)[0]
 
   paths.waist = new Path().move(points.styleWaistIn).line(points.styleWaistOut).setClass('lining')
+  store.set('waistbandFront', paths.waist.length())
 
   points.flaredOutseam = points.outseamShiftUpwards
     .rotate(-options.outseamAngle * 100, points.seatOut)
@@ -328,6 +329,7 @@ function draftAshleyFront({
         .addText('rightLegSeamline', 'center fill-note text-sm')
     }
   }
+  store.set('waistbandFly', points.styleWaistIn.dist(points.flyTop))
 
   //draw the seam
   paths.seam = paths.trimmedOutseam
@@ -639,25 +641,25 @@ export const front = {
       pct: 50,
       min: 33,
       max: 75,
-      menu: 'style.panel',
+      menu: 'style.pocket',
     },
     pocketOpeningDepth: {
       pct: 7,
       min: 3,
       max: 25,
-      menu: 'style.panel',
+      menu: 'style.pocket',
     },
     pocketFacingUnderlap: {
       pct: 50,
       min: 25,
       max: 80,
-      menu: 'style.panel.advanced',
+      menu: 'style.pocket.advanced',
     },
     pocketBottomCurve: {
       pct: 30,
       min: 10,
       max: 75,
-      menu: 'style.panel.advanced',
+      menu: 'style.pocket.advanced',
     },
 
     fitKnee: {
@@ -686,16 +688,10 @@ export const front = {
 
     hemControlPointRatio: {
       pct: 50,
-      min: 0,
-      max: 100,
-      menu: 'advanced',
     },
 
     seatCurveControlRatio: {
       pct: 50,
-      min: 0,
-      max: 100,
-      menu: 'advanced',
     },
 
     // Fly

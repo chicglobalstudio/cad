@@ -77,6 +77,7 @@ function draftAshleyBack({
     .curve(points.crossSeamCurveCp1, points.crossSeamCurveCp2, points.fork)
 
   paths.waist = new Path().move(points.styleWaistIn).line(points.styleWaistOut) //.setClass('various')
+  store.set('waistbandBack', paths.waist.length())
 
   points.flaredOutseam = points.outseamShiftUpwards
     .rotate(options.outseamAngle * 100, points.seatOut)
@@ -89,14 +90,19 @@ function draftAshleyBack({
 
   store.set('back_waist_width', paths.waist.length())
 
-  snippets['backNotch'] = new Snippet('bnotch', paths.waist.shiftFractionAlong(0.33))
-
   //Redraw inseam and outseam paths
   paths.newInseam = new Path().move(points.fork).curve_(points.forkCp2, points.flaredInseam)
   paths.newOutseam = new Path().move(points.flaredOutseam)
 
-  if (points.styleWaistOut.angle(points.seatOut) < points.seatOut.angle(points.flaredInseam)) {
-    paths.newOutseam = paths.newOutseam._curve(points.seatOutCp1, points.seatOut)
+  if (
+    points.flaredOutseam.angle(points.seatOut) < points.flaredOutseam.angle(points.styleWaistOut)
+  ) {
+    store.flag.note({
+      msg: `ashley:outseamConcave`,
+    })
+    paths.newOutseam = paths.newOutseam
+      ._curve(points.seatOutCp1, points.seatOut)
+      .curve_(points.seatOutCp2, points.styleWaistOut)
   } else {
     paths.newOutseam = paths.newOutseam.line(points.styleWaistOut)
   }
@@ -118,6 +124,16 @@ function draftAshleyBack({
     .setClass('various sa')
     .close()
     .hide()
+  if (options.showPreviewLines) paths.yokePreview = paths.yokePreview.unhide()
+
+  snippets['backNotch1'] = new Snippet(
+    'bnotch',
+    points.yokeCrossPoint.shiftFractionTowards(points.yokeOutseamPoint, 1 / 3)
+  )
+  snippets['backNotch2'] = new Snippet(
+    'bnotch',
+    points.yokeCrossPoint.shiftFractionTowards(points.yokeOutseamPoint, 2 / 3)
+  )
 
   paths.shortHem.hide()
   paths.waist.hide()
@@ -125,6 +141,8 @@ function draftAshleyBack({
     .move(points.yokeCrossPoint)
     .line(points.crossSeamCurveStart)
     .curve(points.crossSeamCurveCp1, points.crossSeamCurveCp2, points.fork)
+
+  paths.newOutseam = paths.newOutseam.split(points.yokeOutseamPoint)[0]
   paths.newOutseam.hide()
 
   paths.seam = new Path()
@@ -184,8 +202,8 @@ function draftAshleyBack({
   //snippets['waistLowestPoint'] = new Snippet('notch', points.waistLowestPoint)
 
   macro('rmGrainline', 'grainline')
-  points.grainlineBottom = paths.shortHem.shiftFractionAlong(0.5)
-  points.grainlineTop = new Point(points.grainlineBottom.x, paths.waist.shiftFractionAlong(0.5).y)
+  points.grainlineBottom = new Point(points.grainlineBottom.x, points.flaredOutseam.y)
+  points.grainlineTop = new Point(points.grainlineBottom.x, points.yokeCrossPoint.y)
   macro('grainline', {
     from: points.grainlineTop,
     to: points.grainlineBottom,
