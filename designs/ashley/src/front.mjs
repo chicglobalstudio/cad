@@ -631,7 +631,9 @@ export const front = {
 
     waistHeight: { pct: 25, min: -5, max: 100, menu: 'style' },
     seatEase: { pct: 5, min: 2, max: 15, menu: 'fit' },
-    //waistbandAngle: {pct: 12, min: -20, max: 20, menu: 'style'},
+
+    waistAngle: { deg: 12, min: -20, max: 20, menu: 'style' },
+
     waistbandWidth: {
       pct: 4,
       min: 1,
@@ -670,13 +672,13 @@ export const front = {
     },
 
     outseamAngle: {
-      pct: 15,
+      pct: 10,
       min: 0,
       max: 45,
       menu: 'style',
     },
     inseamAngle: {
-      pct: 5,
+      pct: 3,
       min: 0,
       max: 45,
       menu: 'style',
