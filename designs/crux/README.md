@@ -32,7 +32,7 @@
 
 # @freesewing/crux
 
-A FreeSewing pattern that needs a description
+A FreeSewing pattern for climbing or hiking pants
 
 
 

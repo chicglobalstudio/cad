@@ -36,7 +36,6 @@ export const front = {
       points.artKneeSideUpDart = sideSeamInverse.shiftAlong(
         measurements.waistToKnee - waistDown + artKneeDart
       )
-      console.log('here')
       points.artKneeSideDown = sideSeamInverse.shiftAlong(
         measurements.waistToKnee - waistDown + artKneeOffset * 2
       )
@@ -385,6 +384,11 @@ export const front = {
       ['h', 'flyBottom', 'flyTopCenter', 'waistSeamFrontStart', -25],
       ['h', 'gussetFront', 'flyTopCenter', 'waistSeamFrontStart', -35],
       ['h', 'waistSeamFrontStart', 'seamRight', 'waistSeamFrontStart', -15],
+      ['h', 'hemIn', 'hemSide', 'hemSideUp', 15],
+      ['h', 'hemSide', 'seamRight', 'hemSideUp', 15],
+      ['h', 'gussetFrontLeg', 'hemIn', 'hemSideUp', 15],
+      ['h', 'gussetFront', 'hemIn', 'hemSideUp', 25],
+      ['h', 'hemInUp', 'hemSideUp', 'hemSideUp', 25],
       ['v', 'seamRight', 'waistSeamFrontStart', 'seamRight', 15],
       ['v', 'flyBottom', 'flyTopCenter', 'flyTop', -15],
       ['v', 'pZ', 'flyTopCenter', 'flyTop', -25],
@@ -400,7 +404,6 @@ export const front = {
     } else {
       dim(part, [['v', 'hemSide', 'waistSeamFrontStart', 'seamRight', 25]])
     }
-    console.log({ points: J(points) })
     if (
       options.articulatedKnee &&
       measurements.waistToKnee / (measurements.waistToFloor * store.get('legLength')) < 0.8
@@ -412,7 +415,6 @@ export const front = {
         ['v', 'hemSide', 'artKneeSideDownDart', 'artKneeSideDownDart', 15],
       ])
     }
-    console.log('-------')
     return part
   },
 }
