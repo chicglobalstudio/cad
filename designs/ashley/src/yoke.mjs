@@ -233,6 +233,100 @@ function draftAshleyYoke({
     scale: 0.4,
   })
 
+  points.yokeLowestPoint = paths.yokeHipCurve.shiftFractionAlong(0.5)
+
+  macro('vd', {
+    id: 'bottomToCrossPoint',
+    from: points.yokeCrossPoint,
+    to: points.yokeLowestPoint,
+    x: points.yokeCrossPoint.x,
+  })
+  macro('vd', {
+    id: 'bottomToOutseamPoint',
+    from: points.yokeOutseamPoint,
+    to: points.yokeLowestPoint,
+    x: points.yokeOutseamPoint.x,
+  })
+  macro('vd', {
+    id: 'crossSeamHeight',
+    from: points.yokeCrossPoint,
+    to: points.styleWaistIn,
+    x: points.yokeCrossPoint.x,
+  })
+  macro('hd', {
+    id: 'crossSeamWidth',
+    from: points.yokeCrossPoint,
+    to: points.styleWaistIn,
+    y: points.styleWaistIn.y,
+  })
+
+  macro('vd', {
+    id: 'outseamHeight',
+    from: points.yokeOutseamPoint,
+    to: points.styleWaistOut,
+    x: points.yokeOutseamPoint.x,
+  })
+  macro('hd', {
+    id: 'outseamWidth',
+    from: points.yokeOutseamPoint,
+    to: points.styleWaistOut,
+    y: points.styleWaistOut.y,
+  })
+  macro('vd', {
+    id: 'waistHeight',
+    from: points.styleWaistIn,
+    to: points.styleWaistOut,
+    x: points.styleWaistOut.x,
+  })
+  macro('hd', {
+    id: 'waistWidth',
+    from: points.styleWaistIn,
+    to: points.styleWaistOut,
+    y: points.styleWaistIn.y,
+  })
+
+  points.waistMidwayPoint = paths.waistCurve.shiftFractionAlong(0.5)
+  macro('vd', {
+    id: 'waistHalfHeight',
+    from: points.waistMidwayPoint,
+    to: points.styleWaistIn,
+    x: points.waistMidwayPoint.x,
+  })
+  macro('hd', {
+    id: 'waistHalfWidth',
+    from: points.waistMidwayPoint,
+    to: points.styleWaistOut,
+    y: points.waistMidwayPoint.y,
+  })
+
+  macro('hd', {
+    id: 'hipLeftWidth',
+    from: points.yokeCrossPoint,
+    to: points.yokeLowestPoint,
+    y: points.yokeLowestPoint.y + 15 + sa,
+  })
+  macro('hd', {
+    id: 'hipRightWidth',
+    from: points.yokeLowestPoint,
+    to: points.yokeOutseamPoint,
+    y: points.yokeLowestPoint.y + 15 + sa,
+  })
+  macro('ld', {
+    id: 'crossSeamLength',
+    to: points.styleWaistIn,
+    from: points.yokeCrossPoint,
+  })
+
+  macro('pd', {
+    id: 'hipLength',
+    path: paths.yokeHipCurve.reverse(),
+    d: -7.5,
+  })
+  macro('pd', {
+    id: 'waistLength',
+    path: paths.waistCurve,
+  })
+
   return part
 }
 
@@ -242,9 +336,9 @@ export const yoke = {
   from: back,
   options: {
     yokeAngle: {
-      pct: 5,
+      pct: 8,
       min: 0,
-      max: 10,
+      max: 15,
       menu: 'style.yoke',
     },
     yokeCurveControl: {

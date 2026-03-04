@@ -128,6 +128,7 @@ function draftAshleyFront({
   )
 
   let waistbandWidth = options.waistbandWidth * measurements.waistToFloor
+  store.set('waistbandWidth', waistbandWidth)
 
   log.info('The waistband is ' + waistbandWidth + ' wide')
   log.info(
@@ -629,6 +630,8 @@ export const front = {
     lengthInseam: { pct: 25, min: 5, max: 100, menu: 'style', ...pctBasedOn('inseam') },
 
     waistHeight: { pct: 25, min: -5, max: 100, menu: 'style' },
+    seatEase: { pct: 5, min: 2, max: 15, menu: 'fit' },
+    //waistbandAngle: {pct: 12, min: -20, max: 20, menu: 'style'},
     waistbandWidth: {
       pct: 4,
       min: 1,

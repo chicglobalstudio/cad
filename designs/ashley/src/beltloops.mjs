@@ -1,4 +1,4 @@
-import { waistband } from './waistband.mjs'
+import { waist_angle_calculator } from './waist_angle_calculator.mjs'
 
 function draftAshleyBeltLoops({
   store,
@@ -119,7 +119,7 @@ function draftAshleyBeltLoops({
 
 export const beltLoops = {
   name: 'ashley.beltLoops',
-  after: waistband,
+  after: waist_angle_calculator,
   options: {
     beltLoops: { count: 8, min: 6, max: 12, menu: 'advanced' },
   },

@@ -9,10 +9,14 @@ import { pocket_back } from './pocket_back.mjs'
 import { yoke } from './yoke.mjs'
 import { flyFacing } from './fly-facing.mjs'
 import { flyExtension } from './fly-extension.mjs'
-import { waistband } from './waistband.mjs'
 import about from '../about.json' with { type: 'json' }
-import { waistbandCurved } from './waistband-curved.mjs'
 import { beltLoops } from './beltloops.mjs'
+
+import { waist_angle_calculator } from './waist_angle_calculator.mjs'
+import { waist_back } from './waist_back.mjs'
+
+import { waistband_left } from './waistband_left.mjs'
+import { waistband_right } from './waistband_right.mjs'
 
 // Setup our new design
 const Ashley = new Design({
@@ -25,10 +29,14 @@ const Ashley = new Design({
     pocket_back,
     yoke,
     flyFacing,
-    waistband,
     flyExtension,
-    waistbandCurved,
     beltLoops,
+
+    waist_angle_calculator,
+    waist_back,
+
+    waistband_left,
+    waistband_right,
   ],
 })
 
@@ -44,9 +52,11 @@ export {
   pocket_back,
   flyFacing,
   flyExtension,
-  waistband,
-  waistbandCurved,
   beltLoops,
+  waist_angle_calculator,
+  waist_back,
+  waistband_left,
+  waistband_right,
   yoke,
   Ashley,
   i18n,
