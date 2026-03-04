@@ -32,7 +32,7 @@
 
 # @freesewing/ashley
 
-A FreeSewing pattern that needs a description
+A FreeSewing pattern for A-line shorts
 
 
 
