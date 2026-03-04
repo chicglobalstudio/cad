@@ -77,12 +77,6 @@ function draftPercyWaistFront({
   const circleInnerRadius = circleOuterRadius - width
   store.set('waistband_inner_radius', circleInnerRadius)
 
-  const circlePercentage = length / (2 * 3.14 * circleOuterRadius)
-  const circleAngle = circlePercentage * 360
-  log.info(
-    'front waistband is ' + circlePercentage + ' of total circle, or ' + circleAngle + ' degrees'
-  )
-
   part.hide()
   return part
 }
