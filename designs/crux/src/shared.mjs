@@ -195,7 +195,6 @@ export function pathsInsidePath(parent, path) {
     segmentPairs.push({ parent: segmentsParent[0], path: segmentsPath[0] })
   } else {
     segmentsParent.forEach((s1) => {
-      console.log({ s1: JSON.parse(JSON.stringify(s1)) })
       if (s1) {
         const from1 = s1.ops[0].to
         const to1 = s1.ops[s1.ops.length - 1].to

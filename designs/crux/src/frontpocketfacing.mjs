@@ -82,7 +82,6 @@ export const frontPocketFacing = {
     macro('rmahd')
     macro('rmavd')
 
-    console.log({ points: J(points) })
     switch (options.frontPocketType) {
       case 'standard':
         points.frontFacingLeftEdge = paths.frontPocketOpeningFacing.edge('left')
