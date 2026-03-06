@@ -145,20 +145,29 @@ function draftAshleyBack({
   paths.newOutseam = paths.newOutseam.split(points.yokeOutseamPoint)[0]
   paths.newOutseam.hide()
 
-  paths.seam = new Path()
+  paths.saBasis = new Path()
     .move(points.flaredOutseam)
     .join(paths.newOutseam)
     .line(points.yokeOutseamPoint)
     .line(points.yokeCrossPoint)
     .join(paths.crossSeam)
     .join(paths.newInseam)
-    .line(points.flaredOutseam)
-    .close()
+  //.line(points.flaredOutseam)
+  //.close()
 
   if (sa) {
-    paths.saBase = paths.seam
-    paths.sa = paths.saBase.offset(sa).setClass('sa')
+    paths.sa = paths.saBasis
+      .offset(sa)
+      .join(
+        new Path()
+          .move(points.flaredInseam)
+          .line(points.flaredOutseam)
+          .offset(sa * options.hemExtraSeamAllowance)
+      )
+      .close()
+      .setClass('fabric sa')
   }
+  paths.seam = paths.saBasis.close().unhide()
   if (paths.hemBase) delete paths.hemBase
 
   //remove all broken paperless macros

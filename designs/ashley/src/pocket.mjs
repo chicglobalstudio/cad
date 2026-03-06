@@ -20,6 +20,7 @@ function draftAshleyPocket({
 }) {
   paths.shortOutseam.unhide()
   paths.waist.unhide()
+  paths.saBasis.hide()
   paths.pocketCutout.setClass('note help')
 
   let pocketDepth =
