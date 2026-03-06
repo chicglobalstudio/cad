@@ -333,18 +333,29 @@ function draftAshleyFront({
   store.set('waistbandFly', points.styleWaistIn.dist(points.flyTop))
 
   //draw the seam
-  paths.seam = paths.trimmedOutseam
-    .line(points.flaredInseam)
+  paths.saBasis = new Path()
+    .move(points.flaredInseam)
     .join(paths.shortInseam)
     .join(paths.crotchseam)
     .join(paths.trimmedWaist)
     .join(paths.pocketCutout)
-    .close()
+    .join(paths.trimmedOutseam)
+    .hide()
+  //.close()
 
   if (sa) {
-    paths.saBase = paths.seam
-    paths.sa = paths.saBase.offset(sa).setClass('sa')
+    paths.sa = paths.saBasis
+      .offset(sa)
+      .join(
+        new Path()
+          .move(points.flaredOutseam)
+          .line(points.flaredInseam)
+          .offset(sa * options.hemExtraSeamAllowance)
+      )
+      .close()
+      .setClass('fabric sa')
   }
+  paths.seam = paths.saBasis.close().unhide()
   if (paths.hemBase) delete paths.hemBase
 
   points.titleAnchor = points.styleWaistIn.shiftFractionTowards(points.outseamShiftUpwards, 0.6)
@@ -697,6 +708,13 @@ export const front = {
 
     seatCurveControlRatio: {
       pct: 50,
+    },
+
+    hemExtraSeamAllowance: {
+      pct: 600,
+      min: 100,
+      max: 800,
+      menu: 'advanced',
     },
 
     // Fly
