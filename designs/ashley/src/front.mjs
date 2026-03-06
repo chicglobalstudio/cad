@@ -153,11 +153,8 @@ function draftAshleyFront({
   points.pocketInnerEdge = paths.waist.shiftFractionAlong(1 - options.frontPanelPercentage)
 
   points.pocketFacingEdge = paths.waist.shiftFractionAlong(
-    options.frontPanelPercentage * (1 - options.pocketFacingUnderlap)
+    (1 - options.frontPanelPercentage) * (1 - options.pocketFacingUnderlap)
   )
-
-  //send the panel overlap to the store
-  store.set('frontPanelOverlap', points.pocketInnerEdge.dist(points.pocketFacingEdge))
 
   //send the total waist width to the store
   store.set('front_waist_width', paths.waist.length())
@@ -480,142 +477,6 @@ function draftAshleyFront({
     y: points.flaredOutseam.y - 15,
   })
 
-  /*
-  macro('hd', {
-    id: 'wHemLeft',
-    to: points.inseamShiftUpwards,
-    from: points.hemLowestPoint,
-    y: points.hemLowestPoint.y + 15 + sa,
-  })
-  macro('hd', {
-    id: 'wHemRight',
-    to: points.hemLowestPoint,
-    from: points.outseamShiftUpwards,
-    y: points.hemLowestPoint.y + 15 + sa,
-  })
-
-  macro('pd', {
-    path: paths.trimmedOutseam.reverse(),
-    d: -15 - sa,
-  })
-
-  macro('vd', {
-    id: 'vWaistToInseam',
-    from: points.pocketBottomEdge,
-    to: points.outseamShiftUpwards,
-    x: points.outseamShiftUpwards.x - 15 - sa,
-  })
-  macro('hd', {
-    id: 'hWaistToInseam',
-    to: points.pocketBottomEdge,
-    from: points.outseamShiftUpwards,
-    y: points.pocketBottomEdge.y,
-  })
-
-  macro('vd', {
-    id: 'heightWaistOut',
-    from: points.pocketBottomEdge,
-    to: points.hemLowestPoint,
-    x: points.pocketBottomEdge.x,
-  })
-
-  macro('vd', {
-    id: 'heightWaistIn',
-    from: points.styleWaistIn,
-    to: points.hemLowestPoint,
-    x: points.styleWaistIn.x,
-  })
-  macro('vd', {
-    id: 'heightWaistLowest',
-    from: points.waistLowestPoint,
-    to: points.hemLowestPoint,
-    x: points.waistLowestPoint.x,
-  })
-
-  macro('pd', {
-    id: 'lengthWaist',
-    path: paths.trimmedWaist.reverse(),
-    d: -15 - sa,
-  })
-
-  macro('hd', {
-    id: 'waistLowestLeft',
-    from: points.pocketInnerEdge,
-    to: points.waistLowestPoint,
-    y: points.waistLowestPoint.y + 15,
-  })
-
-  macro('hd', {
-    id: 'waistLowestRight',
-    from: points.waistLowestPoint,
-    to: points.styleWaistIn,
-    y: points.waistLowestPoint.y + 15,
-  })
-
-  macro('pd', {
-    id: 'lengthPocket',
-    path: paths.pocketCutout,
-    d: -15 - sa,
-  })
-
-  macro('vd', {
-    id: 'vPocket',
-    to: points.pocketInnerEdge,
-    from: points.pocketBottomEdge,
-    x: points.pocketBottomEdge.x,
-  })
-  macro('hd', {
-    id: 'hPocket',
-    to: points.pocketInnerEdge,
-    from: points.pocketBottomEdge,
-    y: points.pocketInnerEdge.y,
-  })
-
-  macro('vd', {
-    id: 'vInseam',
-    from: points.inseamShiftUpwards,
-    to: points.fork,
-    x: points.inseamShiftUpwards.x + sa + 15,
-  })
-
-  macro('hd', {
-    id: 'hInseam',
-    to: points.inseamShiftUpwards,
-    from: points.fork,
-    y: points.fork.y - sa - 15,
-  })
-
-  macro('pd', {
-    id: 'lengthInseam',
-    path: paths.shortInseam,
-    d: -15 - sa,
-  })
-
-  macro('pd', {
-    id: 'lengthCrossSeam',
-    path: paths.crotchseam.reverse(),
-    d: -15 - sa,
-  })
-  macro('hd', {
-    id: 'hCrossSeam',
-    from: points.styleWaistIn,
-    to: points.fork,
-    y: points.styleWaistIn.y - sa - 15,
-  })
-  macro('vd', {
-    id: 'vCrossSeam',
-    to: points.styleWaistIn,
-    from: points.fork,
-    x: points.fork.x,
-  })
-  macro('hd', {
-    id: 'hWaist',
-    to: points.styleWaistIn,
-    from: points.pocketInnerEdge,
-    y: points.styleWaistIn.y - sa - 15,
-  })
-  */
-
   return part
 }
 
@@ -655,7 +516,7 @@ export const front = {
     },
     pocketFacingUnderlap: {
       pct: 50,
-      min: 25,
+      min: 10,
       max: 80,
       menu: 'style.pocket.advanced',
     },
