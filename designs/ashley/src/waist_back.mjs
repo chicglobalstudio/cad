@@ -43,7 +43,7 @@ function draftPercyWaistBack({
         ' degrees'
     )
   } else {
-    circleAngle = options.waistbandCurve * 100
+    circleAngle = options.waistbandCurve
     circlePercentage = circleAngle / 360
     circleOuterRadius = bottom_length / ((circleAngle * 3.14159) / 180)
     circleInnerRadius = circleOuterRadius - width
@@ -108,8 +108,7 @@ function draftPercyWaistBack({
     at: points.titleAnchor,
   })
 
-  snippets['backNotch1'] = new Snippet('bnotch', paths.bottomCurve.shiftFractionAlong(0.33))
-  snippets['backNotch2'] = new Snippet('bnotch', paths.bottomCurve.shiftFractionAlong(0.67))
+  snippets['backNotch'] = new Snippet('bnotch', paths.bottomCurve.shiftFractionAlong(0.5))
 
   points.grainlineBottom = points.bottomCenter
   points.grainlineTop = points.topCenter
@@ -207,7 +206,7 @@ export const waist_back = {
       bool: true,
       menu: 'fit',
     },
-    waistbandCurve: { pct: 60, min: 5, max: 180, menu: 'fit' },
+    waistbandCurve: { deg: 60, min: 5, max: 180, menu: 'fit' },
   },
   draft: draftPercyWaistBack,
 }

@@ -60,7 +60,7 @@ function draftAshleyYoke({
     .hide()
     */
 
-  const yokeAngle = options.yokeAngle * 100
+  const yokeAngle = options.yokeAngle
 
   //Rotate the endpoints around the center of the waist and the center of
   //the yoke seam
@@ -75,7 +75,7 @@ function draftAshleyYoke({
     options.yokeRecoveryShift *
     measurements.waist *
     (options.yokeDepth * 2) *
-    (options.yokeAngle * 20)
+    (options.yokeAngle / 5)
   points.styleWaistOut = points.styleWaistOut.shift(180, recoveryShift)
   points.styleWaistIn = points.styleWaistIn.shift(180, recoveryShift)
   points.waistCenter = points.waistCenter.shift(180, recoveryShift)
@@ -336,7 +336,7 @@ export const yoke = {
   from: back,
   options: {
     yokeAngle: {
-      pct: 8,
+      deg: 8,
       min: 0,
       max: 15,
       menu: 'style.yoke',
