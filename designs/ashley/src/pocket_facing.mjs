@@ -42,7 +42,7 @@ function draftAshleyPocketFacing({
   delete paths.outseamTop
   paths.trimmedWaist = paths.pocketWaistEdge.split(points.pocketInnerEdge)[0]
   delete paths.pocketWaistEdge
-  paths.pocketCutout.setClass('fabric')
+  paths.pocketCutout.unhide().setClass('fabric')
 
   paths.seam = paths.pocketBottomEdge
     .join(paths.trimmedWaist)

@@ -95,10 +95,10 @@ function draftAshleyFront({
   store.set('waistbandFront', paths.waist.length())
 
   points.flaredOutseam = points.outseamShiftUpwards
-    .rotate(-options.outseamAngle * 100, points.seatOut)
-    .shiftFractionTowards(points.seatOut, options.outseamShorter)
+    .rotate(-options.outseamAngle, points.seatOut)
+    .shiftTowards(points.seatOut, options.outseamShorter * measurements.inseam)
 
-  points.flaredInseam = points.inseamShiftUpwards.rotate(options.inseamAngle * 100, points.fork)
+  points.flaredInseam = points.inseamShiftUpwards.rotate(options.inseamAngle, points.fork)
 
   //Calculate how deep the pocket opening has to go
   const waistCircum = measurements.waist * (1 + options.waistEase)
@@ -150,22 +150,10 @@ function draftAshleyFront({
   // *** POCKET ***
 
   //Draw the pocket cutout
-  points.pocketInnerEdge = paths.waist.shiftFractionAlong(options.frontPanelPercentage)
-  log.info('Waist front panel width is ' + paths.waist.length() * options.frontPanelPercentage * 2)
-
-  //Send the front panel width to the store
-  store.set('frontPanelWidth', paths.waist.length() * options.frontPanelPercentage * 2)
+  points.pocketInnerEdge = paths.waist.shiftFractionAlong(1 - options.frontPanelPercentage)
 
   points.pocketFacingEdge = paths.waist.shiftFractionAlong(
-    options.frontPanelPercentage * options.pocketFacingUnderlap
-  )
-  //snippets['pocket_facing_notch'] = new Snippet('notch', points.pocketFacingEdge)
-
-  //send the side panel width to the store
-  store.set(
-    'side_panel_width',
-    paths.waist.length() * (1 - options.frontPanelPercentage) +
-      (1 - options.pocketFacingUnderlap) * paths.waist.length() * options.frontPanelPercentage
+    options.frontPanelPercentage * (1 - options.pocketFacingUnderlap)
   )
 
   //send the panel overlap to the store
@@ -683,20 +671,20 @@ export const front = {
     },
 
     outseamAngle: {
-      pct: 10,
+      deg: 10,
       min: 0,
       max: 45,
       menu: 'style',
     },
     inseamAngle: {
-      pct: 3,
+      deg: 3,
       min: 0,
       max: 45,
       menu: 'style',
     },
 
     outseamShorter: {
-      pct: 10,
+      pct: 5,
       min: 0,
       max: 30,
       menu: 'style',

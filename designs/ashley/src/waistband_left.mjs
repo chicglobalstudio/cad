@@ -58,15 +58,19 @@ function draftAshleyWaistbandLeft({
   points.bottomRight = new Point(width * 2, length)
 
   paths.saBase = new Path()
-    .move(points.topLeft)
-    .line(points.topRight)
-    .line(points.bottomRight)
+    .move(points.topRight)
+    .line(points.topLeft)
     .line(points.bottomLeft)
+    .line(points.bottomRight)
+    .close()
     .hide()
-  paths.seam = paths.saBase.clone().close().attr('class', 'fabric').unhide()
+  paths.seam = paths.saBase.clone().attr('class', 'fabric').unhide()
 
   if (complete) {
     paths.fold = new Path().move(points.top).line(points.bottom).attr('class', 'fabric help')
+  }
+  if (sa) {
+    paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
   }
 
   let buttonScale = points.top.x / 14
@@ -85,6 +89,7 @@ function draftAshleyWaistbandLeft({
     nr: 97,
     title: 'waistband_left',
     rotation: -90,
+    scale: 0.6,
   })
 
   return part

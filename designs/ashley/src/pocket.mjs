@@ -192,6 +192,10 @@ function draftAshleyPocket({
   }
   //snippets['lowestWaistPoint'] = new Snippet('notch', points.lowestWaistPoint)
 
+  if (!complete) {
+    paths.pocketCutout.hide()
+  }
+
   macro('grainline', {
     from: points.grainlineTop,
     to: points.grainlineBottom,

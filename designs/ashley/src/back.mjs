@@ -80,10 +80,10 @@ function draftAshleyBack({
   store.set('waistbandBack', paths.waist.length())
 
   points.flaredOutseam = points.outseamShiftUpwards
-    .rotate(options.outseamAngle * 100, points.seatOut)
-    .shiftFractionTowards(points.seatOut, options.outseamShorter)
+    .rotate(options.outseamAngle, points.seatOut)
+    .shiftTowards(points.seatOut, options.outseamShorter * measurements.inseam)
 
-  points.flaredInseam = points.inseamShiftUpwards.rotate(-options.inseamAngle * 100, points.fork)
+  points.flaredInseam = points.inseamShiftUpwards.rotate(-options.inseamAngle, points.fork)
 
   points.floorOut = points.flaredOutseam
   points.floorIn = points.flaredInseam
