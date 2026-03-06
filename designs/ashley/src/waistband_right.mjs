@@ -27,7 +27,7 @@ function draftAshleyWaistbandRight({
       notes: [sa ? 'flag:saIncluded' : 'flag:saExcluded', 'flag:partHiddenByExpand'],
       replace: {
         width: units(2 * absoluteOptions.waistbandWidth + extraSa * 1.5),
-        length: units(store.get('waistbandFront') + extraSa),
+        length: units(store.get('waistbandFront') + store.get('waistbandFly') + extraSa),
       },
       suggest: {
         text: 'flag:show',

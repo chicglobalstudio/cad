@@ -5,7 +5,17 @@
     "front": "Front",
     "back": "Back"
   },
-  "s": { },
+  "s": {
+    "cutBeltloops.t": "The belt loops are not shown",
+    "cutBeltloops.d": "The **Belt loops** are {{{ count }}} rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+    "cutPocketFacing.t": "The pocket facing is not shown",
+    "cutPocketFacing.d": "The **Pocket facing** (8) is not shown, but you can trace it from the Pocket part (7), which has the facing/lining boundary on it (not including seam allowance).",
+    "cutWaistbandLeft.t": "The left waistband is not shown",
+    "cutWaistbandLeft.d": "The **Waistband Left** is a rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+    "cutWaistbandRight.t": "The right waistband is not shown",
+    "cutWaistbandRight.d": "The **Waistband Right** is a rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long."
+
+   },
   "o": { 
     "pocketDepth": {
       "t": "Pocket Depth",
