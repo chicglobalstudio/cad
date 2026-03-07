@@ -230,7 +230,7 @@ function draftAshleyYoke({
     nr: 98,
     title: 'yoke',
     at: points.titleAnchor,
-    scale: 0.4,
+    scale: 0.5,
   })
 
   points.yokeLowestPoint = paths.yokeHipCurve.shiftFractionAlong(0.5)

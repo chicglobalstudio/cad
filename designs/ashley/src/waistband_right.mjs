@@ -86,6 +86,8 @@ function draftAshleyWaistbandRight({
 
   // Cutlist
   store.cutlist.setCut({ cut: 1, from: 'fabric' })
+  store.cutlist.setCut({ cut: 1, from: 'interfacing' })
+
   // Title
   points.titleAnchor = points.top.shiftFractionTowards(points.bottom, 0.4)
   macro('title', {
