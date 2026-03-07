@@ -486,14 +486,19 @@ export const front = {
   hide: { from: true },
   measurements: ['inseam'],
   options: {
+    //Defaults for Titan settings
     lengthBonus: 0,
-    lengthInseam: { pct: 25, min: 5, max: 100, menu: 'style', ...pctBasedOn('inseam') },
 
     waistHeight: { pct: 25, min: -5, max: 100, menu: 'style' },
     seatEase: { pct: 5, min: 2, max: 15, menu: 'fit' },
 
     waistAngle: { deg: 12, min: -20, max: 20, menu: 'style' },
 
+    useWaistAngleFor: {
+      dflt: 'frontOnly',
+      list: ['frontOnly', 'backOnly', 'both'],
+      menu: 'style',
+    },
     waistbandWidth: {
       pct: 4,
       min: 1,
@@ -501,6 +506,8 @@ export const front = {
       ...pctBasedOn('waistToFloor'),
       menu: 'style',
     },
+
+    lengthInseam: { pct: 25, min: 5, max: 100, menu: 'style', ...pctBasedOn('inseam') },
 
     frontPanelPercentage: {
       pct: 50,
@@ -532,7 +539,7 @@ export const front = {
     },
 
     outseamAngle: {
-      deg: 10,
+      deg: 9,
       min: 0,
       max: 45,
       menu: 'style',
@@ -547,7 +554,7 @@ export const front = {
     outseamShorter: {
       pct: 5,
       min: 0,
-      max: 30,
+      max: 20,
       menu: 'style',
     },
 

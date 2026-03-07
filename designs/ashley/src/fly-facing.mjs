@@ -47,7 +47,7 @@ function draftAshleyFlyFacing({ points, Point, paths, Path, macro, snippets, sto
   points.titleAnchor = points.grainlineTop.shiftFractionTowards(points.grainlineBottom, 0.5)
   macro('title', {
     at: points.titleAnchor,
-    nr: 9,
+    nr: 11,
     title: 'flyFacing',
     align: 'center',
     scale: 0.5,

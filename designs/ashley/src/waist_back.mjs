@@ -103,7 +103,7 @@ function draftPercyWaistBack({
     .shiftFractionTowards(points.bottomCenter, 0.5)
     .shiftFractionTowards(points.bottomLeft, 0.4)
   macro('title', {
-    nr: 6,
+    nr: 9,
     title: 'waist_back',
     at: points.titleAnchor,
   })
