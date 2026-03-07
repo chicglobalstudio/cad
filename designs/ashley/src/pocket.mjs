@@ -207,7 +207,7 @@ function draftAshleyPocket({
   )
 
   macro('title', {
-    nr: 7,
+    nr: 4,
     title: 'pocket',
     at: points.titleAnchor,
   })

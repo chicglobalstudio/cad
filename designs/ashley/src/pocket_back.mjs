@@ -103,7 +103,7 @@ function draftAshleyPocketBack({
     .shiftFractionTowards(points.topLeft, 0.5)
     .shift(0, halfWidth / 3)
   macro('title', {
-    nr: 99,
+    nr: 6,
     title: 'pocket_back',
     at: points.titleAnchor,
   })

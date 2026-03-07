@@ -87,7 +87,7 @@ function draftAshleyWaistbandLeft({
   points.titleAnchor = points.top.shiftFractionTowards(points.bottom, 0.7)
   macro('title', {
     at: points.titleAnchor,
-    nr: 97,
+    nr: 8,
     title: 'waistband_left',
     rotation: -90,
     scale: 0.6,

@@ -227,7 +227,7 @@ function draftAshleyYoke({
 
   points.titleAnchor = points.yokeCrossPoint.shiftFractionTowards(points.waistCrossPointCp1, 0.5)
   macro('title', {
-    nr: 98,
+    nr: 3,
     title: 'yoke',
     at: points.titleAnchor,
     scale: 0.5,
