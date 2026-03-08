@@ -93,6 +93,20 @@ function draftAshleyWaistbandLeft({
     scale: 0.6,
   })
 
+  macro('hd', {
+    id: 'width',
+    from: points.bottomLeft,
+    to: points.bottomRight,
+    y: points.bottomRight.y + sa + 15,
+  })
+
+  macro('vd', {
+    id: 'length',
+    from: points.topLeft,
+    to: points.bottomLeft,
+    x: points.bottomLeft.x - 15 - sa,
+  })
+
   return part
 }
 

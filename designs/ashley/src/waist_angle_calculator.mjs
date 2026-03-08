@@ -52,30 +52,19 @@ function draftPercyWaistFront({
   const waistbandTopFront =
     waistFrontEased + waistToSeatSlopeFront * measurements.waistToHips * (1 - options.waistHeight)
   //total length of back top of waistband
-  const waistbandTopBack =
-    waistBackEased + waistToSeatSlopeBack * measurements.waistToHips * (1 - options.waistHeight)
+  const waistbandTopBack = waistbandTopCircumference - store.get('front_waist_width') * 2
+  //waistBackEased + waistToSeatSlopeBack * measurements.waistToHips * (1 - options.waistHeight)
 
   store.set('garmentTopCircumference', garmentTopCircumference)
   store.set('waistbandTopCircumference', waistbandTopCircumference)
   store.set('waistbandTopFront', waistbandTopFront)
   store.set('waistbandTopBack', waistbandTopBack)
 
-  const length = store.get('frontPanelWidth')
-  log.info('Front panel length is ' + length)
   const width = options.waistbandWidth * measurements.waistToFloor
   store.set('waistbandWidth', width)
 
-  const waistbandTopRatio = waistbandTopCircumference / garmentTopCircumference
-  const waistbandTopRatioFront = waistbandTopFront / (store.get('front_waist_width') * 2)
   const waistbandTopRatioBack = waistbandTopBack / (store.get('back_waist_width') * 2)
-  store.set('waistbandTopRatio', waistbandTopRatio)
-  store.set('waistbandTopRatioFront', waistbandTopRatioFront)
   store.set('waistbandTopRatioBack', waistbandTopRatioBack)
-
-  const circleOuterRadius = width / (1 - waistbandTopRatioFront)
-  store.set('waistband_outer_radius', circleOuterRadius)
-  const circleInnerRadius = circleOuterRadius - width
-  store.set('waistband_inner_radius', circleInnerRadius)
 
   part.hide()
   return part

@@ -65,6 +65,8 @@ function draftAshleyFront({
           .curve(points.kneeInCp2, points.forkCp1, points.fork)
       : new Path().move(points.floorIn).curve(points.kneeInCp2, points.forkCp1, points.fork)
 
+  delete snippets['logo']
+
   paths.outseam = drawOutseam().setClass('lining').hide()
   paths.inseam = drawInseam().setClass('lining').hide()
   paths.crotchseam = new Path()

@@ -344,7 +344,7 @@ export const back = {
   options: {
     yokeDepth: {
       pct: 25,
-      min: 5,
+      min: 15,
       max: 50,
       menu: 'style.yoke',
       ...pctBasedOn('waistToUpperLeg'),

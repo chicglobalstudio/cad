@@ -20,7 +20,7 @@ function draftPercyWaistBack({
   log,
   part,
 }) {
-  const bottom_length = store.get('waistbandBack') * 2
+  const bottom_length = store.get('back_waist_width') * 2
   log.info('back panel length is ' + bottom_length)
   const width = store.get('waistbandWidth')
 
