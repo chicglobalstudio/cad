@@ -223,7 +223,7 @@ function draftAshleyYoke({
   store.cutlist.addCut({ cut: 2 })
 
   snippets['backNotch1'] = new Snippet('bnotch', paths.yokeHipCurve.shiftFractionAlong(1 / 3))
-  snippets['backNotch2'] = new Snippet('bnotch', paths.yokeHipCurve.shiftFractionAlong(2 / 3))
+  snippets['backNotch2'] = new Snippet('notch', paths.yokeHipCurve.shiftFractionAlong(2 / 3))
 
   points.titleAnchor = points.yokeCrossPoint.shiftFractionTowards(points.waistCrossPointCp1, 0.5)
   macro('title', {
