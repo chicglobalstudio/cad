@@ -12,7 +12,6 @@ import { flyExtension } from './fly-extension.mjs'
 import about from '../about.json' with { type: 'json' }
 import { beltLoops } from './beltloops.mjs'
 
-import { waist_angle_calculator } from './waist_angle_calculator.mjs'
 import { waist_back } from './waist_back.mjs'
 
 import { waistband_left } from './waistband_left.mjs'
@@ -32,7 +31,6 @@ const Ashley = new Design({
     flyExtension,
     beltLoops,
 
-    waist_angle_calculator,
     waist_back,
 
     waistband_left,
@@ -53,7 +51,6 @@ export {
   flyFacing,
   flyExtension,
   beltLoops,
-  waist_angle_calculator,
   waist_back,
   waistband_left,
   waistband_right,

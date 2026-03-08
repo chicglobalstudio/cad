@@ -1,9 +1,7 @@
 import { back } from './back.mjs'
 import { front } from './front.mjs'
-import { waist_angle_calculator } from './waist_angle_calculator.mjs'
-import { pctBasedOn } from '@freesewing/core'
 
-function draftPercyWaistBack({
+function draftAshleyWaistBack({
   points,
   Point,
   paths,
@@ -20,9 +18,35 @@ function draftPercyWaistBack({
   log,
   part,
 }) {
+  //
+  const garmentTopCircumference =
+    (store.get('back_waist_width') + store.get('front_waist_width')) * 2
+
+  const seatEased = measurements.seat * (1 + options.seatEase)
+  const waistEased = measurements.waist * (1 + options.waistEase)
+
+  const waistToSeatSlope = (seatEased - waistEased) / measurements.waistToSeat
+
+  //Total cicumference of top of waistband
+  const waistbandTopCircumference =
+    waistEased + waistToSeatSlope * measurements.waistToHips * (1 - options.waistHeight)
+
+  //total length of back top of waistband
+  const waistbandTopBack = waistbandTopCircumference - store.get('front_waist_width') * 2
+  //waistBackEased + waistToSeatSlopeBack * measurements.waistToHips * (1 - options.waistHeight)
+
+  store.set('garmentTopCircumference', garmentTopCircumference)
+  store.set('waistbandTopCircumference', waistbandTopCircumference)
+  store.set('waistbandTopBack', waistbandTopBack)
+
+  const width = options.waistbandWidth * measurements.waistToFloor
+  store.set('waistbandWidth', width)
+
+  const waistbandTopRatioBack = waistbandTopBack / (store.get('back_waist_width') * 2)
+  store.set('waistbandTopRatioBack', waistbandTopRatioBack)
+
   const bottom_length = store.get('back_waist_width') * 2
   log.info('back panel length is ' + bottom_length)
-  const width = store.get('waistbandWidth')
 
   let circleOuterRadius = 0
   let circleInnerRadius = 0
@@ -210,15 +234,20 @@ function draftPercyWaistBack({
 }
 
 export const waist_back = {
-  name: 'percy.waist_back',
+  name: 'ashley.waist_back',
   measurements: [],
-  after: [back, front, waist_angle_calculator],
+  after: [back, front],
   options: {
     waistbandAngleAutomatic: {
       bool: true,
       menu: 'fit',
     },
-    waistbandCurve: { deg: 60, min: 5, max: 180, menu: 'fit' },
+    waistbandCurve: {
+      deg: 60,
+      min: 5,
+      max: 180,
+      menu: (_settings, mergedOptions) => (mergedOptions?.waistbandAngleAutomatic ? false : 'fit'),
+    },
   },
-  draft: draftPercyWaistBack,
+  draft: draftAshleyWaistBack,
 }
