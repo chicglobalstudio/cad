@@ -156,6 +156,11 @@ function draftAshleyFront({
     (1 - options.frontPanelPercentage) * (1 - options.pocketFacingUnderlap)
   )
 
+  points.frontBeltLoopSnippet = paths.waist.shiftFractionAlong(
+    (1 - options.frontPanelPercentage) * 0.8
+  )
+  snippets['beltLoopFront'] = new Snippet('notch', points.frontBeltLoopSnippet)
+
   //send the total waist width to the store
   store.set('front_waist_width', paths.waist.length())
 

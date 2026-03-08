@@ -89,6 +89,7 @@ function draftAshleyPocket({
   delete snippets['waistLowestPoint']
   delete snippets['hemLowestPoint']
   delete snippets['flyDepth']
+  delete snippets['beltLoopFront']
 
   //Remove unused paperless macros (all the ones I added to the front, woof)
 
@@ -322,7 +323,7 @@ export const pocket = {
       ...pctBasedOn('waistToKnee'),
     },
     pocketCurveControl: {
-      pct: 35,
+      pct: 40,
       max: 80,
       min: 10,
       menu: 'style.pocket.advanced',

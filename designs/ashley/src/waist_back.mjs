@@ -123,33 +123,38 @@ function draftPercyWaistBack({
     id: 'topLength',
     from: points.topLeft,
     to: points.topRight,
-    y: points.topRight.y,
+    y: points.topRight.y - sa - 15,
   })
   macro('hd', {
     id: 'bottomLength',
     from: points.bottomLeft,
     to: points.bottomRight,
-    y: points.bottomRight.y,
-  })
-
-  macro('vd', {
-    id: 'height',
-    from: points.topLeft.shiftFractionTowards(points.topRight, 0.5),
-    to: points.bottomLeft.shiftFractionTowards(points.bottomRight, 0.5),
-    x: points.bottomLeft.shiftFractionTowards(points.bottomRight, 0.5).x + sa + 15,
+    y: points.grainlineBottom.y + sa + 30,
   })
 
   macro('vd', {
     id: 'topOffset',
-    from: points.topLeft.shiftFractionTowards(points.topRight, 0.5),
+    from: points.topLeft,
     to: points.grainlineTop,
-    x: points.bottomLeft.shiftFractionTowards(points.bottomRight, 0.5).x,
+    x: points.grainlineTop.x,
   })
   macro('vd', {
     id: 'bottomOffset',
     from: points.grainlineBottom,
     to: points.bottomLeft.shiftFractionTowards(points.bottomRight, 0.5),
     x: points.bottomLeft.shiftFractionTowards(points.bottomRight, 0.5).x,
+  })
+  macro('vd', {
+    id: 'bottomOffsetLeft',
+    from: points.grainlineBottom,
+    to: points.bottomLeft,
+    x: points.bottomLeft.x,
+  })
+  macro('vd', {
+    id: 'bottomOffsetRight',
+    from: points.grainlineBottom,
+    to: points.bottomRight,
+    x: points.bottomRight.x,
   })
 
   macro('ld', {
@@ -194,6 +199,11 @@ function draftPercyWaistBack({
     id: 'lengthBottom',
     path: paths.bottomCurve,
     d: 15 + sa,
+  })
+  macro('pd', {
+    id: 'lengthTop',
+    path: paths.topCurve,
+    d: -sa,
   })
 
   return part

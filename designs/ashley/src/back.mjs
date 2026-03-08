@@ -127,7 +127,7 @@ function draftAshleyBack({
   if (options.showPreviewLines) paths.yokePreview = paths.yokePreview.unhide()
 
   snippets['backNotch1'] = new Snippet(
-    'bnotch',
+    'notch',
     points.yokeCrossPoint.shiftFractionTowards(points.yokeOutseamPoint, 1 / 3)
   )
   snippets['backNotch2'] = new Snippet(
