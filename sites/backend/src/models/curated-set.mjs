@@ -186,6 +186,7 @@ CuratedSetModel.prototype.guardedClone = async function ({ params, user, body },
     name: this.record[`name${lang}`],
     notes: this.record[`notes${lang}`],
     measies: this.record.measies,
+    userId: user.uid,
   }
 
   /*

@@ -57,6 +57,9 @@ const baseConfig = {
     cloudflareImages: envToBool(process.env.BACKEND_ENABLE_CLOUDFLARE_IMAGES),
     forwardmx: envToBool(process.env.BACKEND_ENABLE_FORWARDMX),
     ses: envToBool(process.env.BACKEND_ENABLE_AWS_SES),
+    scaleway: {
+      tes: envToBool(process.env.BACKEND_ENABLE_SCALEWAY),
+    },
     oidc: {
       provider: envToBool(process.env.BACKEND_ENABLE_OIDC_PROVIDER),
       clients: {
@@ -225,6 +228,16 @@ if (baseConfig.use.ses)
       bcc: process.env.BACKEND_AWS_SES_BCC
         ? JSON.parse(process.env.BACKEND_AWS_SES_BCC)
         : ['FreeSewing records <records@freesewing.org>'],
+    },
+  }
+
+// Scaleway transactional email service (tes) config
+if (baseConfig.use.scaleway)
+  baseConfig.scaleway = {
+    tes: {
+      project_id: '0ef764ba-f292-42ae-bf3c-d261c90a1b0a',
+      region: 'fr-par',
+      token: process.env.BACKEND_SCALEWAY_EMAIL_API_KEY_SECRET,
     },
   }
 

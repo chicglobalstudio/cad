@@ -185,6 +185,8 @@ SetModel.prototype.guardedClone = async function ({ params, user }) {
   delete data.id
   data.name += ` (cloned from #${this.record.id})`
   data.notes += ` (Note: This measurements set was cloned from set #${this.record.id})`
+  data.userId = user.uid
+
   await this.createRecord(data)
 
   /*

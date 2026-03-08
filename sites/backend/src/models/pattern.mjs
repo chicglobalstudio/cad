@@ -227,6 +227,7 @@ PatternModel.prototype.guardedClone = async function ({ params, user }) {
   delete data.id
   data.name += ` (cloned from #${this.record.id})`
   data.notes += ` (Note: This pattern was cloned from pattern #${this.record.id})`
+  data.userId = user.uid
 
   /*
    * Write it to the database
