@@ -207,11 +207,28 @@ export const designs = {
       "lowFrontHeight.t": "Front waist too low",
       "lowFrontHeight.d": "The front cross seam curve was adjusted as the front waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support.",
       "lowBackHeight.t": "Back waist too low",
-      "lowBackHeight.d": "The back cross seam curve was adjusted as the back waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support."
+      "lowBackHeight.d": "The back cross seam curve was adjusted as the back waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support.",
+      "cutBeltloops.t": "The belt loops are not shown",
+      "cutBeltloops.d": "The **Belt loops** are {{{ count }}} rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+      "cutPocketFacing.t": "The pocket facing is not shown",
+      "cutPocketFacing.d": "The **Pocket facing** (8) is not shown, but you can trace it from the Pocket part (7), which has the facing/lining boundary on it (not including seam allowance).",
+      "cutWaistbandLeft.t": "The left waistband is not shown",
+      "cutWaistbandLeft.d": "The **Waistband Left** is a rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long.",
+      "cutWaistbandRight.t": "The right waistband is not shown",
+      "cutWaistbandRight.d": "The **Waistband Right** is a rectangular piece of fabric {{{ width }}} wide and {{{ length }}} long."
     },
     "p": {
       "back": "Back",
-      "front": "Front"
+      "front": "Front",
+      "beltLoops": "Belt Loops",
+      "flyExtension": "Fly Extension",
+      "flyFacing": "Fly Facing",
+      "pocket": "Pocket",
+      "pocket_facing": "Pocket Facing",
+      "waist_back": "Waistband Back",
+      "waistband_left": "Waistband Left",
+      "waistband_right": "Waistband Right",
+      "yoke": "Yoke"
     },
     "o": {
       "kneeEase": {
@@ -309,6 +326,50 @@ export const designs = {
       "grainlinePosition": {
         "t": "Grainline position",
         "d": "Controls the horizontal position of the leg relative to the seat"
+      },
+      "pocketDepth": {
+        "t": "Pocket Depth",
+        "d": "How far below the waist the pockets should end. Measure from your waist to where your fingertips fall on your side."
+      },
+      "pocketOpeningDepth": {
+        "t": "Pocket Opening Depth",
+        "d": "How deep the pocket openings should be. They can't be shallower than the necessary front opening."
+      },
+      "pocketBottomCurve": {
+        "t": "Pocket Bottom Curve",
+        "d": "Adjusts the curve of the bottom of the pocket opening"
+      },
+      "pocketCurveControl": {
+        "t": "Pocket Curve Control",
+        "d": "Adjust the curve of the bottom of the pocket bag"
+      },
+      "pocketFacingUnderlap": {
+        "t": "Pocket Bag Inner Width",
+        "d": "How far the pocket bag extends horizontally beyond the pocket opening, on the inside of the shorts."
+      },
+      "outseamAngle": {
+        "t": "Angle Outseam",
+        "d": "How far to rotate the outseam"
+      },
+      "inseamAngle": {
+        "t": "Angle Inseam",
+        "d": "How far to rotate the inseam"
+      },
+      "backPocketDepth": {
+        "t": "Back Pocket Depth",
+        "d": "The depth (vertical) of the back pocket"
+      },
+      "backPocketWidth": {
+        "t": "Back Pocket Width",
+        "d": "The width of the back pocket"
+      },
+      "backPocketTopHemAllowance": {
+        "t": "Back Pocket Hem Allowance",
+        "d": "How much extra fabric to fold over at the top of the back pocket"
+      },
+      "frontPanelPercentage": {
+        "t": "Pocket opening width",
+        "d": "How wide to draft the opening of the front pocket"
       }
     }
   },

@@ -4,9 +4,22 @@
   "design": "Gawain CCBR",
   "description": "A FreeSewing pattern for A-line shorts",
   "name": "Ashley A-Line Shorts",
-  "difficulty": 2,
-  "tags": [],
-  "techniques": [],
+  "difficulty": 3,
+  "tags": [
+    "bottoms",
+    "trousers"
+  ],
+  "techniques": [
+    "button",
+    "buttonhole",
+    "curved-seam",
+    "flat-felled-seam",
+    "fly",
+    "hem",
+    "interfacing",
+    "pocket",
+    "zipper"
+  ],
   "version": "4.5.0",
   "pkg": "@freesewing/ashley",
   "collection": true

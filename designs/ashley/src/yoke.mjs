@@ -351,10 +351,7 @@ export const yoke = {
       max: 2,
       menu: 'advanced',
     },
-    showPreviewLines: {
-      bool: false,
-      menu: 'style.yoke',
-    },
+    showPreviewLines: false,
   },
   draft: draftAshleyYoke,
 }

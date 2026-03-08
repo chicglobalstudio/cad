@@ -346,6 +346,11 @@ function draftAshleyFront({
       )
       .close()
       .setClass('fabric sa')
+    paths.rightLegSeamLine = paths.flyRightLegExtension
+      .clone()
+      .offset(sa)
+      .setClass('dotted')
+      .addText('rightLegSeamAllowance', 'center fill-note text-sm')
   }
   paths.seam = paths.saBasis.close().unhide()
   if (paths.hemBase) delete paths.hemBase
