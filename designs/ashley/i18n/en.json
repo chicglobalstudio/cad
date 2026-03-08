@@ -124,6 +124,10 @@
     "hemExtraSeamAllowance": {
       "t": "Hem allowance",
       "d": "How much space to leave at the bottoms of the legs for the hem, as a percentage of the seam allowance elsewhere"
+    },
+    "yokeRecoveryShift": {
+      "t": "Yoke Recovery Shift",
+      "d": "Tweak this if the corners at the top of the yoke are too far from right angles"
     }
 
   }
