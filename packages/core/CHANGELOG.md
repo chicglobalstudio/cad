@@ -1,6 +1,16 @@
 # Change log for: @freesewing/core
 
 
+## 4.6.0 (2026-03-08)
+
+### Added
+
+ - Add pctBasedOnSa() utility (#768)
+
+### Changed
+
+ - Reduce debug level of "Extending store" call (#769)
+
 ## 4.5.0 (2026-02-21)
 
 ### Fixed
