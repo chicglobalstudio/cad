@@ -121,7 +121,7 @@ export const beltLoops = {
   name: 'ashley.beltLoops',
   after: waist_angle_calculator,
   options: {
-    beltLoops: { count: 8, min: 6, max: 12, menu: 'advanced' },
+    beltLoops: { count: 7, min: 6, max: 12, menu: 'advanced' },
   },
   draft: draftAshleyBeltLoops,
 }
