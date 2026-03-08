@@ -59,10 +59,12 @@ function draftPercyWaistBack({
   points.circleCenter = new Point(0, -circleInnerRadius)
   points.topCenter = new Point(0, 0)
   points.bottomCenter = new Point(0, circleOuterRadius - circleInnerRadius)
-  paths.centerLine = new Path()
-    .move(points.topCenter)
-    .line(points.bottomCenter)
-    .setClass('note help')
+  if (complete) {
+    paths.centerLine = new Path()
+      .move(points.topCenter)
+      .line(points.bottomCenter)
+      .setClass('note help')
+  }
 
   paths.seam = new Path()
     .move(points.bottomCenter)
