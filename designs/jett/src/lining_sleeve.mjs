@@ -51,7 +51,7 @@ function draftJettLiningSleeve({
 
   if (sa) paths.sa = paths.seam.offset(sa).setClass('fabric sa')
 
-  macro('title', { at: points.title, nr: 97, title: 'lining_sleeve' })
+  macro('title', { at: points.title, nr: 13, title: 'lining_sleeve' })
 
   return part
 }

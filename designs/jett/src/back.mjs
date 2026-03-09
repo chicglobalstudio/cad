@@ -261,6 +261,12 @@ function draftBack({
   }
 
   if (!expand) {
+    store.flag.note({ msg: 'jett:cutBackLining' })
+
+    if (options.yoke) {
+      store.flag.note({ msg: 'jett:expandSplitBack' })
+    }
+
     paths.liningGreen = new Path()
       .move(points.hem)
       .line(points.armholeShift)
@@ -285,7 +291,6 @@ function draftBack({
   store.cutlist.addCut({ cut: false })
   store.cutlist.addCut({ cut: false, from: 'lining' })
   store.cutlist.addCut({ cut: 1, from: 'fabric', onFold: true })
-  store.cutlist.addCut({ cut: 1, from: 'lining', onFold: true })
 
   macro('ld', {
     id: 'sideSeamLength',

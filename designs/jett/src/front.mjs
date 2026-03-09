@@ -1,5 +1,6 @@
 import { front as brianFront } from '@freesewing/brian'
 import { hidePresets } from '@freesewing/core'
+import { pctBasedOn } from '@freesewing/core'
 
 function draftfront({
   options,
@@ -262,20 +263,6 @@ function draftfront({
 
     let waistTarget = (measurements.waist * (1 + options.waistEase) - 2 * waistOriginal) / 2
 
-    /*
-    points.waistTargetBottom = new Point(waistTarget, points.hem.y*1.2)
-    points.waistTargetTop = new Point(waistTarget, points.armhole.y)
-    paths.waistTarget = new Path()
-      .move(points.waistTargetBottom)
-      .line(points.waistTargetTop)
-      .setClass('lining')
-    paths.originalSeamOutline = new Path() 
-      .move(points.cfHem)
-      .line(points.hem)
-      .line(points.armhole)
-      .setClass('lining')
-    */
-
     let waistY = points.waist.y
 
     if (points.sideSeamIntercept) points.rotatePoint = points.sideSeamIntercept
@@ -336,6 +323,13 @@ function draftfront({
         .line(points.armhole)
         .hide()
     }
+
+    points.hemCp1 = points.hem.shiftFractionTowards(points.bellyEdge, 0.8)
+    points.centerCp = points.cfHem.shiftFractionTowards(points.bellyEdge, 0.8)
+
+    paths.bottomHem = new Path()
+      .move(points.cfHem)
+      .curve(points.centerCp, points.hemCp1, points.hem)
   }
 
   //Draw vertical guidelines for placket
@@ -397,6 +391,8 @@ function draftfront({
     .hide()
 
   if (!expand) {
+    store.flag.note({ msg: 'jett:cutFrontLining' })
+
     if (options.bustDart && options.draftForHighBust)
       paths.liningOutline = new Path().move(points.dartTopEdge)
     else paths.liningOutline = new Path().move(points.hem)
@@ -410,7 +406,7 @@ function draftfront({
   //Redefine base seam and seam allowance to respect placket
   paths.saBase = new Path().move(points.outerPlacketBottom)
   if (options.useBellyAdjustment) {
-    paths.saBase = paths.saBase.line(points.bellyEdge)
+    paths.saBase = paths.saBase.join(paths.bottomHem)
   }
   paths.saBase = paths.saBase
     .line(points.hem)
@@ -490,7 +486,6 @@ function draftfront({
   macro('rmtitle')
   store.cutlist.addCut({ cut: false })
   store.cutlist.addCut({ cut: 2, from: 'fabric', identical: false })
-  store.cutlist.addCut({ cut: 2, from: 'lining', identical: false })
 
   points.title = points.outerPlacketTop.shiftFractionTowards(points.hem, 0.5)
   points.title.y = points.title.shiftFractionTowards(points.hem, 0.5).y
@@ -711,7 +706,7 @@ export const front = {
     chestEase: { pct: 15, min: 0, max: 50, menu: 'fit' },
 
     placketwidth: { pct: 3, min: 0, max: 10, menu: 'style.placket' },
-    neckShiftForward: { pct: 0, min: 0, max: 40, menu: 'style' },
+    neckShiftForward: { pct: 0, min: 0, max: 40, menu: 'style', ...pctBasedOn('neck') },
     collarEase: { pct: 2, min: 0, max: 50, menu: 'fit' },
 
     draftForHighBust: { bool: false, menu: 'fit.bust' },
