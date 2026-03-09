@@ -107,7 +107,7 @@ function draftJettLiningBack({
   store.cutlist.addCut({ cut: false, from: 'lining' })
   store.cutlist.addCut({ cut: 1, from: 'lining', onFold: true })
 
-  macro('title', { at: points.title, nr: 98, title: 'lining_back' })
+  macro('title', { at: points.title, nr: 12, title: 'lining_back' })
 
   return part
 }

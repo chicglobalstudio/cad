@@ -82,6 +82,7 @@ function draftsleeve({
   } else {
     if (sa) paths.sa = paths.seam.offset(sa).setClass('fabric sa')
   }
+  if (armscyeshift < 0.02 * measurements.biceps) store.cutlist.addCut({ cut: 2, from: 'lining' })
 
   //remove broken paperless macros
   macro('rmHd', 'wCuff')

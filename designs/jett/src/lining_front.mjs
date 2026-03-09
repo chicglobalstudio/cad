@@ -88,7 +88,7 @@ function draftJettLiningFront({
     paths.sa.line(paths.sa.start())
   }
 
-  macro('title', { at: points.title, nr: 99, title: 'lining_front' })
+  macro('title', { at: points.title, nr: 11, title: 'lining_front' })
 
   return part
 }
