@@ -197,6 +197,18 @@
     "pocketWeltWidth": {
       "t": "Pocket welt width",
       "d": "How wide to make the pocket welt piece"
+    },
+    "armholeShiftAngle": {
+      "t": "Armscye shift angle",
+      "d": "The angle at which to add some extra space to the armscye of the lining"
+    },
+    "centerPleatWidth": {
+      "t": "Center pleat width",
+      "d": "How much extra space to add to the center back of the lining in a pleat"
+    },
+    "liningArmscyeShift": {
+      "t": "Armscye shift amount",
+      "d": "How much extra space to add to the armscye of the lining"
     }
    }
 }
