@@ -1,8 +1,8 @@
 {
   "name": "@freesewing/sasha",
   "version": "4.6.0",
-  "description": "A FreeSewing pattern that needs a description",
-  "author": "Joost De Cock <joost@joost.at> (https://codeberg.org/joostdecock)",
+  "description": "A FreeSewing pattern for a skater dress with princess seams and pockets",
+  "author": "Joost De Cock <joost@joost.at> (https://github.com/joostdecock)",
   "homepage": "https://freesewing.eu/",
   "repository": "codeberg:freesewing/freesewing",
   "license": "MIT",
