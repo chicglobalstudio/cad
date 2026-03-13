@@ -19,22 +19,24 @@ function calculate({
   // NOTE: this part does not draw anything but calculates the length of the front armhole
 
   store.set(
-    'frontArmholeLength',
+    'library.sleeve.frontArmholeLength',
     new Path()
       .move(points.armhole)
       .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
       .curve_(points.armholePitchCp2, points.shoulder)
       .length()
   )
-  log.info(`front armhole length: ${units(store.get('frontArmholeLength'))}`)
+  log.info(`front armhole length: ${units(store.get('library.sleeve.frontArmholeLength'))}`)
   // 'frontArmholeToArmholePitch' determines notch placement
   store.set(
-    'frontArmholeToArmholePitch',
+    'library.sleeve.frontArmholeToArmholePitch',
     new Path()
       .move(points.armhole)
       .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
       .length()
   )
+
+  store.set('library.sleeve.title', { nr: 5 })
 
   return part.hide()
 }
@@ -45,7 +47,9 @@ export const frontArmholeCalculation = {
   after: frontOutside,
   draft: calculate,
   options: {
-    brianFitSleeve: true,
+    libraryFitSleeve: true,
+    legacyArmholeDepth: { bool: false, menu: 'advanced' },
+    cuffEase: { pct: 20, min: 0, max: 200, menu: 'fit' },
     sleevecapEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values
     bicepsEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values
   },

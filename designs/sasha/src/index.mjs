@@ -10,10 +10,7 @@ import { backOutside } from './backoutside.mjs'
 import { pocket } from './pocket.mjs'
 import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
 import { backArmholeCalculation } from './backArmholeCalculation.mjs'
-// import { sleeve } from '@freesewing/brian'
-import { sleeve } from './sleeve.mjs'
-import { sleevecap } from './sleevecap.mjs'
-// import { box } from './box.mjs'
+import { sleeve, sleeveI18n } from '@freesewing/library'
 import about from '../about.json' with { type: 'json' }
 
 // Setup our new design
@@ -23,12 +20,13 @@ const Sasha = new Design({
   parts: [
     frontInside,
     frontOutside,
+    frontArmholeCalculation,
     pocket,
     frontOutsideAbove,
     frontOutsideBelow,
     backInside,
     backOutside,
-    sleevecap,
+    backArmholeCalculation,
     sleeve,
   ],
 })
@@ -40,12 +38,13 @@ const i18n = mergeI18n([nobleI18n, sashaI18n])
 export {
   frontInside,
   frontOutside,
+  frontArmholeCalculation,
   pocket,
   frontOutsideAbove,
   frontOutsideBelow,
   backInside,
   backOutside,
-  sleevecap,
+  backArmholeCalculation,
   sleeve,
   i18n,
   Sasha,

@@ -19,19 +19,19 @@ function calculate({
   // NOTE: this part does not draw anything but calculates the length of the back armhole
 
   store.set(
-    'backArmholeLength',
+    'library.sleeve.backArmholeLength',
     new Path()
       .move(points.armhole)
       .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
       .curve_(points.armholePitchCp2, points.shoulder)
       .length()
   )
-  log.info(`back armhole length: ${units(store.get('backArmholeLength'))}`)
+  log.info(`back armhole length: ${units(store.get('library.sleeve.backArmholeLength'))}`)
   log.info(
-    `total armhole length: ${units(store.get('backArmholeLength') + store.get('frontArmholeLength'))}`
+    `total armhole length: ${units(store.get('library.sleeve.backArmholeLength') + store.get('library.sleeve.frontArmholeLength'))}`
   ) // 'backArmholeToArmholePitch' determines notch placement
   store.set(
-    'backArmholeToArmholePitch',
+    'library.sleeve.backArmholeToArmholePitch',
     new Path()
       .move(points.armhole)
       .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
