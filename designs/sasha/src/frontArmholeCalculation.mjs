@@ -1,5 +1,6 @@
 import { frontSideDart as bellaFront } from '@freesewing/bella'
 import { frontOutside } from './frontoutside.mjs'
+import { pctBasedOn } from '@freesewing/core'
 
 function calculate({
   options,
@@ -49,7 +50,7 @@ export const frontArmholeCalculation = {
   options: {
     libraryFitSleeve: true,
     legacyArmholeDepth: { bool: false, menu: 'advanced' },
-    cuffEase: { pct: 20, min: 0, max: 200, menu: 'fit' },
+    cuffEase: { pct: 20, min: 0, max: 200, ...pctBasedOn('wrist'), menu: 'fit' },
     sleevecapEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values
     bicepsEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values
   },

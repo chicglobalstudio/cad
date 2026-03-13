@@ -1,4 +1,3 @@
-import { pctBasedOn } from '@freesewing/core'
 import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
 
 function draft_pocketEdges(
@@ -11,6 +10,7 @@ function draft_pocketEdges(
   utils,
   macro,
   store,
+  sa,
   part
 ) {
   // Path: pocketEdges
@@ -51,6 +51,7 @@ function draftPocket({
   utils,
   macro,
   store,
+  sa,
   part,
 }) {
   if (!options.withPocket) {
@@ -75,6 +76,8 @@ function draftPocket({
 
   // reverse the pocketOpening to fit the counterclockwise direction
   paths.seam = shiftedEdges.join(paths.pocketOpening.reverse()).addClass('fabric')
+
+  if (sa) paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
 
   points.titleAnchor = points.pocketEdges_p1
     .shiftFractionTowards(points.pocketEdges_p4_ep, 0.5)
