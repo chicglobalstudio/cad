@@ -27,7 +27,6 @@ function calculate({
       .curve_(points.armholePitchCp2, points.shoulder)
       .length()
   )
-  log.info(`front armhole length: ${units(store.get('library.sleeve.frontArmholeLength'))}`)
   // 'frontArmholeToArmholePitch' determines notch placement
   store.set(
     'library.sleeve.frontArmholeToArmholePitch',

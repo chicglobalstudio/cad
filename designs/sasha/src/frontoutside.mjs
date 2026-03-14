@@ -47,6 +47,7 @@ export const frontOutside = {
     utils,
     log,
     part,
+    units,
   }) => {
     // Hide Noble paths
     for (const key of Object.keys(paths)) paths[key].hide()
@@ -116,6 +117,7 @@ export const frontOutside = {
         points.sideHem.shift(0, 1).shift(270, waistToWrist - pocketHeight),
         points.sideHem.shift(180, 1).shift(270, waistToWrist - pocketHeight)
       )
+      log.info(`lowest point of pocket opening is ${units(waistToWrist)} below waist`)
 
       points.pocketEnd = utils.beamsIntersect(
         points.sideHem,

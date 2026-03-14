@@ -205,7 +205,7 @@ export const frontOutsideAbove = {
       paths.end.hide()
       paths.chopper.hide()
 
-      log.info('path was chopped')
+      log.debug('path was chopped')
 
       paths.seam = chopped.addClass('fabric')
     }
