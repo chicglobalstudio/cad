@@ -56,32 +56,8 @@ function loadExpressMiddleware(app, tools) {
     }),
   }
 
-  /*
-   * Build the list of allowed CORS origins from configuration.
-   * We always allow the configured website domain plus the known
-   * forum domains (which act as OIDC clients).
-   */
-  const scheme = config?.website?.scheme || 'https'
-  const domain = config?.website?.domain || 'freesewing.org'
-  const allowedOrigins = new Set([
-    `${scheme}://${domain}`,
-    `${scheme}://www.${domain}`,
-    // Forum OIDC clients
-    'https://forum.freesewing.eu',
-    'https://forum.freesewing.org',
-    'http://localhost:3000',
-  ])
-
   app.use(
     cors({
-      origin: (origin, cb) => {
-        /*
-         * Allow requests with no Origin header (e.g. server-to-server, curl)
-         * and any origin that is on the allow-list.
-         */
-        if (!origin || allowedOrigins.has(origin)) return cb(null, true)
-        cb(new Error(`CORS: origin '${origin}' is not allowed`))
-      },
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
       credentials: true,
