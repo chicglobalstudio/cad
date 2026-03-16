@@ -38,6 +38,7 @@ import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
 import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
 import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
 import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
+import { Shelly, ShellyFront } from './shelly.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
 import { Trayvon, TrayvonFront } from './trayvon.mjs'
@@ -96,8 +97,8 @@ export const lineDrawingsFront = {
   sophie: SophieFront,
   sarah: SarahFront,
   sabrina: SabrinaFront,
+  shelly: ShellyFront,
   simon: SimonFront,
-
   teagan: TeaganFront,
   trayvon: TrayvonFront,
   tristan: TristanFront,
@@ -199,6 +200,7 @@ export const lineDrawings = {
   sarah: Sarah,
   sophie: Sophie,
   sabrina: Sabrina,
+  shelly: Shelly,
   simon: Simon,
   teagan: Teagan,
   trayvon: Trayvon,
@@ -354,6 +356,9 @@ export {
   Sarah,
   SarahFront,
   SarahBack,
+  //Shelly
+  Shelly,
+  ShellyFront,
   // Sophie
   Sophie,
   SophieFront,
