@@ -40,6 +40,7 @@ import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
 import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
+import { Trayvon, TrayvonFront } from './trayvon.mjs'
 import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
 import { Uma, UmaFront, UmaBack } from './uma.mjs'
 import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
@@ -98,7 +99,7 @@ export const lineDrawingsFront = {
   simon: SimonFront,
 
   teagan: TeaganFront,
-
+  trayvon: TrayvonFront,
   tristan: TristanFront,
   uma: UmaFront,
   umbra: UmbraFront,
@@ -200,6 +201,7 @@ export const lineDrawings = {
   sabrina: Sabrina,
   simon: Simon,
   teagan: Teagan,
+  trayvon: Trayvon,
   tristan: Tristan,
   uma: Uma,
   umbra: Umbra,
@@ -364,6 +366,9 @@ export {
   Teagan,
   TeaganFront,
   TeaganBack,
+  //Trayvon
+  Trayvon,
+  TrayvonFront,
   // Tristan
   Tristan,
   TristanFront,
