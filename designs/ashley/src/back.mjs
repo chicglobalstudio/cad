@@ -167,7 +167,7 @@ function draftAshleyBack({
       .close()
       .setClass('fabric sa')
   }
-  paths.seam = paths.saBasis.close().unhide()
+  paths.seam = paths.saBasis.close().unhide().setClass('fabric')
   if (paths.hemBase) delete paths.hemBase
 
   //remove all broken paperless macros

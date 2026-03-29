@@ -106,6 +106,7 @@ function draftAshleyWaistBack({
     .line(points.bottomLeft)
     .circleSegment(circleAngle / 2, points.circleCenter)
     .close()
+    .setClass('fabric')
 
   paths.bottomCurve = new Path()
     .move(points.bottomLeft)
@@ -119,7 +120,7 @@ function draftAshleyWaistBack({
 
   if (sa) {
     paths.saBase = paths.seam
-    paths.sa = paths.saBase.offset(sa).setClass('sa')
+    paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
   }
 
   store.cutlist.addCut()

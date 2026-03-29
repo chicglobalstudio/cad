@@ -139,6 +139,7 @@ function draftAshleyYoke({
 
     delta = paths.yokeHipCurve.length() - originalHipLength
   }
+  paths.yokeHipCurve.hide()
 
   //Define and draw curved waist line
   let waistShiftDistance = originalWaistLength * 0.5 * options.yokeCurveControl
@@ -149,7 +150,7 @@ function draftAshleyYoke({
     waistShiftDistance
   )
 
-  paths.waistCurve = drawWaistSeam()
+  paths.waistCurve = drawWaistSeam().hide()
 
   delta = paths.waistCurve.length() - originalWaistLength
   iteration = 0
@@ -190,6 +191,8 @@ function draftAshleyYoke({
     delta = paths.waistCurve.length() - originalWaistLength
   }
 
+  paths.waistCurve.hide()
+
   if (options.showPreviewLines) {
     paths.yokePreview = new Path()
       .move(points.yokeOutseamPoint)
@@ -216,7 +219,7 @@ function draftAshleyYoke({
     .setClass('fabric')
 
   if (sa) {
-    paths.sa = paths.seam.offset(sa).setClass('sa')
+    paths.sa = paths.seam.offset(sa).setClass('fabric sa')
   }
 
   store.cutlist.removeCut()
