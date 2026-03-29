@@ -43,9 +43,10 @@ function draftAshleyPocketBack({
     .line(points.bottomLeft)
     .line(points.bottomCenter)
     .close()
+    .setClass('fabric')
 
   if (sa) {
-    paths.sa = paths.seam.offset(sa).setClass('sa')
+    paths.sa = paths.seam.offset(sa).setClass('fabric sa')
   }
 
   macro('hd', {
@@ -132,7 +133,7 @@ export const pocket_back = {
     backPocketDepth: {
       pct: 45,
       min: 20,
-      max: 90,
+      max: 60,
       menu: 'style.backpocket',
       ...pctBasedOn('waistToUpperLeg'),
     },

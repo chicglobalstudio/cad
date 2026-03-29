@@ -68,6 +68,7 @@ function draftAshleyPocket({
       points.pocketFacingEdgeHalfway
     )
     .line(points.pocketFacingEdge)
+    .hide()
 
   delete paths.seam
   delete paths.shortHem
@@ -81,6 +82,7 @@ function draftAshleyPocket({
   delete paths.flaredInseamPreview
 
   delete paths.flyRightLegExtension
+  delete paths.rightLegSeamLine
   delete paths.completeJseam
   delete paths.flyFacingLine
 
@@ -157,10 +159,12 @@ function draftAshleyPocket({
     .join(paths.outseamTop)
     .join(paths.pocketBottomEdge)
     .close()
-    .hide()
+    .setClass('fabric')
+  //.hide()
+
   if (sa) {
     paths.saBase = paths.seam
-    paths.sa = paths.saBase.offset(sa).setClass('sa')
+    paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
   }
   if (paths.hemBase) delete paths.hemBase
 

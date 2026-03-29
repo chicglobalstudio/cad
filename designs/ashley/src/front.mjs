@@ -346,13 +346,16 @@ function draftAshleyFront({
       )
       .close()
       .setClass('fabric sa')
-    paths.rightLegSeamLine = paths.flyRightLegExtension
-      .clone()
-      .offset(sa)
-      .setClass('dotted')
-      .addText('rightLegSeamAllowance', 'center fill-note text-sm')
+
+    if (paths.flyRightLegExtension) {
+      paths.rightLegSeamLine = paths.flyRightLegExtension
+        .clone()
+        .offset(sa)
+        .setClass('dotted')
+        .addText('rightLegSeamAllowance', 'center fill-note text-sm')
+    }
   }
-  paths.seam = paths.saBasis.close().unhide()
+  paths.seam = paths.saBasis.close().unhide().setClass('fabric')
   if (paths.hemBase) delete paths.hemBase
 
   points.titleAnchor = points.styleWaistIn.shiftFractionTowards(points.outseamShiftUpwards, 0.6)

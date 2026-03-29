@@ -49,10 +49,11 @@ function draftAshleyPocketFacing({
     .join(paths.pocketCutout)
     .join(paths.trimmedOutseam)
     .close()
-    .hide()
+    .setClass('fabric')
+  //.hide()
   if (sa) {
     paths.saBase = paths.seam
-    paths.sa = paths.saBase.offset(sa).setClass('sa')
+    paths.sa = paths.saBase.offset(sa).setClass('fabric sa')
   }
 
   //Remove unused paperless macros
