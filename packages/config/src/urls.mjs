@@ -4,7 +4,10 @@
 export const urls = {
   // FreeSewing Backend
   backend: 'https://backend.freesewing.eu',
-  //backend: 'http://localhost:3001',
+  // FreeSewing CDN (content delivery network)
+  cdn: 'https://cdn.freesewing.eu',
+  // Server that serves images directly without CDN
+  static: 'https://static.freesewing.eu',
   // FreeSewing website
   website: 'https://freesewing.eu',
   // FreeSewing monorepo
@@ -14,12 +17,26 @@ export const urls = {
   // Social media and other account links for FreeSewing
   social: {
     YouTube: 'https://www.youtube.com/@freesewing',
-    Discord: 'https://discord.freesewing.org/',
-    Instagram: 'https://instagram.com/freesewing_org',
+    Discord: 'https://discord.freesewing.eu/',
+    Forum: 'https://forum.freesewing.eu',
     Facebook: 'https://www.facebook.com/groups/627769821272714/',
     Codeberg: 'https://codeberg.org/freesewing',
     Reddit: 'https://www.reddit.com/r/freesewing/',
     Mastodon: 'https://freesewing.social/@freesewing',
     Bluesky: 'https://bsky.app/profile/freesewing.org',
   },
+}
+
+/**
+ * A utility function to create an absolute URL from a relative path
+ * using the FreeSewing website base URL.
+ *
+ * @param {string} path - The relative path (e.g., '/docs/measurements')
+ * @returns {string} - The absolute URL
+ */
+export const relPath = (path = '') => {
+  const base = urls.website
+  const cleanPath = path.startsWith('/') ? path : `/${path}`
+
+  return `${base}${cleanPath}`
 }

@@ -142,6 +142,9 @@ if (!SITEBUILD) {
   if (validate()) log.write(chalk.green(' Done\n'))
 }
 
+// write an empty designs.mjs file so the following steps don't fail on a fresh repository
+await writeFile('packages/i18n/src/designs.mjs', 'export const designs = {}')
+
 // Step 3: Generate package.json, README, and CHANGELOG
 log.write(chalk.blueBright('Generating package-specific files...'))
 for (const type of ['designs', 'packages', 'plugins']) {
@@ -450,6 +453,7 @@ function globalChangelog() {
       ...Object.keys(repo.software.designs),
       ...Object.keys(repo.software.plugins),
       ...Object.keys(repo.software.packages),
+      'backend',
     ]) {
       let changed = false
       for (let type of repo.changetypes) {

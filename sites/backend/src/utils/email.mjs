@@ -1,44 +1,43 @@
-import { templates } from '../templates/email/index.mjs'
-import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2'
+import axios from 'axios'
 import mustache from 'mustache'
-import { log } from './log.mjs'
+import { templates } from '../templates/email/index.mjs'
 
 /*
  * Exporting this closure that makes sure we have access to the
  * instantiated config
  */
-export const mailer = (config) => ({
+export const mailer = (config, log) => ({
   email: {
-    send: (params) => sendEmailViaAwsSes(config, params),
+    send: (params) => {
+      // Make sure we have what it takes
+      if (!params.template || !params.to || typeof templates[params.template] === 'undefined') {
+        if (!params.to) log.warn(`A To: address is mandatory when sending email`)
+        else log.warn(`Tried to email invalid template: ${params.template}`)
+        return false
+      }
+
+      /*
+       * We allow overriding this in settings to load a different email provider
+       * We also use this same mechanism to mock this in unit tests
+       */
+      return typeof config.email.handler === 'function'
+        ? config.email.handler(config, params, log)
+        : sendEmailViaScaleway(config, params, log)
+    },
   },
 })
 
 /*
- * The code below handles delivery via AWS SES
+ * This sends an email via the Scaleway Transactional Email API
  *
  * If you want to use another way to send email, change the mailer
  * assignment above to point to another method to deliver email
  */
-async function sendEmailViaAwsSes(
-  config,
-  { template, to, cc = false, replacements = {}, subject = false }
-) {
-  // Make sure we have what it takes
-  if (!template || !to || typeof templates[template] === 'undefined') {
-    if (!to) log.warn(`A To: address is mandatory when sending email`)
-    else log.warn(`Tried to email invalid template: ${template}`)
-    return false
-  }
-
-  if (!cc) cc = []
-  if (typeof cc === 'string') cc = [cc]
-  if (Array.isArray(config.aws.ses.cc) && config.aws.ses.cc.length > 0)
-    cc = [...new Set([...cc, ...config.aws.ses.cc])]
-
+async function sendEmailViaScaleway(config, { template, to, replacements = {} }, log) {
   log.info(`Emailing template ${template} to ${to}`)
 
   // Load template
-  const { html, text } = templates[template]
+  const { html, text, subject } = templates[template]
   const replace = {
     website: `FreeSewing.eu`,
     email: to,
@@ -46,44 +45,37 @@ async function sendEmailViaAwsSes(
     ...replacements,
   }
 
-  // IMHO the AWS apis are a complete clusterfuck
-  const client = new SESv2Client({ region: config.aws.ses.region })
-  const command = new SendEmailCommand({
-    ConfigurationSetName: 'backend',
-    Content: {
-      Simple: {
-        Body: {
-          Text: {
-            Charset: 'utf-8',
-            Data: mustache.render(text, replace),
-          },
-          Html: {
-            Charset: 'utf-8',
-            Data: mustache.render(html, replace),
-          },
-        },
-        Subject: {
-          Charset: 'utf-8',
-          Data: subject || replace.subject,
-        },
-      },
-    },
-    Destination: {
-      ToAddresses: [to],
-      CcAddresses: cc,
-      BccAddresses: config.aws.ses.bcc || [],
-    },
-    FeedbackForwardingEmailAddress: config.aws.ses.feedback,
-    FromEmailAddress: config.aws.ses.from,
-    ReplyToAddresses: config.aws.ses.replyTo || [],
-  })
   let result
   try {
-    result = await client.send(command)
+    result = await axios.post(
+      `https://api.scaleway.com/transactional-email/v1alpha1/regions/fr-par/emails`,
+      {
+        from: {
+          name: 'FreeSewing',
+          email: `no-reply@${config.email.domain}`,
+        },
+        to: [{ name: to, email: to }],
+        subject,
+        text: mustache.render(text, replace),
+        html: mustache.render(html, replace),
+        project_id: config.email.project,
+        domain_name: config.email.domain,
+        additional_headers: [
+          {
+            key: 'Reply-To',
+            value: 'support@freesewing.eu',
+          },
+        ],
+      },
+      {
+        headers: {
+          'X-Auth-Token': config.email.token,
+        },
+      }
+    )
   } catch (err) {
-    console.log(err)
-    return false
+    log.error(`Failed to POST email data to Scaleway: ${err.message}`)
   }
 
-  return result['$metadata']?.httpStatusCode === 200
+  return result.status === 200
 }

@@ -14,6 +14,7 @@ import { Carlton, CarltonFront, CarltonBack } from './carlton.mjs'
 import { Cathrin, CathrinFront, CathrinBack } from './cathrin.mjs'
 import { Charlie, CharlieFront, CharlieBack } from './charlie.mjs'
 import { Cornelius, CorneliusFront, CorneliusBack } from './cornelius.mjs'
+import { Crux, CruxFront /*, CruxBack*/ } from './crux.mjs'
 import { Devon, DevonFront /*, DevonBack*/ } from './devon.mjs'
 import { Diana, DianaFront, DianaBack } from './diana.mjs'
 import { Florence, FlorenceFront } from './florence.mjs'
@@ -30,21 +31,30 @@ import { Lucy, LucyFront } from './lucy.mjs'
 import { Lumina, LuminaFront, LuminaBack } from './lumina.mjs'
 import { Lumira, LumiraFront, LumiraBack } from './lumira.mjs'
 import { Lunetius, LunetiusFront } from './lunetius.mjs'
-import { Percy, PercyFront } from './percy.mjs'
 import { Noble, NobleFront, NobleBack } from './noble.mjs'
 import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.mjs'
 import { Otis, OtisFront /*, OtisBack*/ } from './otis.mjs'
+import { Onyx, OnyxFront } from './onyx.mjs'
 import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
+import { Percy, PercyFront } from './percy.mjs'
 import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
+import { Sandy, SandyFront } from './sandy.mjs'
 import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
-import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
+import { Shelly, ShellyFront } from './shelly.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
+import { Shin, ShinFront } from './shin.mjs'
+import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.mjs'
+import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
+import { Sven, SvenFront } from './sven.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
+import { Titan, TitanFront } from './titan.mjs'
+import { Trayvon, TrayvonFront } from './trayvon.mjs'
 import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
 import { Uma, UmaFront, UmaBack } from './uma.mjs'
 import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
 import { Wahid, WahidFront, WahidBack } from './wahid.mjs'
 import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.mjs'
+import { Yuri, YuriFront, YuriBack } from './yuri.mjs'
 
 /**
  * An object where the key is the design name and the value the front LineDrawing component
@@ -69,6 +79,7 @@ export const lineDrawingsFront = {
   cathrin: CathrinFront,
   charlie: CharlieFront,
   cornelius: CorneliusFront,
+  crux: CruxFront,
   devon: DevonFront,
   diana: DianaFront,
   florence: FlorenceFront,
@@ -81,29 +92,34 @@ export const lineDrawingsFront = {
   hugo: HugoFront,
   jane: JaneFront,
   jett: JettFront,
-
   lucy: LucyFront,
   lumina: LuminaFront,
   lumira: LumiraFront,
   lunetius: LunetiusFront,
-  percy: PercyFront,
   noble: NobleFront,
   octoplushy: OctoplushyFront,
+  onyx: OnyxFront,
   otis: OtisFront,
   penelope: PenelopeFront,
-
-  sophie: SophieFront,
-  sarah: SarahFront,
+  percy: PercyFront,
   sabrina: SabrinaFront,
+  sandy: SandyFront,
+  sarah: SarahFront,
+  shelly: ShellyFront,
+  shin: ShinFront,
   simon: SimonFront,
-
+  skully: SkullyFront,
+  sven: SvenFront,
+  sophie: SophieFront,
   teagan: TeaganFront,
-
+  titan: TitanFront,
+  trayvon: TrayvonFront,
   tristan: TristanFront,
   uma: UmaFront,
   umbra: UmbraFront,
   wahid: WahidFront,
   waralee: WaraleeFront,
+  yuri: YuriFront,
 }
 
 /**
@@ -126,6 +142,7 @@ export const lineDrawingsBack = {
   cathrin: CathrinBack,
   charlie: CharlieBack,
   cornelius: CorneliusBack,
+  /*crux: CruxBack,*/
   /*devon: DevonBack,*/
   diana: DianaBack,
   gozer: GozerBack,
@@ -139,16 +156,18 @@ export const lineDrawingsBack = {
   /*octoplushy: OctoplushyBack,*/
   /*otis: OtisBack,*/
   /*penelope: PenelopeBack,*/
-  sarah: SarahBack,
-  sophie: SophieBack,
   sabrina: SabrinaBack,
+  sarah: SarahBack,
   simon: SimonBack,
+  /* skully: SkullyBack, */
+  sophie: SophieBack,
   teagan: TeaganBack,
   tristan: TristanBack,
   uma: UmaBack,
   umbra: UmbraBack,
   wahid: WahidBack,
   /*waralee: WaraleeBack,*/
+  yuri: YuriBack,
 }
 
 /**
@@ -174,6 +193,7 @@ export const lineDrawings = {
   cathrin: Cathrin,
   charlie: Charlie,
   cornelius: Cornelius,
+  crux: Crux,
   devon: Devon,
   diana: Diana,
   florence: Florence,
@@ -193,18 +213,27 @@ export const lineDrawings = {
   percy: Percy,
   noble: Noble,
   octoplushy: Octoplushy,
+  onyx: Onyx,
   otis: Otis,
   penelope: Penelope,
   sarah: Sarah,
-  sophie: Sophie,
+  shin: Shin,
   sabrina: Sabrina,
+  sandy: Sandy,
+  shelly: Shelly,
+  skully: Skully,
   simon: Simon,
+  sophie: Sophie,
+  sven: Sven,
   teagan: Teagan,
+  titan: Titan,
+  trayvon: Trayvon,
   tristan: Tristan,
   uma: Uma,
   umbra: Umbra,
   wahid: Wahid,
   waralee: Waralee,
+  yuri: Yuri,
 }
 
 /*
@@ -272,6 +301,10 @@ export {
   Cornelius,
   CorneliusFront,
   CorneliusBack,
+  // Crux
+  Crux,
+  CruxFront,
+  /*CruxBack,*/
   // Devon
   Devon,
   DevonFront,
@@ -340,6 +373,9 @@ export {
   Octoplushy,
   OctoplushyFront,
   /*OctoplushyBack,*/
+  //Onyx
+  Onyx,
+  OnyxFront,
   // Otis
   Otis,
   OtisFront,
@@ -348,22 +384,44 @@ export {
   Penelope,
   PenelopeFront,
   /*PenelopeBack,*/
+  //Sandy
+  Sandy,
+  SandyFront,
   // Sarah
   Sarah,
   SarahFront,
   SarahBack,
-  // Sophie
-  Sophie,
-  SophieFront,
-  SophieBack,
+  //Shelly
+  Shelly,
+  ShellyFront,
+  //Shin
+  Shin,
+  ShinFront,
   // Simon
   Simon,
   SimonFront,
   SimonBack,
+  // Sophie
+  Sophie,
+  SophieFront,
+  SophieBack,
+  // Skully
+  Skully,
+  SkullyFront,
+  // SkullyBack,
+  //Sven
+  Sven,
+  SvenFront,
   // Teagan
   Teagan,
   TeaganFront,
   TeaganBack,
+  //Titan
+  Titan,
+  TitanFront,
+  //Trayvon
+  Trayvon,
+  TrayvonFront,
   // Tristan
   Tristan,
   TristanFront,
@@ -384,4 +442,8 @@ export {
   Waralee,
   WaraleeFront,
   /*WaraleeBack,*/
+  //Yuri
+  Yuri,
+  YuriFront,
+  YuriBack,
 }

@@ -1,5 +1,4 @@
 import { decorateModel } from '../utils/model-decorator.mjs'
-import { log } from '../utils/log.mjs'
 
 /*
  * This model handles all confirmation updates
@@ -33,7 +32,7 @@ ConfirmationModel.prototype.guardedRead = async function ({ params }) {
   /*
    * Is the check set?
    */
-  //if (typeof params.check === 'undefined') return this.setResponse(404)
+  if (typeof params.check === 'undefined') return this.setResponse(404)
 
   /*
    * Attempt to read record from the database
@@ -43,7 +42,10 @@ ConfirmationModel.prototype.guardedRead = async function ({ params }) {
   /*
    * Does it exist?
    */
-  if (!this.record) return this.setResponse(404)
+  if (!this.record) {
+    this.log.debug(`Confirmation ${params.id} not found`)
+    return this.setResponse(404)
+  }
 
   /*
    * For types that do not require a check (submissions) return data
@@ -55,18 +57,23 @@ ConfirmationModel.prototype.guardedRead = async function ({ params }) {
   /*
    * Return data only if the check matches
    */
-  return this.clear.data.check === params.check
-    ? this.setResponse200({
-        confirmation: {
-          id: this.record.id,
-          check: this.clear.data.check,
-        },
-      })
-    : this.setResponse(404)
+  if (!this.clear.data.check === params.check) {
+    this.log.debug(
+      `Check did not match for ${this.record.type}. ${params.check} (${typeof params.check})  provided, ${this.clear.data.check} (${typeof this.clear.data.check}) expected`
+    )
+    return this.setResponse(404)
+  }
+
+  return this.setResponse200({
+    confirmation: {
+      id: this.record.id,
+      check: this.clear.data.check,
+    },
+  })
 }
 
 /*
- * Gets suggested sets/packs - Curators or higher only
+ * Gets suggested sets - Curators or higher only
  *
  * @param {user} object - The user as returned from middleware
  * @params {type} string - The confiramtion type
@@ -85,7 +92,7 @@ ConfirmationModel.prototype.getSuggested = async function ({ user }, type) {
   try {
     result = await this.prisma.confirmation.findMany({ where: { type } })
   } catch (err) {
-    log.warn(`Failed to search conifirmations with type ${type}`)
+    this.log.warn(`Failed to search conifirmations with type ${type}: ${err.message}`)
   }
   const list = []
   for (const confirmation of result) list.push(this.revealConfirmation(confirmation))
@@ -94,7 +101,7 @@ ConfirmationModel.prototype.getSuggested = async function ({ user }, type) {
 }
 
 /*
- * Removes a suggested set/pack - Curators or higher only
+ * Removes a suggested set - Curators or higher only
  *
  * @param {params} object - The request URL parameters
  * @param {user} object - The user as returned from middleware
@@ -133,7 +140,7 @@ ConfirmationModel.prototype.removeSuggested = async function ({ user, params }, 
   try {
     await this.delete()
   } catch (err) {
-    log.warn(err, 'Error while removing confirmation')
+    this.log.warn(err, `Error while removing confirmation: ${err.message}`)
   }
 
   return this.setResponse200({
@@ -154,14 +161,14 @@ ConfirmationModel.prototype.revealConfirmation = function (confirmation) {
     try {
       clear[field] = this.decrypt(confirmation[field])
     } catch (err) {
-      //console.log(err)
+      this.log.warn(`Failed to reveal confirmation: ${err.message}`)
     }
   }
   for (const field of this.jsonFields) {
     try {
       clear[field] = JSON.parse(clear[field])
     } catch (err) {
-      //console.log(err)
+      this.log.warn(`Failed to parse confirmation field ${field} as JSON: ${err.message}`)
     }
   }
 
