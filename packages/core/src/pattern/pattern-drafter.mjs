@@ -37,12 +37,19 @@ PatternDrafter.prototype.draft = function () {
     // Handle snap for pct options
     this.__loadAbsoluteOptionsSet(set)
     // draft all the parts for this set
-    for (const partName of this.pattern.config.draftOrder) {
+    // We use a while loop because adding parts during draft (via hooks)
+    // can change the draftOrder and even the config object itself.
+    let i = 0
+    while (i < this.pattern.config.draftOrder.length) {
+      const partName = this.pattern.config.draftOrder[i]
       if (this.pattern.__needs(partName, set)) {
-        this.draftPartForSet(partName, set)
+        if (!this.pattern.parts[set][partName]) {
+          this.draftPartForSet(partName, set)
+        }
       } else {
         this.activeStore.log.debug(`Part \`${partName}\` is not needed. Skipping part`)
       }
+      i++
     }
     this.pattern.__runHooks('postSetDraft')
   }

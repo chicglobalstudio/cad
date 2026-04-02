@@ -23,6 +23,8 @@ export const hidePresets = {
  * @param {Pattern} pattern the pattern whose config is being handled
  */
 export function PatternConfig(pattern) {
+  /** @type {Pattern} the pattern whose config is being handled */
+  this.pattern = pattern
   /** @type {Store} the pattern's store, for logging */
   this.store = pattern.store
 
@@ -46,6 +48,11 @@ export function PatternConfig(pattern) {
   this.partHide = {}
   /** @type {String[]} The order in which parts should be drafted */
   this.draftOrder = []
+
+  /** @type {Object} to store the initial part configurations */
+  __addNonEnumProp(this, '__rawParts', {})
+  /** @type {Object} the current dependency chain during discovery, for loop detection */
+  __addNonEnumProp(this, '__discoveryChain', [])
 
   /** @type {Object} to track when to overwrite options */
   __addNonEnumProp(this, '__mutated', {
@@ -92,7 +99,10 @@ PatternConfig.prototype.isPartValid = function (part) {
  * @param {Object} part
  */
 PatternConfig.prototype.addPart = function (part) {
-  if (this.isPartValid(part)) this.__addPart([part])
+  if (this.isPartValid(part)) {
+    this.__discoverPart(part)
+    this.__resolveDistancesAndOptions()
+  }
   return this
 }
 
@@ -127,6 +137,7 @@ PatternConfig.prototype.asConfig = function () {
     inject: this.inject,
     draftOrder: this.draftOrder,
     partHide: this.partHide,
+    __mutated: this.__mutated,
   }
 }
 
@@ -134,46 +145,232 @@ PatternConfig.prototype.asConfig = function () {
 // PRIVATE METHODS //
 /////////////////////
 
-/**
- * Add a part's configuration
- * Uses recursion to also add that part's dependencies
- * @private
- * @param  {Object[]} depChain an array starting with the current part to add and containing its dependents/descendents in order
- */
-PatternConfig.prototype.__addPart = function (depChain) {
-  // the current part is the head of the chain
-  const part = depChain[0]
-
-  // only process a part that hasn't already been processed
-  if (this.parts[part.name]) return
-
-  this.parts[part.name] = Object.freeze(part)
-  // if it hasn't been registered with a distance, do that now
-  if (typeof this.__mutated.partDistance[part.name] === 'undefined') {
-    // the longer the chain, the deeper the part is down it
-    this.__mutated.partDistance[part.name] = depChain.length
+PatternConfig.prototype.__discoverPart = function (part) {
+  // Check for circular dependencies
+  if (this.__discoveryChain.includes(part.name)) {
+    throw new Error(
+      `Circular dependency detected: ${this.__discoveryChain.join(' -> ')} -> ${part.name}`
+    )
   }
 
-  // Handle various hiding possibilities
-  this.__resolvePartHiding(part)
+  // If we've already discovered this part, we're done
+  if (this.__rawParts[part.name]) return
 
-  // resolve its dependencies
-  this.__resolvePartDependencies(depChain)
+  // Store the raw part
+  this.__rawParts[part.name] = part
 
-  // add the part's config
-  this.__addPartConfig(part)
+  // Add to discovery chain for loop detection in children
+  this.__discoveryChain.push(part.name)
 
-  // if it's a top level part
-  if (depChain.length === 1) {
-    // its resolved dependency list is a backwards representation of the draft order of its dependencies
-    for (var i = this.resolvedDependencies[part.name].length - 1; i >= 0; i--) {
-      let dep = this.resolvedDependencies[part.name][i]
-      // only add it if it's not already on the list from another part
-      if (this.draftOrder.indexOf(dep) === -1) this.draftOrder.push(dep)
+  // Discover dependencies
+  const deps = []
+  if (part.after) deps.push(...(Array.isArray(part.after) ? part.after : [part.after]))
+  if (part.from) deps.push(...(Array.isArray(part.from) ? part.from : [part.from]))
+  if (part.before) deps.push(...(Array.isArray(part.before) ? part.before : [part.before]))
+
+  for (const dep of deps) {
+    this.__discoverPart(dep)
+  }
+
+  // Remove from discovery chain
+  this.__discoveryChain.pop()
+}
+
+PatternConfig.prototype.__resolveDistancesAndOptions = function () {
+  // Reset everything except __rawParts
+  const designConfig = this.pattern.designConfig
+  this.plugins = { ...(designConfig.plugins || {}) }
+  this.options = { ...(designConfig.options || {}) }
+  this.measurements = [...(designConfig.measurements || [])]
+  this.optionalMeasurements = [...(designConfig.optionalMeasurements || [])]
+  this.inject = {}
+  this.directDependencies = {}
+  this.resolvedDependencies = {}
+  this.parts = {}
+  this.partHide = {}
+  this.draftOrder = []
+  this.__mutated.optionDistance = {}
+  this.__mutated.partDistance = {}
+  this.__mutated.hideDistance = {}
+  this.__hiding = { from: {}, after: {}, inherited: {}, always: {}, never: {} }
+
+  // Build initial graph
+  for (const name in this.__rawParts) {
+    this.__buildGraph(this.__rawParts[name])
+  }
+
+  // Finalize distances
+  this.__resolveDistances()
+
+  // Resolve transitive dependencies
+  this.__resolveTransitiveDependencies()
+
+  // Draft order calculation
+  this.__calculateDraftOrder()
+
+  // Resolve dependencies (hiding and inject)
+  this.__resolveHidingAndInjections()
+
+  // Apply part configurations (options, measurements, plugins) based on distances
+  // Sort parts by distance descending (most ancestral/highest distance first) so overrides work correctly
+  const sortedPartNames = Object.keys(this.parts).sort(
+    (a, b) => this.__mutated.partDistance[b] - this.__mutated.partDistance[a]
+  )
+
+  for (const name of sortedPartNames) {
+    this.__addPartConfig(this.parts[name])
+  }
+
+  // Update parent pattern config
+  this.pattern.config = this.asConfig()
+}
+
+PatternConfig.prototype.__resolveTransitiveDependencies = function () {
+  for (const name in this.parts) {
+    this.resolvedDependencies[name] = this.__getTransitiveDependencies(name)
+  }
+}
+
+PatternConfig.prototype.__getTransitiveDependencies = function (name) {
+  const transitive = new Set()
+  const stack = [...(this.directDependencies[name] || [])]
+  while (stack.length > 0) {
+    const dep = stack.pop()
+    if (!transitive.has(dep)) {
+      transitive.add(dep)
+      if (this.directDependencies[dep]) {
+        stack.push(...this.directDependencies[dep])
+      }
     }
+  }
+  return [...transitive]
+}
 
-    // add it last of all
-    this.draftOrder.push(part.name)
+PatternConfig.prototype.__buildGraph = function (part) {
+  if (this.parts[part.name]) return
+  this.parts[part.name] = Object.freeze(part)
+
+  // Initialize distance
+  this.__mutated.partDistance[part.name] = 1
+
+  // Recursively build dependencies
+  const deps = [
+    { type: 'after', val: part.after },
+    { type: 'from', val: part.from },
+    { type: 'before', val: part.before },
+  ]
+  for (const { type, val } of deps) {
+    if (val) {
+      const depsOfType = [].concat(val)
+      for (const dep of depsOfType) {
+        // Build graph relations (A depends on B means B drafted BEFORE A)
+        if (type === 'from' || type === 'after') {
+          // 'part' depends on 'dep'
+          this.__addDependency('directDependencies', part.name, dep.name)
+        } else if (type === 'before') {
+          // 'dep' depends on 'part'
+          this.__addDependency('directDependencies', dep.name, part.name)
+        }
+
+        // Recursively build graph for dependencies
+        this.__buildGraph(dep)
+      }
+    }
+  }
+}
+
+PatternConfig.prototype.__resolveDistances = function () {
+  const partCount = Object.keys(this.parts).length
+  let iterations = 0
+  let changed = true
+  while (changed) {
+    if (iterations > partCount) {
+      throw new Error('Circular dependency detected in part distances')
+    }
+    iterations++
+    changed = false
+    for (const name in this.parts) {
+      const currentDist = this.__mutated.partDistance[name]
+      const deps = this.directDependencies[name] || []
+      for (const depName of deps) {
+        // If A depends on B, B must be at least distance(A) + 1
+        const proposedDist = currentDist + 1
+        if (this.__mutated.partDistance[depName] < proposedDist) {
+          this.__mutated.partDistance[depName] = proposedDist
+          changed = true
+        }
+      }
+    }
+  }
+}
+
+PatternConfig.prototype.__resolveHidingAndInjections = function () {
+  // Process from LOW to HIGH distance (specific to generic)
+  const sortedPartNames = Object.keys(this.parts).sort(
+    (a, b) => this.__mutated.partDistance[a] - this.__mutated.partDistance[b]
+  )
+
+  for (const name of sortedPartNames) {
+    const part = this.parts[name]
+    this.__resolvePartHiding(part)
+
+    // Process direct dependencies (from, after)
+    const froms = [].concat(part.from || [])
+    const afters = [].concat(part.after || [])
+
+    for (const dep of froms) {
+      this.__handlePartDependencyOfType(part, dep.name, 'from')
+    }
+    for (const dep of afters) {
+      this.__handlePartDependencyOfType(part, dep.name, 'after')
+    }
+  }
+}
+
+PatternConfig.prototype.__calculateDraftOrder = function () {
+  // We use a topological sort to determine the draft order.
+  // Standard dependencies (from, after) mean the dependency must be drafted BEFORE the part.
+  // 'before' dependencies mean the part must be drafted BEFORE the dependency.
+
+  // Create an adjacency list of what must be drafted BEFORE what
+  const draftDeps = {}
+  for (const name in this.parts) {
+    draftDeps[name] = new Set()
+    const part = this.parts[name]
+    // Standard dependencies must be drafted before 'name'
+    if (part.from) [].concat(part.from).forEach((d) => draftDeps[name].add(d.name))
+    if (part.after) [].concat(part.after).forEach((d) => draftDeps[name].add(d.name))
+    // 'name' must be drafted before anything in its 'before' list
+    // (So those things must have 'name' as a draft dependency)
+  }
+
+  for (const name in this.parts) {
+    const part = this.parts[name]
+    if (part.before) {
+      ;[].concat(part.before).forEach((d) => {
+        if (draftDeps[d.name]) draftDeps[d.name].add(name)
+      })
+    }
+  }
+
+  const remaining = new Set(Object.keys(this.parts))
+  const drafted = new Set()
+
+  while (remaining.size > 0) {
+    let added = false
+    for (const name of remaining) {
+      const deps = draftDeps[name]
+      if ([...deps].every((d) => drafted.has(d))) {
+        this.draftOrder.push(name)
+        drafted.add(name)
+        remaining.delete(name)
+        added = true
+        break
+      }
+    }
+    if (!added) {
+      throw new Error('Circular dependency or impossible draft order detected')
+    }
   }
 }
 
@@ -210,6 +407,7 @@ PatternConfig.prototype.__addPartOptions = function (part) {
     const option = part.options[optionName]
     // get the priority of this option's current registration
     const optionDistance = this.__mutated.optionDistance[optionName]
+
     // if it's never been registered, or it's registered at a further distance
     if (!optionDistance || optionDistance > partDistance) {
       // Keep options immutable in the pattern or risk subtle bugs
@@ -221,6 +419,11 @@ PatternConfig.prototype.__addPartOptions = function (part) {
         optionDistance
           ? `🟣  __${optionName}__ option overwritten by \`${part.name}\``
           : `🔵  __${optionName}__ option loaded from part \`${part.name}\``
+      )
+    } else if (optionDistance === partDistance) {
+      // if it's already registered at the same distance, log a warning
+      this.store.log.warn(
+        `🟠  __${optionName}__ option is defined in multiple parts with the same priority (distance ${partDistance}).`
       )
     }
   }
@@ -295,8 +498,7 @@ PatternConfig.prototype.__addPartPlugins = function (part) {
     )
     // Handle [plugin, data] scenario
     if (Array.isArray(plugin)) {
-      const pluginObj = { ...plugin[0], data: plugin[1] }
-      plugin = pluginObj
+      plugin = { ...plugin[0], data: plugin[1] }
     }
     if (!plugins[name]) {
       // New plugin, so we load it
@@ -352,6 +554,11 @@ PatternConfig.prototype.__resolvePartHiding = function (part) {
   // no config, nothing to do
   if (!hide) return
 
+  // add the dependency hiding instructions if they haven't already been set
+  depTypes.concat('inherited').forEach((k) => {
+    if (this.__hiding[k][part.name] === undefined) this.__hiding[k][part.name] = hide[k]
+  })
+
   // get the part's option priority
   const partDistance = this.__mutated.partDistance?.[part.name]
   // get the current distances that dictate if this part should never or always be hidden
@@ -382,61 +589,6 @@ PatternConfig.prototype.__resolvePartHiding = function (part) {
       })
     }
   })
-
-  // add the dependency hiding instructions if they haven't already been set
-  depTypes.concat('inherited').forEach((k) => {
-    if (this.__hiding[k][part.name] === undefined) this.__hiding[k][part.name] = hide[k]
-  })
-}
-/**
- * Recursively register part dependencies
- * triggers {@link __addPart} on new parts found during resolution
- * @param   {Object[]} depChain an array starting with the current part to register and containing its dependents/descendents in order
- * @return  {PatternConfig}          this
- * @private
- */
-PatternConfig.prototype.__resolvePartDependencies = function (depChain) {
-  // the current part is the head of the chain
-  const part = depChain[0]
-  // get or make its array of resolved dependencies
-  this.resolvedDependencies[part.name] = this.resolvedDependencies[part.name] || []
-
-  // for each dependency type (from, after)
-  depTypes.forEach((d) => {
-    // if the part has dependencies of that type
-    if (part[d]) {
-      // enforce an array
-      const depsOfType = [].concat(part[d])
-
-      // loop through backwards so that we're resolving last to first
-      // this order is necessary so that when we add the reversed chain to the draft order
-      // afters are included in the order they were listed in the config, but recursive
-      // resolution order is also correct
-      for (var i = depsOfType.length - 1; i >= 0; i--) {
-        const dot = depsOfType[i]
-
-        // add it as a direct dependency of the current part
-        this.__addDependency('directDependencies', part.name, dot.name)
-        // add it as a resolved dependency of all parts in the chain
-        depChain.forEach((c) => this.__addDependency('resolvedDependencies', c.name, dot.name))
-
-        // handle hiding and injecting
-        this.__handlePartDependencyOfType(part, dot.name, d)
-
-        // if the dependency isn't registered, register it
-        if (!this.parts[dot.name]) {
-          // add the part's configuration. this will recursively add the part's dependencies to all parts in the chain
-          this.__addPart([dot, ...depChain])
-        } else {
-          // if it's already registered, recursion won't happen, but we still need to add its resolved dependencies to all parts in the chain
-          this.__resolvePartDependencies([dot, ...depChain])
-        }
-      }
-    }
-  })
-
-  // now that the chain has been registered, recalculate the part distances
-  this.__resolveMutatedPartDistance(part.name)
 }
 
 /**
@@ -447,6 +599,7 @@ PatternConfig.prototype.__resolvePartDependencies = function (depChain) {
  * @private
  */
 PatternConfig.prototype.__addDependency = function (dependencyList, partName, depName) {
+  if (partName === depName) return this
   this[dependencyList][partName] = this[dependencyList][partName] || []
 
   // if it's already in the dependency list, take it out because it needs to be put on the end
@@ -483,31 +636,4 @@ PatternConfig.prototype.__handlePartDependencyOfType = function (part, depName, 
   // for all depependency types, from and inherited are dictated by the dependendent part's policy
   this.__hiding.from[depName] = hideInherited
   this.__hiding.inherited[depName] = hideInherited
-}
-
-/**
- * Resolve part option priority
- * Recursively bumps priorities down the dependency chain
- * @param   {string} partName the name of the part to resolve
- * @private
- */
-PatternConfig.prototype.__resolveMutatedPartDistance = function (partName) {
-  // if the part has no dependencies, bail
-  if (!this.directDependencies[partName]) return
-
-  // propose that each of the part's direct dependencies should be at a distance 1 further than the part's distance
-  let proposedDependencyDistance = this.__mutated.partDistance[partName] + 1
-  // check each direct dependency
-  this.directDependencies[partName].forEach((dependency) => {
-    // if the dependency doesn't have a distance, or that distance is less than the proposal
-    if (
-      typeof this.__mutated.partDistance[dependency] === 'undefined' ||
-      this.__mutated.partDistance[dependency] < proposedDependencyDistance
-    ) {
-      // set the new distance
-      this.__mutated.partDistance[dependency] = proposedDependencyDistance
-      // bump the dependency's dependencies as well
-      this.__resolveMutatedPartDistance(dependency)
-    }
-  })
 }
