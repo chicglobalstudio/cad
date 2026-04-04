@@ -344,9 +344,7 @@ export const yoke = {
       max: 15,
       menu: 'style.yoke',
     },
-    yokeCurveControl: {
-      pct: 70,
-    },
+    yokeCurveControl: 0.7,
 
     yokeRecoveryShift: {
       pct: 0.5,

@@ -549,9 +549,7 @@ export const front = {
       menu: 'style.pocket.advanced',
     },
 
-    fitKnee: {
-      bool: false,
-    },
+    fitKnee: false,
 
     outseamAngle: {
       deg: 9,
@@ -573,13 +571,9 @@ export const front = {
       menu: 'style',
     },
 
-    hemControlPointRatio: {
-      pct: 50,
-    },
+    hemControlPointRatio: 0.5,
 
-    seatCurveControlRatio: {
-      pct: 50,
-    },
+    seatCurveControlRatio: 0.5,
 
     hemExtraSeamAllowance: {
       pct: 600,
