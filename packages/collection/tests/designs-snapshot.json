@@ -24,7 +24,6 @@
       },
       "bicepsEase": 0.05,
       "brianFitCollar": false,
-      "brianFitSleeve": false,
       "chestEase": {
         "pct": 8,
         "min": 0,
@@ -65,6 +64,7 @@
         "max": 60,
         "menu": "style"
       },
+      "libraryFitSleeve": false,
       "necklineBend": {
         "pct": 100,
         "min": 40,
@@ -634,19 +634,19 @@
   "bent": {
     "options": {
       "acrossBackFactor": {
-        "pct": 97,
+        "pct": 98,
         "min": 93,
         "max": 100,
         "menu": "advanced"
       },
       "armholeDepth": {
-        "pct": 5,
+        "pct": 2,
         "min": -10,
         "max": 50,
         "menu": "[Function]"
       },
       "armholeDepthFactor": {
-        "pct": 60,
+        "pct": 55,
         "min": 50,
         "max": 70,
         "menu": "[Function]"
@@ -658,25 +658,24 @@
         "menu": "advanced"
       },
       "bicepsEase": {
-        "pct": 20,
-        "min": 10,
-        "max": 40,
+        "pct": 15,
+        "min": 0,
+        "max": 50,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
-        "pct": 8,
+        "pct": 15,
         "min": -4,
-        "max": 20,
+        "max": 35,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
         "menu": "fit"
       },
       "collarEase": {
-        "pct": 3.5,
+        "pct": 5,
         "min": 0,
         "max": 10,
         "toAbs": "[Function]",
@@ -685,9 +684,9 @@
       },
       "collarFactor": 4.8,
       "cuffEase": {
-        "pct": 40,
-        "min": 2,
-        "max": 100,
+        "pct": 20,
+        "min": 0,
+        "max": 200,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
         "menu": "fit"
@@ -697,9 +696,9 @@
         "menu": "[Function]"
       },
       "frontArmholeDeeper": {
-        "pct": 0.5,
+        "pct": 0.2,
         "min": 0,
-        "max": 1.5,
+        "max": 0.5,
         "menu": "advanced"
       },
       "legacyArmholeDepth": {
@@ -710,8 +709,10 @@
         "pct": 0,
         "min": -4,
         "max": 60,
-        "menu": "fit"
+        "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockTwoPartSleeve": false,
       "s3Armhole": {
         "pct": 0,
         "min": -100,
@@ -784,9 +785,9 @@
       "brian.base",
       "brian.back",
       "brian.front",
-      "bent.sleeve",
-      "bent.topSleeve",
-      "bent.underSleeve"
+      "library.twoPartSleeve",
+      "library.topsleeve",
+      "library.undersleeve"
     ]
   },
   "bibi": {
@@ -866,7 +867,6 @@
         "toAbs": "[Function]"
       },
       "brianFitCollar": false,
-      "brianFitSleeve": true,
       "bustEase": {
         "pct": 0,
         "min": 0,
@@ -953,6 +953,8 @@
         "max": 30,
         "menu": "style.length"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
       "necklineBend": {
         "pct": 50,
         "min": 0,
@@ -971,6 +973,7 @@
         "max": 90,
         "menu": "style"
       },
+      "optionPrefix": "",
       "ribbingHeight": {
         "pct": 10,
         "min": 5,
@@ -1016,6 +1019,7 @@
         "max": 110,
         "menu": "[Function]"
       },
+      "sleeveLengthBonus": 0,
       "sleeveWidthGuarantee": 0.85,
       "sleevecapBackFactorX": {
         "pct": 60,
@@ -1196,7 +1200,7 @@
       "bibi.waistband",
       "brian.back",
       "brian.front",
-      "brian.sleevecap",
+      "library.sleeve",
       "bibi.cuff",
       "bibi.sleeve",
       "bibi.back",
@@ -1617,7 +1621,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 15,
         "min": -4,
@@ -1663,6 +1666,9 @@
         "max": 60,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "s3Armhole": {
         "pct": 0,
         "min": -100,
@@ -1836,8 +1842,7 @@
       "brian.base",
       "brian.back",
       "brian.front",
-      "brian.sleevecap",
-      "brian.sleeve"
+      "library.sleeve"
     ]
   },
   "bruce": {
@@ -1909,7 +1914,7 @@
         "menu": "fit"
       },
       "armholeDepth": {
-        "pct": 5,
+        "pct": 2,
         "min": -10,
         "max": 50,
         "menu": "[Function]"
@@ -1942,7 +1947,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "buttonSpacingHorizontal": {
         "pct": 43.5,
         "min": 15,
@@ -2071,6 +2075,8 @@
         "menu": "style"
       },
       "lengthBonus": 0,
+      "libraryFitSleeve": true,
+      "mockTwoPartSleeve": false,
       "pocketFlapRadius": {
         "pct": 15,
         "min": 0,
@@ -2206,14 +2212,15 @@
       "carlita.frontLining",
       "carlita.side",
       "carlton.back",
+      "carlita.back",
       "carlton.backStay",
       "carlton.tail",
       "carlton.belt",
-      "bent.sleeve",
-      "bent.topSleeve",
-      "carlton.topSleeve",
-      "bent.underSleeve",
-      "carlton.underSleeve",
+      "library.twoPartSleeve",
+      "library.topsleeve",
+      "carlton.topsleeve",
+      "library.undersleeve",
+      "carlton.undersleeve",
       "carlton.collarStand",
       "carlton.collar",
       "carlton.cuffFacing",
@@ -2236,7 +2243,7 @@
         "menu": "fit"
       },
       "armholeDepth": {
-        "pct": 5,
+        "pct": 2,
         "min": -10,
         "max": 50,
         "menu": "[Function]"
@@ -2269,7 +2276,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "buttonSpacingHorizontal": {
         "pct": 43.5,
         "min": 15,
@@ -2400,6 +2406,8 @@
         "menu": "style"
       },
       "lengthBonus": 0,
+      "libraryFitSleeve": true,
+      "mockTwoPartSleeve": false,
       "pocketFlapRadius": {
         "pct": 15,
         "min": 0,
@@ -2534,11 +2542,11 @@
       "carlton.back",
       "carlton.backStay",
       "carlton.tail",
-      "bent.sleeve",
-      "bent.topSleeve",
-      "carlton.topSleeve",
-      "bent.underSleeve",
-      "carlton.underSleeve",
+      "library.twoPartSleeve",
+      "library.topsleeve",
+      "carlton.topsleeve",
+      "library.undersleeve",
+      "carlton.undersleeve",
       "carlton.belt",
       "carlton.collarStand",
       "carlton.collar",
@@ -2968,6 +2976,7 @@
       },
       "pctAtoC": 0.25,
       "pctAtoO": 0.5,
+      "pctAtoT": 0.33333,
       "pctJtoA": 0.25,
       "pctKtoH": 0.7,
       "pctKtoRout": 0.15,
@@ -3026,6 +3035,263 @@
       "cornelius.zipperguard"
     ]
   },
+  "crux": {
+    "options": {
+      "articulatedKnee": {
+        "bool": true,
+        "menu": "[Function]",
+        "order": "150"
+      },
+      "articulatedKneeAngle": 70,
+      "articulatedKneeDartSize": 0.026,
+      "articulatedKneeSize": 0.15,
+      "backPocketCargo": {
+        "bool": false,
+        "menu": "[Function]",
+        "order": "134"
+      },
+      "backPocketCargoWidth": {
+        "pct": 2,
+        "min": 0.3,
+        "max": 5,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]",
+        "order": "136"
+      },
+      "backPocketInside": {
+        "bool": false,
+        "menu": "[Function]",
+        "order": "132"
+      },
+      "backPocketType": {
+        "dflt": "standard",
+        "list": [
+          "standard",
+          "hole",
+          "square",
+          "diamond"
+        ],
+        "menu": "style.pockets",
+        "order": "130"
+      },
+      "bandBelowKnee": 0.25,
+      "curvedDartBottomControlOffset": 0.4,
+      "curvedDartControlAngle": 2,
+      "curvedDartTopControlOffset": 0.2,
+      "curvedDarts": {
+        "bool": true,
+        "menu": "style",
+        "order": "180"
+      },
+      "dartPosition": 0.55,
+      "flyWidth": {
+        "pct": 3.8,
+        "min": 2,
+        "max": 6,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "advanced",
+        "order": "902"
+      },
+      "frontPocketCargo": {
+        "bool": false,
+        "menu": "[Function]",
+        "order": "124"
+      },
+      "frontPocketCargoWidth": {
+        "pct": 2,
+        "min": 0.3,
+        "max": 5,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]",
+        "order": "126"
+      },
+      "frontPocketInside": {
+        "bool": false,
+        "menu": "style.pockets",
+        "order": "122"
+      },
+      "frontPocketType": {
+        "dflt": "standard",
+        "list": [
+          "standard",
+          "hole",
+          "square",
+          "diamond"
+        ],
+        "menu": "style.pockets",
+        "order": "120"
+      },
+      "fullness": {
+        "pct": 0,
+        "min": 0,
+        "max": 25,
+        "menu": "fit",
+        "order": "240"
+      },
+      "gussetDepth": {
+        "pct": 20,
+        "min": 5,
+        "max": 25,
+        "menu": "fit.gusset",
+        "order": "224"
+      },
+      "gussetExtraSpace": {
+        "pct": 0,
+        "min": 0,
+        "max": 100,
+        "menu": "fit.gusset",
+        "order": "222"
+      },
+      "gussetWidthBack": {
+        "pct": 15,
+        "min": 5,
+        "max": 20,
+        "menu": "fit.gusset",
+        "order": "228"
+      },
+      "gussetWidthFront": {
+        "pct": 25,
+        "min": 20,
+        "max": 50,
+        "menu": "fit.gusset",
+        "order": "226"
+      },
+      "hemLength": {
+        "pct": 3,
+        "min": 1,
+        "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]",
+        "order": "162"
+      },
+      "hemType": {
+        "dflt": "hem",
+        "list": [
+          "hem",
+          "ribknit"
+        ],
+        "menu": "[Function]",
+        "order": "160"
+      },
+      "hipsShift": {
+        "pct": 0,
+        "min": -10,
+        "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit",
+        "order": "250"
+      },
+      "legLength": {
+        "dflt": "long",
+        "list": [
+          "long",
+          "capris",
+          "shorts",
+          "custom"
+        ],
+        "menu": "style",
+        "order": "110"
+      },
+      "legLengthCustom": {
+        "pct": 95,
+        "min": 40,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]",
+        "order": "112"
+      },
+      "pctAtoC": 0.25,
+      "pctAtoO": 0.5,
+      "pctAtoT": 0.22,
+      "pctJtoA": 0.25,
+      "pctKtoH": 0.7,
+      "pctKtoRout": 0.08,
+      "pctKtoRup": 0.2,
+      "pctRtoKdown": 0.5,
+      "pctRtoKin": 2,
+      "pctRtoZin": 0.75,
+      "pctRtoZup": 0.25,
+      "pctSeatAdjustment": 0.5,
+      "pctUtoA": 0.25,
+      "pctZtoR": 0.35,
+      "ventLength": 0.7,
+      "waistBandWidth": {
+        "pct": 3.2,
+        "min": 1,
+        "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style",
+        "order": "144"
+      },
+      "waistReduction": {
+        "pct": 0,
+        "min": 0,
+        "max": 10,
+        "menu": "fit",
+        "order": "202"
+      },
+      "waistbandBelowWaist": 0,
+      "waistbandLower": {
+        "pct": 80,
+        "min": 0,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style",
+        "order": "142"
+      },
+      "waistbandType": {
+        "dflt": "standard",
+        "list": [
+          "standard",
+          "elastic",
+          "ribknit"
+        ],
+        "menu": "style",
+        "order": "140"
+      }
+    },
+    "measurements": [
+      "heel",
+      "hips",
+      "inseam",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToHips",
+      "waistToKnee",
+      "waistToSeat"
+    ],
+    "optionalMeasurements": [],
+    "parts": [
+      "cornelius.frontpoints",
+      "crux.basepoints",
+      "crux.frontpocketpoints",
+      "crux.front",
+      "crux.backpocketpoints",
+      "crux.back",
+      "crux.gusset",
+      "crux.flyshield",
+      "crux.frontpocket",
+      "crux.frontpocketcargo",
+      "crux.frontpocketfacing",
+      "crux.backpocket",
+      "crux.backpocketcargo",
+      "crux.backpocketfacing",
+      "crux.waistband",
+      "crux.waistbanda"
+    ]
+  },
   "devon": {
     "options": {
       "acrossBackFactor": {
@@ -3062,7 +3328,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 20,
         "min": 0,
@@ -3083,8 +3348,10 @@
       "collarWidthRatio": 0.3425196850393701,
       "cuffEase": {
         "pct": 40,
-        "min": 0,
-        "max": 200,
+        "min": 2,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "cuffWidth": {
@@ -3134,6 +3401,8 @@
         "max": 40,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockTwoPartSleeve": false,
       "neckDrop": {
         "pct": 6,
         "min": 0,
@@ -3253,9 +3522,7 @@
       "devon.backSide",
       "devon.backYoke",
       "devon.front",
-      "brian.back",
-      "brian.front",
-      "bent.sleeve",
+      "library.twoPartSleeve",
       "devon.sleeve",
       "devon.cuff",
       "devon.frontFacing",
@@ -3303,7 +3570,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 0,
         "min": -10,
@@ -3356,6 +3622,9 @@
         "max": 50,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "s3Armhole": 0,
       "s3Collar": 0,
       "shoulderEase": {
@@ -3532,8 +3801,7 @@
       "brian.front",
       "diana.front",
       "diana.back",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "diana.sleeve"
     ]
   },
@@ -3826,7 +4094,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 15,
         "min": -4,
@@ -3910,6 +4177,9 @@
         "max": 60,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "pocket": {
         "bool": true,
         "menu": "style"
@@ -4125,8 +4395,7 @@
       "huey.back",
       "brian.front",
       "huey.front",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "huey.sleeve",
       "huey.pocket",
       "huey.hood",
@@ -4164,7 +4433,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 8,
         "min": 4,
@@ -4205,6 +4473,9 @@
         "max": 20,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "pocketWidth": {
         "pct": 50,
         "min": 35,
@@ -4278,8 +4549,7 @@
       "brian.front",
       "hugo.front",
       "hugo.back",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "hugo.sleeve",
       "hugo.pocket",
       "hugo.pocketFacing",
@@ -4337,7 +4607,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "buttonLength": {
         "pct": 30,
         "min": 30,
@@ -4456,9 +4725,9 @@
         "menu": "collar"
       },
       "cuffEase": {
-        "pct": 20,
-        "min": 0,
-        "max": 200,
+        "pct": 40,
+        "min": 2,
+        "max": 100,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
         "menu": "fit"
@@ -4585,6 +4854,8 @@
         "max": 25,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
+      "mockTwoPartSleeve": false,
       "pocketFoldover": {
         "pct": 25,
         "min": 15,
@@ -4703,11 +4974,11 @@
       "jaeger.pocketLining",
       "jaeger.chestPocketWelt",
       "jaeger.chestPocketBag",
-      "bent.sleeve",
-      "bent.topSleeve",
-      "jaeger.topSleeve",
-      "bent.underSleeve",
-      "jaeger.underSleeve",
+      "library.twoPartSleeve",
+      "library.topsleeve",
+      "jaeger.topsleeve",
+      "library.undersleeve",
+      "jaeger.undersleeve",
       "jaeger.innerPocketBag",
       "jaeger.innerPocketWelt"
     ]
@@ -4831,7 +5102,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "bustDart": {
         "bool": false,
         "menu": "fit.bust"
@@ -4849,8 +5119,8 @@
         "menu": "fit.bust"
       },
       "chestEase": {
-        "pct": 15,
-        "min": 0,
+        "pct": 10,
+        "min": -15,
         "max": 50,
         "menu": "fit"
       },
@@ -4862,7 +5132,7 @@
       },
       "collarEase": {
         "pct": 2,
-        "min": 0,
+        "min": -10,
         "max": 50,
         "menu": "fit"
       },
@@ -4898,8 +5168,8 @@
         "menu": "fit.bust"
       },
       "hipsEase": {
-        "pct": 8,
-        "min": 0,
+        "pct": 10,
+        "min": -15,
         "max": 50,
         "menu": "fit"
       },
@@ -4913,12 +5183,15 @@
         "max": 60,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
       "neckShiftForward": {
         "pct": 0,
         "min": 0,
         "max": 40,
         "menu": "style"
       },
+      "optionPrefix": "",
       "placketwidth": {
         "pct": 3,
         "min": 0,
@@ -5200,8 +5473,7 @@
       "jett.front",
       "jett.back",
       "jett.yoke",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "jett.sleeve",
       "jett.waistband",
       "jett.waistband_ends",
@@ -5209,6 +5481,190 @@
       "jett.collar_ribbing",
       "jett.pocket_bag_front",
       "jett.cuff"
+    ]
+  },
+  "library": {
+    "options": {
+      "cuffEase": {
+        "pct": 40,
+        "min": 2,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "mockRectangle": false,
+      "mockSleeve": false,
+      "mockTwoPartSleeve": false,
+      "noSa": false,
+      "optionPrefix": "",
+      "rectangleHeight": {
+        "pct": 100,
+        "min": 50,
+        "max": 150,
+        "menu": "rectangle"
+      },
+      "rectangleWidth": {
+        "pct": 100,
+        "min": 50,
+        "max": 150,
+        "menu": "rectangle"
+      },
+      "seamClasses": "fabric",
+      "sleeveBend": {
+        "deg": 10,
+        "min": 0,
+        "max": 20,
+        "menu": "fit"
+      },
+      "sleeveLengthBonus": {
+        "pct": 0,
+        "min": -40,
+        "max": 10,
+        "menu": "style"
+      },
+      "sleeveWidthGuarantee": {
+        "pct": 90,
+        "min": 25,
+        "max": 100,
+        "menu": "advanced"
+      },
+      "sleevecapBackFactorX": {
+        "pct": 60,
+        "min": 35,
+        "max": 65,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapBackFactorY": {
+        "pct": 33,
+        "min": 30,
+        "max": 65,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapEase": {
+        "pct": 0,
+        "min": 0,
+        "max": 10,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapFrontFactorX": {
+        "pct": 55,
+        "min": 35,
+        "max": 65,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapFrontFactorY": {
+        "pct": 33,
+        "min": 30,
+        "max": 65,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapHeight": {
+        "pct": 45,
+        "min": 40,
+        "max": 60,
+        "menu": "advanced"
+      },
+      "sleevecapQ1Offset": {
+        "pct": 1.7,
+        "min": 0,
+        "max": 7,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ1Spread1": {
+        "pct": 10,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ1Spread2": {
+        "pct": 15,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ2Offset": {
+        "pct": 3.5,
+        "min": 0,
+        "max": 7,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ2Spread1": {
+        "pct": 15,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ2Spread2": {
+        "pct": 10,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ3Offset": {
+        "pct": 2.5,
+        "min": 0,
+        "max": 7,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ3Spread1": {
+        "pct": 10,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ3Spread2": {
+        "pct": 8,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ4Offset": {
+        "pct": 1,
+        "min": 0,
+        "max": 7,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ4Spread1": {
+        "pct": 7,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapQ4Spread2": {
+        "pct": 6.3,
+        "min": 4,
+        "max": 20,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapTopFactorX": {
+        "pct": 50,
+        "min": 25,
+        "max": 75,
+        "menu": "advanced.sleevecap"
+      },
+      "sleevecapTopFactorY": {
+        "pct": 45,
+        "min": 35,
+        "max": 125,
+        "menu": "advanced.sleevecap"
+      }
+    },
+    "measurements": [
+      "biceps",
+      "hpsToWaistBack",
+      "shoulderToElbow",
+      "shoulderToWrist",
+      "waistToArmpit",
+      "wrist"
+    ],
+    "optionalMeasurements": [],
+    "parts": [
+      "library.rectangle",
+      "library.sleeve",
+      "library.twoPartSleeve",
+      "library.topsleeve",
+      "library.undersleeve"
     ]
   },
   "lily": {
@@ -5705,6 +6161,22 @@
   "noble": {
     "options": {
       "acrossBackFactor": 0.925,
+      "armholeDartCurvePoint": {
+        "pct": 20,
+        "min": -20,
+        "max": 90,
+        "menu": "[Function]"
+      },
+      "armholeDartCurveWidth": {
+        "pct": 70,
+        "min": 10,
+        "max": 90,
+        "menu": "[Function]"
+      },
+      "armholeDartCurved": {
+        "bool": true,
+        "menu": "[Function]"
+      },
       "armholeDartPosition": {
         "pct": 50,
         "min": 10,
@@ -6973,15 +7445,15 @@
       "fitKnee": false,
       "frontPocketFlapSize": {
         "pct": 3,
-        "min": 3,
-        "max": 3,
+        "min": 2,
+        "max": 4,
         "snap": {
           "metric": 1,
           "imperial": 0.79375
         },
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": false
+        "menu": "[Function]"
       },
       "frontPocketHeelRatio": 0.4,
       "frontPockets": {
@@ -7281,6 +7753,254 @@
       "penelope.waistband"
     ]
   },
+  "percy": {
+    "options": {
+      "crossSeamCurveAngle": {
+        "deg": 12,
+        "min": 0,
+        "max": 20,
+        "menu": "advanced"
+      },
+      "crossSeamCurveBend": {
+        "pct": 65,
+        "min": 45,
+        "max": 85,
+        "menu": "advanced"
+      },
+      "crossSeamCurveStart": {
+        "pct": 85,
+        "min": 60,
+        "max": 100,
+        "menu": "advanced"
+      },
+      "crotchDrop": {
+        "pct": 2,
+        "min": 0,
+        "max": 15,
+        "menu": "style"
+      },
+      "crotchSeamCurveAngle": {
+        "deg": 25,
+        "min": 0,
+        "max": 35,
+        "menu": "advanced"
+      },
+      "crotchSeamCurveBend": {
+        "pct": 80,
+        "min": 45,
+        "max": 100,
+        "menu": "advanced"
+      },
+      "crotchSeamCurveStart": {
+        "pct": 80,
+        "min": 60,
+        "max": 95,
+        "menu": "advanced"
+      },
+      "cuffWidth": {
+        "pct": 5,
+        "min": 1,
+        "max": 15,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style"
+      },
+      "fitCrossSeam": true,
+      "fitCrossSeamBack": true,
+      "fitCrossSeamFront": true,
+      "fitGuides": true,
+      "fitKnee": {
+        "bool": false,
+        "menu": "style"
+      },
+      "frontPanelPercentage": {
+        "pct": 50,
+        "min": 33,
+        "max": 75,
+        "menu": "style.panel"
+      },
+      "frontPleat": {
+        "bool": true,
+        "menu": "style.pleat"
+      },
+      "frontPleatDisplayLength": {
+        "pct": 8,
+        "min": 1,
+        "max": 20,
+        "menu": "[Function]",
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]"
+      },
+      "frontPleatPosition": {
+        "pct": 50,
+        "min": 10,
+        "max": 90,
+        "menu": "[Function]"
+      },
+      "frontPleatWidth": {
+        "pct": 6.4,
+        "min": 0,
+        "max": 10,
+        "menu": "[Function]",
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]"
+      },
+      "grainlinePosition": {
+        "pct": 45,
+        "min": 30,
+        "max": 60,
+        "menu": "advanced"
+      },
+      "hemRatio": {
+        "pct": 250,
+        "min": 100,
+        "max": 400,
+        "menu": "[Function]"
+      },
+      "kneeEase": {
+        "pct": 6,
+        "min": 1,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "legBalance": {
+        "pct": 57.5,
+        "min": 52.5,
+        "max": 62.5,
+        "menu": "advanced"
+      },
+      "lengthBonus": 0,
+      "lengthInseam": {
+        "pct": 25,
+        "min": 5,
+        "max": 100,
+        "menu": "style",
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]"
+      },
+      "pocketBottomCurve": {
+        "pct": 30,
+        "min": 10,
+        "max": 75,
+        "menu": "style.panel.advanced"
+      },
+      "pocketCurveControl": {
+        "pct": 50,
+        "max": 80,
+        "min": 10,
+        "menu": "style.panel.advanced"
+      },
+      "pocketDepth": {
+        "pct": 60,
+        "max": 80,
+        "min": 20,
+        "menu": "style",
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]"
+      },
+      "pocketFacingUnderlap": {
+        "pct": 50,
+        "min": 25,
+        "max": 80,
+        "menu": "style.panel.advanced"
+      },
+      "pocketOpeningDepth": {
+        "pct": 11,
+        "min": 5,
+        "max": 25,
+        "menu": "style.panel"
+      },
+      "seatEase": {
+        "pct": 7,
+        "min": 2,
+        "max": 12,
+        "menu": "fit"
+      },
+      "slashIterations": {
+        "count": 8,
+        "min": 1,
+        "max": 24,
+        "menu": "[Function]"
+      },
+      "spread": {
+        "bool": true,
+        "menu": "style.spread"
+      },
+      "useWaistAngleFor": {
+        "dflt": "both",
+        "list": [
+          "both",
+          "backOnly",
+          "frontOnly"
+        ],
+        "menu": "style"
+      },
+      "waistAngle": {
+        "deg": 0,
+        "min": -20,
+        "max": 20,
+        "menu": "style"
+      },
+      "waistBalance": {
+        "pct": 60,
+        "min": 30,
+        "max": 90,
+        "menu": "advanced"
+      },
+      "waistEase": {
+        "pct": 2,
+        "min": 0,
+        "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "waistHeight": {
+        "pct": 75,
+        "min": 0,
+        "max": 100,
+        "menu": "style"
+      },
+      "waistbandWidth": {
+        "pct": 10,
+        "min": 4,
+        "max": 20,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style.panel"
+      }
+    },
+    "measurements": [
+      "crossSeam",
+      "crossSeamFront",
+      "inseam",
+      "knee",
+      "seat",
+      "seatBack",
+      "waist",
+      "waistBack",
+      "waistToFloor",
+      "waistToHips",
+      "waistToKnee",
+      "waistToSeat",
+      "waistToUpperLeg"
+    ],
+    "optionalMeasurements": [],
+    "parts": [
+      "titan.back",
+      "titan.front",
+      "percy.front",
+      "percy.back",
+      "percy.cuff",
+      "percy.waist_front",
+      "percy.waist_side",
+      "percy.waist_back",
+      "percy.pocket",
+      "percy.pocket_facing"
+    ]
+  },
   "sabrina": {
     "options": {
       "armpitAdjustment": {
@@ -7351,6 +8071,12 @@
         },
         "toAbs": "[Function]",
         "fromAbs": "[Function]"
+      },
+      "frontArmholeOpening": {
+        "pct": 5,
+        "min": 0,
+        "max": 15,
+        "menu": "[Function]"
       },
       "fullSa": {
         "bool": false,
@@ -7440,6 +8166,10 @@
         "pct": 40,
         "min": 20,
         "max": 60,
+        "menu": "advanced"
+      },
+      "useLegacyArmholePosition": {
+        "bool": false,
         "menu": "advanced"
       },
       "verticalStretch": {
@@ -7603,12 +8333,12 @@
         "fromAbs": "[Function]",
         "menu": "advanced"
       },
-      "cutBackOnFold": {
-        "bool": true,
+      "centerBackSeam": {
+        "bool": false,
         "menu": "style"
       },
-      "cutFrontOnFold": {
-        "bool": true,
+      "centerFrontSeam": {
+        "bool": false,
         "menu": "style"
       },
       "extraSeatEase": {
@@ -7617,7 +8347,7 @@
         "max": 20,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": "advanced"
+        "menu": "fit"
       },
       "extraWaistEase": {
         "pct": 0,
@@ -7625,7 +8355,7 @@
         "max": 20,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": "advanced"
+        "menu": "fit"
       },
       "frontDartLength": {
         "pct": 58,
@@ -7658,8 +8388,9 @@
         "max": 20,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": "fit"
+        "menu": "advanced"
       },
+      "showExpandNotification": true,
       "sideSeamCurveOffset": {
         "pct": 2.5,
         "min": 0,
@@ -7680,7 +8411,7 @@
         "max": 30,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": "fit"
+        "menu": "advanced"
       },
       "waistEaseFront": {
         "pct": 10,
@@ -7688,7 +8419,7 @@
         "max": 20,
         "toAbs": "[Function]",
         "fromAbs": "[Function]",
-        "menu": "fit"
+        "menu": "advanced"
       },
       "waistRise": {
         "pct": 6,
@@ -7975,7 +8706,7 @@
       },
       "barrelCuffNarrowButton": {
         "bool": true,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "bicepsEase": {
         "pct": 15,
@@ -7993,16 +8724,18 @@
         "pct": 15,
         "min": 10,
         "max": 20,
+        "toAbs": "[Function]",
         "menu": "advanced"
       },
       "boxPleatWidth": {
         "pct": 7,
         "min": 4,
         "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "advanced"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "buttonFreeLength": {
         "pct": 2,
         "min": -10,
@@ -8021,12 +8754,15 @@
         "pct": 5,
         "min": 2,
         "max": 8,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttonholePlacketFoldWidth": {
         "pct": 16,
         "min": 8,
         "max": 24,
+        "toAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttonholePlacketStyle": {
@@ -8041,6 +8777,8 @@
         "pct": 8,
         "min": 4,
         "max": 12,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttons": {
@@ -8110,6 +8848,8 @@
         "pct": 8,
         "min": 3,
         "max": 13,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.collar"
       },
       "collarWidth": {
@@ -8122,25 +8862,25 @@
         "count": 1,
         "min": 1,
         "max": 2,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffDrape": {
         "pct": 5,
         "min": 0,
         "max": 10,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffEase": {
         "pct": 20,
         "min": 10,
         "max": 40,
-        "menu": "fit"
+        "menu": "[Function]"
       },
       "cuffLength": {
         "pct": 10,
         "min": 3,
         "max": 15,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffOverlap": 0.15,
       "cuffStyle": {
@@ -8153,7 +8893,7 @@
           "straightFrenchCuff"
         ],
         "dflt": "angledBarrelCuff",
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "draftForHighBust": {
         "bool": false,
@@ -8167,6 +8907,7 @@
         "pct": 150,
         "min": 100,
         "max": 200,
+        "toAbs": "[Function]",
         "menu": "advanced"
       },
       "frontArmholeDeeper": {
@@ -8194,6 +8935,8 @@
         "pct": 15,
         "min": 10,
         "max": 35,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "legacyArmholeDepth": {
@@ -8206,6 +8949,9 @@
         "max": 60,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "roundBack": {
         "pct": 0,
         "min": 0,
@@ -8236,6 +8982,8 @@
         "pct": 2,
         "min": 0,
         "max": 15,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "shoulderSlopeReduction": {
@@ -8244,23 +8992,53 @@
         "max": 80,
         "menu": "advanced"
       },
+      "sleeveHemShort": {
+        "pct": 4,
+        "min": 1,
+        "max": 20,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
       "sleeveLengthBonus": {
         "pct": 3.5,
         "min": -40,
         "max": 10,
-        "menu": "fit"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
+      "sleeveLengthShort": {
+        "pct": 40,
+        "min": 20,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
       },
       "sleevePlacketLength": {
         "pct": 25,
         "min": 15,
         "max": 35,
-        "menu": "style.cuffs"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
       },
       "sleevePlacketWidth": {
         "pct": 13,
         "min": 8,
         "max": 18,
-        "menu": "style.cuffs"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
+      "sleeveStyle": {
+        "list": [
+          "short",
+          "long"
+        ],
+        "dflt": "long",
+        "menu": "style"
       },
       "sleeveWidthGuarantee": {
         "pct": 90,
@@ -8390,6 +9168,8 @@
         "pct": 15,
         "min": 10,
         "max": 35,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "yokeHeight": {
@@ -8430,8 +9210,7 @@
       "simon.cuff",
       "simon.frontRight",
       "simon.frontLeft",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "simon.sleeve",
       "simon.sleevePlacketOverlap",
       "simon.sleevePlacketUnderlap",
@@ -8481,7 +9260,7 @@
       },
       "barrelCuffNarrowButton": {
         "bool": true,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "bicepsEase": {
         "pct": 15,
@@ -8499,16 +9278,18 @@
         "pct": 15,
         "min": 10,
         "max": 20,
+        "toAbs": "[Function]",
         "menu": "advanced"
       },
       "boxPleatWidth": {
         "pct": 7,
         "min": 4,
         "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "advanced"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "bustAlignedButtons": {
         "dflt": "disabled",
         "list": [
@@ -8548,12 +9329,15 @@
         "pct": 5,
         "min": 2,
         "max": 8,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttonholePlacketFoldWidth": {
         "pct": 16,
         "min": 8,
         "max": 24,
+        "toAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttonholePlacketStyle": {
@@ -8568,6 +9352,8 @@
         "pct": 8,
         "min": 4,
         "max": 12,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.closure"
       },
       "buttons": {
@@ -8637,6 +9423,8 @@
         "pct": 8,
         "min": 3,
         "max": 13,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "style.collar"
       },
       "collarWidth": {
@@ -8655,25 +9443,25 @@
         "count": 1,
         "min": 1,
         "max": 2,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffDrape": {
         "pct": 5,
         "min": 0,
         "max": 10,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffEase": {
         "pct": 20,
         "min": 10,
         "max": 40,
-        "menu": "fit"
+        "menu": "[Function]"
       },
       "cuffLength": {
         "pct": 10,
         "min": 3,
         "max": 15,
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "cuffOverlap": 0.15,
       "cuffStyle": {
@@ -8686,7 +9474,7 @@
           "straightFrenchCuff"
         ],
         "dflt": "angledBarrelCuff",
-        "menu": "style.cuffs"
+        "menu": "[Function]"
       },
       "draftForHighBust": true,
       "extraTopButton": {
@@ -8697,6 +9485,7 @@
         "pct": 150,
         "min": 100,
         "max": 200,
+        "toAbs": "[Function]",
         "menu": "advanced"
       },
       "frontArmholeDeeper": {
@@ -8734,6 +9523,8 @@
         "pct": 15,
         "min": 10,
         "max": 35,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "legacyArmholeDepth": {
@@ -8746,7 +9537,10 @@
         "max": 60,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
       "minimalDartShaping": 5,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "roundBack": {
         "pct": 0,
         "min": 0,
@@ -8777,6 +9571,8 @@
         "pct": 2,
         "min": 0,
         "max": 15,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "shoulderSlopeReduction": {
@@ -8785,23 +9581,53 @@
         "max": 80,
         "menu": "advanced"
       },
+      "sleeveHemShort": {
+        "pct": 4,
+        "min": 1,
+        "max": 20,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
       "sleeveLengthBonus": {
         "pct": 3.5,
         "min": -40,
         "max": 10,
-        "menu": "fit"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
+      "sleeveLengthShort": {
+        "pct": 40,
+        "min": 20,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
       },
       "sleevePlacketLength": {
         "pct": 25,
         "min": 15,
         "max": 35,
-        "menu": "style.cuffs"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
       },
       "sleevePlacketWidth": {
         "pct": 13,
         "min": 8,
         "max": 18,
-        "menu": "style.cuffs"
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "[Function]"
+      },
+      "sleeveStyle": {
+        "list": [
+          "short",
+          "long"
+        ],
+        "dflt": "long",
+        "menu": "style"
       },
       "sleeveWidthGuarantee": {
         "pct": 90,
@@ -8931,6 +9757,8 @@
         "pct": 15,
         "min": 10,
         "max": 35,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "yokeHeight": {
@@ -8968,8 +9796,7 @@
       "simon.collar",
       "simon.collarStand",
       "simon.cuff",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "simon.sleeve",
       "simon.sleevePlacketOverlap",
       "simon.sleevePlacketUnderlap",
@@ -9007,6 +9834,133 @@
       "skully.jawfloor",
       "skully.head3",
       "skully.nose"
+    ]
+  },
+  "sophie": {
+    "options": {
+      "armholeDrop": {
+        "pct": 80,
+        "min": 50,
+        "max": 90,
+        "menu": "fit"
+      },
+      "armholeWidthBack": {
+        "pct": 30,
+        "min": 20,
+        "max": 90,
+        "menu": "fit"
+      },
+      "armholeWidthFront": {
+        "pct": 30,
+        "min": 20,
+        "max": 60,
+        "menu": "fit"
+      },
+      "backCoverage": {
+        "pct": 10,
+        "min": -50,
+        "max": 90,
+        "menu": "style"
+      },
+      "bottomWidthBonus": {
+        "pct": 20,
+        "min": 0,
+        "max": 100,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style"
+      },
+      "bustEase": {
+        "pct": 5,
+        "min": 0,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "hipsEase": {
+        "pct": 5,
+        "min": 0,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "lengthBonus": {
+        "pct": 0,
+        "min": -50,
+        "max": 50,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "style"
+      },
+      "necklineCoverage": {
+        "pct": 20,
+        "min": 0,
+        "max": 90,
+        "menu": "style"
+      },
+      "seatEase": {
+        "pct": 5,
+        "min": 0,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "sideCornerDrop": {
+        "pct": 50,
+        "min": 0,
+        "max": 100,
+        "menu": "style"
+      },
+      "strapWidth": {
+        "pct": 30,
+        "min": 10,
+        "max": 100,
+        "menu": "style"
+      },
+      "underbustEase": {
+        "pct": 5,
+        "min": 0,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
+      "waistEase": {
+        "pct": 5,
+        "min": 0,
+        "max": 25,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      }
+    },
+    "measurements": [
+      "bustFront",
+      "bustPointToUnderbust",
+      "bustSpan",
+      "hips",
+      "hpsToBust",
+      "hpsToWaistBack",
+      "seat",
+      "shoulderSlope",
+      "shoulderToShoulder",
+      "underbust",
+      "waist",
+      "waistToHips",
+      "waistToKnee",
+      "waistToSeat",
+      "waistToUnderbust"
+    ],
+    "optionalMeasurements": [],
+    "parts": [
+      "sophie.base",
+      "sophie.cup",
+      "sophie.backStrap",
+      "sophie.frontPanel",
+      "sophie.backPanel"
     ]
   },
   "sunny": {
@@ -9137,7 +10091,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 15,
         "min": -4,
@@ -9191,6 +10144,9 @@
         "max": 30,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "ribbing": {
         "bool": true,
         "menu": "style"
@@ -9385,8 +10341,7 @@
       "brian.front",
       "sven.front",
       "sven.back",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "sven.sleeve",
       "sven.cuff",
       "sven.waistband"
@@ -9473,7 +10428,6 @@
       },
       "bicepsEase": 0.05,
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 12,
         "min": 5,
@@ -9484,7 +10438,14 @@
       },
       "collarEase": 0,
       "collarFactor": 4.8,
-      "cuffEase": 0,
+      "cuffEase": {
+        "pct": 20,
+        "min": 0,
+        "max": 200,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
+        "menu": "fit"
+      },
       "draftForHighBust": {
         "bool": false,
         "menu": "fit"
@@ -9512,6 +10473,8 @@
         "max": 60,
         "menu": "style"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
       "necklineBend": {
         "pct": 30,
         "min": 0,
@@ -9530,8 +10493,19 @@
         "max": 50,
         "menu": "style"
       },
-      "s3Armhole": 0,
-      "s3Collar": 0,
+      "optionPrefix": "",
+      "s3Armhole": {
+        "pct": 0,
+        "min": -100,
+        "max": 100,
+        "menu": "style"
+      },
+      "s3Collar": {
+        "pct": 0,
+        "min": -100,
+        "max": 100,
+        "menu": "style"
+      },
       "shoulderEase": 0,
       "shoulderSlopeReduction": 0,
       "sleeveEase": {
@@ -9546,7 +10520,13 @@
         "max": 100,
         "menu": "fit"
       },
-      "sleeveWidthGuarantee": 0.85,
+      "sleeveLengthBonus": 0,
+      "sleeveWidthGuarantee": {
+        "pct": 90,
+        "min": 25,
+        "max": 100,
+        "menu": "advanced"
+      },
       "sleevecapBackFactorX": {
         "pct": 60,
         "min": 35,
@@ -9679,9 +10659,11 @@
       "neck",
       "shoulderSlope",
       "shoulderToShoulder",
+      "shoulderToWrist",
       "waist",
       "waistToArmpit",
-      "waistToHips"
+      "waistToHips",
+      "wrist"
     ],
     "optionalMeasurements": [
       "highBust"
@@ -9690,9 +10672,7 @@
       "brian.base",
       "teagan.front",
       "teagan.back",
-      "brian.back",
-      "brian.front",
-      "brian.sleevecap",
+      "library.sleeve",
       "teagan.sleeve"
     ]
   },
@@ -10017,6 +10997,22 @@
       "acrossBackFactor": 0.925,
       "armholeBackDepth": 0.6,
       "armholeBackIn": 0.6,
+      "armholeDartCurvePoint": {
+        "pct": 20,
+        "min": -20,
+        "max": 90,
+        "menu": "[Function]"
+      },
+      "armholeDartCurveWidth": {
+        "pct": 70,
+        "min": 10,
+        "max": 90,
+        "menu": "[Function]"
+      },
+      "armholeDartCurved": {
+        "bool": true,
+        "menu": "[Function]"
+      },
       "armholeDartPosition": 0.5,
       "armholeDepth": {
         "pct": 44,
@@ -10524,7 +11520,6 @@
       },
       "bicepsEase": 0.15,
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "buttons": {
         "count": 6,
         "min": 4,
@@ -10541,6 +11536,8 @@
         "pct": 2,
         "min": 1,
         "max": 10,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "collarEase": 0.05,
@@ -10591,6 +11588,8 @@
         "pct": 8,
         "min": 2,
         "max": 15,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "legacyArmholeDepth": {
@@ -10607,6 +11606,7 @@
         "max": 8,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
       "neckInset": {
         "pct": 5,
         "min": 0,
@@ -10656,6 +11656,8 @@
         "pct": 8,
         "min": 2,
         "max": 15,
+        "toAbs": "[Function]",
+        "fromAbs": "[Function]",
         "menu": "fit"
       },
       "weltHeight": {
@@ -10941,7 +11943,6 @@
         "menu": "fit"
       },
       "brianFitCollar": true,
-      "brianFitSleeve": true,
       "chestEase": {
         "pct": 15,
         "min": -4,
@@ -10993,6 +11994,9 @@
         "max": 15,
         "menu": "fit"
       },
+      "libraryFitSleeve": true,
+      "mockSleeve": false,
+      "optionPrefix": "",
       "s3Armhole": {
         "pct": 0,
         "min": -100,
@@ -11020,10 +12024,10 @@
         "menu": "advanced"
       },
       "sleeveLengthBonus": {
-        "pct": 1,
-        "min": 0,
+        "pct": 0,
+        "min": -40,
         "max": 10,
-        "menu": "fit"
+        "menu": "style"
       },
       "sleeveWidthGuarantee": {
         "pct": 90,
@@ -11170,8 +12174,7 @@
       "yuri.back",
       "brian.front",
       "yuri.front",
-      "brian.sleevecap",
-      "brian.sleeve",
+      "library.sleeve",
       "yuri.sleeve",
       "yuri.gusset",
       "yuri.hoodSide",
