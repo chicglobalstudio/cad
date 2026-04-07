@@ -223,7 +223,8 @@ export const designs = {
       "beltLoops": "Belt Loops",
       "flyExtension": "Fly Extension",
       "flyFacing": "Fly Facing",
-      "pocket": "Pocket",
+      "pocket": "Front Pocket",
+      "pocket_back": "Back Pocket",
       "pocket_facing": "Pocket Facing",
       "waist_back": "Waistband Back",
       "waistband_left": "Waistband Left",
@@ -327,6 +328,14 @@ export const designs = {
         "t": "Grainline position",
         "d": "Controls the horizontal position of the leg relative to the seat"
       },
+      "lengthInseam": {
+        "t": "Length at Inseam",
+        "d": "Controls the total length of the shorts at the inseam, relative to the total inseam measurement"
+      },
+      "outseamShorter": {
+        "t": "Shorten the Outseam",
+        "d": "Cuts the outseam shorter to create an angle at the hem"
+      },
       "pocketDepth": {
         "t": "Pocket Depth",
         "d": "How far below the waist the pockets should end. Measure from your waist to where your fingertips fall on your side."
@@ -370,6 +379,54 @@ export const designs = {
       "frontPanelPercentage": {
         "t": "Pocket opening width",
         "d": "How wide to draft the opening of the front pocket"
+      },
+      "beltLoops": {
+        "t": "Belt loops",
+        "d": "Controls the amount of belt loops"
+      },
+      "yokeAngle": {
+        "t": "Yoke Angle",
+        "d": "How far the yoke should be curved to create butt shaping"
+      },
+      "yokeDepth": {
+        "t": "Yoke Depth",
+        "d": "How deep the yoke should be at the center back"
+      },
+      "waistbandCurve": {
+        "t": "Waistband Curve",
+        "d": "Controls how curved the waistband is, if it's not determined automatically"
+      },
+      "waistbandAngleAutomatic": {
+        "t": "Automatic Waistband Angle",
+        "d": "How to determine the waistband angle"
+      },
+      "waistbandAngleAutomaticYes": {
+        "t": "Automatic",
+        "d": "Determine the waistband angle automatically"
+      },
+      "waistbandAngleAutomaticNo": {
+        "t": "Manual",
+        "d": "Set the waistband angle manually"
+      },
+      "flyCurve": {
+        "t": "Fly curve",
+        "d": "Controls the curvature of the fly J-seam"
+      },
+      "flyLength": {
+        "t": "Fly length",
+        "d": "Controls the length of the fly"
+      },
+      "flyWidth": {
+        "t": "Fly width",
+        "d": "Controls how far the J-seam of offset from the fly edge"
+      },
+      "hemExtraSeamAllowance": {
+        "t": "Hem allowance",
+        "d": "How much space to leave at the bottoms of the legs for the hem, as a percentage of the seam allowance elsewhere"
+      },
+      "yokeRecoveryShift": {
+        "t": "Yoke Recovery Shift",
+        "d": "Tweak this if the corners at the top of the yoke are too far from right angles"
       }
     }
   },
@@ -2614,6 +2671,254 @@ export const designs = {
       "waistReduction": {
         "t": "Waist reduction",
         "d": "Percentage to reduce the waistband"
+      }
+    }
+  },
+  "crux": {
+    "t": "Crux Climbing Pants",
+    "d": "Crux Climbing Pants",
+    "p": {
+      "back": "Back",
+      "front": "Front",
+      "gusset": "Gusset",
+      "backpocket": "Back pocket",
+      "backpocketpoints": "Back pocket points",
+      "backpocketfacing": "Back pocket facing",
+      "backpocketcargo": "Back pocket cargo strip",
+      "flyshield": "Fly shield",
+      "frontpocket": "Front pocket",
+      "frontpocketpoints": "Front pocket points",
+      "frontpocketfacing": "Front pocket facing",
+      "frontpocketcargo": "Front pocket cargo strip",
+      "basepoints": "Base Points",
+      "waistband": "Waistband",
+      "waistbanda": "Waistband extra",
+      "hipsLine": "Approximate line of the hips",
+      "seatLine": "Approximate line of the seat",
+      "kneeLine": "Approximate line of the knee"
+    },
+    "s": {
+      "cutWaistband.t": "The waist band is not shown",
+      "cutWaistband.d": "The **waist band** is a strip of fabric {{{ width }}} wide and {{{ length }}} long.",
+      "cutWaistbanda.t": "The extra waist band is not shown",
+      "cutWaistbanda.d": "The **extra waist band** is a strip of fabric {{{ width }}} wide and {{{ length }}} long."
+    },
+    "o": {
+      "hemLength": {
+        "t": "Hem length",
+        "d": "Length/Width of the hem"
+      },
+      "hemType": {
+        "t": "Hem type",
+        "d": "The type of hem"
+      },
+      "hemType.hem": {
+        "t": "Traditional hem",
+        "d": "Folded back hem"
+      },
+      "hemType.ribknit": {
+        "t": "Rib knit hem",
+        "d": "Hem is replaced with rib knit"
+      },
+      "waistbandType": {
+        "t": "Waistband type",
+        "d": "The type of waistband"
+      },
+      "waistbandType.standard": {
+        "t": "Standard waistband",
+        "d": "Waistband made of main fabric"
+      },
+      "waistbandType.elastic": {
+        "t": "Elastic waistband",
+        "d": "Waistband with elastic inside"
+      },
+      "waistbandType.ribknit": {
+        "t": "Rib knit waistband",
+        "d": "Waistband is replaced with rib knit"
+      },
+      "waistBandWidth": {
+        "t": "Waistband width",
+        "d": "The width of the waistband"
+      },
+      "waistbandLower": {
+        "t": "Waistband position",
+        "d": "Percentage between waist and hips"
+      },
+      "articulatedKnee": {
+        "t": "Articulated knee",
+        "d": "Type of pants leg"
+      },
+      "articulatedKneeYes": {
+        "t": "Articulated knee",
+        "d": "Make the knee articulated"
+      },
+      "articulatedKneeNo": {
+        "t": "Standard pants leg",
+        "d": "Do not make the knee articulated"
+      },
+      "curvedDarts": {
+        "t": "Curved darts",
+        "d": "Type of darts"
+      },
+      "curvedDartsYes": {
+        "t": "Curved darts",
+        "d": "Use curved darts"
+      },
+      "curvedDartsNo": {
+        "t": "Straight darts",
+        "d": "Use straight darts"
+      },
+      "legLength": {
+        "t": "Leg length",
+        "d": "Leg length type"
+      },
+      "legLength.long": {
+        "t": "Long",
+        "d": "Standard long pant legs"
+      },
+      "legLength.capris": {
+        "t": "Capris",
+        "d": "Pant legs just below the knee"
+      },
+      "legLength.shorts": {
+        "t": "Shorts",
+        "d": "Shorts, just above the knee"
+      },
+      "legLength.custom": {
+        "t": "Custom",
+        "d": "Set your own pant leg length"
+      },
+      "legLengthCustom": {
+        "t": "Custom leg length",
+        "d": "Set your own pant leg length"
+      },
+      "frontPocketType": {
+        "t": "Front pocket type",
+        "d": "The type of front pocket"
+      },
+      "frontPocketType.standard": {
+        "t": "Standard",
+        "d": "Curved front pocket"
+      },
+      "frontPocketType.hole": {
+        "t": "Hole",
+        "d": "Curved front pocket with a hole opening"
+      },
+      "frontPocketType.diamond": {
+        "t": "Diamond",
+        "d": "Front pocket with a diamond shaped hole"
+      },
+      "frontPocketType.square": {
+        "t": "Square",
+        "d": "Square front pocket"
+      },
+      "backPocketType": {
+        "t": "Back pocket type",
+        "d": "The type of back pocket"
+      },
+      "backPocketType.standard": {
+        "t": "Standard",
+        "d": "Curved back pocket"
+      },
+      "backPocketType.hole": {
+        "t": "Hole",
+        "d": "Curved back pocket with a hole opening"
+      },
+      "backPocketType.diamond": {
+        "t": "Diamond",
+        "d": "Back pocket with a diamond shaped hole"
+      },
+      "backPocketType.square": {
+        "t": "Square",
+        "d": "Square back pocket"
+      },
+      "frontPocketCargo": {
+        "t": "Cargo front pocket",
+        "d": "Add extra space"
+      },
+      "frontPocketCargoYes": {
+        "t": "Cargo front pocket",
+        "d": "Add a strip of fabric to add depth to the front pocket"
+      },
+      "frontPocketCargoNo": {
+        "t": "Normal patch pocket",
+        "d": "No extra fabric added"
+      },
+      "backPocketCargo": {
+        "t": "Cargo back pocket",
+        "d": "Add extra space"
+      },
+      "backPocketCargoYes": {
+        "t": "Cargo back pocket",
+        "d": "Add a strip of fabric to add depth to the back pocket"
+      },
+      "backPocketCargoNo": {
+        "t": "Normal patch pocket",
+        "d": "No extra fabric added"
+      },
+      "frontPocketInside": {
+        "t": "Front pocket on the inside",
+        "d": "Invert the front pocket"
+      },
+      "frontPocketInsideYes": {
+        "t": "Move the pocket to the inside",
+        "d": "The patch pocket now becomes an internal pocket"
+      },
+      "frontPocketInsideNo": {
+        "t": "Normal patch pocket",
+        "d": "The pocket is on the outside"
+      },
+      "backPocketInside": {
+        "t": "Back pocket on the inside",
+        "d": "Invert the back pocket"
+      },
+      "backPocketInsideYes": {
+        "t": "Move the pocket to the inside",
+        "d": "The patch pocket now becomes an internal pocket"
+      },
+      "backPocketInsideNo": {
+        "t": "Normal patch pocket",
+        "d": "The pocket is on the outside"
+      },
+      "frontPocketCargoWidth": {
+        "t": "Front pocket cargo width",
+        "d": "Adjust the width of the extra strip of fabric"
+      },
+      "backPocketCargoWidth": {
+        "t": "Back pocket cargo width",
+        "d": "Adjust the width of the extra strip of fabric"
+      },
+      "fullness": {
+        "t": "Fullness",
+        "d": "Add extra fullness to the pant legs"
+      },
+      "waistReduction": {
+        "t": "Waist reduction",
+        "d": "Make the waist band smaller than calculated"
+      },
+      "hipsShift": {
+        "t": "Hip shift",
+        "d": "Shifts fabric from the front to the back. This is to compensate if you need extra space around the hips in the back of the front. Negative numbers move it to the back."
+      },
+      "gussetDepth": {
+        "t": "Gusset depth",
+        "d": "How far down the leg the gusset extends"
+      },
+      "gussetWidthFront": {
+        "t": "Gusset Width in the front",
+        "d": "How far up the front seam the gusset extends"
+      },
+      "gussetWidthBack": {
+        "t": "Gusset Width in the back",
+        "d": "How far up the back seam the gusset extends"
+      },
+      "gussetExtraSpace": {
+        "t": "Extra Gusset space",
+        "d": "Adds extra space between the front and the back in the gusset"
+      },
+      "flyWidth": {
+        "t": "Fly width",
+        "d": "The width of the fly"
       }
     }
   },
@@ -6755,7 +7060,9 @@ export const designs = {
     },
     "s": {
       "cutWaistband.t": "The waistband is not shown",
-      "cutWaistband.d": "The **waistband** is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long."
+      "cutWaistband.d": "The **waistband** is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long.",
+      "badArmpitPosition.t": "Error determining armpit position",
+      "badArmpitPosition.d": "We could not construct the armhole. This draft might fail or result in a bad fit. Please verify your measurements, especially hps-to-waist-front and waist-to-armpit."
     },
     "o": {
       "length": {
