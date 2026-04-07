@@ -143,6 +143,19 @@ function draftPollyBody_front({
       to: points.crotchWidth_ep,
       y: points.crotchCenter.y + 15 / 2,
     })
+
+    macro('hd', {
+      id: 'hipSocketWidth',
+      from: points.crotchWidth_ep,
+      to: points.hipOuter_ep,
+      y: points.crotchCenter.y + 15 / 2,
+    })
+    macro('vd', {
+      id: 'hipSocketHeight',
+      from: points.crotchWidth_ep,
+      to: points.hipOuter_ep,
+      x: points.hipOuter_ep.x + 15 / 2,
+    })
   }
   macro('hd', {
     id: 'bodyWidth',

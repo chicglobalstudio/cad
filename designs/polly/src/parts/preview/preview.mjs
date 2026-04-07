@@ -402,16 +402,28 @@ function draftPollyPreview({
   }
 
   macro('vd', {
-    id: 'totalHeight',
-    from: points.headTop,
-    to: points.lowestPoint,
-    x: points.armEnd_ep.x + 30,
-  })
-  macro('vd', {
     id: 'legHeight',
     from: points.legOutline_p1,
     to: points.lowestPoint,
     x: points.armEnd_ep.x + 15,
+  })
+  macro('vd', {
+    id: 'shoulderHeight',
+    from: points.arm_p1,
+    to: points.lowestPoint,
+    x: points.armEnd_ep.x + 30,
+  })
+  macro('vd', {
+    id: 'totalHeight',
+    from: points.headTop,
+    to: points.lowestPoint,
+    x: points.armEnd_ep.x + 45,
+  })
+  macro('vd', {
+    id: 'headHeight',
+    from: points.headTop,
+    to: points.chinBottom_ep,
+    x: points.head_p3_cp2.x + 15,
   })
 
   macro('mirror', {
