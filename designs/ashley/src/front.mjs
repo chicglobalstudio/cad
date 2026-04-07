@@ -503,6 +503,7 @@ export const front = {
   options: {
     //Defaults for Titan settings
     lengthBonus: 0,
+    kneeEase: 0.06,
 
     waistHeight: { pct: 25, min: -5, max: 100, menu: 'style' },
     seatEase: { pct: 5, min: 2, max: 15, menu: 'fit' },
@@ -586,7 +587,6 @@ export const front = {
     flyCurve: { pct: 72, min: 50, max: 100, menu: 'advanced.fly' },
     flyLength: { pct: 45, min: 30, max: 60, menu: 'advanced.fly' },
     flyWidth: { pct: 15, min: 10, max: 20, menu: 'advanced.fly' },
-    kneeEase: { pct: 6 },
   },
   draft: draftAshleyFront,
 }
