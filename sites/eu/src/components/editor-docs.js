@@ -1,0 +1,1 @@
+../../../org/src/components/editor-docs.js
