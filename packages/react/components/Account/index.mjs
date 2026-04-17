@@ -7,12 +7,14 @@ import { Codeberg } from './Codeberg.mjs'
 import { Compare } from './Compare.mjs'
 import { Consent } from './Consent.mjs'
 import { Control } from './Control.mjs'
+import { Expand } from './Expand.mjs'
 import { Email, EmailChangeConfirmation } from './Email.mjs'
 import { Export } from './Export.mjs'
 import { ImportSet } from './Import.mjs'
 import { Mastodon, Website } from './Platform.mjs'
 import { Links } from './Links.mjs'
 import { Mfa } from './Mfa.mjs'
+import { Paperless } from './Paperless.mjs'
 import { MsetCard, Sets } from './Sets.mjs'
 import { Newsletter } from './Newsletter.mjs'
 import { Password } from './Password.mjs'
@@ -21,7 +23,9 @@ import { Patterns } from './Patterns.mjs'
 import { Reload } from './Reload.mjs'
 import { Remove } from './Remove.mjs'
 import { Restrict } from './Restrict.mjs'
+import { Sa } from './Sa.mjs'
 import { Set, NewSet } from './Set.mjs'
+import { Sidebar } from './Sidebar.mjs'
 import { Units } from './Units.mjs'
 import { UserId } from './Id.mjs'
 import { Username } from './Username.mjs'
@@ -41,6 +45,7 @@ export {
   Control,
   Email,
   EmailChangeConfirmation,
+  Expand,
   Export,
   ImportSet,
   Links,
@@ -49,6 +54,7 @@ export {
   MsetCard,
   NewSet,
   Newsletter,
+  Paperless,
   Password,
   Pattern,
   PatternCard,
@@ -56,8 +62,10 @@ export {
   Reload,
   Remove,
   Restrict,
+  Sa,
   Set,
   Sets,
+  Sidebar,
   Units,
   UserId,
   Username,

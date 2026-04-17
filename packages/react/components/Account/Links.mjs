@@ -39,6 +39,10 @@ import {
   WrenchIcon,
   UploadIcon,
   DownloadIcon,
+  SaIcon,
+  AsideIcon,
+  ExpandIcon,
+  PaperlessIcon,
 } from '@freesewing/react/components/Icon'
 
 const itemIcons = {
@@ -61,6 +65,10 @@ const itemIcons = {
   codeberg: <CodebergIcon />,
   mastodon: <MastodonIcon />,
   website: <LinkIcon />,
+  sa: <SaIcon />,
+  sidebar: <AsideIcon />,
+  expand: <ExpandIcon />,
+  paperless: <PaperlessIcon />,
 }
 
 const btnClasses = 'tw:daisy-btn tw:capitalize tw:flex tw:flex-row tw:justify-between'
@@ -80,6 +88,10 @@ const titles = {
   control: 'User Experience',
   codeberg: 'Codeberg',
   mfa: 'Multi-Factor Authentication',
+  sa: 'Default Seam Allowance',
+  sidebar: 'Show Sidebar',
+  expand: 'Expand Pattern',
+  paperless: 'Paperless Pattern',
 }
 
 const YesNo = ({ check }) => (check ? <BoolYesIcon /> : <BoolNoIcon />)
@@ -144,6 +156,10 @@ export const Links = ({ Link = false }) => {
     codeberg: account.data.codebergUsername || account.data.codebergEmail || <NoIcon />,
     password: account.passwordType === 'v3' ? <BoolYesIcon /> : <NoIcon />,
     mfa: <YesNo check={account.mfaEnabled} />,
+    sa: account.sa || <YesNo check={false} />,
+    sidebar: <YesNo check={account.sidebar} />,
+    expand: <YesNo check={account.expand ?? true} />,
+    paperless: <YesNo check={account.paperless} />,
   }
   for (const social of Object.keys(controlConfig.account.fields.identities).filter(
     (i) => i !== 'codeberg'

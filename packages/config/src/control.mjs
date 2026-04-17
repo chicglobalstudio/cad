@@ -38,6 +38,10 @@ const account = {
       compare: 3,
       newsletter: 2,
       units: 2,
+      sidebar: 2,
+      sa: 4,
+      expand: 4,
+      paperless: 4,
       control: 1,
     },
     security: {
