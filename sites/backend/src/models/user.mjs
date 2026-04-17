@@ -1101,6 +1101,13 @@ UserModel.prototype.guardedUpdate = async function ({ body, user }) {
   }
 
   /*
+   * Number fields
+   */
+  for (const field of ['sa']) {
+    if (typeof body[field] === 'number') data[field] = body[field]
+  }
+
+  /*
    * Enum fields
    */
   for (const [field, values] of Object.entries(this.config.enums.user)) {
@@ -1487,10 +1494,14 @@ UserModel.prototype.asAccount = function () {
     control: this.record.control,
     email: this.clear.email,
     data,
+    expand: this.record.expand,
     imperial: this.record.imperial,
     mfaEnabled: this.record.mfaEnabled,
     newsletter: this.record.newsletter,
+    paperless: this.record.paperless,
     role: this.record.role,
+    sa: this.record.sa,
+    sidebar: this.record.sidebar,
     status: this.record.status,
     username: this.record.username,
     lusername: this.record.lusername,
@@ -1559,13 +1570,17 @@ UserModel.prototype.asAccountList = async function (list) {
       'consent',
       'control',
       'createdAt',
+      'expand',
       'jwtCalls',
       'keyCalls',
       'lastSeen',
       'mfaEnabled',
       'newsletter',
+      'paperless',
       'patron',
       'role',
+      'sa',
+      'sidebar',
       'status',
       'updatedAt',
       'username',

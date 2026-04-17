@@ -94,8 +94,11 @@ const baseConfig = {
       control: [1, 2, 3, 4, 5],
       language: languages,
       compare: [true, false],
+      expand: [true, false],
       imperial: [true, false],
       newsletter: [true, false],
+      paperless: [true, false],
+      sidebar: [true, false],
     },
   },
   exports: {

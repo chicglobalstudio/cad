@@ -20,6 +20,7 @@
     "dev": "node --watch --watch-path src src/index.mjs",
     "dev:dtest": "node --watch --watch-path src --experimental-test-coverage tests/start-dtest-backend.mjs",
     "initdb": "node ./scripts/initdb.mjs",
+    "migrate-userprefs": "node ./scripts/migrate-userprefs.mjs",
     "lint": "npx eslint 'src/*.mjs' 'tests/*.mjs'",
     "prettier": "npx prettier --write 'src/*.mjs' 'tests/*.mjs'",
     "pretest": "./tests/prepare-tests.sh",

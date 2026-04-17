@@ -24,7 +24,15 @@ const UUID_PK_MODELS = new Set(['apikey', 'confirmation', 'subscriber'])
  * Boolean fields per table - SQLite stores as 0/1, we convert to/from JS booleans
  */
 const BOOL_FIELDS = {
-  User: new Set(['compare', 'imperial', 'mfaEnabled', 'newsletter']),
+  User: new Set([
+    'compare',
+    'expand',
+    'imperial',
+    'mfaEnabled',
+    'newsletter',
+    'paperless',
+    'sidebar',
+  ]),
   Pattern: new Set(['public']),
   Set: new Set(['imperial', 'public']),
   Subscriber: new Set(['active']),

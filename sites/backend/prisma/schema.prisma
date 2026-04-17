@@ -63,6 +63,7 @@ model User {
   data          String
   ehash         String    @unique
   email         String
+  expand        Boolean   @default(true)
   ihash         String
   initial       String
   imperial      Boolean   @default(false)
@@ -74,10 +75,13 @@ model User {
   mfaSecret     String    @default("")
   mfaEnabled    Boolean   @default(false)
   newsletter    Boolean   @default(false)
+  paperless     Boolean   @default(false)
   password      String
   patron        Int       @default(0)
   patterns      Pattern[]
+  sa            Float     @default(0)
   sets          Set[]
+  sidebar       Boolean   @default(true)
   role          String    @default("user")
   status        Int       @default(0)
   updatedAt     DateTime? @updatedAt

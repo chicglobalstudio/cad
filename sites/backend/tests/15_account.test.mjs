@@ -18,15 +18,23 @@ const input = {
     bio: "I know it sounds funny but I just can't stand the pain",
     consent: 1,
     control: 4,
+    expand: false,
     imperial: true,
     newsletter: false,
+    paperless: true,
+    sa: 10.123,
+    sidebar: false,
   },
   key: {
     bio: "It's a long way to the top, if you wanna rock & roll",
     consent: 2,
     control: 3,
+    expand: true,
     imperial: true,
     newsletter: false,
+    paperless: false,
+    sa: 5.456,
+    sidebar: true,
   },
 }
 

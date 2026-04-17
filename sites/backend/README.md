@@ -21,6 +21,20 @@ The API keys have more granularity, their permission levels are:
  - `7`: Read access to all account data of all users + Write access for specific support functions (this is the `support` role)
  - `8`: Write access to all account data of all users (this is the `admin` role)
 
+## Database Management
+
+To initialize a new database:
+```bash
+npm run initdb
+```
+
+To migrate an existing database to add new preference columns:
+```bash
+npm run migrate-userprefs
+```
+
+Note: This runs `scripts/migrate-userprefs.mjs`.
+
 User roles map to these permission levels as such:
 
 - `user`: 4 (this is everybody)
