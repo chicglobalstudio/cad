@@ -136,6 +136,21 @@ export const Editor = ({
   if (state.ui?.ux === undefined) {
     passDownState.ui = { ...(state.ui || {}), ux: ux }
   }
+  if (passDownState.ui?.aside === undefined) {
+    passDownState.ui = { ...(passDownState.ui || {}), aside: account.sidebar }
+  }
+  if (passDownState.settings?.samm === undefined) {
+    passDownState.settings = { ...(passDownState.settings || {}), samm: account.sa }
+  }
+  if (passDownState.settings?.sa === undefined) {
+    passDownState.settings = { ...(passDownState.settings || {}), sa: account.sa }
+  }
+  if (passDownState.settings?.paperless === undefined) {
+    passDownState.settings = { ...(passDownState.settings || {}), paperless: account.paperless }
+  }
+  if (passDownState.settings?.expand === undefined) {
+    passDownState.settings = { ...(passDownState.settings || {}), expand: account.expand ?? true }
+  }
 
   return (
     <div className="flex flex-row items-top">
