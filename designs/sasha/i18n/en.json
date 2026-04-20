@@ -1,0 +1,14 @@
+{
+  "t": "Sasha",
+  "d": "A description for Sasha",
+  "p": {
+    "frontInside": "Front Inside",
+    "frontOutside": "Front Outside",
+    "frontPoints": "Front Points",
+    "backInside": "Back Inside",
+    "backOutside": "Back Outside",
+    "backPoints": "Back Points"
+  },
+  "s": { },
+  "o": { }
+}
