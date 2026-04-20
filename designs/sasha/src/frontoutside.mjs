@@ -70,7 +70,7 @@ export const frontOutside = {
     // or just rotate them
     points.armholeSplit = points.armholeDartOutside.rotate(rotAngle, points.waistDartRight)
     points.armhole = points.armhole.rotate(rotAngle, points.waistDartRight)
-    points.dartTip = points.snippet.rotate(rotAngle, points.waistDartRight)
+    points.dartTip = points.bustOutside.rotate(rotAngle, points.waistDartRight)
     // now put the notch back
     snippets.dartTip = new Snippet('notch', points.dartTip)
 
