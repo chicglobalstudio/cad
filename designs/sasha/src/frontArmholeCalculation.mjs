@@ -48,7 +48,7 @@ export const frontArmholeCalculation = {
   draft: calculate,
   options: {
     libraryFitSleeve: true,
-    legacyArmholeDepth: { bool: false, menu: 'advanced' },
+    legacyArmholeDepth: false,
     cuffEase: { pct: 20, min: 0, max: 200, ...pctBasedOn('wrist'), menu: 'fit' },
     sleevecapEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values
     bicepsEase: { pct: 0, min: 0, max: 10, menu: 'fit' }, // % TODO: check values

@@ -9,7 +9,7 @@ export const backInside = {
   options: {
     dartPosition: 'armhole', // only support armhole as princess seam endpoint
     armholeDartPositionBackOffset: { pct: 0, min: -100, max: 100, menu: 'advanced' },
-    backHemSlope: { deg: 0 }, // ensures that the back part gets a straight side seam
+    backHemSlope: 0, // ensures that the back part gets a straight side seam
   },
   draft: ({ sa, store, Point, points, Path, paths, Snippet, snippets, options, macro, part }) => {
     // hide the paths(s) inherited from nobleBackPoints

@@ -43,10 +43,6 @@
       "t": "Armhole depth",
       "d": "Controls the depth of the armhole. Higher values make a deeper armhole."
     },
-    "armholeDepthFactor": {
-      "t": "Armhole depth factor (legacy)",
-      "d": "Controls the depth of the armhole. Higher values make a deeper armhole. This option only applies to the legacy (v2) way of calculating the armhole depth."
-    },
     "backArmholeSlant": {
       "t": "Back armhole slant",
       "d": "Controls the slant of the armhole at the back"
