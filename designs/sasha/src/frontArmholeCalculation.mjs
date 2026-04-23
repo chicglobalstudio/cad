@@ -1,4 +1,4 @@
-import { frontSideDart as bellaFront } from '@freesewing/bella'
+import { frontPoints } from './frontpoints.mjs'
 import { frontOutside } from './frontoutside.mjs'
 import { pctBasedOn } from '@freesewing/core'
 
@@ -21,20 +21,10 @@ function calculate({
 
   store.set(
     'library.sleeve.frontArmholeLength',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
-      .curve_(points.armholePitchCp2, points.shoulder)
-      .length()
+    paths.armholeInside.length() + paths.armholeOutside.length()
   )
   // 'frontArmholeToArmholePitch' determines notch placement
-  store.set(
-    'library.sleeve.frontArmholeToArmholePitch',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
-      .length()
-  )
+  store.set('library.sleeve.frontArmholeToArmholePitch', paths.armholeOutside.length())
 
   store.set('library.sleeve.title', { nr: 5 })
 
@@ -43,7 +33,7 @@ function calculate({
 
 export const frontArmholeCalculation = {
   name: 'frontArmholeCalculation',
-  from: bellaFront,
+  from: frontPoints,
   after: frontOutside,
   draft: calculate,
   options: {

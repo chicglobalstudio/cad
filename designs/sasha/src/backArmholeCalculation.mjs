@@ -1,4 +1,4 @@
-import { back as bellaBack } from '@freesewing/bella'
+import { backPoints } from '@freesewing/noble'
 import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
 
 function calculate({
@@ -18,21 +18,11 @@ function calculate({
 }) {
   // NOTE: this part does not draw anything but calculates the length of the back armhole
 
-  store.set(
-    'library.sleeve.backArmholeLength',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
-      .curve_(points.armholePitchCp2, points.shoulder)
-      .length()
-  )
+  store.set('library.sleeve.backArmholeLength', paths.armhole.length())
   // 'backArmholeToArmholePitch' determines notch placement
   store.set(
     'library.sleeve.backArmholeToArmholePitch',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholePitchCp1, points.armholePitch)
-      .length()
+    paths.armhole.length() * (1 - store.get('backArmholeDartPosition'))
   )
 
   return part.hide()
@@ -40,7 +30,7 @@ function calculate({
 
 export const backArmholeCalculation = {
   name: 'backArmholeCalculation',
-  from: bellaBack,
+  from: backPoints,
   after: frontArmholeCalculation,
   draft: calculate,
 }

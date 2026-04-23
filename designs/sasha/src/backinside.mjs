@@ -21,7 +21,8 @@ export const backInside = {
       Math.min(0.99, options.armholeDartPosition + options.armholeDartPositionBackOffset),
       0.01
     )
-    points.armholeSplit = paths.armhole.shiftFractionAlong(backArmholeDartPosition)
+    points.armholeSplit = paths.armhole.shiftFractionAlong(1 - backArmholeDartPosition)
+    store.set('backArmholeDartPosition', backArmholeDartPosition)
 
     const upperArmholeCurve = paths.armhole.split(points.armholeSplit)[1]
 
