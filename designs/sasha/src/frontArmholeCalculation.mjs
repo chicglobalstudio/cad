@@ -1,4 +1,4 @@
-import { frontPoints } from './frontpoints.mjs'
+import { frontPoints } from '@freesewing/noble'
 import { frontOutside } from './frontoutside.mjs'
 import { pctBasedOn } from '@freesewing/core'
 
@@ -24,7 +24,7 @@ function calculate({
     paths.armholeInside.length() + paths.armholeOutside.length()
   )
   // 'frontArmholeToArmholePitch' determines notch placement
-  store.set('library.sleeve.frontArmholeToArmholePitch', paths.armholeOutside.length())
+  store.set('library.sleeve.frontArmholeToArmholePitch', paths.armholeInside.length())
 
   store.set('library.sleeve.title', { nr: 5 })
 
