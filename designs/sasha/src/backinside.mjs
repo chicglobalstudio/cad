@@ -11,7 +11,7 @@ export const backInside = {
     armholeDartPositionBackOffset: { pct: 0, min: -100, max: 100, menu: 'advanced' },
     backHemSlope: 0, // ensures that the back part gets a straight side seam
   },
-  draft: ({ sa, store, Point, points, Path, paths, Snippet, snippets, options, macro, part }) => {
+  draft: ({ sa, store, points, Path, paths, options, macro, part }) => {
     // hide the paths(s) inherited from nobleBackPoints
     for (const key of Object.keys(paths)) paths[key].hide()
 
@@ -23,8 +23,6 @@ export const backInside = {
     )
     points.armholeSplit = paths.armhole.shiftFractionAlong(1 - backArmholeDartPosition)
     store.set('backArmholeDartPosition', backArmholeDartPosition)
-
-    const upperArmholeCurve = paths.armhole.split(points.armholeSplit)[1]
 
     // roughly circular path from point of tip to armhole split
     // (different from noble)

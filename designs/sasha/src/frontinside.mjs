@@ -33,8 +33,6 @@ export const frontInside = {
     points,
     Path,
     paths,
-    Snippet,
-    snippets,
     options,
     measurements,
     macro,

@@ -1,21 +1,7 @@
 import { backPoints } from '@freesewing/noble'
 import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
 
-function calculate({
-  options,
-  Point,
-  Path,
-  points,
-  paths,
-  Snippet,
-  snippets,
-  sa,
-  macro,
-  store,
-  log,
-  units,
-  part,
-}) {
+function calculate({ paths, store, part }) {
   // NOTE: this part does not draw anything but calculates the length of the back armhole
 
   store.set('library.sleeve.backArmholeLength', paths.armhole.length())

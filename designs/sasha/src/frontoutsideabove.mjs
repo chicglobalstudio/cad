@@ -1,4 +1,3 @@
-import { frontInside as sashaFrontInside } from '@freesewing/sasha'
 import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
 import { pocket } from './pocket.mjs'
 
@@ -17,21 +16,7 @@ export const frontOutsideAbove = {
   name: 'sasha.frontOutsideAbove',
   from: sashaFrontOutside,
   after: pocket,
-  draft: ({
-    store,
-    sa,
-    points,
-    Path,
-    paths,
-    Snippet,
-    snippets,
-    options,
-    macro,
-    measurements,
-    utils,
-    log,
-    part,
-  }) => {
+  draft: ({ store, sa, points, Path, paths, Snippet, snippets, options, macro, log, part }) => {
     if (!options.withPocket) {
       return part.hide()
     }
@@ -47,9 +32,6 @@ export const frontOutsideAbove = {
       .unhide()
       .addClass('fabric help')
       .addText('pocket opening (do not cut)', 'center')
-
-    let opToCut = pathToCut.ops[1]
-    let opThatCuts = pathThatCuts.ops[1]
 
     let intersections = pathThatCuts.intersects(pathToCut)
     let startInd = 0 // index of the intersection
@@ -249,7 +231,6 @@ export const frontOutsideAbove = {
       id: 'middleToDartTip',
     })
 
-    let extraOffset = 0
     if (options.dartPosition != 'shoulder') {
       macro('vd', {
         from: points.armholeSplit,

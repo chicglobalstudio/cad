@@ -1,18 +1,6 @@
 import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
 
-function draft_pocketEdges(
-  Path,
-  Point,
-  paths,
-  points,
-  measurements,
-  options,
-  utils,
-  macro,
-  store,
-  sa,
-  part
-) {
+function draft_pocketEdges(Path, Point, paths, points, measurements, options, utils, macro, store) {
   // Path: pocketEdges
   const scaling = (-1 * store.get('pocketWidth')) / (81.419 - 30.1638)
   points.pocketEdges_p2 = new Point(30.1638 * scaling, 181.4612 * scaling)

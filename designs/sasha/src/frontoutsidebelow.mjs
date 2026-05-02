@@ -14,21 +14,7 @@ const chopPath = (pathToCut, pathThatCuts) => {
 export const frontOutsideBelow = {
   name: 'sasha.frontOutsideBelow',
   from: sashaFrontOutsideAbove,
-  draft: ({
-    store,
-    sa,
-    points,
-    Path,
-    paths,
-    Snippet,
-    snippets,
-    options,
-    macro,
-    measurements,
-    utils,
-    log,
-    part,
-  }) => {
+  draft: ({ store, sa, points, paths, snippets, options, macro, log, part }) => {
     if (!options.withPocket) {
       return part.hide()
     }

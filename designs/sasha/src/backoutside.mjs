@@ -3,7 +3,7 @@ import { backInside as sashaBackInside } from '@freesewing/sasha'
 export const backOutside = {
   name: 'sasha.backOutside',
   from: sashaBackInside,
-  draft: ({ sa, store, Point, points, Path, paths, Snippet, snippets, options, macro, part }) => {
+  draft: ({ sa, store, points, Path, paths, snippets, options, macro, part }) => {
     // hide the paths(s) inherited from sashaFrontInside
     for (const key of Object.keys(paths)) paths[key].hide()
     // hide the notches
@@ -106,7 +106,6 @@ export const backOutside = {
       id: 'middleToDartTip',
     })
 
-    let extraOffset = 0
     if (options.dartPosition != 'shoulder') {
       macro('vd', {
         from: points.armholeSplit,

@@ -195,7 +195,6 @@ export const frontOutside = {
         id: 'middleToDartTip',
       })
 
-      let extraOffset = 0
       if (options.dartPosition != 'shoulder') {
         macro('vd', {
           from: points.armholeSplit,
