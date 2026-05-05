@@ -1,6 +1,7 @@
 // Designs
 import { Aaron as aaron } from '@freesewing/aaron'
 import { Albert as albert } from '@freesewing/albert'
+import { Ashley as ashley } from '@freesewing/ashley'
 import { Bee as bee } from '@freesewing/bee'
 import { Bella as bella } from '@freesewing/bella'
 import { Benjamin as benjamin } from '@freesewing/benjamin'
@@ -46,6 +47,7 @@ import { Percy as percy } from '@freesewing/percy'
 import { Sabrina as sabrina } from '@freesewing/sabrina'
 import { Sandy as sandy } from '@freesewing/sandy'
 import { Sarah as sarah } from '@freesewing/sarah'
+import { Shale as shale } from '@freesewing/shale'
 import { Shelly as shelly } from '@freesewing/shelly'
 import { Shin as shin } from '@freesewing/shin'
 import { Simon as simon } from '@freesewing/simon'
@@ -75,6 +77,7 @@ import { i18n as translations } from './i18n.mjs'
 export const designs = {
   aaron,
   albert,
+  ashley,
   bee,
   bella,
   benjamin,
@@ -120,6 +123,7 @@ export const designs = {
   sabrina,
   sandy,
   sarah,
+  shale,
   shelly,
   shin,
   simon,

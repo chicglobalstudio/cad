@@ -75,6 +75,7 @@ async function findAccount(ctx, uuid, tools) {
 
   return {
     accountId: account.uuid,
+    role: account.role,
     async claims(use, scope) {
       // sub claim is always returned
       const claims = { sub: uuid }
@@ -88,6 +89,7 @@ async function findAccount(ctx, uuid, tools) {
         claims.updated_at = Math.floor(new Date(User.record.updatedAt).getTime() / 1e3)
         claims.bio = account.bio
         claims.moderator = account.role === 'admin'
+        claims.role = account.role
       }
 
       // email claims
@@ -117,12 +119,19 @@ async function loadExistingGrant(ctx) {
 
   if (grantId) return ctx.oidc.provider.Grant.find(grantId)
 
-  // Auto-approve consent for the first-party forum client only
-  if (ctx.oidc.client.clientId === 'forum') {
+  // Auto-approve consent for first-party clients
+  const firstPartyClients = ['forum', 'support', 'morio', 'supermorio', 'semaphoreui']
+  if (firstPartyClients.includes(ctx.oidc.client.clientId)) {
     const grant = new ctx.oidc.provider.Grant({
       clientId: ctx.oidc.client.clientId,
       accountId: ctx.oidc.session?.accountId || ctx.oidc.account?.accountId,
     })
+
+    // If this is a privileged client, only allow users with the support role
+    if (['support', 'supermorio', 'semaphoreui'].includes(ctx.oidc.client.clientId)) {
+      // This will break the flow, but it's required because freescout does not handle this
+      if (!['support', 'admin'].includes(ctx.oidc.account?.role)) return undefined
+    }
 
     // Grant exactly the scopes that were requested
     if (ctx.oidc.params?.scope) {

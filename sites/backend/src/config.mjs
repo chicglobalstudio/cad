@@ -61,6 +61,10 @@ const baseConfig = {
       provider: envToBool(process.env.BACKEND_ENABLE_OIDC_PROVIDER),
       clients: {
         forum: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_FORUM),
+        support: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_SUPPORT),
+        morio: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_MORIO),
+        supermorio: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_SUPERMORIO),
+        semaphoreui: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_SEMAPHOREUI),
       },
     },
     noCORS: envToBool(process.env.BACKEND_ENABLE_OPEN_API),
@@ -154,7 +158,7 @@ if (baseConfig.use.oidc.provider) {
       proxy: true,
       clients: [],
       pkce: {
-        required: false,
+        required: () => false,
       },
       features: {
         devInteractions: { enabled: false },
@@ -192,8 +196,18 @@ if (baseConfig.use.oidc.provider) {
       claims: {
         openid: ['sub'],
         email: ['email', 'email_verified'],
-        profile: ['name', 'preferred_username', 'picture', 'updated_at', 'bio', 'moderator'],
+        profile: [
+          'name',
+          'preferred_username',
+          'picture',
+          'updated_at',
+          'bio',
+          'moderator',
+          'role',
+        ],
       },
+      // This is required for the SemaphoreUI OIDC client
+      conformIdTokenClaims: false,
     },
     clients: [],
   }
@@ -205,6 +219,42 @@ if (baseConfig.use.oidc.provider) {
         'https://forum.freesewing.eu/auth/oidc/callback',
         'https://forum.freesewing.org/auth/oidc/callback',
       ],
+      grant_types: ['authorization_code'],
+      response_types: ['code'],
+      scope: 'openid email profile',
+    })
+  if (baseConfig.use.oidc.clients.support)
+    baseConfig.oidc.provider.clients.push({
+      client_id: 'support',
+      client_secret: process.env['BACKEND_OIDC_CLIENT_SUPPORT_SECRET'],
+      redirect_uris: ['https://support.freesewing.eu/oauth-login/callback/avjk80n5p'],
+      grant_types: ['authorization_code'],
+      response_types: ['code'],
+      scope: 'openid email profile',
+    })
+  if (baseConfig.use.oidc.clients.morio)
+    baseConfig.oidc.provider.clients.push({
+      client_id: 'morio',
+      client_secret: process.env['BACKEND_OIDC_CLIENT_MORIO_SECRET'],
+      redirect_uris: ['https://morio.freesewing.eu/-/api/callback/oidc/freesewing'],
+      grant_types: ['authorization_code'],
+      response_types: ['code'],
+      scope: 'openid email profile',
+    })
+  if (baseConfig.use.oidc.clients.supermorio)
+    baseConfig.oidc.provider.clients.push({
+      client_id: 'supermorio',
+      client_secret: process.env['BACKEND_OIDC_CLIENT_SUPERMORIO_SECRET'],
+      redirect_uris: ['https://morio.freesewing.eu/-/api/callback/oidc/support'],
+      grant_types: ['authorization_code'],
+      response_types: ['code'],
+      scope: 'openid email profile',
+    })
+  if (baseConfig.use.oidc.clients.semaphoreui)
+    baseConfig.oidc.provider.clients.push({
+      client_id: 'semaphoreui',
+      client_secret: process.env['BACKEND_OIDC_CLIENT_SEMAPHOREUI_SECRET'],
+      redirect_uris: ['https://ansible.freesewing.eu/api/auth/oidc/freesewing/redirect'],
       grant_types: ['authorization_code'],
       response_types: ['code'],
       scope: 'openid email profile',
