@@ -29,6 +29,7 @@ import { i18n as huey } from '@freesewing/huey'
 import { i18n as hugo } from '@freesewing/hugo'
 import { i18n as jaeger } from '@freesewing/jaeger'
 import { i18n as jane } from '@freesewing/jane'
+import { i18n as jasmine } from '@freesewing/jasmine'
 import { i18n as jett } from '@freesewing/jett'
 import { i18n as library } from '@freesewing/library'
 import { i18n as lily } from '@freesewing/lily'
@@ -103,6 +104,7 @@ export const i18n = {
   hugo,
   jaeger,
   jane,
+  jasmine,
   jett,
   library,
   lily,

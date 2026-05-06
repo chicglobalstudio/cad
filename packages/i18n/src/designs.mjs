@@ -4498,6 +4498,15 @@ export const designs = {
       }
     }
   },
+  "jasmine": {
+    "t": "Jasmine",
+    "d": "A description for Jasmine",
+    "p": {
+      "box": "Box"
+    },
+    "s": {},
+    "o": {}
+  },
   "jett": {
     "t": "Jett jacket",
     "d": "A FreeSewing pattern for a bomber or letterman jacket",

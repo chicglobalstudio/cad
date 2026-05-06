@@ -29,6 +29,7 @@ import { Huey as huey } from '@freesewing/huey'
 import { Hugo as hugo } from '@freesewing/hugo'
 import { Jaeger as jaeger } from '@freesewing/jaeger'
 import { Jane as jane } from '@freesewing/jane'
+import { Jasmine as jasmine } from '@freesewing/jasmine'
 import { Jett as jett } from '@freesewing/jett'
 import { Library as library } from '@freesewing/library'
 import { Lily as lily } from '@freesewing/lily'
@@ -105,6 +106,7 @@ export const designs = {
   hugo,
   jaeger,
   jane,
+  jasmine,
   jett,
   library,
   lily,

@@ -1,0 +1,21 @@
+{
+  "id": "jasmine",
+  "code": "Gawain CCBR",
+  "design": "Gawain CCBR",
+  "description": "A FreeSewing pattern for a one-piece dog jacket",
+  "name": "Jasmine Dog Jacket",
+  "difficulty": 1,
+  "tags": [
+    "onePiece",
+    "pets"
+  ],
+  "techniques": [
+    "biasTape",
+    "curvedSeam",
+    "snap",
+    "button"
+  ],
+  "version": "4.8.0",
+  "pkg": "@freesewing/jasmine",
+  "collection": true
+}
