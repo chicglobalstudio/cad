@@ -1,1 +1,485 @@
-../org/authors.json
+{
+  "1": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "8": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "132": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "292": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "433": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "840": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "1972": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "2590": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "13050": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "18386": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "19867": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "20165": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "20400": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "20650": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "22007": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "22141": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "22693": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "22708": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "23123": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "23364": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "23386": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "24546": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "27042": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "27667": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "27669": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "28322": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "28514": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "28838": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "28890": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "29576": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "29683": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "31287": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "31336": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "31916": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "32339": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "32412": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "33070": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "36317": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "46488": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "47151": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "49445": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "50461": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "50818": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "61987": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "62144": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "64919": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "65187": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "66061": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "71794": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "71843": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "72337": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "73391": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "83912": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "84466": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "92248": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "103291": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "116388": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "140551": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "144241": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "190397": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "191684": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "212203": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "276341": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "306546": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "319749": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "337039": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "347300": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "356836": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  },
+  "Georgi": {
+    "name": "Unknown Author (under construction)",
+    "title": "Author",
+    "url": "#",
+    "image_url": "#",
+    "bio": "FIXME: This is a temporary placeholder, we are working on this"
+  }
+}

@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { Link } from 'react-router'
 import { recentBlogPosts } from '@site/recent-blog-posts.mjs'
+import { ModalWrapper } from '@freesewing/react/components/Modal'
+import { ModalContext } from '@freesewing/react/context/Modal'
 import {
   ChatIcon,
   DesignIcon,
@@ -46,13 +48,34 @@ const lineDrawings = [
 ]
 
 const patternTweaks = [
-  <path key={1} d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,474.02 281.12,307.05 281.12,307.05 C 187.15,307.05 128.12,163.24 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z" />,
-  <path key={2} d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,481 279.96,321 279.96,321 C 184.87,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z" />,
-  <path key={3} d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z" />,
-  <path key={4} d="M 0,121.4 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z" />,
-  <path key={5} d="M 0,121.4 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 95.69,106.65 80.04,121.4 0,121.4 z" />,
-  <path key={6} d="M 0,152.02 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 89.22,133.26 73.57,152.02 0,152.02 z" />,
-  <path key={7} d="M 0,152.02 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 183.55,321 130.16,170.66 166.7,20.31 L 123.1,9.71 C 93.04,133.38 76.92,152.02 0,152.02 z" />,
+  <path
+    key={1}
+    d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,474.02 281.12,307.05 281.12,307.05 C 187.15,307.05 128.12,163.24 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z"
+  />,
+  <path
+    key={2}
+    d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,481 279.96,321 279.96,321 C 184.87,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z"
+  />,
+  <path
+    key={3}
+    d="M 0,121.4 L 0,705.1 L 253.46,705.1 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z"
+  />,
+  <path
+    key={4}
+    d="M 0,121.4 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 92.11,121.4 92.11,121.4 0,121.4 z"
+  />,
+  <path
+    key={5}
+    d="M 0,121.4 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 95.69,106.65 80.04,121.4 0,121.4 z"
+  />,
+  <path
+    key={6}
+    d="M 0,152.02 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 181.62,321 126.42,170.22 163.07,19.43 L 119.46,8.83 C 89.22,133.26 73.57,152.02 0,152.02 z"
+  />,
+  <path
+    key={7}
+    d="M 0,152.02 L 0,742.92 L 253.46,742.92 C 253.46,481 273.47,321 273.47,321 C 183.55,321 130.16,170.66 166.7,20.31 L 123.1,9.71 C 93.04,133.38 76.92,152.02 0,152.02 z"
+  />,
 ]
 
 const slides = [0, 1, 2, 3, 4, 5, 6]
@@ -125,7 +148,10 @@ const HowDoesItWorkAnimation = () => {
               className={`tw:duration-700 tw:ease-in-out tw:transition-all ${Math.floor(halfStep) === i ? 'tw:opacity-100' : 'tw:opacity-0'} tw:absolute tw:top-0 tw:text-center tw:w-full`}
             >
               <div className="tw:w-full tw:flex tw:flex-row tw:items-center tw:h-72 tw:md:h-96 tw:justify-center">
-                <img src={`/img/models/model-${i}.png`} className="tw:h-72 tw:md:h-96 tw:shrink-0 tw:px-8" />
+                <img
+                  src={`/img/models/model-${i}.png`}
+                  className="tw:h-72 tw:md:h-96 tw:shrink-0 tw:px-8"
+                />
               </div>
             </div>
           ))}
@@ -161,13 +187,19 @@ const BlogPostTeaser = ({ post }) => (
     <h3 className="tw:text-lg tw:font-semibold tw:m-0">{post.title}</h3>
     {post.date && (
       <p className="tw:text-sm tw:opacity-60 tw:mt-1">
-        {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        {new Date(post.date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })}
       </p>
     )}
   </Link>
 )
 
 export default function Home() {
+  const { setModal } = useContext(ModalContext)
+
   return (
     <div className="tw:max-w-7xl tw:mx-auto tw:my-12 tw:px-4">
       <div className="tw:text-center">
@@ -175,26 +207,47 @@ export default function Home() {
         <h1 className="tw:font-black tw:text-5xl tw:lg:text-7xl tw:tracking-tighter tw:mb-0 tw:pb-0">
           FreeSewing
         </h1>
+        <button
+          onClick={() =>
+            setModal(
+              <ModalWrapper>
+                <p>Hello</p>
+              </ModalWrapper>
+            )
+          }
+        >
+          modal
+        </button>
         <h2 className="tw:text-xl tw:lg:text-3xl tw:font-medium tw:tracking-tighter tw:mt-0 tw:pt-0">
           Free Bespoke Sewing Patterns
         </h2>
       </div>
 
       <div className="tw:flex tw:flex-col tw:gap-8 tw:md:grid tw:md:grid-cols-2 tw:md:gap-4 tw:mt-12 tw:md:mt-20 tw:md:px-4">
-        <Card title="What is FreeSewing?" icon={<OkIcon className="tw:w-12 tw:h-12 tw:text-success" stroke={4} />}>
+        <Card
+          title="What is FreeSewing?"
+          icon={<OkIcon className="tw:w-12 tw:h-12 tw:text-success" stroke={4} />}
+        >
           <p className="tw:font-medium tw:text-lg tw:mb-4">
-            FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike.
+            FreeSewing is open source software to generate bespoke sewing patterns, loved by home
+            sewers and fashion entrepreneurs alike.
           </p>
           <p className="tw:font-medium tw:text-lg tw:mb-4">
-            Industry sizing is a bunch of lies. Join the slow fashion revolution and enjoy clothes that fit you.
+            Industry sizing is a bunch of lies. Join the slow fashion revolution and enjoy clothes
+            that fit you.
           </p>
         </Card>
-        <Card title="What is FreeSewing not?" icon={<NoIcon className="tw:w-12 tw:h-12 tw:text-error" stroke={3} />}>
+        <Card
+          title="What is FreeSewing not?"
+          icon={<NoIcon className="tw:w-12 tw:h-12 tw:text-error" stroke={3} />}
+        >
           <p className="tw:font-medium tw:text-lg tw:mb-4">
-            FreeSewing is not a company. We do not sell anything. We do not have staff or employees. We do not have an office. We do not get paid.
+            FreeSewing is not a company. We do not sell anything. We do not have staff or employees.
+            We do not have an office. We do not get paid.
           </p>
           <p className="tw:font-medium tw:text-lg">
-            Our website does not contain any advertising. We do not track you. We do not sell your personal data, or use it to train AI algorithms. We do not violate your privacy.
+            Our website does not contain any advertising. We do not track you. We do not sell your
+            personal data, or use it to train AI algorithms. We do not violate your privacy.
           </p>
         </Card>
       </div>
@@ -231,24 +284,48 @@ export default function Home() {
       </div>
 
       <div className="tw:flex tw:flex-col tw:md:grid tw:md:grid-cols-2 tw:gap-4 tw:max-w-7xl tw:m-auto tw:mb-24">
-        <CardLink Link={Link} href="/designs" title="Designs" icon={<DesignIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          Link={Link}
+          href="/designs"
+          title="Designs"
+          icon={<DesignIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Browse our collection of designs, and turn them into sewing patterns that are made-to-measure just for you.
+            Browse our collection of designs, and turn them into sewing patterns that are
+            made-to-measure just for you.
           </p>
         </CardLink>
-        <CardLink Link={Link} href="/showcase" title="Showcase" icon={<ShowcaseIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          Link={Link}
+          href="/showcase"
+          title="Showcase"
+          icon={<ShowcaseIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Get inspiration from the FreeSewing community, and see how others have applied their creativity to our designs.
+            Get inspiration from the FreeSewing community, and see how others have applied their
+            creativity to our designs.
           </p>
         </CardLink>
-        <CardLink Link={Link} href="/docs/about" title="Getting Started" icon={<DocsIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          Link={Link}
+          href="/docs/about"
+          title="Getting Started"
+          icon={<DocsIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            FreeSewing.eu is unlike any sewing pattern website you know. Read this short guide to get the most out of our platform.
+            FreeSewing.eu is unlike any sewing pattern website you know. Read this short guide to
+            get the most out of our platform.
           </p>
         </CardLink>
-        <CardLink Link={Link} href="/docs/about/faq" title="Frequently Asked Questions" icon={<HelpIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          Link={Link}
+          href="/docs/about/faq"
+          title="Frequently Asked Questions"
+          icon={<HelpIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Some of the questions that come up often when people discover our platform are answered here.
+            Some of the questions that come up often when people discover our platform are answered
+            here.
           </p>
         </CardLink>
       </div>
@@ -258,14 +335,24 @@ export default function Home() {
       </div>
 
       <div className="tw:flex tw:flex-col tw:md:grid tw:md:grid-cols-2 tw:gap-4 tw:max-w-7xl tw:m-auto tw:mb-24">
-        <CardLink href="/newsletter" title="FreeSewing Newsletter" icon={<NewsletterIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          href="/newsletter"
+          title="FreeSewing Newsletter"
+          icon={<NewsletterIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Subscribe to our newsletter and once every 3 months you&apos;ll receive an email from us with honest wholesome content. No tracking, no ads, no nonsense.
+            Subscribe to our newsletter and once every 3 months you&apos;ll receive an email from us
+            with honest wholesome content. No tracking, no ads, no nonsense.
           </p>
         </CardLink>
-        <CardLink href="/support" title="Need Help?" icon={<ChatIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}>
+        <CardLink
+          href="/support"
+          title="Need Help?"
+          icon={<ChatIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
+        >
           <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            While we are all volunteers, we have a good track record of helping people. So don&apos;t be shy to reach out.
+            While we are all volunteers, we have a good track record of helping people. So
+            don&apos;t be shy to reach out.
           </p>
         </CardLink>
       </div>

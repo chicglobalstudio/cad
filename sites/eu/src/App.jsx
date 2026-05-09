@@ -24,19 +24,21 @@ import WelcomeImgPage from './pages/welcome/img.jsx'
 import WelcomeNewsletterPage from './pages/welcome/newsletter.jsx'
 import WelcomeUnitsPage from './pages/welcome/units.jsx'
 import WelcomeUsernamePage from './pages/welcome/username.jsx'
+import {
+  docModules,
+  blogModules,
+  showcaseModules,
+  newsletterModules,
+  allDocPaths,
+  setTitle,
+} from './mdx.mjs'
 
-// Glob all MDX/MD content — paths are project-root-relative
-const docModules = import.meta.glob('/docs/**/*.{mdx,md}', { eager: false })
-const blogModules = import.meta.glob('/blog/**/index.{mdx,md}', { eager: false })
-const showcaseModules = import.meta.glob('/showcase/**/index.{mdx,md}', { eager: false })
-const newsletterModules = import.meta.glob('/newsletter/**/index.{mdx,md}', { eager: false })
-
-// Convert a /docs/... file path to a URL route
+// Convert a /mdx/... file path to a URL route
 function docPathToRoute(filePath) {
   return (
     filePath
-      .replace(/^\/docs/, '')
-      .replace(/\/index\.(mdx|md)$/, '')
+      .replace(/^\/mdx/, '')
+      .replace(/\/(index|readme)\.(mdx|md)$/, '')
       .replace(/\.(mdx|md)$/, '') || '/'
   )
 }
@@ -54,10 +56,11 @@ function makeMdxRoute(routePath, loader, LayoutComponent) {
       const mod = await loader()
       const Content = mod.default
       const frontmatter = mod.frontmatter || {}
+      setTitle(routePath, frontmatter.title)
       const Component = () => (
         <LayoutComponent frontmatter={frontmatter}>
           <MDXProvider components={mdxComponents}>
-            <Content />
+            <Content components={mdxComponents} />
           </MDXProvider>
         </LayoutComponent>
       )
@@ -131,6 +134,3 @@ const router = createBrowserRouter([
 export default function App() {
   return <RouterProvider router={router} />
 }
-
-// Export doc paths for sidebar generation
-export const allDocPaths = Object.keys(docModules)

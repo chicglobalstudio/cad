@@ -1,11 +1,41 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import { titles } from '../mdx.mjs'
+
+const sections = [
+  {
+    label: 'Designs',
+    path: '/designs',
+    segment: 'designs',
+    children: [],
+  },
+  {
+    label: 'Docs',
+    path: '/docs',
+    segment: 'docs',
+    children: [],
+  },
+  {
+    label: 'Showcase',
+    path: '/showcase',
+    segment: 'showcase',
+    children: [],
+  },
+  {
+    label: 'Blog',
+    path: '/blog',
+    segment: 'blog',
+    children: [],
+  },
+]
 
 /**
  * Convert a path segment to a human-readable label.
  * E.g. "my-measurements" → "My Measurements"
  */
-function segmentToLabel(segment) {
+function pageTitle(segment, path) {
+  // Best case scenario, we have a title for this
+  if (titles[path]) return titles[path]
   // Special cases
   const special = {
     faq: 'FAQ',
@@ -39,7 +69,7 @@ function buildTree(paths) {
       if (!node.children[part]) {
         node.children[part] = {
           segment: part,
-          label: segmentToLabel(part),
+          label: pageTitle(part, currentPath),
           path: currentPath,
           children: {},
         }
@@ -98,22 +128,39 @@ const SidebarItem = ({ item, depth = 0 }) => {
   )
 }
 
-export default function Sidebar({ paths, section }) {
+export default function Sidebar({ paths, section, mobile = false }) {
   // Filter to paths within the current section
   const sectionPaths = paths.filter((p) => p.startsWith('/' + section) || p === '/' + section)
 
   const tree = buildTree(sectionPaths)
   const items = treeToArray(tree)
-
   if (items.length === 0) return null
 
+  const Wrapper = mobile ? SidebarMobileWrapper : SidebarDesktopWrapper
+
   return (
-    <nav className="tw:w-64 tw:shrink-0 tw:hidden tw:lg:block tw:sticky tw:top-20 tw:max-h-[calc(100vh-5rem)] tw:overflow-y-auto tw:pr-2">
+    <Wrapper>
       <ul className="tw:space-y-0.5">
-        {items.map((item) => (
-          <SidebarItem key={item.path} item={item} />
-        ))}
+        {sections.map((s) =>
+          s.segment === section ? (
+            items.map((item) => <SidebarItem key={item.path} item={item} />)
+          ) : (
+            <SidebarItem key={s.path} item={s} />
+          )
+        )}
       </ul>
-    </nav>
+    </Wrapper>
   )
 }
+
+const SidebarDesktopWrapper = ({ children }) => (
+  <nav className="tw:w-64 tw:shrink-0 tw:hidden tw:lg:block tw:sticky tw:top-20 tw:max-h-[calc(100vh-5rem)] tw:overflow-y-auto tw:pr-2">
+    {children}
+  </nav>
+)
+
+const SidebarMobileWrapper = ({ children }) => (
+  <nav className="tw:w-64 tw:shrink-0 tw:block tw:sticky tw:top-20 tw:max-h-[calc(100vh-5rem)] tw:overflow-y-auto tw:pr-2">
+    {children}
+  </nav>
+)

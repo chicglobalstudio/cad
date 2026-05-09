@@ -83,7 +83,10 @@ export default defineConfig({
         //    We insert it after the closing --- of the frontmatter
         const frontmatterEnd = processed.indexOf('\n---\n', 3)
         if (frontmatterEnd !== -1) {
-          processed = processed.slice(0, frontmatterEnd + 5) + frontmatterExport + processed.slice(frontmatterEnd + 5)
+          processed =
+            processed.slice(0, frontmatterEnd + 5) +
+            frontmatterExport +
+            processed.slice(frontmatterEnd + 5)
         } else {
           processed = frontmatterExport + processed
         }
@@ -95,10 +98,7 @@ export default defineConfig({
     {
       enforce: 'pre',
       ...mdx({
-        remarkPlugins: [
-          remarkFrontmatter,
-          [remarkSmartypants, { dashes: 'oldschool' }],
-        ],
+        remarkPlugins: [remarkFrontmatter, [remarkSmartypants, { dashes: 'oldschool' }]],
       }),
     },
     // Transform JSX in .js and .mjs files (org components use JSX with non-jsx extension)
@@ -115,19 +115,30 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      // Site alias (mirrors @site in Docusaurus)
+      // Site alias
       '@site': resolve(__dirname, '.'),
+      // MDX alias
+      '@mdx': resolve(__dirname, 'mdx'),
+      // Docs alias
+      '@docs': resolve(__dirname, 'mdx/docs'),
+      // Local components
+      '@components': resolve(__dirname, 'src/components'),
+      // Link
+      '@components/Link': resolve(__dirname, 'src/components/Link/index.jsx'),
       // Docusaurus shims
-      '@docusaurus/Link': resolve(__dirname, 'src/shims/docusaurus-link.jsx'),
-      '@docusaurus/useDocusaurusContext': resolve(__dirname, 'src/shims/use-docusaurus-context.mjs'),
-      '@docusaurus/router': resolve(__dirname, 'src/shims/docusaurus-router.mjs'),
-      '@theme/Layout': resolve(__dirname, 'src/shims/docusaurus-layout.jsx'),
-      '@theme/Tabs': resolve(__dirname, 'src/components/tabs.jsx'),
-      '@theme/TabItem': resolve(__dirname, 'src/components/tab-item.jsx'),
-      '@theme/Admonition': resolve(__dirname, 'src/components/admonition.jsx'),
+      //'@docusaurus/Link': resolve(__dirname, 'src/shims/docusaurus-link.jsx'),
+      //'@docusaurus/useDocusaurusContext': resolve(__dirname, 'src/shims/use-docusaurus-context.mjs'),
+      //'@docusaurus/router': resolve(__dirname, 'src/shims/docusaurus-router.mjs'),
+      //'@theme/Layout': resolve(__dirname, 'src/shims/docusaurus-layout.jsx'),
+      //'@theme/Tabs': resolve(__dirname, 'src/components/tabs.jsx'),
+      //'@theme/TabItem': resolve(__dirname, 'src/components/tab-item.jsx'),
+      //'@theme/Admonition': resolve(__dirname, 'src/components/admonition.jsx'),
       '@theme/Mermaid': resolve(__dirname, 'src/components/mermaid.jsx'),
       '@theme/DocCardList': resolve(__dirname, 'src/shims/docusaurus-doc-card-list.jsx'),
-      '@docusaurus/ExecutionEnvironment': resolve(__dirname, 'src/shims/docusaurus-execution-environment.mjs'),
+      '@docusaurus/ExecutionEnvironment': resolve(
+        __dirname,
+        'src/shims/docusaurus-execution-environment.mjs'
+      ),
       '@docusaurus/theme-common': resolve(__dirname, 'src/shims/docusaurus-theme-common.mjs'),
       '@freesewing/react/components/Account': resolve(__dirname, 'src/shims/account.mjs'),
       // MDX components shims
