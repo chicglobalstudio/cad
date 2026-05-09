@@ -4,7 +4,7 @@ import yaml from 'yaml'
 // Hooks
 import React, { useState } from 'react'
 import { useStateObject } from '@freesewing/react/hooks/useStateObject'
-import { useColorMode } from '@docusaurus/theme-common'
+import { useColorMode } from '@freesewing/react/hooks/useColorMode'
 // Components
 import { H1, H4 } from '@freesewing/react/components/Heading'
 import { DiffViewer, diffCheck } from '@freesewing/react/components/DiffViewer'

@@ -6,7 +6,7 @@ import { colors, darkColors } from '@freesewing/plugin-theme'
 // Context
 import { ModalContext } from '@freesewing/react/context/Modal'
 // Hooks
-import { useColorMode } from '@docusaurus/theme-common'
+import { useColorMode } from '@freesewing/react/hooks/useColorMode'
 // Components
 import { Null } from '@freesewing/react/components/Null'
 import { ZoomablePattern } from '../ZoomablePattern.mjs'
