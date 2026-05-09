@@ -1,5 +1,4 @@
 // Dependencies
-import Admonition from '@theme/Admonition'
 import {
   about,
   collection,
@@ -32,6 +31,7 @@ import {
 import { IconButton } from '@freesewing/react/components/Button'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
 import { MissingLinedrawing } from '../LineDrawing/missing.mjs'
+import { Popout } from '@freesewing/react/components/Popout'
 
 /**
  * A component to show the FreeSewing collection and pick a design.
@@ -370,7 +370,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
     <>
       {about[design].block ? (
         <div>
-          <Admonition type="warning" title={`${design} is a block, not a pattern`}>
+          <Popout type="warning" title={`${design} is a block, not a pattern`}>
             <p>
               A block is a basic shape on which other patterns are based. They are sometimes also
               called slopers, although purists will argue that a block and a sloper are different
@@ -379,7 +379,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
             <p>
               Blocks are typically not made as-is but rather serve as a basis for other patterns.
             </p>
-          </Admonition>
+          </Popout>
         </div>
       ) : null}
       <div className="tw:lg:hidden">{buttons}</div>
