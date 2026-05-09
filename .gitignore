@@ -69,6 +69,7 @@ sites/org/src/lib/i18n.mjs
 sites/org/authors.json
 sites/org/src/lib/designinfo.mjs
 sites/eu/src/lib/*
+sites/eu/design-examples.mjs
 
 # Org prebuild artifacts
 sites/org/src/lib/designs.mjs
