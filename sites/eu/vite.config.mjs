@@ -11,9 +11,9 @@ import { fileURLToPath } from 'url'
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 /**
- * Convert Docusaurus :::type [title]\n content \n::: to <Admonition> JSX
+ * Convert :::type [title]\n content \n::: to <Popout> JSX
  */
-function convertAdmonitions(code) {
+function convertPopouts(code) {
   const lines = code.split('\n')
   const result = []
   const stack = [] // track nesting
@@ -27,13 +27,13 @@ function convertAdmonitions(code) {
       const title = openMatch[2].trim()
       const titleAttr = title ? ` title={${JSON.stringify(title)}}` : ''
       stack.push(type)
-      result.push(`<Admonition type="${type}"${titleAttr}>`, '')
+      result.push(`<Popout type="${type}"${titleAttr}>`, '')
       continue
     }
 
     if (stack.length > 0 && line.trim() === ':::') {
       stack.pop()
-      result.push('', '</Admonition>')
+      result.push('', '</Popout>')
       continue
     }
 
@@ -43,7 +43,7 @@ function convertAdmonitions(code) {
   // Close any unclosed admonitions
   while (stack.length > 0) {
     stack.pop()
-    result.push('', '</Admonition>')
+    result.push('', '</Popout>')
   }
 
   return result.join('\n')
@@ -76,8 +76,8 @@ export default defineConfig({
         // 3. Strip Docusaurus-style heading IDs: {#some-id} or {#id) (typo)
         processed = processed.replace(/\{#[\w-]+[}\)]/g, '')
 
-        // 4. Convert Docusaurus :::type ::: admonition blocks to <Admonition> JSX
-        processed = convertAdmonitions(processed)
+        // 4. Convert Docusaurus :::type ::: blocks to <Popout> JSX
+        processed = convertPopouts(processed)
 
         // 5. Prepend the frontmatter export (after the YAML block so remark-frontmatter strips it)
         //    We insert it after the closing --- of the frontmatter
@@ -133,15 +133,15 @@ export default defineConfig({
       //'@theme/Tabs': resolve(__dirname, 'src/components/tabs.jsx'),
       //'@theme/TabItem': resolve(__dirname, 'src/components/tab-item.jsx'),
       //'@theme/Admonition': resolve(__dirname, 'src/components/admonition.jsx'),
-      '@theme/Mermaid': resolve(__dirname, 'src/components/mermaid.jsx'),
-      '@theme/DocCardList': resolve(__dirname, 'src/shims/docusaurus-doc-card-list.jsx'),
+      //'@theme/Mermaid': resolve(__dirname, 'src/components/mermaid.jsx'),
+      //'@theme/DocCardList': resolve(__dirname, 'src/shims/docusaurus-doc-card-list.jsx'),
       '@docusaurus/ExecutionEnvironment': resolve(
         __dirname,
         'src/shims/docusaurus-execution-environment.mjs'
       ),
       '@docusaurus/theme-common': resolve(__dirname, 'src/shims/docusaurus-theme-common.mjs'),
       '@freesewing/react/components/Account': resolve(__dirname, 'src/shims/account.mjs'),
-      // MDX components shims
+      //MDX components shims
       '@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
       '@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
       '@theme/MDXComponents/Pre': resolve(__dirname, 'src/components/mdx/pre.jsx'),

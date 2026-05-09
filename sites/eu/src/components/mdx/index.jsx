@@ -5,10 +5,10 @@ import { Term } from './term.jsx'
 import { Example } from './example.jsx'
 import { Legend } from './legend.jsx'
 import { MeasurementImage } from './measurement-image.jsx'
-import Admonition from '../admonition.jsx'
 import Tabs from '../tabs.jsx'
 import TabItem from '../tab-item.jsx'
 import Mermaid from '../mermaid.jsx'
+import { Popout } from '@freesewing/react/components/Popout'
 
 /**
  * Anchor component that handles internal vs external links
@@ -57,7 +57,10 @@ const Heading = ({ as: Tag = 'h2', id, children, ...props }) => {
  * Code block — wraps in pre/code with styling
  */
 const Code = ({ children, className, ...props }) => (
-  <code className={`${className || ''} tw:bg-base-200 tw:rounded tw:px-1 tw:py-0.5 tw:text-sm`} {...props}>
+  <code
+    className={`${className || ''} tw:bg-base-200 tw:rounded tw:px-1 tw:py-0.5 tw:text-sm`}
+    {...props}
+  >
     {children}
   </code>
 )
@@ -107,7 +110,7 @@ const Li = ({ children, ...props }) => (
 /**
  * The MDX components map — passed to MDXProvider
  */
-export const mdxComponents = {
+const mdxComponents = {
   // HTML element overrides
   a: A,
   img: Img,
@@ -126,9 +129,7 @@ export const mdxComponents = {
   h6: (props) => <Heading as="h6" {...props} />,
   // `em` wraps term definitions
   em: Term,
-  // Docusaurus/custom components available in MDX
-  admonition: Admonition,
-  Admonition: Admonition,
+  // Custom components available in MDX
   mermaid: Mermaid,
   Mermaid: Mermaid,
   Tabs,
@@ -137,5 +138,9 @@ export const mdxComponents = {
   Example,
   Legend,
   MeasurementImage,
+  Popout,
   YouTube,
 }
+
+// Named exports
+export { mdxComponents, Example, Legend, MeasurementImage, Term, YouTube }
