@@ -68,6 +68,7 @@ sites/*/public/img/og/*
 sites/org/src/lib/i18n.mjs
 sites/org/authors.json
 sites/org/src/lib/designinfo.mjs
+sites/eu/src/lib/*
 
 # Org prebuild artifacts
 sites/org/src/lib/designs.mjs
@@ -162,3 +163,7 @@ sites/*/playwright-report
 
 # Local Netlify folder
 .netlify
+
+# Ansible
+ansible.cfg
+
