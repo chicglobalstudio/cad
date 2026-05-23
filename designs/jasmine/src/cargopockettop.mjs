@@ -10,23 +10,23 @@ function draftcargopockettop({
   macro,
   part,
 }) {
-  if (options.pocket_type == 'cargo') {
-    const chesthorizontal = (options.chest_circum * 584) / 2
-    const vertlength = 380 * options.chest_circum * options.backlength
+  if (options.pocketType == 'cargo') {
+    const chesthorizontal = (options.chestCircumPct * 584) / 2
+    const vertlength = 380 * options.chestCircumPct * options.backLengthPct
 
-    let pocket_width = chesthorizontal * options.pocket_width * 0.35
-    let pocket_depth = vertlength * options.pocket_depth
+    let pocketWidth = chesthorizontal * options.pocketWidth * 0.35
+    let pocketDepth = vertlength * options.pocketDepth
 
     //Swap the orientation if the flap is on the other side
-    if (options.cargo_pocket_orientation == 'horizontal') {
-      pocket_width = vertlength * options.pocket_depth * 0.5
-      pocket_depth = chesthorizontal * options.pocket_width * 0.35 * 2
+    if (options.cargoPocketOrientation == 'horizontal') {
+      pocketWidth = vertlength * options.pocketDepth * 0.5
+      pocketDepth = chesthorizontal * options.pocketWidth * 0.35 * 2
     }
 
     points.top_center = new Point(0, 0)
-    points.top_edge_right = new Point(pocket_width, 0)
-    points.bottom_edge_right = new Point(pocket_width, pocket_depth / 6)
-    points.pocket_center_bottom = new Point(0, pocket_depth / 3)
+    points.top_edge_right = new Point(pocketWidth, 0)
+    points.bottom_edge_right = new Point(pocketWidth, pocketDepth / 6)
+    points.pocket_center_bottom = new Point(0, pocketDepth / 3)
 
     points.top_edge_left = points.top_edge_right.flipX()
     points.bottom_edge_left = points.bottom_edge_right.flipX()
@@ -48,7 +48,7 @@ function draftcargopockettop({
       paths.sa = paths.pocket_top.offset(sa).attr('class', 'fabric sa')
     }
 
-    points.button_position = points.top_center.shift(270, pocket_depth * 0.3 * 0.6)
+    points.button_position = points.top_center.shift(270, pocketDepth * 0.3 * 0.6)
 
     snippets.pockettopnotch = new Snippet('buttonhole', points.button_position)
   }
@@ -59,21 +59,21 @@ function draftcargopockettop({
 export const cargopockettop = {
   name: 'jasmine.cargopockettop',
   options: {
-    chest_circum: {},
-    backlength: {},
+    chestCircumPct: {},
+    backLengthPct: {},
 
-    pocket_type: {
+    pocketType: {
       dflt: 'none',
       list: ['none', 'kangaroo', 'cargo'],
       menu: 'style',
     },
 
-    pocket_width: {},
-    pocket_depth: {},
+    pocketWidth: {},
+    pocketDepth: {},
 
     cargo_pocket_fold: { pct: 15, min: 0, max: 50, menu: 'style.pocket.cargo' },
 
-    cargo_pocket_orientation: {
+    cargoPocketOrientation: {
       dflt: 'vertical',
       list: ['vertical', 'horizontal'],
       menu: 'style.pocket.cargo',

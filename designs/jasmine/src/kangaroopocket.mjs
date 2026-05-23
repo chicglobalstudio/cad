@@ -1,15 +1,15 @@
 function pocketpath({ options, Point, Path, points, paths, Snippet, snippets, sa, macro, part }) {
-  const chesthorizontal = (options.chest_circum * 584) / 2
-  const vertlength = 380 * options.chest_circum * options.backlength
+  const chesthorizontal = (options.chestCircumPct * 584) / 2
+  const vertlength = 380 * options.chestCircumPct * options.backLengthPct
 
-  const pocket_width = chesthorizontal * options.pocket_width
-  const pocket_depth = vertlength * options.pocket_depth
+  const pocketWidth = chesthorizontal * options.pocketWidth
+  const pocketDepth = vertlength * options.pocketDepth
 
   points.pocket_bottom_center = new Point(0, 0)
-  points.pocket_bottom_outer_edge = new Point(0.8 * pocket_width, 0)
-  points.pocket_outer_point = new Point(pocket_width, pocket_depth * 0.7)
-  points.pocket_top_outer_edge = new Point(0.9 * pocket_width, pocket_depth)
-  points.pocket_top_center = new Point(0, pocket_depth)
+  points.pocket_bottom_outer_edge = new Point(0.8 * pocketWidth, 0)
+  points.pocket_outer_point = new Point(pocketWidth, pocketDepth * 0.7)
+  points.pocket_top_outer_edge = new Point(0.9 * pocketWidth, pocketDepth)
+  points.pocket_top_center = new Point(0, pocketDepth)
 
   let pocket = new Path()
     .move(points.pocket_top_center)
@@ -36,7 +36,7 @@ function draftkangaroopocket({
   macro,
   part,
 }) {
-  if (options.pocket_type == 'kangaroo') {
+  if (options.pocketType == 'kangaroo') {
     paths.kangaroopocketseam = pocketpath({
       options,
       Point,
@@ -50,7 +50,7 @@ function draftkangaroopocket({
       part,
     })
     macro('hd', {
-      id: 'pocket_width',
+      id: 'pocketWidth',
       from: points.pocket_bottom_center,
       to: points.pocket_outer_point,
       y: points.pocket_outer_point.y,
@@ -77,17 +77,17 @@ function draftkangaroopocket({
 export const kangaroopocket = {
   name: 'jasmine.kangaroopocket',
   options: {
-    chest_circum: {},
-    backlength: {},
+    chestCircumPct: {},
+    backLengthPct: {},
 
-    pocket_type: {
+    pocketType: {
       dflt: 'none',
       list: ['none', 'kangaroo'],
       menu: 'style',
     },
 
-    pocket_width: {},
-    pocket_depth: {},
+    pocketWidth: {},
+    pocketDepth: {},
   },
   draft: draftkangaroopocket,
 }

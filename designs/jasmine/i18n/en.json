@@ -14,27 +14,27 @@
     "measurementsWarning": "Don't change any of the other fit settings before setting the chest circumference!"
   },
   "o": {
-    "chest_circum": {
+    "chestCircumPct": {
       "t": "Chest circumference",
       "d": "The measurement around the chest, just behind the elbows. Everything else scales to this, so set it first!"
     },
-    "backlength": {
+    "backLengthPct": {
       "t": "Back length",
       "d": "Measurement from the back of the collar to the base of the tail"
     },
-    "neck_circum": {
+    "neckCircumPct": {
       "t": "Neck circumference",
       "d": "Measurement around the neck at the level of the collar - or just take off and measure the collar"
     },
-    "neck_to_chest": {
+    "neckToChestPct": {
       "t": "Collar to chest",
       "d": "Measure from the back of the collar to the back of the chest measurement"
     },
-    "shouldertoshoulder": {
+    "ShoulderToShoulderPct": {
       "t": "Shoulder to shoulder",
       "d": "Horizontal measurement across the back, from the top of one armhole to the other"
     },
-    "back_width": {
+    "backWidth": {
       "t": "Back width",
       "d": "How wide the jacket should be at the back"
     },
@@ -42,108 +42,108 @@
       "t": "Neck overlap",
       "d": "How far the neck should overlap itself at the front"
     },
-    "bellyoverlap": {
+    "bellyOverlap": {
       "t": "Belly overlap",
       "d": "How far the belly should overlap itself at the bottom"
     },
-    "back_length_percentage": {
+    "shortenBack": {
       "t": "Back length percentage",
       "d": "Used to shorten the back of the jacket"
     },
-    "bellyclosurelength": {
+    "bellyClosureLength": {
       "t": "Belly closure length",
       "d": "How long the closure at the bottom should be, relative to total length"
     },
-    "neckband_width": {
+    "neckbandWidth": {
       "t": "Neckband width",
       "d": "Width of the neckband, or how far the jacket should come down the chest from the front of the collar"
     },
-    "neck_round_edges": {
+    "neckRoundEdges": {
       "t": "Neck round edges",
       "d": "Round the edges of the neck closure"
     },
-    "belly_round_edges": {
+    "bellyRoundEdges": {
       "t": "Belly round edges",
       "d": "Round the edges of the belly closure"
     },
-    "armholecurve": {
+    "armholeCurve": {
       "t": "Armhole curve",
       "d": "How wide to carve the armhole"
     },
-    "neck_circle_percentage": {
+    "neckCirclePercentage": {
       "t": "Neck circle percentage",
       "d": "Affects the angle of the neck. 50 is perfect for most dogs, 90 is better for humans"
     },
-    "closure_style": {
+    "closureStyle": {
       "t": "Closure style",
       "d": "Type of closure"
     },
-    "closure_style.none": {
+    "closureStyle.none": {
       "t": "None",
       "d": "Only mark overlap lines for closures"
     },
-    "closure_style.buttons": {
+    "closureStyle.buttons": {
       "t": "Buttons",
       "d": "Mark buttons and buttonholes for closures"
     },
-    "closure_style.snaps": {
+    "closureStyle.snaps": {
       "t": "Snaps",
       "d": "Mark snaps for closures"
     },
-    "closure_style.velcro": {
+    "closureStyle.velcro": {
       "t": "Velcro",
       "d": "Mark velcro rectangles for closures"
     },
-    "neck_button_count": {
+    "buttonCountNeck": {
       "t": "Neck button count",
       "d": "How many buttons or snaps to place at the neck"
     },
-    "belly_button_count": {
+    "buttonCountBelly": {
       "t": "Belly button count",
       "d": "How many buttons or snaps to place at the belly"
     },
-    "button_scale": {
+    "buttonScale": {
       "t": "Button scale",
       "d": "Scale the buttons"
     },
-    "belly_velcro_shrink": {
+    "velcroShrinkBelly": {
       "t": "Belly velcro shrink",
       "d": "How much margin the belly velcro should leave on the edges"
     },
-    "neck_velcro_shrink": {
+    "velcroShrinkNeck": {
       "t": "Neck velcro shrink",
       "d": "How much margin the neck velcro should leave on the edges"
     },
-    "pocket_type": {
+    "pocketType": {
       "t": "Pocket type",
       "d": "Whether to generate a pocket, and what kind"
     },
-    "pocket_type.none": {
+    "pocketType.none": {
       "t": "None",
       "d": "Don't generate a pocket"
     },
-    "pocket_type.kangaroo": {
+    "pocketType.kangaroo": {
       "t": "Kangaroo",
       "d": "Generate a hoodie-style kangaroo pocket on the back"
     },
-    "pocket_type.cargo": {
+    "pocketType.cargo": {
       "t": "Cargo",
       "d": "Generate two cargo pockets on the back"
     },
 
-    "pocket_depth": {
+    "pocketDepth": {
       "t": "Pocket depth",
       "d": "Depth of the pocket, as a percentage of the back length"
     },
-    "pocket_width": {
+    "pocketWidth": {
       "t": "Pocket width",
       "d": "Width of the pocket, as a percentage of the chest circumference"
     },
-    "pocket_vert_offset": {
+    "pocketVertOffset": {
       "t": "Pocket vertical offset",
       "d": "How far down the back to place the pocket"
     },
-    "pocket_horiz_offset": {
+    "pocketHorizOffset": {
       "t": "Pocket horizontal offset",
       "d": "How far away from the spine to place the pocket"
     },
@@ -152,15 +152,15 @@
       "t": "Cargo pocket fold width",
       "d": "How far to pleat the edges of the cargo pocket"
     },
-    "cargo_pocket_orientation": {
+    "cargoPocketOrientation": {
       "t": "Cargo pocket orientation",
       "d": "Which side to place the cargo pocket closure on"
     },
-    "cargo_pocket_orientation.vertical": {
+    "cargoPocketOrientation.vertical": {
       "t": "Vertical",
       "d": "The pocket opens towards the front of the jacket"
     },
-    "cargo_pocket_orientation.horizontal": {
+    "cargoPocketOrientation.horizontal": {
       "t": "Horizontal",
       "d": "The pocket opens towards the spine of the jacket"
     },

@@ -1,8 +1,8 @@
 const nyx_vert_length = 380
-const nyx_chest_circum = 584
-const nyx_neck_circum = 368
+const nyx_chestCircumPct = 584
+const nyx_neckCircumPct = 368
 const nyx_shoulder_to_shoulder = 304
-const nyx_neck_to_chest = 76
+const nyx_neckToChestPct = 76
 
 function draftcoat({
   options,
@@ -19,20 +19,20 @@ function draftcoat({
   units,
   utils,
 }) {
-  const globalscale = options.chest_circum
+  const globalscale = options.chestCircumPct
 
-  //15 inches * backlength percentage
-  const vertlength = nyx_vert_length * options.backlength * globalscale
+  //15 inches * backLengthPct percentage
+  const vertlength = nyx_vert_length * options.backLengthPct * globalscale
 
-  const back_adjusted_length = vertlength * options.back_length_percentage
+  const back_adjusted_length = vertlength * options.shortenBack
 
   //If other fit settings are adjusted before the chest circumference, put up a warning
-  if (options.chest_circum == 1) {
+  if (options.chestCircumPct == 1) {
     if (
-      options.backlength *
-        options.neck_circum *
-        options.neck_to_chest *
-        options.shouldertoshoulder !=
+      options.backLengthPct *
+        options.neckCircumPct *
+        options.neckToChestPct *
+        options.ShoulderToShoulderPct !=
       1
     ) {
       store.flag.note({
@@ -41,57 +41,58 @@ function draftcoat({
     }
   }
 
-  //23 inches /2 (for mirror) * chest_circum percentage
-  const chesthorizontal = (nyx_chest_circum / 2) * options.chest_circum
+  //23 inches /2 (for mirror) * chestCircumPct percentage
+  const chesthorizontal = (nyx_chestCircumPct / 2) * options.chestCircumPct
 
-  const neckcircum = nyx_neck_circum * options.neck_circum * globalscale
-  const neckradius = neckcircum * (1 / 3.14) * (0.5 / options.neck_circle_percentage)
+  const neckcircum = nyx_neckCircumPct * options.neckCircumPct * globalscale
+  const neckradius = neckcircum * (1 / 3.14) * (0.5 / options.neckCirclePercentage)
 
-  const neck_angle_offset = -1 * (0.5 - options.neck_circle_percentage) * 180
+  const neck_angle_offset = -1 * (0.5 - options.neckCirclePercentage) * 180
 
-  const neckbandwidth = options.neckband_width * neckcircum
+  const neckbandwidth = options.neckbandWidth * neckcircum
 
-  const armholevert = nyx_neck_to_chest * options.neck_to_chest * options.backlength * globalscale
-  const armholehoriz = (nyx_shoulder_to_shoulder / 2) * options.shouldertoshoulder * globalscale
+  const armholevert =
+    nyx_neckToChestPct * options.neckToChestPct * options.backLengthPct * globalscale
+  const armholehoriz = (nyx_shoulder_to_shoulder / 2) * options.ShoulderToShoulderPct * globalscale
 
   points.neckCenter = new Point(0, 0)
   points.neckCircleCenter = new Point(0, -neckradius)
 
-  const hip_back = chesthorizontal * options.back_width
+  const hip_back = chesthorizontal * options.backWidth
   points.backCenter = new Point(0, back_adjusted_length)
   points.backedge = new Point(hip_back, back_adjusted_length)
 
   points.backedgeCp = points.backedge.shift(0, chesthorizontal / 3)
 
-  const bellyclosurelength = (vertlength - armholevert) * options.bellyclosurelength
+  const bellyClosureLength = (vertlength - armholevert) * options.bellyClosureLength
 
   points.closurefront = new Point(chesthorizontal, armholevert)
-  points.closureback = new Point(chesthorizontal, armholevert + bellyclosurelength)
+  points.closureback = new Point(chesthorizontal, armholevert + bellyClosureLength)
 
   points.closurebackCp = points.closureback.shift(180, chesthorizontal / 3)
 
-  const belly_overlap_width = chesthorizontal * 2 * options.bellyoverlap
-  points.bellyoverlapfront = points.closurefront.shift(0, belly_overlap_width)
-  points.bellyoverlapback = points.closureback.shift(0, belly_overlap_width)
+  const belly_overlap_width = chesthorizontal * 2 * options.bellyOverlap
+  points.bellyOverlapfront = points.closurefront.shift(0, belly_overlap_width)
+  points.bellyOverlapback = points.closureback.shift(0, belly_overlap_width)
 
   points.bellyclosurefront_inner = points.closurefront.shift(0, -belly_overlap_width)
   points.bellyclosureback_inner = points.closureback.shift(0, -belly_overlap_width)
 
   //Create control points for belly round edges
   const belly_round_ids = {
-    bellyoverlapfront: macro('round', {
-      id: 'bellyoverlapfront',
-      from: points.bellyoverlapback,
+    bellyOverlapfront: macro('round', {
+      id: 'bellyOverlapfront',
+      from: points.bellyOverlapback,
       to: points.bellyclosurefront_inner,
-      via: points.bellyoverlapfront,
-      radius: Math.min(belly_overlap_width * options.belly_round_edges, bellyclosurelength / 2),
+      via: points.bellyOverlapfront,
+      radius: Math.min(belly_overlap_width * options.bellyRoundEdges, bellyClosureLength / 2),
     }),
-    bellyoverlapback: macro('round', {
-      id: 'bellyoverlapback',
+    bellyOverlapback: macro('round', {
+      id: 'bellyOverlapback',
       from: points.bellyclosureback_inner,
-      to: points.bellyoverlapfront,
-      via: points.bellyoverlapback,
-      radius: Math.min(belly_overlap_width * options.belly_round_edges, bellyclosurelength / 2),
+      to: points.bellyOverlapfront,
+      via: points.bellyOverlapback,
+      radius: Math.min(belly_overlap_width * options.bellyRoundEdges, bellyClosureLength / 2),
     }),
   }
   //Create points from them with easy names
@@ -111,20 +112,20 @@ function draftcoat({
 
   points.neckclosuretop = points.neckbandtop.shift(
     neck_angle_offset + 90,
-    neckcircum * options.neckoverlap
+    neckcircum * options.neckOverlap
   )
   points.neckclosurebottom = points.neckbandbottom.shift(
     neck_angle_offset + 90,
-    neckcircum * options.neckoverlap
+    neckcircum * options.neckOverlap
   )
 
   points.neckbandtop_overlap_inner = points.neckbandtop.shift(
     neck_angle_offset + 90,
-    neckcircum * options.neckoverlap * -1
+    neckcircum * options.neckOverlap * -1
   )
   points.neckbandbottom_overlap_inner = points.neckbandbottom.shift(
     neck_angle_offset + 90,
-    neckcircum * options.neckoverlap * -1
+    neckcircum * options.neckOverlap * -1
   )
 
   points.neckbandbottomCp2 = points.neckbandbottom.shift(
@@ -140,7 +141,7 @@ function draftcoat({
       to: points.neckbandtop_overlap_inner,
       via: points.neckclosuretop,
       radius: Math.min(
-        neckcircum * options.neckoverlap * options.neck_round_edges,
+        neckcircum * options.neckOverlap * options.neckRoundEdges,
         neckbandwidth / 2
       ),
     }),
@@ -150,7 +151,7 @@ function draftcoat({
       to: points.neckclosuretop,
       via: points.neckclosurebottom,
       radius: Math.min(
-        neckcircum * options.neckoverlap * options.neck_round_edges,
+        neckcircum * options.neckOverlap * options.neckRoundEdges,
         neckbandwidth / 2
       ),
     }),
@@ -164,11 +165,11 @@ function draftcoat({
 
   points.armholetopCp1 = points.armholetop.shift(
     90,
-    points.neckbandtop.dy(points.neckCenter) * options.armholecurve
+    points.neckbandtop.dy(points.neckCenter) * options.armholeCurve
   )
   points.armholetopCp2 = points.armholetop.shift(
     270,
-    points.neckbandtop.dy(points.neckCenter) * options.armholecurve
+    points.neckbandtop.dy(points.neckCenter) * options.armholeCurve
   )
 
   points.closurefrontCp = points.closurefront.shift(180, neckbandwidth)
@@ -181,11 +182,24 @@ function draftcoat({
   points.neckCenterCp2 = points.neckCenter.shift(
     0,
     Math.max(
-      neckcircum * 0.25 * options.neck_circle_percentage,
+      neckcircum * 0.25 * options.neckCirclePercentage,
       points.neckCenter.dx(points.neckbandtop) / 2
     )
   )
 
+  //Draw dart
+  if (options.backDart) {
+    points.dartEnd = points.neckCenter.shift(-90, vertlength * options.backDartStart)
+    points.dartControl = points.dartEnd.shift(-90, (1 - options.backDartStart) * 0.5 * vertlength)
+
+    points.dartLeg = points.neckCenter
+      .shift(-90, vertlength)
+      .shift(0, chesthorizontal * options.backDartWidth)
+
+    paths.dart = new Path().move(points.dartEnd).curve_(points.dartControl, points.dartLeg)
+  }
+
+  //Draw seam
   paths.outer_edge = new Path()
     .move(points.backCenter)
 
@@ -193,11 +207,11 @@ function draftcoat({
     .curve(points.backedgeCp, points.closurebackCp, points.closureback)
 
     //Round edges of belly closure
-    .line(points.bellyoverlapbackStart)
-    .curve(points.bellyoverlapbackCp1, points.bellyoverlapbackCp2, points.bellyoverlapbackEnd)
+    .line(points.bellyOverlapbackStart)
+    .curve(points.bellyOverlapbackCp1, points.bellyOverlapbackCp2, points.bellyOverlapbackEnd)
 
-    .line(points.bellyoverlapfrontStart)
-    .curve(points.bellyoverlapfrontCp1, points.bellyoverlapfrontCp2, points.bellyoverlapfrontEnd)
+    .line(points.bellyOverlapfrontStart)
+    .curve(points.bellyOverlapfrontCp1, points.bellyOverlapfrontCp2, points.bellyOverlapfrontEnd)
 
     //Curve from the belly closure up to the armhole
     .curve(points.closurefrontCp, points.armholetopCp2, points.armholetop)
@@ -218,7 +232,11 @@ function draftcoat({
 
     .hide()
 
-  paths.seam = paths.outer_edge.unhide().close().attr('class', 'fabric')
+  if (options.backDart) {
+    paths.outer_edge_with_dart = paths.outer_edge.split(points.dartLeg)[1]
+  }
+
+  paths.seam = paths.outer_edge.clone().unhide().close().attr('class', 'fabric')
 
   //Let the user know about the bias tape requirements
   store.flag.info({
@@ -229,21 +247,21 @@ function draftcoat({
   })
 
   //Overlap line markings
-  paths.neckoverlapline = new Path()
+  paths.neckOverlapline = new Path()
     .move(points.neckbandtop)
     .line(points.neckbandbottom)
     .attr('class', 'sa')
-  paths.bellyoverlapline = new Path()
+  paths.bellyOverlapline = new Path()
     .move(points.closureback)
     .line(points.closurefront)
     .attr('class', 'sa')
 
-  if (options.closure_style == 'velcro') {
-    const neck_velcro_y = neckcircum * options.neckoverlap
+  if (options.closureStyle == 'velcro') {
+    const neck_velcro_y = neckcircum * options.neckOverlap
     const neck_velcro_x = neckbandwidth
 
     const velcro_neck_corner_offset = Math.min(
-      (options.neck_velcro_shrink * (neck_velcro_x + neck_velcro_y)) / 2,
+      (options.velcroShrinkNeck * (neck_velcro_x + neck_velcro_y)) / 2,
       neck_velcro_y * 0.7
     )
 
@@ -286,10 +304,10 @@ function draftcoat({
       .attr('class', 'sa')
 
     const belly_velcro_x = belly_overlap_width
-    const belly_velcro_y = (vertlength - armholevert) * options.bellyclosurelength
+    const belly_velcro_y = (vertlength - armholevert) * options.bellyClosureLength
 
     const velcro_belly_corner_offset = Math.min(
-      (options.belly_velcro_shrink * (belly_velcro_x + belly_velcro_y)) / 2,
+      (options.velcroShrinkBelly * (belly_velcro_x + belly_velcro_y)) / 2,
       belly_velcro_x * 0.7,
       belly_velcro_y * 0.7
     )
@@ -339,11 +357,11 @@ function draftcoat({
     })
   }
 
-  if (options.closure_style == 'buttons' || options.closure_style == 'snaps') {
-    let j = options.neck_button_count
+  if (options.closureStyle == 'buttons' || options.closureStyle == 'snaps') {
+    let j = options.buttonCountNeck
     j++
 
-    let k = options.belly_button_count
+    let k = options.buttonCountBelly
     k++
     let neckButtonPoints = []
     let bellyButtonPoints = []
@@ -358,30 +376,30 @@ function draftcoat({
 
     //Generate snippets for closures
     let typestring
-    if (options.closure_style == 'buttons') typestring = 'button'
+    if (options.closureStyle == 'buttons') typestring = 'button'
     else typestring = 'snap-socket'
 
     for (let b in neckButtonPoints) {
       snippets[b + 'neck'] = new Snippet(typestring, neckButtonPoints[b]).attr(
         'data-scale',
-        options.button_scale
+        options.buttonScale
       )
-      if (options.closure_style == 'buttons') {
+      if (options.closureStyle == 'buttons') {
         snippets[b + 'neck_hole'] = new Snippet('buttonhole-end', neckButtonPoints[b])
           .attr('data-rotate', -neck_angle_offset)
-          .attr('data-scale', options.button_scale)
+          .attr('data-scale', options.buttonScale)
       }
     }
     for (let b in bellyButtonPoints) {
       snippets[b + 'stomach'] = new Snippet(typestring, bellyButtonPoints[b]).attr(
         'data-scale',
-        options.button_scale
+        options.buttonScale
       )
 
-      if (options.closure_style == 'buttons') {
+      if (options.closureStyle == 'buttons') {
         snippets[b + 'stomach_hole'] = new Snippet('buttonhole-end', bellyButtonPoints[b])
           .attr('data-rotate', 90)
-          .attr('data-scale', options.button_scale)
+          .attr('data-scale', options.buttonScale)
       }
     }
   }
@@ -396,7 +414,7 @@ function draftcoat({
   snippets.logo = new Snippet('logo', points.logo)
 
   if (sa) {
-    paths.sa = paths.seam.offset(sa).addClass('fabric sa')
+    paths.sa = paths.outer_edge.offset(sa).addClass('fabric sa').close()
   }
 
   /*
@@ -421,14 +439,14 @@ function draftcoat({
   macro('hd', {
     id: 'hWidth',
     from: points.neckCenter,
-    to: points.bellyoverlapfront,
+    to: points.bellyOverlapfront,
     y: points.closureback.shiftFractionTowards(points.closurefront, 0.5).y,
   })
   macro('vd', {
     id: 'vHeight',
     from: points.neckclosuretop,
     to: points.backCenter,
-    x: points.bellyoverlapfront.x + sa + 15,
+    x: points.bellyOverlapfront.x + sa + 15,
   })
   macro('vd', {
     id: 'bellybackvertical',
@@ -508,26 +526,33 @@ function draftcoat({
     d: 15,
   })
 
-  macro('cutonfold', {
-    from: points.neckCenter,
-    to: points.backCenter,
-    grainline: true,
-  })
+  if (!options.backDart)
+    macro('cutonfold', {
+      from: points.neckCenter,
+      to: points.backCenter,
+      grainline: true,
+    })
+  else
+    macro('cutonfold', {
+      from: points.neckCenter,
+      to: points.dartEnd,
+      grainline: true,
+    })
 
-  if (options.pocket_type == 'kangaroo') {
-    const pocket_width = chesthorizontal * options.pocket_width
-    const pocket_depth = vertlength * options.pocket_depth
+  if (options.pocketType == 'kangaroo') {
+    const pocketWidth = chesthorizontal * options.pocketWidth
+    const pocketDepth = vertlength * options.pocketDepth
 
-    const pocket_vert_offset = Math.min(
-      vertlength * options.pocket_vert_offset,
-      back_adjusted_length - pocket_depth
+    const pocketVertOffset = Math.min(
+      vertlength * options.pocketVertOffset,
+      back_adjusted_length - pocketDepth
     )
 
     points.pocket_bottom_center = new Point(0, 0)
-    points.pocket_bottom_outer_edge = new Point(0.8 * pocket_width, 0)
-    points.pocket_outer_point = new Point(pocket_width, pocket_depth * 0.7)
-    points.pocket_top_outer_edge = new Point(0.9 * pocket_width, pocket_depth)
-    points.pocket_top_center = new Point(0, pocket_depth)
+    points.pocket_bottom_outer_edge = new Point(0.8 * pocketWidth, 0)
+    points.pocket_outer_point = new Point(pocketWidth, pocketDepth * 0.7)
+    points.pocket_top_outer_edge = new Point(0.9 * pocketWidth, pocketDepth)
+    points.pocket_top_center = new Point(0, pocketDepth)
 
     paths.pocket = new Path()
       .move(points.pocket_bottom_center)
@@ -538,26 +563,26 @@ function draftcoat({
       .line(points.pocket_bottom_center)
 
       .close()
-      .translate(0, pocket_vert_offset)
+      .translate(0, pocketVertOffset)
       .attr('class', 'sa')
   }
 
-  if (options.pocket_type == 'cargo') {
-    const pocket_width = chesthorizontal * options.pocket_width * 0.35
-    const pocket_depth = vertlength * options.pocket_depth
+  if (options.pocketType == 'cargo') {
+    const pocketWidth = chesthorizontal * options.pocketWidth * 0.35
+    const pocketDepth = vertlength * options.pocketDepth
 
-    const pocket_vert_offset = Math.min(
-      vertlength * options.pocket_vert_offset,
-      back_adjusted_length - pocket_depth
+    const pocketVertOffset = Math.min(
+      vertlength * options.pocketVertOffset,
+      back_adjusted_length - pocketDepth
     )
 
-    const pocket_horiz_offset = chesthorizontal * options.pocket_horiz_offset
+    const pocketHorizOffset = chesthorizontal * options.pocketHorizOffset
 
-    points.inner_top_center = new Point(pocket_horiz_offset, pocket_vert_offset)
-    points.inner_bottom_center = points.inner_top_center.shift(270, pocket_depth)
+    points.inner_top_center = new Point(pocketHorizOffset, pocketVertOffset)
+    points.inner_bottom_center = points.inner_top_center.shift(270, pocketDepth)
 
-    points.inner_top_edge_right = points.inner_top_center.shift(0, 2 * pocket_width)
-    points.inner_bottom_edge_right = points.inner_bottom_center.shift(0, 2 * pocket_width)
+    points.inner_top_edge_right = points.inner_top_center.shift(0, 2 * pocketWidth)
+    points.inner_bottom_edge_right = points.inner_bottom_center.shift(0, 2 * pocketWidth)
 
     paths.pocketline = new Path()
       .move(points.inner_top_center)
@@ -569,7 +594,7 @@ function draftcoat({
 
     paths.pocket_top_edge = new Path().move(points.inner_top_center)
 
-    if (options.cargo_pocket_orientation == 'vertical') {
+    if (options.cargoPocketOrientation == 'vertical') {
       paths.pocket_top_edge.line(points.inner_top_edge_right)
     } else {
       paths.pocket_top_edge.line(points.inner_bottom_center)
@@ -580,22 +605,22 @@ function draftcoat({
 
     snippets.pockettopnotch = new Snippet('notch', points.pocket_top_center)
 
-    if (options.cargo_pocket_orientation == 'vertical') {
-      points.pocket_flap_bottom = points.pocket_top_center.shift(270, pocket_depth / 3)
+    if (options.cargoPocketOrientation == 'vertical') {
+      points.pocket_flap_bottom = points.pocket_top_center.shift(270, pocketDepth / 3)
       points.pocket_flap_edge_0 = paths.pocket_top_edge
         .shiftFractionAlong(0)
-        .shift(270, pocket_depth / 6)
+        .shift(270, pocketDepth / 6)
       points.pocket_flap_edge_1 = paths.pocket_top_edge
         .shiftFractionAlong(1)
-        .shift(270, pocket_depth / 6)
+        .shift(270, pocketDepth / 6)
     } else {
-      points.pocket_flap_bottom = points.pocket_top_center.shift(0, (pocket_width * 2) / 3)
+      points.pocket_flap_bottom = points.pocket_top_center.shift(0, (pocketWidth * 2) / 3)
       points.pocket_flap_edge_0 = paths.pocket_top_edge
         .shiftFractionAlong(0)
-        .shift(0, pocket_width / 3)
+        .shift(0, pocketWidth / 3)
       points.pocket_flap_edge_1 = paths.pocket_top_edge
         .shiftFractionAlong(1)
-        .shift(0, pocket_width / 3)
+        .shift(0, pocketWidth / 3)
     }
 
     paths.pocket_flap_outline = new Path()
@@ -614,15 +639,15 @@ function draftcoat({
 export const coat = {
   name: 'jasmine.coat',
   options: {
-    chest_circum: {
+    chestCircumPct: {
       pct: 100,
       min: 10,
       max: 250,
       menu: 'first',
-      toAbs: (pct, settings) => nyx_chest_circum * pct,
+      toAbs: (pct, settings) => nyx_chestCircumPct * pct,
     },
 
-    backlength: {
+    backLengthPct: {
       pct: 100,
       min: 60,
       max: 170,
@@ -631,33 +656,33 @@ export const coat = {
         return (
           value *
           nyx_vert_length *
-          (settings.options?.chest_circum ? settings.options.chest_circum : 1)
+          (settings.options?.chestCircumPct ? settings.options.chestCircumPct : 1)
         )
       },
     },
-    neck_circum: {
+    neckCircumPct: {
       pct: 100,
       min: 60,
       max: 170,
       menu: 'fit',
       toAbs: (pct, settings) =>
-        nyx_neck_circum *
+        nyx_neckCircumPct *
         pct *
-        (settings.options?.chest_circum ? settings.options.chest_circum : 1),
+        (settings.options?.chestCircumPct ? settings.options.chestCircumPct : 1),
     },
 
-    neck_to_chest: {
+    neckToChestPct: {
       pct: 100,
       min: 50,
       max: 200,
       menu: 'fit.bonus',
       toAbs: (pct, settings) =>
-        nyx_neck_to_chest *
+        nyx_neckToChestPct *
         pct *
-        (settings.options?.chest_circum ? settings.options.chest_circum : 1) *
-        (settings.options?.backlength ? settings.options.backlength : 1),
+        (settings.options?.chestCircumPct ? settings.options.chestCircumPct : 1) *
+        (settings.options?.backLengthPct ? settings.options.backLengthPct : 1),
     },
-    shouldertoshoulder: {
+    ShoulderToShoulderPct: {
       pct: 100,
       min: 50,
       max: 200,
@@ -665,72 +690,91 @@ export const coat = {
       toAbs: (pct, settings) =>
         nyx_shoulder_to_shoulder *
         pct *
-        (settings.options?.chest_circum ? settings.options.chest_circum : 1),
+        (settings.options?.chestCircumPct ? settings.options.chestCircumPct : 1),
     },
 
-    back_width: {
+    backWidth: {
       pct: 35,
       min: 10,
       max: 100,
       menu: 'style',
       toAbs: (pct, settings) =>
-        nyx_chest_circum *
+        nyx_chestCircumPct *
         pct *
-        (settings.options?.backlength ? settings.options.backlength : 1) *
-        (settings.options?.chest_circum ? settings.options.chest_circum : 1),
+        (settings.options?.backLengthPct ? settings.options.backLengthPct : 1) *
+        (settings.options?.chestCircumPct ? settings.options.chestCircumPct : 1),
     },
 
-    neckoverlap: { pct: 5, min: 0, max: 15, menu: 'style.closures' },
+    neckOverlap: { pct: 5, min: 0, max: 15, menu: 'style.closures' },
 
-    bellyoverlap: { pct: 5, min: 0, max: 30, menu: 'style.closures' },
+    bellyOverlap: { pct: 5, min: 0, max: 30, menu: 'style.closures' },
 
-    back_length_percentage: { pct: 100, min: 40, max: 100, menu: 'style' },
+    shortenBack: { pct: 100, min: 40, max: 100, menu: 'style' },
 
-    bellyclosurelength: { pct: 40, min: 10, max: 100, menu: 'style' },
+    bellyClosureLength: { pct: 40, min: 10, max: 100, menu: 'style' },
 
-    neckband_width: {
+    neckbandWidth: {
       pct: 24,
       min: 10,
       max: 50,
       menu: 'style',
       toAbs: (pct, settings) =>
-        pct * nyx_neck_circum * (settings.options?.neck_circum ? settings.options.neck_circum : 1),
+        pct *
+        nyx_neckCircumPct *
+        (settings.options?.neckCircumPct ? settings.options.neckCircumPct : 1),
     },
 
-    armholecurve: { pct: 47.5, min: 10, max: 150, menu: 'advanced' },
-    neck_circle_percentage: { pct: 50, min: 20, max: 90, menu: 'advanced' },
+    armholeCurve: { pct: 47.5, min: 10, max: 150, menu: 'advanced' },
+    neckCirclePercentage: { pct: 50, min: 20, max: 90, menu: 'advanced' },
 
-    neck_round_edges: { pct: 60, min: 0, max: 200, menu: 'style.closures' },
-    belly_round_edges: { pct: 65, min: 0, max: 200, menu: 'style.closures' },
+    neckRoundEdges: { pct: 60, min: 0, max: 200, menu: 'style.closures' },
+    bellyRoundEdges: { pct: 65, min: 0, max: 200, menu: 'style.closures' },
 
-    closure_style: {
+    closureStyle: {
       dflt: 'velcro',
       list: ['none', 'buttons', 'snaps', 'velcro'],
       menu: 'style.closures',
     },
 
-    neck_button_count: { count: 2, min: 1, max: 3, menu: 'style.closures.buttons' },
-    belly_button_count: { count: 4, min: 1, max: 8, menu: 'style.closures.buttons' },
-    button_scale: { pct: 100, min: 20, max: 400, menu: 'style.closures.buttons' },
+    buttonCountNeck: { count: 2, min: 1, max: 3, menu: 'style.closures.buttons' },
+    buttonCountBelly: { count: 4, min: 1, max: 8, menu: 'style.closures.buttons' },
+    buttonScale: { pct: 100, min: 20, max: 400, menu: 'style.closures.buttons' },
 
-    belly_velcro_shrink: { pct: 10, min: 0, max: 50, menu: 'style.closures.velcro' },
-    neck_velcro_shrink: { pct: 10, min: 0, max: 50, menu: 'style.closures.velcro' },
+    velcroShrinkBelly: { pct: 10, min: 0, max: 50, menu: 'style.closures.velcro' },
+    velcroShrinkNeck: { pct: 10, min: 0, max: 50, menu: 'style.closures.velcro' },
 
-    pocket_type: {
+    pocketType: {
       dflt: 'none',
       list: ['none', 'kangaroo', 'cargo'],
       menu: 'style.pocket',
     },
 
-    pocket_vert_offset: { pct: 50, min: 0, max: 100, menu: 'style.pocket' },
-    pocket_width: { pct: 40, min: 10, max: 100, menu: 'style.pocket' },
-    pocket_depth: { pct: 25, min: 10, max: 50, menu: 'style.pocket' },
+    pocketVertOffset: { pct: 50, min: 0, max: 100, menu: 'style.pocket' },
+    pocketWidth: { pct: 40, min: 10, max: 100, menu: 'style.pocket' },
+    pocketDepth: { pct: 25, min: 10, max: 50, menu: 'style.pocket' },
 
-    pocket_horiz_offset: { pct: 15, min: 5, max: 50, menu: 'style.pocket.cargo' },
-    cargo_pocket_orientation: {
+    pocketHorizOffset: { pct: 15, min: 5, max: 50, menu: 'style.pocket.cargo' },
+    cargoPocketOrientation: {
       dflt: 'vertical',
       list: ['vertical', 'horizontal'],
       menu: 'style.pocket.cargo',
+    },
+
+    backDart: {
+      bool: true,
+      menu: 'style.dart',
+    },
+    backDartStart: {
+      pct: 65,
+      min: 50,
+      max: 90,
+      menu: 'style.dart',
+    },
+    backDartWidth: {
+      pct: 15,
+      min: 0,
+      max: 30,
+      menu: 'style.dart',
     },
   },
   draft: draftcoat,
