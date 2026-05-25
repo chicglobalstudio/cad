@@ -1,5 +1,5 @@
 import { backPoints } from '@freesewing/noble'
-import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
+import { frontArmholeCalculation } from './frontarmholecalculation.mjs'
 
 function calculate({ paths, store, part }) {
   // NOTE: this part does not draw anything but calculates the length of the back armhole

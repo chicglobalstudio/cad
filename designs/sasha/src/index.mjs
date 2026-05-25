@@ -8,8 +8,8 @@ import { frontOutsideBelow } from './frontoutsidebelow.mjs'
 import { backInside } from './backinside.mjs'
 import { backOutside } from './backoutside.mjs'
 import { pocket } from './pocket.mjs'
-import { frontArmholeCalculation } from './frontArmholeCalculation.mjs'
-import { backArmholeCalculation } from './backArmholeCalculation.mjs'
+import { frontArmholeCalculation } from './frontarmholecalculation.mjs'
+import { backArmholeCalculation } from './backarmholecalculation.mjs'
 import { sleeve, sleeveI18n } from '@freesewing/library'
 import about from '../about.json' with { type: 'json' }
 
