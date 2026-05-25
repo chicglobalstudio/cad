@@ -198,7 +198,7 @@ export const frontOutsideAbove = {
       title: 'frontOutsideAbove',
     })
 
-    if (sa) paths.sa = paths.seam.offset(sa).attr('class', 'fabric sa')
+    if (sa) paths.sa = paths.seam.offset(sa).addClass('fabric sa')
 
     // dimensions for paperless
     macro('hd', {

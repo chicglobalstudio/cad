@@ -79,7 +79,7 @@ export const backOutside = {
       title: 'backOutside',
     })
 
-    if (sa) paths.sa = paths.outsideSeam.offset(sa).attr('class', 'fabric sa')
+    if (sa) paths.sa = paths.outsideSeam.offset(sa).addClass('fabric sa')
 
     macro('hd', {
       from: points.dartBottomRight,
