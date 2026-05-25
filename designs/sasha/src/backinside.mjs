@@ -1,5 +1,5 @@
 import { backPoints as nobleBackPoints } from '@freesewing/noble'
-import { frontInside as sashaFrontInside } from '@freesewing/sasha'
+import { frontInside as sashaFrontInside } from './frontinside.mjs'
 
 export const backInside = {
   name: 'sasha.backInside',

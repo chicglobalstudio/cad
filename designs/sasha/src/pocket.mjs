@@ -1,4 +1,4 @@
-import { frontOutside as sashaFrontOutside } from '@freesewing/sasha'
+import { frontOutside as sashaFrontOutside } from './frontoutside.mjs'
 
 function draft_pocketEdges(Path, Point, paths, points, measurements, options, utils, macro, store) {
   // Path: pocketEdges

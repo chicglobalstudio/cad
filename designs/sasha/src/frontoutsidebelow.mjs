@@ -1,15 +1,4 @@
-import { frontOutsideAbove as sashaFrontOutsideAbove } from '@freesewing/sasha'
-
-/* // method to cut a (closed) path in two pieces using a second path (rest of the path is discarded)
-const chopPath = (pathToCut, pathThatCuts) => {
-	let intersections = pathToCut.intersects(pathThatCuts)
-	
-	if (~intersections) {// no intersections found
-		return pathToCut
-	} else if ( length(intersections) ~= 2 ) {
-		log.error("could not chop path; more than two intersections found")
-	} else {
-		 */
+import { frontOutsideAbove as sashaFrontOutsideAbove } from './frontoutsideabove.mjs'
 
 export const frontOutsideBelow = {
   name: 'sasha.frontOutsideBelow',

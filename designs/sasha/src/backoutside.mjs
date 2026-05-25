@@ -1,4 +1,4 @@
-import { backInside as sashaBackInside } from '@freesewing/sasha'
+import { backInside as sashaBackInside } from './backinside.mjs'
 
 export const backOutside = {
   name: 'sasha.backOutside',
