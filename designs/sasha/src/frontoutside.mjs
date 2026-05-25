@@ -206,7 +206,7 @@ export const frontOutside = {
       })
 
       /* // uncomment this if we add a rotateWaist option
-      if ()!options.rotateWaist) {
+      if (!options.rotateWaist) {
         macro('vd', {
           from: points.waistDartRight,
           to: points.sideHem,
