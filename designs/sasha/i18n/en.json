@@ -17,7 +17,11 @@
     "sleevecap": "Sleeve cap",
     "sleeve": "Sleeve"
   },
-  "s": { },
+  "s": {
+    "adjustCuffEase.t": "Adjust cuff ease",
+    "adjustCuffEase.d": "Cuff ease is based on wrist measurement and predicted to result in negative ease at this sleeve length; click the button to set ease to {{{ ease }}}% for a circumference of {{{ circ }}}, which is predicted to result in neutral ease.",
+    "adjustCuffEase": "adjust ease"
+  },
   "o": {
     "armholeDartCurved": {
       "t": "Princess Seam Curviness",
@@ -127,7 +131,7 @@
       "t": "Pocket opening Height",
       "d": "Controls the vertical dimension of the pocket opening"
     },
-   "shoulderDartPosition": {
+  "shoulderDartPosition": {
       "t": "Shoulder dart position",
       "d": "Controls the position of the shoulder dart"
     },
@@ -239,11 +243,11 @@
       "t": "Waist dart position",
       "d": "Controls the position of the waist 'dart', moving it to the center (negative) or side (positive)"
     },
-     "waistEase": {
+    "waistEase": {
       "t": "Waist ease",
       "d": "Controls the amount of ease at the waist"
     },
-     "withPocket": {
+    "withPocket": {
       "t": "With pocket",
       "d": "Splits the front outside part to add a pocket"
     }
