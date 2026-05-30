@@ -126,7 +126,6 @@ export default defineConfig({
       // Link
       '@components/Link': resolve(__dirname, 'src/components/Link/index.jsx'),
       // Docusaurus shims
-      //'@docusaurus/Link': resolve(__dirname, 'src/shims/docusaurus-link.jsx'),
       //'@docusaurus/useDocusaurusContext': resolve(__dirname, 'src/shims/use-docusaurus-context.mjs'),
       //'@docusaurus/router': resolve(__dirname, 'src/shims/docusaurus-router.mjs'),
       //'@theme/Layout': resolve(__dirname, 'src/shims/docusaurus-layout.jsx'),
@@ -135,12 +134,12 @@ export default defineConfig({
       //'@theme/Admonition': resolve(__dirname, 'src/components/admonition.jsx'),
       //'@theme/Mermaid': resolve(__dirname, 'src/components/mermaid.jsx'),
       //'@theme/DocCardList': resolve(__dirname, 'src/shims/docusaurus-doc-card-list.jsx'),
-      '@docusaurus/ExecutionEnvironment': resolve(
-        __dirname,
-        'src/shims/docusaurus-execution-environment.mjs'
-      ),
-      '@docusaurus/theme-common': resolve(__dirname, 'src/shims/docusaurus-theme-common.mjs'),
-      '@freesewing/react/components/Account': resolve(__dirname, 'src/shims/account.mjs'),
+      //'@docusaurus/ExecutionEnvironment': resolve(
+      //  __dirname,
+      //  'src/shims/docusaurus-execution-environment.mjs'
+      //),
+      //'@docusaurus/theme-common': resolve(__dirname, 'src/shims/docusaurus-theme-common.mjs'),
+      //'@freesewing/react/components/Account': resolve(__dirname, 'src/shims/account.mjs'),
       //MDX components shims
       '@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
       '@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),

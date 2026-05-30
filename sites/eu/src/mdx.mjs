@@ -33,3 +33,7 @@ export const hiddenPaths = [
 export const titles = {}
 
 export const setTitle = (path, title) => (titles[path] = title)
+export const getTitle = (path) => {
+  console.log(titles)
+  return titles[path]
+}

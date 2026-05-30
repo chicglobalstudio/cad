@@ -2,6 +2,10 @@
 title: Sewing Terminology
 ---
 
-import DocCardList from '@theme/DocCardList'
+import { allDocPaths, getTitle } from '@site/src/mdx.mjs'
 
-<DocCardList />
+<ul>
+  {allDocPaths
+    .filter((path) => path.includes('/mdx/docs/sewing/'))
+    .map((path) => `<li>${path}</li>`)}
+</ul>

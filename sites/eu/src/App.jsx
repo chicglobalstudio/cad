@@ -24,14 +24,7 @@ import WelcomeImgPage from './pages/welcome/img.jsx'
 import WelcomeNewsletterPage from './pages/welcome/newsletter.jsx'
 import WelcomeUnitsPage from './pages/welcome/units.jsx'
 import WelcomeUsernamePage from './pages/welcome/username.jsx'
-import {
-  docModules,
-  blogModules,
-  showcaseModules,
-  newsletterModules,
-  allDocPaths,
-  setTitle,
-} from './mdx.mjs'
+import { docModules, blogModules, showcaseModules, newsletterModules, setTitle } from './mdx.mjs'
 
 // Convert a /mdx/... file path to a URL route
 function docPathToRoute(filePath) {
