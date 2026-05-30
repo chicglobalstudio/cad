@@ -32,12 +32,13 @@ import { Lucy, LucyFront } from './lucy.mjs'
 import { Lumina, LuminaFront, LuminaBack } from './lumina.mjs'
 import { Lumira, LumiraFront, LumiraBack } from './lumira.mjs'
 import { Lunetius, LunetiusFront } from './lunetius.mjs'
+import { Percy, PercyFront } from './percy.mjs'
+import { Polly, PollyFront } from './polly.mjs'
 import { Noble, NobleFront, NobleBack } from './noble.mjs'
 import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.mjs'
 import { Otis, OtisFront /*, OtisBack*/ } from './otis.mjs'
 import { Onyx, OnyxFront } from './onyx.mjs'
 import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
-import { Percy, PercyFront } from './percy.mjs'
 import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
 import { Sandy, SandyFront } from './sandy.mjs'
 import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
@@ -48,7 +49,9 @@ import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.mjs'
 import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
 import { Sven, SvenFront } from './sven.mjs'
 import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
+import { Tina, TinaFront, TinaBack } from './tina.mjs'
 import { Titan, TitanFront } from './titan.mjs'
+import { Toni, ToniFront, ToniBack } from './toni.mjs'
 import { Trayvon, TrayvonFront } from './trayvon.mjs'
 import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
 import { Uma, UmaFront, UmaBack } from './uma.mjs'
@@ -98,6 +101,8 @@ export const lineDrawingsFront = {
   lumina: LuminaFront,
   lumira: LumiraFront,
   lunetius: LunetiusFront,
+  percy: PercyFront,
+  polly: PollyFront,
   noble: NobleFront,
   octoplushy: OctoplushyFront,
   onyx: OnyxFront,
@@ -114,7 +119,9 @@ export const lineDrawingsFront = {
   sven: SvenFront,
   sophie: SophieFront,
   teagan: TeaganFront,
+  tina: TinaFront,
   titan: TitanFront,
+  toni: ToniFront,
   trayvon: TrayvonFront,
   tristan: TristanFront,
   uma: UmaFront,
@@ -165,6 +172,8 @@ export const lineDrawingsBack = {
   /* skully: SkullyBack, */
   sophie: SophieBack,
   teagan: TeaganBack,
+  tina: TinaBack,
+  toni: ToniBack,
   tristan: TristanBack,
   uma: UmaBack,
   umbra: UmbraBack,
@@ -215,6 +224,7 @@ export const lineDrawings = {
   lumira: Lumira,
   lunetius: Lunetius,
   percy: Percy,
+  polly: Polly,
   noble: Noble,
   octoplushy: Octoplushy,
   onyx: Onyx,
@@ -230,7 +240,9 @@ export const lineDrawings = {
   sophie: Sophie,
   sven: Sven,
   teagan: Teagan,
+  tina: Tina,
   titan: Titan,
+  toni: Toni,
   trayvon: Trayvon,
   tristan: Tristan,
   uma: Uma,
@@ -372,6 +384,9 @@ export {
   // Percy
   Percy,
   PercyFront,
+  // Polly
+  Polly,
+  PollyFront,
   // Noble
   Noble,
   NobleFront,
@@ -423,9 +438,17 @@ export {
   Teagan,
   TeaganFront,
   TeaganBack,
+  // Tina
+  Tina,
+  TinaFront,
+  TinaBack,
   //Titan
   Titan,
   TitanFront,
+  // Toni,
+  Toni,
+  ToniFront,
+  ToniBack,
   //Trayvon
   Trayvon,
   TrayvonFront,
