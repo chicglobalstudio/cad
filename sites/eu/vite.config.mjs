@@ -1,57 +1,41 @@
+/*
+ * Vite configuration for FreeSewing.eu
+ */
+
+// Dependencies
 import { defineConfig, transformWithEsbuild } from 'vite'
 import react from '@vitejs/plugin-react'
 import mdx from '@mdx-js/rollup'
-import tailwindcss from '@tailwindcss/vite'
-import remarkFrontmatter from 'remark-frontmatter'
-import remarkSmartypants from 'remark-smartypants'
-import matter from 'gray-matter'
-import { resolve } from 'path'
+import { resolve as pathResolve } from 'path'
 import { fileURLToPath } from 'url'
+import tailwindcss from '@tailwindcss/vite'
+import matter from 'gray-matter'
+import { capitalize } from './lib/utils.mjs'
+import { convertPopouts } from './lib/mdx.mjs'
 
+// Remark plugins
+import remarkFrontmatter from 'remark-frontmatter'
+import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
+import remarkGfm from 'remark-gfm'
+import remarkSmartypants from 'remark-smartypants'
+
+// Recma plugins
+import recmaIsMDXComponent from 'recma-mdx-is-mdx-component'
+import recmaFilePath from 'recma-export-filepath'
+
+// Helper to resolve files
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
-/**
- * Convert :::type [title]\n content \n::: to <Popout> JSX
- */
-function convertPopouts(code) {
-  const lines = code.split('\n')
-  const result = []
-  const stack = [] // track nesting
+// Local components/hooks/context we'll create aliases for
+const components = [ ]
+const hooks = [ ]
+const context = [ ]
 
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]
-    const openMatch = line.match(/^:::([\w-]+)\s*(.*)$/)
-
-    if (openMatch) {
-      const type = openMatch[1]
-      const title = openMatch[2].trim()
-      const titleAttr = title ? ` title={${JSON.stringify(title)}}` : ''
-      stack.push(type)
-      result.push(`<Popout type="${type}"${titleAttr}>`, '')
-      continue
-    }
-
-    if (stack.length > 0 && line.trim() === ':::') {
-      stack.pop()
-      result.push('', '</Popout>')
-      continue
-    }
-
-    result.push(line)
-  }
-
-  // Close any unclosed admonitions
-  while (stack.length > 0) {
-    stack.pop()
-    result.push('', '</Popout>')
-  }
-
-  return result.join('\n')
-}
-
-export default defineConfig({
+// The vite config object
+const config = {
   plugins: [
-    // Pre-process MDX files to handle Docusaurus-specific syntax
+    // We pre-process MDX files to handle Docusaurus-specific syntax
     {
       name: 'docusaurus-mdx-compat',
       enforce: 'pre',
@@ -65,8 +49,9 @@ export default defineConfig({
         try {
           const parsed = matter(processed)
           frontmatterData = parsed.data || {}
-        } catch {
-          // ignore frontmatter parse errors
+        } catch(err) {
+          // ignore frontmatter parse errors but log them
+          console.warn('Frontmatter parse error:', id, err)
         }
         const frontmatterExport = `export const frontmatter = ${JSON.stringify(frontmatterData)}\nexport const frontMatter = frontmatter\n\n`
 
@@ -98,9 +83,13 @@ export default defineConfig({
     {
       enforce: 'pre',
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, [remarkSmartypants, { dashes: 'oldschool' }]],
+        remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkSmartypants],
+        //rehypePlugins: [],
+        //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
       }),
     },
+     // React plugin handles .jsx/.tsx natively
+    //react(),
     // Transform JSX in .js and .mjs files (org components use JSX with non-jsx extension)
     {
       name: 'jsx-in-js',
@@ -110,45 +99,32 @@ export default defineConfig({
         return transformWithEsbuild(code, id, { loader: 'jsx' })
       },
     },
+    // React for various extentions
     react({ include: /\.(jsx|js|mjs|mdx|md|tsx|ts)$/ }),
     tailwindcss(),
   ],
   resolve: {
+    // Import aliases
     alias: {
       // Site alias
-      '@site': resolve(__dirname, '.'),
+      'site': resolve('./'),
       // MDX alias
-      '@mdx': resolve(__dirname, 'mdx'),
+      'mdx': resolve('./mdx'),
+      // Components
+      'components': resolve('./components'),
       // Docs alias
-      '@docs': resolve(__dirname, 'mdx/docs'),
-      // Local components
-      '@components': resolve(__dirname, 'src/components'),
-      // Link
-      '@components/Link': resolve(__dirname, 'src/components/Link/index.jsx'),
-      // Docusaurus shims
-      //'@docusaurus/useDocusaurusContext': resolve(__dirname, 'src/shims/use-docusaurus-context.mjs'),
-      //'@docusaurus/router': resolve(__dirname, 'src/shims/docusaurus-router.mjs'),
-      //'@theme/Layout': resolve(__dirname, 'src/shims/docusaurus-layout.jsx'),
-      //'@theme/Tabs': resolve(__dirname, 'src/components/tabs.jsx'),
-      //'@theme/TabItem': resolve(__dirname, 'src/components/tab-item.jsx'),
-      //'@theme/Admonition': resolve(__dirname, 'src/components/admonition.jsx'),
-      //'@theme/Mermaid': resolve(__dirname, 'src/components/mermaid.jsx'),
-      //'@theme/DocCardList': resolve(__dirname, 'src/shims/docusaurus-doc-card-list.jsx'),
-      //'@docusaurus/ExecutionEnvironment': resolve(
-      //  __dirname,
-      //  'src/shims/docusaurus-execution-environment.mjs'
-      //),
-      //'@docusaurus/theme-common': resolve(__dirname, 'src/shims/docusaurus-theme-common.mjs'),
-      //'@freesewing/react/components/Account': resolve(__dirname, 'src/shims/account.mjs'),
+      'docs': resolve('./mdx/docs'),
+      // Pages alias
+      'pages': resolve('./pages'),
       //MDX components shims
-      '@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
-      '@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
-      '@theme/MDXComponents/Pre': resolve(__dirname, 'src/components/mdx/pre.jsx'),
-      '@theme/MDXComponents/Details': resolve(__dirname, 'src/components/mdx/details.jsx'),
-      '@theme/MDXComponents/Heading': resolve(__dirname, 'src/components/mdx/heading.jsx'),
-      '@theme/MDXComponents/Ul': resolve(__dirname, 'src/components/mdx/ul.jsx'),
-      '@theme/MDXComponents/Li': resolve(__dirname, 'src/components/mdx/li.jsx'),
-      '@theme/MDXComponents/Img': resolve(__dirname, 'src/components/mdx/img.jsx'),
+      //'@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
+      //'@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
+      //'@theme/MDXComponents/Pre': resolve(__dirname, 'src/components/mdx/pre.jsx'),
+      //'@theme/MDXComponents/Details': resolve(__dirname, 'src/components/mdx/details.jsx'),
+      //'@theme/MDXComponents/Heading': resolve(__dirname, 'src/components/mdx/heading.jsx'),
+      //'@theme/MDXComponents/Ul': resolve(__dirname, 'src/components/mdx/ul.jsx'),
+      //'@theme/MDXComponents/Li': resolve(__dirname, 'src/components/mdx/li.jsx'),
+      //'@theme/MDXComponents/Img': resolve(__dirname, 'src/components/mdx/img.jsx'),
     },
     // Follow symlinks
     preserveSymlinks: false,
@@ -176,4 +152,8 @@ export default defineConfig({
   build: {
     outDir: 'build',
   },
-})
+}
+
+// Default export is the Vite config
+export default defineConfig(config)
+

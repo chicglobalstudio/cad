@@ -9,9 +9,7 @@
     "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && node scripts/prebuild-step1.mjs && node scripts/prebuild-step2.mjs && node scripts/prebuild-step3.mjs && node scripts/prebuild-step4.mjs",
     "lint": "npx eslint 'src/**.jsx'",
     "predev": "npm run prebuild",
-    "preview": "vite preview",
-    "deploy": "wrangler pages deploy --branch=preview",
-    "deploy:prod": "wrangler pages deploy --branch=production"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@freesewing/collection": "file:../../packages/collection",
@@ -32,6 +30,8 @@
     "react-dom": "^19.0.0",
     "react-markdown": "^9.0.1",
     "react-router": "^7.0.0",
+    "recma-export-filepath": "^1.2.0",
+    "recma-mdx-is-mdx-component": "^2.0.0",
     "rehype-raw": "^7.0.0",
     "remark-directive": "^4.0.0",
     "remark-heading-id": "^1.0.1",
