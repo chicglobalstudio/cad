@@ -19,7 +19,7 @@ const Iframe = (props) => (
   <iframe
     {...props}
     style={{ height: '90vh', width: '90vw' }}
-    className="tw:w-full tw:mx-auto tw:max-w-4xl"
+    className="w-full mx-auto max-w-4xl"
   />
 )
 
@@ -166,28 +166,28 @@ export const EmailHelp = ({ type }) => {
     return (
       <>
         <h2>Success! So now what?</h2>
-        <p className="tw:text-inherit tw:text-lg">
+        <p className="text-inherit text-lg">
           You will receive an email from us that includes a <b>confirmation link</b> and a{' '}
           <b>login code</b>.
         </p>
-        <ul className="tw:text-inherit tw:text-lg">
-          <li className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+        <ul className="text-inherit text-lg">
+          <li className="flex flex-row items-center gap-2">
             <b>
               <NumberCircle nr="1" />
             </b>
             <span>Click the confirmation link</span>
           </li>
-          <li className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+          <li className="flex flex-row items-center gap-2">
             <b>
               <NumberCircle nr="2" />
             </b>
             <span>Enter the login code</span>
           </li>
         </ul>
-        <p className="tw:text-inherit tw:text-lg">
+        <p className="text-inherit text-lg">
           There is no step 3
           <br />
-          <span className="tw:opacity-50 tw:text-sm">(unless you have MFA enabled)</span>
+          <span className="opacity-50 text-sm">(unless you have MFA enabled)</span>
         </p>
         <MiniTip>
           The email will be sent from <b>no-reply@{domains.email.notifications}</b>
@@ -198,27 +198,25 @@ export const EmailHelp = ({ type }) => {
     return (
       <>
         <h2>Success! So what happens next?</h2>
-        <p className="tw:text-inherit tw:text-lg">
+        <p className="text-inherit text-lg">
           You will receive an email from us that includes an <b>invite link</b> and a{' '}
           <b>login code</b>.
         </p>
-        <ul className="tw:text-inherit tw:text-lg">
-          <li className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+        <ul className="text-inherit text-lg">
+          <li className="flex flex-row items-center gap-2">
             <b>
               <NumberCircle nr="1" />
             </b>
             <span>Click the invite link</span>
           </li>
-          <li className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+          <li className="flex flex-row items-center gap-2">
             <b>
               <NumberCircle nr="2" />
             </b>
             <span>Enter the login code</span>
           </li>
         </ul>
-        <p className="tw:text-inherit tw:text-lg">
-          Complete these two steps to create your account.
-        </p>
+        <p className="text-inherit text-lg">Complete these two steps to create your account.</p>
         <MiniTip>
           The email will be sent from <b>no-reply@{domains.email.notifications}</b>
         </MiniTip>

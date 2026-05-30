@@ -60,7 +60,7 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
       pattern.use(i18nPlugin, (t) => translateStrings([t], strings))
       pattern.use(themePlugin)
       pattern.use(svgAttrPlugin, {
-        class: `freesewing pattern tw:w-full ${state.ui.rotate ? 'tw:-rotate-90' : ''}`,
+        class: `freesewing pattern w-full ${state.ui.rotate ? '-rotate-90' : ''}`,
       })
     }
   })
@@ -84,10 +84,7 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
           <DraftErrorHandler {...{ failure, errors }} />
           <PluginOutput {...{ pattern, Design, state, update, config }} />
           <ZoomablePattern update={update}>
-            <div
-              className="tw:w-full tw:h-full tw:text-base-content"
-              dangerouslySetInnerHTML={{ __html }}
-            />
+            <div className="w-full h-full text-base-content" dangerouslySetInnerHTML={{ __html }} />
           </ZoomablePattern>
         </>
       )

@@ -10,13 +10,11 @@ import { TipIcon, ChatIcon, WarningIcon } from '@freesewing/react/components/Ico
  * @returns {JSX.Element}
  */
 export const MiniTip = ({ children }) => (
-  <div className="tw:flex tw:flex-row tw:border tw:border-success tw:rounded">
-    <div className="tw:bg-success tw:text-success-content tw:p-1 tw:rounded-l tw:flex tw:flex-row tw:items-center">
-      <TipIcon className="tw:w-6 tw:h-6 tw:text-success-content" />
+  <div className="flex flex-row border border-success rounded">
+    <div className="bg-success text-success-content p-1 rounded-l flex flex-row items-center">
+      <TipIcon className="w-6 h-6 text-success-content" />
     </div>
-    <div className="tw:p-1 tw:px-2 tw:text-sm tw:font-medium tw:bg-success/10 tw:grow tw:rounded-r mini">
-      {children}
-    </div>
+    <div className="p-1 px-2 text-sm font-medium bg-success/10 grow rounded-r mini">{children}</div>
   </div>
 )
 
@@ -29,13 +27,11 @@ export const MiniTip = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const MiniNote = ({ children }) => (
-  <div className="tw:flex tw:flex-row tw:border tw:border-info tw:rounded">
-    <div className="tw:bg-info tw:text-info-content tw:p-1 tw:rounded-l tw:flex tw:flex-row tw:items-center">
-      <ChatIcon className="tw:w-6 tw:h-6 tw:text-info-content" />
+  <div className="flex flex-row border border-info rounded">
+    <div className="bg-info text-info-content p-1 rounded-l flex flex-row items-center">
+      <ChatIcon className="w-6 h-6 text-info-content" />
     </div>
-    <div className="tw:p-1 tw:px-2 tw:text-sm tw:font-medium tw:bg-info/10 tw:grow tw:rounded-r mini">
-      {children}
-    </div>
+    <div className="p-1 px-2 text-sm font-medium bg-info/10 grow rounded-r mini">{children}</div>
   </div>
 )
 
@@ -48,12 +44,10 @@ export const MiniNote = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const MiniWarning = ({ children }) => (
-  <div className="tw:flex tw:flex-row tw:border tw:border-warning tw:rounded">
-    <div className="tw:bg-warning tw:text-warning-content tw:p-1 tw:rounded-l tw:flex tw:flex-row tw:items-center">
-      <WarningIcon className="tw:w-6 tw:h-6 tw:text-warning-content" />
+  <div className="flex flex-row border border-warning rounded">
+    <div className="bg-warning text-warning-content p-1 rounded-l flex flex-row items-center">
+      <WarningIcon className="w-6 h-6 text-warning-content" />
     </div>
-    <div className="tw:p-1 tw:px-2 tw:text-sm tw:font-medium tw:bg-warning/10 tw:grow tw:rounded-r mini">
-      {children}
-    </div>
+    <div className="p-1 px-2 text-sm font-medium bg-warning/10 grow rounded-r mini">{children}</div>
   </div>
 )

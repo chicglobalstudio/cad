@@ -26,32 +26,32 @@ export const ZoomablePattern = forwardRef(function ZoomablePatternRef(props, ref
   const { onTransformed, zoomFunctions, setZoomFunctions } = useContext(ZoomContext)
 
   return (
-    <div className="tw:relative">
-      <div className="tw:absolute tw:top-0 tw:right-0 tw:z-1">
-        <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center">
+    <div className="relative">
+      <div className="absolute top-0 right-0 z-1">
+        <div className="flex flex-row gap-1 items-center">
           {props.update ? (
             <button
               onClick={() => props.update.ui('rotate', rotate ? 0 : 1)}
-              className="tw:hover:text-secondary"
+              className="hover:text-secondary"
             >
-              <RotateIcon className={`tw:h-6 tw:w-6 ${rotate ? 'tw:text-success' : ''}`} />
+              <RotateIcon className={`h-6 w-6 ${rotate ? 'text-success' : ''}`} />
             </button>
           ) : null}
           <button
             onClick={() => (zoomFunctions.zoomIn ? zoomFunctions.zoomIn() : null)}
-            className="tw:hover:text-secondary"
+            className="hover:text-secondary"
           >
             <ZoomInIcon />
           </button>
           <button
             onClick={() => (zoomFunctions.zoomOut ? zoomFunctions.zoomOut() : null)}
-            className="tw:hover:text-secondary"
+            className="hover:text-secondary"
           >
             <ZoomOutIcon />
           </button>
           <button
             onClick={() => (zoomFunctions.resetTransform ? zoomFunctions.resetTransform() : null)}
-            className="tw:hover:text-secondary"
+            className="hover:text-secondary"
           >
             <PatternIcon />
           </button>
@@ -76,7 +76,7 @@ export const ZoomablePattern = forwardRef(function ZoomablePatternRef(props, ref
             <Pattern
               {...{ renderProps, components, strings }}
               ref={ref}
-              className={`freesewing pattern tw:w-full ${rotate ? 'tw:-rotate-90' : ''}`}
+              className={`freesewing pattern w-full ${rotate ? '-rotate-90' : ''}`}
             />
           )}
         </TransformComponent>

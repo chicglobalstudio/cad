@@ -143,13 +143,13 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
     }
   }
 
-  const btnClasses = `tw:daisy-btn tw:capitalize tw:w-full tw:mt-4 ${
-    signInFailed ? 'tw:daisy-btn-warning' : 'tw:daisy-btn-primary'
-  } tw:transition-colors tw:ease-in-out tw:duration-300 ${horFlexClassesNoSm}`
+  const btnClasses = `daisy-btn capitalize w-full mt-4 ${
+    signInFailed ? 'daisy-btn-warning' : 'daisy-btn-primary'
+  } transition-colors ease-in-out duration-300 ${horFlexClassesNoSm}`
   const noBueno = (
     <>
       <WarningIcon />
-      <span className="tw:pl-2">{signInFailed}</span>
+      <span className="pl-2">{signInFailed}</span>
       <WarningIcon />
     </>
   )
@@ -158,16 +158,16 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
     return (
       <WrapForm>
         <EmailHelp type="signin" />
-        <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:p-8">
+        <div className="flex flex-row gap-4 items-center justify-center p-8">
           <button
-            className="tw:daisy-btn tw:daisy-btn-outline tw:daisy-btn-sm"
+            className="daisy-btn daisy-btn-outline daisy-btn-sm"
             onClick={() => setMagicLinkSent(false)}
           >
             Back
           </button>
           <Link
             href="/support"
-            className="tw:daisy-btn tw:daisy-btn-outline tw:daisy-btn-sm tw:hover:no-underline"
+            className="daisy-btn daisy-btn-outline daisy-btn-sm hover:no-underline"
           >
             Contact support
           </Link>
@@ -181,11 +181,11 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         {...{ mfaCode, setMfaCode }}
         onSubmit={signinHandler}
         post={
-          <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:p-8">
-            <button className="tw:daisy-btn tw:daisy-btn-ghost" onClick={() => setMfa(false)}>
+          <div className="flex flex-row gap-4 items-center justify-center p-8">
+            <button className="daisy-btn daisy-btn-ghost" onClick={() => setMfa(false)}>
               Back
             </button>
-            <Link href="/support" className="tw:daisy-btn tw:daisy-btn-ghost">
+            <Link href="/support" className="daisy-btn daisy-btn-ghost">
               Contact support
             </Link>
           </div>
@@ -196,8 +196,8 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
   return (
     <WrapForm>
       <H1>{seenBefore ? `Welcome back ${seenUser}` : 'Welcome'}</H1>
-      <fieldset className="tw:daisy-fieldset tw:border-base-300 tw:border tw:rounded-box tw:p-4 tw:mb-4">
-        <legend className="tw:daisy-fieldset-legend">Sign in to FreeSewing</legend>
+      <fieldset className="daisy-fieldset border-base-300 border rounded-box p-4 mb-4">
+        <legend className="daisy-fieldset-legend">Sign in to FreeSewing</legend>
         {!seenBefore && (
           <StringInput
             label="Your Email address or Username"
@@ -209,7 +209,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         )}
         {magicLink ? (
           <button
-            className={`${btnClasses} tw:daisy-btn-lg`}
+            className={`${btnClasses} daisy-btn-lg`}
             tabIndex="-1"
             role="button"
             onClick={signinHandler}
@@ -218,11 +218,11 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
               noBueno
             ) : (
               <>
-                <span className="tw:hidden tw:lg:block">
+                <span className="hidden lg:block">
                   <EmailIcon />
                 </span>
-                <span className="tw:pl-2">Send Authentication Code</span>
-                <span className="tw:hidden tw:lg:block">
+                <span className="pl-2">Send Authentication Code</span>
+                <span className="hidden lg:block">
                   <KeyIcon />
                 </span>
               </>
@@ -242,11 +242,11 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
                 noBueno
               ) : (
                 <>
-                  <span className="tw:hidden tw:lg:block">
+                  <span className="hidden lg:block">
                     <KeyIcon />
                   </span>
-                  <span className="tw:pl-2">Sign in</span>
-                  <span className="tw:hidden tw:lg:block">
+                  <span className="pl-2">Sign in</span>
+                  <span className="hidden lg:block">
                     <LockIcon />
                   </span>
                 </>
@@ -255,17 +255,17 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
           </>
         )}
         <button
-          className={`tw:block tw:md:flex tw:md:flex-row tw:md:justify-between tw:md:items-center tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:w-full tw:mt-1`}
+          className={`block md:flex md:flex-row md:justify-between md:items-center daisy-btn daisy-btn-primary daisy-btn-outline w-full mt-1`}
           onClick={() => setMagicLink(!magicLink)}
         >
-          <span className="tw:hidden tw:lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>
+          <span className="hidden lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>
           {magicLink ? 'Sign in with password' : 'Send Authentication Codee'}
-          <span className="tw:hidden tw:lg:block">{magicLink ? <KeyIcon /> : <EmailIcon />}</span>
+          <span className="hidden lg:block">{magicLink ? <KeyIcon /> : <EmailIcon />}</span>
         </button>
       </fieldset>
       {seenBefore ? (
         <button
-          className={`${horFlexClasses} tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-outline tw:mt-2 tw:w-full`}
+          className={`${horFlexClasses} daisy-btn daisy-btn-neutral daisy-btn-outline mt-2 w-full`}
           onClick={() => setSeenUser(false)}
         >
           <UserIcon />
@@ -273,25 +273,25 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         </button>
       ) : (
         <Link
-          className={`${horFlexClasses} tw:daisy-btn tw:daisy-btn-lg tw:daisy-btn-neutral tw:mt-2 tw:hover:text-neutral-content tw:hover:no-underline`}
+          className={`${horFlexClasses} daisy-btn daisy-btn-lg daisy-btn-neutral mt-2 hover:text-neutral-content hover:no-underline`}
           href="/signup"
         >
-          <span className="tw:text-neutral-content">
-            <FreeSewingIcon className="tw:h-8 tw:w-8" />
+          <span className="text-neutral-content">
+            <FreeSewingIcon className="h-8 w-8" />
           </span>
-          <span className="tw:text-neutral-content">Sign up here</span>
+          <span className="text-neutral-content">Sign up here</span>
         </Link>
       )}
     </WrapForm>
   )
 }
 
-const WrapForm = ({ children }) => <div className="tw:text-center tw:py-12">{children}</div>
+const WrapForm = ({ children }) => <div className="text-center py-12">{children}</div>
 
 const MfaForm = ({ mfaCode, setMfaCode, onSubmit, post = [] }) => (
   <WrapForm>
     <H1>MFA Code</H1>
-    <p className="tw:text-inherit tw:text-lg tw:text-center">
+    <p className="text-inherit text-lg text-center">
       Please provide a one-time MFA code, or a backup scratch code
     </p>
     <MfaInput
@@ -300,16 +300,16 @@ const MfaForm = ({ mfaCode, setMfaCode, onSubmit, post = [] }) => (
       value={mfaCode}
     />
     <button
-      className={`tw:daisy-btn tw:capitalize tw:w-full tw:mt-4 tw:daisy-btn-primary ${horFlexClassesNoSm}`}
+      className={`daisy-btn capitalize w-full mt-4 daisy-btn-primary ${horFlexClassesNoSm}`}
       tabIndex="-1"
       role="button"
       onClick={onSubmit}
     >
-      <span className="tw:hidden tw:lg:block">
+      <span className="hidden lg:block">
         <KeyIcon />
       </span>
-      <span className="tw:pl-2">Sign In</span>
-      <span className="tw:hidden tw:lg:block">
+      <span className="pl-2">Sign In</span>
+      <span className="hidden lg:block">
         <LockIcon />
       </span>
     </button>
@@ -406,7 +406,7 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
   if (!check || !checkConfirmed)
     return (
       <>
-        <h1 className="tw:mt-24">Enter your one-time code</h1>
+        <h1 className="mt-24">Enter your one-time code</h1>
         <OtpInput onComplete={checkOtp} valid={checkConfirmed} />
         {check && check.length === 4 ? null : (
           <p>Enter the 4-digit one-time code that was included in the email.</p>
@@ -437,7 +437,7 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
     return (
       <>
         <h1>One moment please</h1>
-        <Spinner className="tw:w-8 tw:h-8 tw:m-auto tw:animate-spin" />
+        <Spinner className="w-8 h-8 m-auto animate-spin" />
       </>
     )
 

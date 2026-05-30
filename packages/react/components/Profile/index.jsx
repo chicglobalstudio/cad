@@ -68,14 +68,14 @@ export const UserProfile = ({ Link = false, setTitle = false, uuid = false, from
 
   return (
     <>
-      <div className="tw:w-full tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-4">
+      <div className="w-full flex flex-row flex-wrap items-center gap-4">
         <Avatar uuid={ruuid} />
-        <div className="tw:flex tw:flex-col tw:items-start tw:gap-1">
+        <div className="flex flex-col items-start gap-1">
           <h2>{data.username}</h2>
           <KeyVal k="role" val={data.role} />
         </div>
       </div>
-      <div className="tw:my-4 tw:border-l-4 tw:pl-2">
+      <div className="my-4 border-l-4 pl-2">
         <b>Permalink: </b>
         <Link href={`/users?id=${ruuid}`}>{`freesewing.eu/users?id=${ruuid}`}</Link>
       </div>
@@ -101,7 +101,7 @@ export const Avatar = ({ uuid }) => {
           <ModalWrapper>
             <img
               src={imageStaticUrl({ type: 'user', id: uuid })}
-              className="tw:max-w-full tw:max-h-screen"
+              className="max-w-full max-h-screen"
             />
           </ModalWrapper>
         )
@@ -109,7 +109,7 @@ export const Avatar = ({ uuid }) => {
     >
       <img
         src={imageStaticUrl({ type: 'user', id: uuid })}
-        className="tw:w-32 tw:h-32 tw:rounded-full tw:shadow tw:border-current tw:border-4"
+        className="w-32 h-32 rounded-full shadow border-current border-4"
       />
     </button>
   )

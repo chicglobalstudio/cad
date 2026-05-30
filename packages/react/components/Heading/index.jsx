@@ -15,9 +15,7 @@ import React from 'react'
  * @returns {JSX.Element}
  */
 export const H1 = ({ children }) => (
-  <h1 className="tw:text-5xl tw:pt-5 tw:pb-4 tw:font-thin tw:tracking-tighter tw:lg:text-6xl">
-    {children}
-  </h1>
+  <h1 className="text-5xl pt-5 pb-4 font-thin tracking-tighter lg:text-6xl">{children}</h1>
 )
 
 /**
@@ -35,9 +33,7 @@ export const H1 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H2 = ({ children }) => (
-  <h2 className="tw:text-3xl tw:pt-4 tw:pb-3 tw:font-black tw:tracking-tighter tw:m-0 tw:lg:text-4xl">
-    {children}
-  </h2>
+  <h2 className="text-3xl pt-4 pb-3 font-black tracking-tighter m-0 lg:text-4xl">{children}</h2>
 )
 
 /**
@@ -55,9 +51,7 @@ export const H2 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H3 = ({ children }) => (
-  <h3 className="tw:text-2xl tw:pt-3 tw:pb-2 tw:font-extrabold tw:m-0 tw:tracking-tighter tw:lg:text-3xl">
-    {children}
-  </h3>
+  <h3 className="text-2xl pt-3 pb-2 font-extrabold m-0 tracking-tighter lg:text-3xl">{children}</h3>
 )
 
 /**
@@ -75,9 +69,7 @@ export const H3 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H4 = ({ children }) => (
-  <h4 className="tw:text-xl tw:pt-2 tw:pb-1 tw:font-bold tw:m-0 tw:tracking-tighter tw:lg:text-2xl">
-    {children}
-  </h4>
+  <h4 className="text-xl pt-2 pb-1 font-bold m-0 tracking-tighter lg:text-2xl">{children}</h4>
 )
 
 /**
@@ -95,9 +87,7 @@ export const H4 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H5 = ({ children }) => (
-  <h5 className="tw:text-lg tw:py-1 tw:font-semibold tw:m-0 tw:tracking-tight tw:lg:text-xl">
-    {children}
-  </h5>
+  <h5 className="text-lg py-1 font-semibold m-0 tracking-tight lg:text-xl">{children}</h5>
 )
 
 /**
@@ -115,7 +105,5 @@ export const H5 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H6 = ({ children }) => (
-  <h6 className="tw:text-base tw:py-1 tw:font-medium tw:italic tw:m-0 tw:tracking-tight tw:lg:text-lg">
-    {children}
-  </h6>
+  <h6 className="text-base py-1 font-medium italic m-0 tracking-tight lg:text-lg">{children}</h6>
 )

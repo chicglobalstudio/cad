@@ -48,7 +48,7 @@ export const BellaFront = ({ className, stroke = 1 }) => (
  * @returns {JSX.Element}
  */
 export const BellaBack = ({
-  className = 'tw:w-full', // CSS classes to apply
+  className = 'w-full', // CSS classes to apply
   stroke = 1, // Stroke width to use
 }) => {
   // Normalize stroke across designs

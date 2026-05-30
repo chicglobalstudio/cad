@@ -203,33 +203,33 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
 
   const heading = (
     <>
-      <div className="tw:flex tw:flex-wrap tw:md:flex-nowrap tw:flex-row tw:gap-2 tw:w-full">
-        <div className="tw:w-full tw:md:w-96 tw:shrink-0">
+      <div className="flex flex-wrap md:flex-nowrap flex-row gap-2 w-full">
+        <div className="w-full md:w-96 shrink-0">
           <MsetCard set={mset} control={control} Link={Link} />
         </div>
-        <div className="tw:flex tw:flex-col tw:justify-end tw:gap-2 tw:mb-2 tw:grow">
+        <div className="flex flex-col justify-end gap-2 mb-2 grow">
           {account.control > 2 && mset.public && mset.userUuid !== account.uuid ? (
-            <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
+            <div className="flex flex-row gap-2 items-center">
               <a
-                className="tw:daisy-badge tw:daisy-badge-secondary tw:font-bold tw:daisy-badge-lg"
+                className="daisy-badge daisy-badge-secondary font-bold daisy-badge-lg"
                 href={`${backend.url}/sets/${mset.uuid}.json`}
               >
-                <span className="tw:text-secondary-content">JSON</span>
+                <span className="text-secondary-content">JSON</span>
               </a>
               <a
-                className="tw:daisy-badge tw:daisy-badge-success tw:font-bold tw:daisy-badge-lg"
+                className="daisy-badge daisy-badge-success font-bold daisy-badge-lg"
                 href={`${backend.url}/sets/${mset.uuid}.yaml`}
               >
-                <span className="tw:text-success-content">YAML</span>
+                <span className="text-success-content">YAML</span>
               </a>
             </div>
           ) : (
             <span></span>
           )}
           {account.control > 3 && mset.userUuid === account.uuid ? (
-            <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
+            <div className="flex flex-row gap-2 items-center">
               <button
-                className="tw:daisy-badge tw:daisy-badge-secondary tw:font-bold tw:daisy-badge-lg"
+                className="daisy-badge daisy-badge-secondary font-bold daisy-badge-lg"
                 onClick={() =>
                   setModal(
                     <ModalWrapper keepOpenOnClick>
@@ -241,7 +241,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                 JSON
               </button>
               <button
-                className="tw:daisy-badge tw:daisy-badge-success tw:font-bold tw:daisy-badge-lg tw:text-neutral-content"
+                className="daisy-badge daisy-badge-success font-bold daisy-badge-lg text-neutral-content"
                 onClick={() =>
                   setModal(
                     <ModalWrapper keepOpenOnClick>
@@ -258,11 +258,11 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           )}
           {account.uuid && account.control > 2 && mset.public && mset.userUuid !== account.uuid ? (
             <button
-              className="tw:daisy-btn tw:daisy-btn-primary"
+              className="daisy-btn daisy-btn-primary"
               title="Import measurements set"
               onClick={importSet}
             >
-              <div className="tw:flex tw:flex-row tw:gap-4 tw:justify-between tw:items-center tw:w-full">
+              <div className="flex flex-row gap-4 justify-between items-center w-full">
                 <UploadIcon />
                 Import measurements set
               </div>
@@ -284,7 +284,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                 </ModalWrapper>
               )
             }
-            className={`tw:daisy-btn tw:daisy-btn-secondary tw:btn-outline ${horFlexClasses}`}
+            className={`daisy-btn daisy-btn-secondary btn-outline ${horFlexClasses}`}
           >
             <ShowcaseIcon />
             Show Image
@@ -297,9 +297,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                     setSuggest(!suggest)
                     setEdit(false)
                   }}
-                  className={`tw:daisy-btn ${
-                    suggest ? 'tw:daisy-btn-neutral' : 'tw:daisy-btn-primary'
-                  } tw:daisy-btn-outline ${horFlexClasses}`}
+                  className={`daisy-btn ${
+                    suggest ? 'daisy-btn-neutral' : 'daisy-btn-primary'
+                  } daisy-btn-outline ${horFlexClasses}`}
                 >
                   {suggest ? <ResetIcon /> : <CuratedMeasurementsSetIcon />}
                   {suggest ? 'Cancel' : 'Suggest for curation'}
@@ -312,14 +312,14 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                       setEdit(false)
                       setSuggest(false)
                     }}
-                    className={`tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-outline ${horFlexClasses}`}
+                    className={`daisy-btn daisy-btn-neutral daisy-btn-outline ${horFlexClasses}`}
                   >
                     <ResetIcon />
                     Cancel
                   </button>
                   <button
                     onClick={save}
-                    className={`tw:daisy-btn tw:daisy-btn-primary ${horFlexClasses}`}
+                    className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
                   >
                     <UploadIcon />
                     Save measurements set
@@ -331,7 +331,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                     setEdit(true)
                     setSuggest(false)
                   }}
-                  className={`tw:daisy-btn tw:daisy-btn-primary ${horFlexClasses}`}
+                  className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
                 >
                   <EditIcon /> Edit measurements set
                 </button>
@@ -340,14 +340,14 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           )}
           {account.control > 1 && account?.compare ? (
             <button
-              className="tw:daisy-btn tw:daisy-btn-secondary tw:btn-outline"
+              className="daisy-btn daisy-btn-secondary btn-outline"
               title="Validate measurements"
               onClick={() => {
                 setRender(!render)
                 setEdit(false)
               }}
             >
-              <div className="tw:flex tw:flex-row tw:gap-4 tw:justify-between tw:items-center tw:w-full">
+              <div className="flex flex-row gap-4 justify-between items-center w-full">
                 <CompareIcon />
                 Validate measurements
               </div>
@@ -355,11 +355,11 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           ) : null}
           {account.control > 2 && mset.userUuid === account.uuid ? (
             <button
-              className="tw:daisy-btn tw:daisy-btn-neutral"
+              className="daisy-btn daisy-btn-neutral"
               title="Clone measurements set"
               onClick={importSet}
             >
-              <div className="tw:flex tw:flex-row tw:gap-4 tw:justify-between tw:items-center tw:w-full">
+              <div className="flex flex-row gap-4 justify-between items-center w-full">
                 <CloneIcon />
                 Clone measurements set
               </div>
@@ -367,13 +367,13 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           ) : null}
         </div>
       </div>
-      <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-4 tw:text-sm tw:items-center tw:justify-between tw:mb-2"></div>
+      <div className="flex flex-row flex-wrap gap-4 text-sm items-center justify-between mb-2"></div>
     </>
   )
 
   if (suggest)
     return (
-      <div className="tw:w-full">
+      <div className="w-full">
         {heading}
         <SuggestCset {...{ mset, setLoadingStatus, backend, Link }} />
       </div>
@@ -382,14 +382,14 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
   if (!edit) {
     if (render)
       return (
-        <div className="tw:w-full">
+        <div className="w-full">
           {heading}
           <RenderedCset {...{ mset, setLoadingStatus, backend, imperial }} />
         </div>
       )
 
     return (
-      <div className="tw:w-full">
+      <div className="w-full">
         {heading}
 
         <h2>Data</h2>
@@ -404,14 +404,14 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           <>
             {mset.userUuid === account.uuid && (
               <DisplayRow title="Public">
-                <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:justify-between">
+                <div className="flex flex-row gap-2 items-center justify-between">
                   {mset.public ? (
-                    <OkIcon className="tw:w-6 tw:h-6 tw:text-success" stroke={4} />
+                    <OkIcon className="w-6 h-6 text-success" stroke={4} />
                   ) : (
-                    <NoIcon className="tw:w-6 tw:h-6 tw:text-error" stroke={3} />
+                    <NoIcon className="w-6 h-6 text-error" stroke={3} />
                   )}
                   <button
-                    className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-sm"
+                    className="daisy-btn daisy-btn-secondary daisy-btn-sm"
                     onClick={togglePublic}
                   >
                     Make {mset.public ? 'Private' : 'Public'}
@@ -432,13 +432,13 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
         {control >= controlConfig.account.sets.createdAt && (
           <DisplayRow title="Created">
             {timeAgo(mset.createdAt, false)}
-            <span className="tw:text-sm tw:pl-2">({shortDate(mset.createdAt, false)})</span>
+            <span className="text-sm pl-2">({shortDate(mset.createdAt, false)})</span>
           </DisplayRow>
         )}
         {control >= controlConfig.account.sets.updatedAt && (
           <DisplayRow title="Updated">
             {timeAgo(mset.updatedAt, false)}
-            <span className="tw:text-sm tw:pl-2">({shortDate(mset.updatedAt, false)})</span>
+            <span className="text-sm pl-2">({shortDate(mset.updatedAt, false)})</span>
           </DisplayRow>
         )}
         {control >= controlConfig.account.sets.uuid && (
@@ -460,7 +460,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                   title={<MeasurementValue {...{ m, val, imperial: !displayAsMetric }} />}
                   key={m}
                 >
-                  <span className="tw:font-medium">{measurementTranslations[m]}</span>
+                  <span className="font-medium">{measurementTranslations[m]}</span>
                 </DisplayRow>
               ) : null
             )}
@@ -471,10 +471,10 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
   }
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       {heading}
       <h2 id="measies">Measurements</h2>
-      <div className="tw:bg-secondary/10 tw:px-4 tw:pt-1 tw:pb-4 tw:rounded-lg tw:shadow">
+      <div className="bg-secondary/10 px-4 pt-1 pb-4 rounded-lg shadow">
         <DesignInput
           update={setFilter}
           label="Filter by design"
@@ -533,10 +533,10 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             {
               val: true,
               label: (
-                <div className="tw:flex tw:flex-row tw:items-center tw:flex-wrap tw:justify-between tw:w-full">
+                <div className="flex flex-row items-center flex-wrap justify-between w-full">
                   <span>Public measurements set</span>
                   <OkIcon
-                    className="tw:w-8 tw:h-8 tw:text-success tw:bg-base-100 tw:rounded-full tw:p-1"
+                    className="w-8 h-8 text-success bg-base-100 rounded-full p-1"
                     stroke={4}
                   />
                 </div>
@@ -546,12 +546,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             {
               val: false,
               label: (
-                <div className="tw:flex tw:flex-row tw:items-center tw:flex-wrap tw:justify-between tw:w-full">
+                <div className="flex flex-row items-center flex-wrap justify-between w-full">
                   <span>Private measurements set</span>
-                  <NoIcon
-                    className="tw:w-8 tw:h-8 tw:text-error tw:bg-base-100 tw:rounded-full tw:p-1"
-                    stroke={3}
-                  />
+                  <NoIcon className="w-8 h-8 text-error bg-base-100 rounded-full p-1" stroke={3} />
                 </div>
               ),
               desc: 'These measurements cannot be used by other users or visitors',
@@ -573,9 +570,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
               {
                 val: false,
                 label: (
-                  <div className="tw:flex tw:flex-row tw:items-center tw:flex-wrap tw:justify-between tw:w-full">
+                  <div className="flex flex-row items-center flex-wrap justify-between w-full">
                     <span>Metric units (cm)</span>
-                    <span className="tw:text-inherit tw:text-2xl tw:pr-2">cm</span>
+                    <span className="text-inherit text-2xl pr-2">cm</span>
                   </div>
                 ),
                 desc: 'Pick this if you prefer cm over inches',
@@ -583,9 +580,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
               {
                 val: true,
                 label: (
-                  <div className="tw:flex tw:flex-row tw:items-center tw:flex-wrap tw:justify-between tw:w-full">
+                  <div className="flex flex-row items-center flex-wrap justify-between w-full">
                     <span>Imperial units (inch)</span>
-                    <span className="tw:text-inherit tw:text-4xl tw:pr-2">″</span>
+                    <span className="text-inherit text-4xl pr-2">″</span>
                   </div>
                 ),
                 desc: 'Pick this if you prefer inches over cm',
@@ -593,7 +590,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             ]}
             current={imperial}
           />
-          <span className="tw:text-large tw:text-warning">
+          <span className="text-large text-warning">
             Note: You must save after changing Units to have the change take effect on this page.
           </span>
         </>
@@ -612,7 +609,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
       ) : null}
       <button
         onClick={save}
-        className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-lg tw:flex tw:flex-row tw:items-center tw:gap-4 tw:mx-auto tw:mt-8"
+        className="daisy-btn daisy-btn-primary daisy-btn-lg flex flex-row items-center gap-4 mx-auto mt-8"
       >
         <UploadIcon />
         Save Measurements Set
@@ -689,7 +686,7 @@ const SuggestCset = ({ mset, Link }) => {
   return (
     <>
       <h2>Suggest a measurements set for curation</h2>
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+      <h4 className="flex flex-row items-center gap-2">
         {missing.length > 0 ? <BoolNoIcon /> : <BoolYesIcon />}
         Measurements
       </h4>
@@ -700,7 +697,7 @@ const SuggestCset = ({ mset, Link }) => {
             of measurements.
           </p>
           <p>Your measurements set is missing the following measurements:</p>
-          <ul className="tw:list tw:list-inside tw:list-disc tw:ml-4">
+          <ul className="list list-inside list-disc ml-4">
             {missing.map((m) => (
               <li key={m}>{m}</li>
             ))}
@@ -709,13 +706,13 @@ const SuggestCset = ({ mset, Link }) => {
       ) : (
         <p>All measurements are available.</p>
       )}
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+      <h4 className="flex flex-row items-center gap-2">
         {name.length > 1 ? <BoolYesIcon /> : <BoolNoIcon />}
         Name
       </h4>
       <p>Each curated set has a name. You can suggest your own name or a pseudonym.</p>
       <StringInput label="Name" current={name} update={setName} valid={(val) => val.length > 1} />
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+      <h4 className="flex flex-row items-center gap-2">
         {height.length > 1 ? <BoolYesIcon /> : <BoolNoIcon />}
         Height
       </h4>
@@ -729,7 +726,7 @@ const SuggestCset = ({ mset, Link }) => {
         update={setHeight}
         valid={(val) => val.length > 1}
       />
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-4">
+      <h4 className="flex flex-row items-center gap-2 mt-4">
         {img.length > 0 ? <BoolYesIcon /> : <BoolNoIcon />}
         Image
       </h4>
@@ -745,7 +742,7 @@ const SuggestCset = ({ mset, Link }) => {
         valid={(val) => val.length > 1}
         original=""
       />
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-4">
+      <h4 className="flex flex-row items-center gap-2 mt-4">
         <BoolYesIcon />
         Notes
       </h4>
@@ -755,7 +752,7 @@ const SuggestCset = ({ mset, Link }) => {
       </Popout>
       <MarkdownInput label="Notes" current={notes} update={setNotes} valid={() => true} />
       <button
-        className="tw:daisy-btn tw:daisy-btn-primary tw:w-full tw:mt-4"
+        className="daisy-btn daisy-btn-primary w-full mt-4"
         disabled={!(missing.length === 0 && height.length > 1 && img.length > 0)}
         onClick={suggestSet}
       >
@@ -782,10 +779,10 @@ const RenderedCset = ({ mset, imperial }) => {
   if (missing.length > 0)
     return (
       <>
-        <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2">Validation messages</h4>
+        <h4 className="flex flex-row items-center gap-2">Validation messages</h4>
         <p>To validate and preview a measurement set, all measurements need to be entered.</p>
         <p>Your measurements set is missing the following measurements:</p>
-        <ul className="tw:list tw:list-inside tw:list-disc tw:ml-4">
+        <ul className="list list-inside list-disc ml-4">
           {missing.map((m) => (
             <li key={m}>{m}</li>
           ))}
@@ -804,7 +801,7 @@ const RenderedCset = ({ mset, imperial }) => {
   console.log('flags', pattern, flags, strings)
   return (
     <>
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2">Measurement analysis</h4>
+      <h4 className="flex flex-row items-center gap-2">Measurement analysis</h4>
       <p>
         Based on your measurements, we estimate your body to be about{' '}
         <strong>{formatMm(pattern.parts[0]['bonny.front'].points.head.y * -1, imperial)}</strong>{' '}
@@ -815,7 +812,7 @@ const RenderedCset = ({ mset, imperial }) => {
         const desc = strings[flag.desc] || flag.desc
 
         return (
-          <div key={key} className="tw:flex tw:flex-row tw:mt-4">
+          <div key={key} className="flex flex-row mt-4">
             {flag.type === 'warn' ? (
               <MiniNote>
                 <Markdown>{desc}</Markdown>
@@ -829,7 +826,7 @@ const RenderedCset = ({ mset, imperial }) => {
         )
       })}
 
-      <h4 className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-12">Preview</h4>
+      <h4 className="flex flex-row items-center gap-2 mt-12">Preview</h4>
       {previewVisible ? (
         <Pattern
           renderProps={pattern.getRenderProps()}
@@ -844,7 +841,7 @@ const RenderedCset = ({ mset, imperial }) => {
             It’s meant to help you spot possible mistakes and better understand how the software
             sees your measurements, but keep in mind:
           </p>
-          <ul className="tw:list tw:list-inside tw:list-disc tw:ml-2">
+          <ul className="list list-inside list-disc ml-2">
             <li>
               The preview is a simple line drawing, but it does include features like chest shape
               and crotch placement. If that feels uncomfortable, you may prefer to skip using this
@@ -868,7 +865,7 @@ const RenderedCset = ({ mset, imperial }) => {
             </li>
           </ul>
           <button
-            className={`tw:daisy-btn tw:daisy-btn-primary tw:mt-4`}
+            className={`daisy-btn daisy-btn-primary mt-4`}
             onClick={() => setPreviewVisible(true)}
           >
             <CompareIcon />I understand, render body preview
@@ -914,7 +911,7 @@ export const NewSet = () => {
   }
 
   return (
-    <div className="tw:max-w-xl">
+    <div className="max-w-xl">
       <h5>Name</h5>
       <p>Give this set of measurements a name. That will help tell them apart.</p>
       <StringInput
@@ -925,9 +922,9 @@ export const NewSet = () => {
         valid={(val) => val && val.length > 0}
         placeholder={'Georg Cantor'}
       />
-      <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:w-full tw:mt-8 tw:mb-2">
+      <div className="flex flex-row gap-2 items-center w-full mt-8 mb-2">
         <button
-          className="tw:daisy-btn tw:daisy-btn-primary tw:grow tw:capitalize"
+          className="daisy-btn daisy-btn-primary grow capitalize"
           disabled={name.length < 1}
           onClick={createSet}
         >

@@ -36,14 +36,14 @@ const HelpLink = ({ help, Link = false }) => {
   if (typeof help === 'function')
     return (
       <button onClick={help} title="Show help">
-        <HelpIcon className="tw:w-5 tw:h-5 tw:text-secondary tw:hover:cursor-pointer" />
+        <HelpIcon className="w-5 h-5 text-secondary hover:cursor-pointer" />
       </button>
     )
 
   if (typeof help === 'string')
     return (
       <Link href={help} target="_BLANK" rel="nofollow" title="Show help">
-        <HelpIcon className="tw:w-5 tw:h-5" />
+        <HelpIcon className="w-5 h-5" />
       </Link>
     )
 
@@ -80,35 +80,35 @@ export const Fieldset = ({
   help = false,
 }) => (
   <fieldset
-    className={`tw:daisy-fieldset tw:w-full tw:mt-2 ${box ? 'tw:bg-base-200 tw:border-base-300 tw:rounded-box tw:border tw:p-4' : ''}`}
+    className={`daisy-fieldset w-full mt-2 ${box ? 'bg-base-200 border-base-300 rounded-box border p-4' : ''}`}
   >
     {legend ? (
-      <legend className="tw:daisy-fieldset-legend tw:px-2 tw:pb-1">
+      <legend className="daisy-fieldset-legend px-2 pb-1">
         {legend}
         <HelpLink {...{ help, Link }} />
       </legend>
     ) : null}
-    <div className="tw:flex tw:flex-row tw:justify-between tw:px-2">
+    <div className="flex flex-row justify-between px-2">
       {label ? (
-        <label className="tw:daisy-label" htmlFor={forId}>
+        <label className="daisy-label" htmlFor={forId}>
           {label}
         </label>
       ) : null}
       {labelTR ? (
-        <label className="tw:daisy-label" htmlFor={forId}>
+        <label className="daisy-label" htmlFor={forId}>
           {labelTR}
         </label>
       ) : null}
     </div>
     {children}
-    <div className="tw:flex tw:flex-row tw:justify-between tw:px-2">
+    <div className="flex flex-row justify-between px-2">
       {labelBL ? (
-        <label className="tw:daisy-label" htmlFor={forId}>
+        <label className="daisy-label" htmlFor={forId}>
           {labelBL}
         </label>
       ) : null}
       {labelBR ? (
-        <label className="tw:daisy-label" htmlFor={forId}>
+        <label className="daisy-label" htmlFor={forId}>
           {labelBR}
         </label>
       ) : null}
@@ -131,13 +131,13 @@ export const Fieldset = ({
 export const ButtonFrame = ({ active, children, dense, noBg, onClick }) => (
   <button
     className={`
-    tw:daisy-btn tw:daisy-btn-ghost tw:h-fit
-    tw:w-full ${dense ? 'tw:mt-1 tw:daisy-btn-sm tw:font-light' : 'tw:mt-2 tw:py-4 tw:h-auto tw:content-start'}
-    tw:border-2 tw:border-secondary tw:text-left tw:bg-secondary/20
-    ${noBg ? 'tw:hover:bg-transparent' : 'tw:hover:bg-secondary/10'}
-    tw:hover:border-secondary tw:hover:border-solid tw:hover:border-2
-    ${active ? 'tw:border-solid' : 'tw:border-dotted'}
-    ${active && !noBg ? 'tw:bg-secondary' : 'tw:bg-transparent'}
+    daisy-btn daisy-btn-ghost h-fit
+    w-full ${dense ? 'mt-1 daisy-btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
+    border-2 border-secondary text-left bg-secondary/20
+    ${noBg ? 'hover:bg-transparent' : 'hover:bg-secondary/10'}
+    hover:border-secondary hover:border-solid hover:border-2
+    ${active ? 'border-solid' : 'border-dotted'}
+    ${active && !noBg ? 'bg-secondary' : 'bg-transparent'}
     `}
     onClick={onClick}
   >
@@ -196,12 +196,12 @@ export const NumberInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`tw:daisy-input tw:w-full tw:daisy-input-bordered ${
+      className={`daisy-input w-full daisy-input-bordered ${
         current === original
-          ? 'tw:daisy-input-secondary'
+          ? 'daisy-input-secondary'
           : valid(current)
-            ? 'tw:daisy-input-success'
-            : 'tw:daisy-input-error'
+            ? 'daisy-input-success'
+            : 'daisy-input-error'
       }`}
       {...{ max, min, step }}
     />
@@ -250,12 +250,12 @@ export const StringInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`tw:daisy-input tw:w-full tw:daisy-input-bordered tw:text-current ${
+      className={`daisy-input w-full daisy-input-bordered text-current ${
         current === original
-          ? 'tw:daisy-input-secondary'
+          ? 'daisy-input-secondary'
           : valid(current)
-            ? 'tw:daisy-input-success'
-            : 'tw:daisy-input-error'
+            ? 'daisy-input-success'
+            : 'daisy-input-error'
       }`}
     />
   </Fieldset>
@@ -311,7 +311,7 @@ export const OtpInput = ({ length = 4, onComplete, label = 'Confirmation Code', 
 
   return (
     <Fieldset {...{ label }} box={false}>
-      <div className="tw:flex tw:gap-3 tw:items-baseline">
+      <div className="flex gap-3 items-baseline">
         {values.map((val, i) => (
           <input
             key={i}
@@ -325,19 +325,19 @@ export const OtpInput = ({ length = 4, onComplete, label = 'Confirmation Code', 
             onKeyDown={(e) => handleKeyDown(e, i)}
             onPaste={handlePaste}
             onFocus={(e) => e.target.select()}
-            className={`tw:daisy-input tw:daisy-input-bordered tw:w-14 tw:h-16 tw:text-center tw:text-2xl tw:font-medium
-            ${valid === true ? 'tw:daisy-input-success' : ''}
-            ${valid === false ? 'tw:daisy-input-error' : ''}
+            className={`daisy-input daisy-input-bordered w-14 h-16 text-center text-2xl font-medium
+            ${valid === true ? 'daisy-input-success' : ''}
+            ${valid === false ? 'daisy-input-error' : ''}
             `}
           />
         ))}
         {valid === true ? (
-          <span role="img" className="tw:h-16 tw:display-block tw:text-4xl">
+          <span role="img" className="h-16 display-block text-4xl">
             ✅
           </span>
         ) : null}
         {valid === false ? (
-          <span role="img" className="tw:h-16 tw:display-block tw:text-4xl">
+          <span role="img" className="h-16 display-block text-4xl">
             ⛔
           </span>
         ) : null}
@@ -444,7 +444,7 @@ export const PasswordInput = ({
       labelBL={labelBL || ' '}
       labelBR={
         <button
-          className="tw:btn tw:btn-primary tw:btn-ghost tw:btn-xs tw:-mt-2 tw:hover:cursor-pointer"
+          className="btn btn-primary btn-ghost btn-xs -mt-2 hover:cursor-pointer"
           onClick={() => setReveal(!reveal)}
         >
           {reveal ? 'Hide Password' : 'Reveal Password'}
@@ -457,7 +457,7 @@ export const PasswordInput = ({
         placeholder={placeholder}
         value={current}
         onChange={(evt) => update(evt.target.value)}
-        className={`tw:daisy-input tw:w-full tw:daisy-input-bordered ${
+        className={`daisy-input w-full daisy-input-bordered ${
           valid(current) ? 'input-success' : 'input-error'
         }`}
         {...extraProps}
@@ -508,12 +508,12 @@ export const EmailInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`tw:daisy-input tw:w-full tw:daisy-input-bordered ${
+      className={`daisy-input w-full daisy-input-bordered ${
         current === original
-          ? 'tw:daisy-input-secondary'
+          ? 'daisy-input-secondary'
           : valid(current)
-            ? 'tw:daisy-input-success'
-            : 'tw:daisy-input-error'
+            ? 'daisy-input-success'
+            : 'daisy-input-error'
       }`}
     />
   </Fieldset>
@@ -553,12 +553,12 @@ export const DesignInput = ({
 }) => (
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
     {buttons ? (
-      <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-0.5">
+      <div className="flex flex-row flex-wrap items-center gap-0.5">
         {collection.map((design) => (
           <button
             key={design}
             onClick={() => update(design)}
-            className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:daisy-btn-xs tw:p-1"
+            className="daisy-btn daisy-btn-secondary daisy-btn-outline daisy-btn-xs p-1"
           >
             {capitalize(design)}
           </button>
@@ -567,7 +567,7 @@ export const DesignInput = ({
     ) : (
       <select
         id={id}
-        className="tw:daisy-select tw:w-full"
+        className="daisy-select w-full"
         onChange={(evt) => update(evt.target.value)}
         value={current}
       >
@@ -665,7 +665,7 @@ export const ImageInput = ({
     return (
       <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
         <div
-          className="tw:bg-base-100 tw:w-full tw:h-36 tw:mb-2 tw:mx-auto tw:flex tw:flex-col tw:items-center tw:text-center tw:justify-center"
+          className="bg-base-100 w-full h-36 mb-2 mx-auto flex flex-col items-center text-center justify-center"
           style={{
             backgroundImage: `url(${
               uploadedId ? imageStaticUrl({ type: imgType, id: uploadedId }) : current
@@ -676,7 +676,7 @@ export const ImageInput = ({
           }}
         >
           <button
-            className="tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-circle tw:opacity-50 tw:hover:opacity-100"
+            className="daisy-btn daisy-btn-neutral daisy-btn-circle opacity-50 hover:opacity-100"
             onClick={() => update(original)}
           >
             <ResetIcon />
@@ -690,16 +690,14 @@ export const ImageInput = ({
       <div
         {...getRootProps()}
         className={`
-        tw:flex tw:rounded-lg tw:w-full tw:flex-col tw:items-center tw:justify-center
-        tw:lg:p-6 tw:lg:border-4 tw:lg:border-secondary tw:lg:border-dashed
+        flex rounded-lg w-full flex-col items-center justify-center
+        lg:p-6 lg:border-4 lg:border-secondary lg:border-dashed
       `}
       >
         <input {...getInputProps()} />
-        <p className="tw:hidden tw:lg:block tw:p-0 tw:m-0">Drag and drop and image here</p>
-        <p className="tw:hidden tw:lg:block tw:p-0 tw:my-2">or</p>
-        <button
-          className={`tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:mt-4 tw:px-8`}
-        >
+        <p className="hidden lg:block p-0 m-0">Drag and drop and image here</p>
+        <p className="hidden lg:block p-0 my-2">or</p>
+        <button className={`daisy-btn daisy-btn-secondary daisy-btn-outline mt-4 px-8`}>
           Select an image to use
         </button>
       </div>
@@ -787,10 +785,10 @@ export const ListInput = ({
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
     {list.map((item, i) => (
       <ButtonFrame key={i} active={item.val === current} onClick={() => update(item.val)}>
-        <div className="tw:w-full tw:flex tw:flex-col tw:gap-2">
-          <div className="tw:w-full tw:text-lg tw:leading-5">{item.label}</div>
+        <div className="w-full flex flex-col gap-2">
+          <div className="w-full text-lg leading-5">{item.label}</div>
           {item.desc ? (
-            <div className="tw:w-full tw:text-normal tw:font-normal tw:normal-case tw:pt-1 tw:leading-5">
+            <div className="w-full text-normal font-normal normal-case pt-1 leading-5">
               {item.desc}
             </div>
           ) : null}
@@ -836,11 +834,11 @@ export const MarkdownInput = ({
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
     <Tabs tabs={['edit', 'preview']}>
       <Tab key="edit">
-        <div className="tw:flex tw:flex-row tw:items-center tw:mt-2">
+        <div className="flex flex-row items-center mt-2">
           <textarea
             id={id}
             rows="5"
-            className="tw:daisy-textarea tw:daisy-textarea-bordered tw:daisy-textarea-lg tw:w-full"
+            className="daisy-textarea daisy-textarea-bordered daisy-textarea-lg w-full"
             value={current}
             placeholder={placeholder}
             onChange={(evt) => update(evt.target.value)}
@@ -925,17 +923,13 @@ export const MeasurementInput = ({
   let inputClasses = 'daisy-input-secondary'
   let bottomLeftLabel = null
   if (valid === true) {
-    inputClasses = 'daisy-input-success tw:outline-success'
+    inputClasses = 'daisy-input-success outline-success'
     const val = `${validatedVal}${isDegree ? '°' : imperial ? '"' : 'cm'}`
-    bottomLeftLabel = (
-      <span className="tw:font-medium tw:text-base tw:text-success tw:-mt-2 tw:block">{val}</span>
-    )
+    bottomLeftLabel = <span className="font-medium text-base text-success -mt-2 block">{val}</span>
   } else if (valid === false) {
     inputClasses = 'daisy-input-error'
     bottomLeftLabel = (
-      <span className="tw:font-medium tw:text-error tw:text-base tw:-mt-2 tw:block">
-        ¯\_(ツ)_/¯
-      </span>
+      <span className="font-medium text-error text-base -mt-2 block">¯\_(ツ)_/¯</span>
     )
   }
 
@@ -954,7 +948,7 @@ export const MeasurementInput = ({
       labelBL={bottomLeftLabel}
     >
       <label
-        className={`tw:daisy-input tw:flex tw:items-center tw:gap-2 tw:border ${inputClasses} tw:mb-1 tw:outline tw:outline-base-300 tw:bg-transparent tw:outline-2 tw:outline-offset-2 tw:w-full`}
+        className={`daisy-input flex items-center gap-2 border ${inputClasses} mb-1 outline outline-base-300 bg-transparent outline-2 outline-offset-2 w-full`}
       >
         <input
           id={id}
@@ -964,12 +958,12 @@ export const MeasurementInput = ({
           placeholder={placeholder}
           value={localVal}
           onChange={(evt) => localUpdate(evt.target.value)}
-          className={`tw:border-0 tw:grow-2 tw:w-full`}
+          className={`border-0 grow-2 w-full`}
         />
         {isDegree ? '°' : imperial ? 'inch' : 'cm'}
         <label>
-          <button className="tw:text-warning tw:hover:text-error" onClick={clearValue}>
-            <TrashIcon className="tw:w-5 tw:h-5 tw:-mb-1" />
+          <button className="text-warning hover:text-error" onClick={clearValue}>
+            <TrashIcon className="w-5 h-5 -mb-1" />
           </button>
         </label>
       </label>
@@ -1033,9 +1027,9 @@ export const FileInput = ({
   if (current)
     return (
       <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
-        <div className="tw:bg-base-100 tw:w-full tw:h-36 tw:mb-2 tw:mx-auto tw:flex tw:flex-col tw:items-center tw:text-center tw:justify-center">
+        <div className="bg-base-100 w-full h-36 mb-2 mx-auto flex flex-col items-center text-center justify-center">
           <button
-            className="tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-circle tw:opacity-50 tw:hover:opacity-100"
+            className="daisy-btn daisy-btn-neutral daisy-btn-circle opacity-50 hover:opacity-100"
             onClick={() => update(original)}
           >
             <ResetIcon />
@@ -1052,15 +1046,13 @@ export const FileInput = ({
       <div
         {...getRootProps()}
         className={`
-        tw:flex tw:rounded-lg tw:w-full tw:flex-col tw:items-center tw:justify-center
-        tw:sm:p-6 tw:sm:border-4 tw:sm:border-secondary tw:sm:border-dashed
+        flex rounded-lg w-full flex-col items-center justify-center
+        sm:p-6 sm:border-4 sm:border-secondary sm:border-dashed
       `}
       >
         <input {...getInputProps()} />
-        <p className="tw:hidden tw:lg:block tw:p-0 tw:m-0">Drag and drop your file here</p>
-        <button
-          className={`tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:mt-4 tw:px-8`}
-        >
+        <p className="hidden lg:block p-0 m-0">Drag and drop your file here</p>
+        <button className={`daisy-btn daisy-btn-secondary daisy-btn-outline mt-4 px-8`}>
           Browse...
         </button>
       </div>
@@ -1106,14 +1098,14 @@ export const ToggleInput = ({
   on = true,
 }) => (
   <Fieldset {...{ box, help, labelTR, labelBL, labelBR, legend }} forId={id}>
-    <label className="tw:daisy-label">
+    <label className="daisy-label">
       <input
         id={id}
         disabled={disabled}
         type="checkbox"
         value={current}
         onChange={() => update(list.indexOf(current) === 0 ? list[1] : list[0])}
-        className="tw:daisy-toggle tw:my-3 tw:daisy-toggle-primary"
+        className="daisy-toggle my-3 daisy-toggle-primary"
         checked={list.indexOf(current) === 0 ? true : false}
       />
       {label
@@ -1232,10 +1224,10 @@ export const UserInput = ({
     )
 
   return (
-    <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:gap-4">
+    <div className="flex flex-row flex-wrap items-center gap-4">
       {user ? (
         <button
-          className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-2 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-error/20 tw:rounded-lg tw:p-2"
+          className="flex flex-row items-center gap-2 mt-2 hover:cursor-pointer bg-transparent hover:bg-error/20 rounded-lg p-2"
           onClick={removeUser}
         >
           <SuggestedUserInner {...user} id={user.uid} />
@@ -1248,12 +1240,12 @@ export const UserInput = ({
             placeholder={placeholder}
             value={current}
             onChange={handleUpdate}
-            className={`tw:daisy-input tw:w-full tw:daisy-input-bordered tw:text-current ${
+            className={`daisy-input w-full daisy-input-bordered text-current ${
               current === original
-                ? 'tw:daisy-input-secondary'
+                ? 'daisy-input-secondary'
                 : valid(current)
-                  ? 'tw:daisy-input-success'
-                  : 'tw:daisy-input-error'
+                  ? 'daisy-input-success'
+                  : 'daisy-input-error'
             }`}
           />
         </Fieldset>
@@ -1265,7 +1257,7 @@ export const UserInput = ({
 const SuggestedUser = ({ id, username, avatar, q, confirmUser }) => {
   return (
     <button
-      className="tw:flex tw:flex-row tw:items-center tw:gap-2 tw:mt-1 tw:hover:cursor-pointer tw:bg-transparent tw:hover:bg-secondary/20 tw:rounded-lg tw:p-1"
+      className="flex flex-row items-center gap-2 mt-1 hover:cursor-pointer bg-transparent hover:bg-secondary/20 rounded-lg p-1"
       onClick={() => confirmUser(id)}
     >
       <SuggestedUserInner {...{ id, username, avatar, q }} />
@@ -1278,17 +1270,17 @@ const SuggestedUserInner = ({ id, username, avatar, q }) => (
     <object
       data={imageStaticUrl({ type: 'user', id: `uid-${avatar}` })}
       type="image/jpeg"
-      className="tw:shadow tw:rounded-full tw:w-10 tw:h-10 tw:bg-base-300"
+      className="shadow rounded-full w-10 h-10 bg-base-300"
     >
       <img
         src="https://freesewing.eu/img/logo.svg"
-        className="tw:shadow tw:rounded-full tw:w-10 tw:h-10 tw:bg-base-300 tw:p-1"
+        className="shadow rounded-full w-10 h-10 bg-base-300 p-1"
       />
     </object>
-    <span className="tw:text-base tw:font-bold">
+    <span className="text-base font-bold">
       {q ? <Highlight string={username} q={q} /> : username}
     </span>
-    <span className="tw:text-base">#{q ? <Highlight string={id} q={q} /> : id}</span>
+    <span className="text-base">#{q ? <Highlight string={id} q={q} /> : id}</span>
   </>
 )
 

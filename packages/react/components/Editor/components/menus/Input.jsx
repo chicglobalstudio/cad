@@ -31,8 +31,8 @@ export const MenuConstantInput = ({
     <input
       type={type}
       className={`
-      tw:daisy-input tw:daisy-input-bordered tw:w-full tw:text-base-content
-      ${changed ? 'tw:daisy-input-secondary' : 'tw:daisy-input-accent'}
+      daisy-input daisy-input-bordered w-full text-base-content
+      ${changed ? 'daisy-input-secondary' : 'daisy-input-accent'}
     `}
       value={changed ? current : config.dflt}
       onChange={(evt) => updateHandler([name], evt.target.value)}
@@ -101,19 +101,15 @@ export const MenuListInput = ({
         onClick={() => handleChange(entry)}
       >
         <div
-          className={`tw:w-full tw:flex ${
-            sideBySide
-              ? 'tw:flex-row tw:justify-between tw:gap-2 tw:items-center'
-              : 'tw:flex-col tw:items-start'
+          className={`w-full flex ${
+            sideBySide ? 'flex-row justify-between gap-2 items-center' : 'flex-col items-start'
           }`}
         >
-          <div className="tw:font-semibold">
+          <div className="font-semibold">
             {config.doNotTranslate ? entry : config.choiceTitles[entry]}
           </div>
           {compact || !config.choiceDescriptions ? null : (
-            <div
-              className={`${config.dense ? 'tw:text-sm tw:leading-5 tw:py-1' : 'tw:text-base'} tw:font-normal`}
-            >
+            <div className={`${config.dense ? 'text-sm leading-5 py-1' : 'text-base'} font-normal`}>
               {config.choiceDescriptions[entry]}
             </div>
           )}
@@ -138,7 +134,7 @@ export const MenuListToggle = ({ config, changed, updateHandler, name }) => {
   return (
     <input
       type="checkbox"
-      className={`tw:daisy-toggle ${changed ? 'tw:daisy-toggle-accent' : 'tw:daisy-toggle-secondary'}`}
+      className={`daisy-toggle ${changed ? 'daisy-toggle-accent' : 'daisy-toggle-secondary'}`}
       checked={checked}
       onChange={doToggle}
       onClick={(evt) => evt.stopPropagation()}
@@ -262,7 +258,7 @@ export const MenuSliderInput = ({
   if (override)
     return (
       <>
-        <div className="tw:flex tw:flex-row tw:justify-between">
+        <div className="flex flex-row justify-between">
           <MenuEditOption
             {...{
               config,
@@ -281,20 +277,16 @@ export const MenuSliderInput = ({
 
   return (
     <>
-      <div className="tw:flex tw:flex-row tw:justify-between">
-        <span className="tw:opacity-50">
+      <div className="flex flex-row justify-between">
+        <span className="opacity-50">
           <span dangerouslySetInnerHTML={{ __html: valFormatter(min) + suffix }} />
         </span>
-        <div
-          className={`tw:font-bold ${val === config.dflt ? 'tw:text-secondary' : 'tw:text-accent'}`}
-        >
+        <div className={`font-bold ${val === config.dflt ? 'text-secondary' : 'text-accent'}`}>
           <span dangerouslySetInnerHTML={{ __html: valFormatter(val) + suffix }} />
           {typeof config.toAbs === 'function' ? (
             <span>
-              <span className="tw:px-2">|</span>
-              {typeof config.snap !== 'undefined' ? (
-                <span className="tw:pr-1">Snapped to</span>
-              ) : null}
+              <span className="px-2">|</span>
+              {typeof config.snap !== 'undefined' ? <span className="pr-1">Snapped to</span> : null}
               <span
                 dangerouslySetInnerHTML={{
                   __html: formatMm(
@@ -310,7 +302,7 @@ export const MenuSliderInput = ({
             </span>
           ) : null}
         </div>
-        <span className="tw:opacity-50">
+        <span className="opacity-50">
           <span dangerouslySetInnerHTML={{ __html: valFormatter(max) + suffix }} />
         </span>
       </div>
@@ -319,8 +311,8 @@ export const MenuSliderInput = ({
         {...{ min, max, value: val, step: config.step || 0.1 }}
         onChange={(evt) => handleChange(evt.target.value)}
         className={`
-          tw:daisy-range tw:daisy-range-sm tw:mt-1 tw:w-full
-          ${changed ? 'tw:daisy-range-accent' : 'tw:daisy-range-secondary'}
+          daisy-range daisy-range-sm mt-1 w-full
+          ${changed ? 'daisy-range-accent' : 'daisy-range-secondary'}
         `}
       />
       {children}
@@ -374,29 +366,27 @@ export const MenuEditOption = (props) => {
     return <p>This design option type does not have a component to handle manual input.</p>
 
   return (
-    <div className="tw:daisy-form-control tw:mb-2 tw:w-full">
-      <div className="tw:daisy-label tw:font-medium tw:text-accent">
-        <label className="tw:daisy-label-text">
+    <div className="daisy-form-control mb-2 w-full">
+      <div className="daisy-label font-medium text-accent">
+        <label className="daisy-label-text">
           <em>Enter a custom value</em>
         </label>
       </div>
-      <label className="tw:daisy-input-group tw:daisy-input-group-sm tw:flex tw:flex-row tw:items-center tw:gap-2 tw:-mt-4">
+      <label className="daisy-input-group daisy-input-group-sm flex flex-row items-center gap-2 -mt-4">
         <NumberInput value={manualEdit} update={setManualEdit} />
         {type === 'pct' && typeof config.fromAbs === 'function' ? (
           <button
-            className="tw:daisy-btn tw:daisy-btn-square tw:mt-2 tw:flex tw:items-center tw:justify-center"
+            className="daisy-btn daisy-btn-square mt-2 flex items-center justify-center"
             onClick={toggleInputUnits}
           >
-            <label className={'tw:daisy-swap ' + (units === '%' ? '' : 'tw:daisy-swap-active')}>
-              <span className="tw:daisy-swap-off">%</span>
-              <span className="tw:daisy-swap-on">
-                {settings.units === 'imperial' ? 'inch' : 'cm'}
-              </span>
+            <label className={'daisy-swap ' + (units === '%' ? '' : 'daisy-swap-active')}>
+              <span className="daisy-swap-off">%</span>
+              <span className="daisy-swap-on">{settings.units === 'imperial' ? 'inch' : 'cm'}</span>
             </label>
           </button>
         ) : null}
         <button
-          className="tw:daisy-btn tw:daisy-btn-secondary tw:mt-2"
+          className="daisy-btn daisy-btn-secondary mt-2"
           onClick={() => onUpdate(manualEdit, units)}
         >
           <ApplyIcon />
@@ -456,8 +446,8 @@ export const MenuOnlySettingInput = (props) => {
     const [design, name] = part.split('.')
     config.choiceTitles[part] = (
       <span>
-        <span className="tw:font-medium tw:opacity-80 tw:capitalize">{design}</span>
-        <span className="tw:font-medium tw:opacity-80 tw:capitalize tw:px-2">&raquo;</span>
+        <span className="font-medium opacity-80 capitalize">{design}</span>
+        <span className="font-medium opacity-80 capitalize px-2">&raquo;</span>
         {i18n[design]?.en?.p[name] || name}
       </span>
     )

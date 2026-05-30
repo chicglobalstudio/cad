@@ -48,7 +48,7 @@ export const Email = ({ Link = false }) => {
   const valid = (validateEmail(email) && validateTld(email)) || false
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       {changed ? (
         <Popout type="note">
           <h3>Please confirm this change</h3>
@@ -69,9 +69,9 @@ export const Email = ({ Link = false }) => {
             original={account.email}
             valid={() => valid}
           />
-          <p className="tw:text-right">
+          <p className="text-right">
             <button
-              className="tw:daisy-btn tw:daisy-btn-primary tw:w-full tw:lg:w-auto tw:mt-8"
+              className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-8"
               onClick={save}
               disabled={!valid || email.toLowerCase() === account.email}
             >
@@ -156,7 +156,7 @@ export const EmailChangeConfirmation = ({ onSuccess = false }) => {
     return (
       <>
         <h1>One moment please</h1>
-        <Spinner className="tw:w-8 tw:h-8 tw:m-auto tw:animate-spin" />
+        <Spinner className="w-8 h-8 m-auto animate-spin" />
       </>
     )
 

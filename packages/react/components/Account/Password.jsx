@@ -40,7 +40,7 @@ export const Password = ({ Link = false }) => {
   }
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       <PasswordInput
         id="account-password"
         label="Something only you know"
@@ -50,7 +50,7 @@ export const Password = ({ Link = false }) => {
         placeholder="Tip: use a password manager"
       />
       <button
-        className={`tw:flex tw:flex-row tw:gap-2 tw:items-center tw:daisy-btn tw:justify-between tw:daisy-btn-primary tw:w-full tw:md:w-auto tw:w-full`}
+        className={`flex flex-row gap-2 items-center daisy-btn justify-between daisy-btn-primary w-full md:w-auto w-full`}
         onClick={save}
         disabled={password.length < 4}
       >
@@ -63,9 +63,9 @@ export const Password = ({ Link = false }) => {
             We do not enforce a password policy, but we do recommend you enable Two-Factor
             Authentication to keep your FreeSewing account safe.
           </p>
-          <p className="tw:text-right tw:m-0 tw:pt-0">
-            <Link className="tw:daisy-btn tw:daisy-btn-accent" href="/account/security/mfa">
-              Two-Factor Authentication <RightIcon className="tw:h-6 tw:w-6 tw:ml-2" />
+          <p className="text-right m-0 pt-0">
+            <Link className="daisy-btn daisy-btn-accent" href="/account/security/mfa">
+              Two-Factor Authentication <RightIcon className="h-6 w-6 ml-2" />
             </Link>
           </p>
         </Popout>

@@ -88,8 +88,8 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
 
   return (
     <>
-      <div className="tw:max-w-7xl tw:m-auto" data-component="Collection/Collection">
-        <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:justify-center tw:font-medium tw:mb-2">
+      <div className="max-w-7xl m-auto" data-component="Collection/Collection">
+        <div className="flex flex-row flex-wrap gap-1 justify-center font-medium mb-2">
           {Object.keys(filtered)
             .sort()
             .map((d) =>
@@ -97,7 +97,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <button
                   key={d}
                   onClick={() => onClick(d)}
-                  className="tw:text-secondary tw:decoration-2 tw:underline tw:capitalize tw:hover:decoration-4 tw:hover:text-secondary tw:bg-transparent tw:border-0 tw:font-medium tw:p-0 tw:text-base tw:hover:cursor-pointer"
+                  className="text-secondary decoration-2 underline capitalize hover:decoration-4 hover:text-secondary bg-transparent border-0 font-medium p-0 text-base hover:cursor-pointer"
                 >
                   {d}
                 </button>
@@ -105,7 +105,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <Link
                   key={d}
                   href={linkBuilders[linkTo](d)}
-                  className="tw:text-secondary tw:decoration-2 tw:underline tw:capitalize tw:hover:decoration-4 tw:hover:text-secondary"
+                  className="text-secondary decoration-2 underline capitalize hover:decoration-4 hover:text-secondary"
                 >
                   {d}
                 </Link>
@@ -114,19 +114,19 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
         </div>
         {showFilters ? (
           <>
-            <h6 className="tw:text-center tw:mb-0 tw:mt-4">
+            <h6 className="text-center mb-0 mt-4">
               Filtered Designs ({Object.keys(filtered).length}/{collection.length})
             </h6>
-            <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center tw:justify-center tw:flex-wrap tw:my-2">
+            <div className="flex flex-row gap-1 items-center justify-center flex-wrap my-2">
               <b>Tags:</b>
               {tags.map((tag) => (
                 <button
                   key={tag}
-                  className={`tw:daisy-badge tw:font-medium tw:hover:shadow tw:hover:cursor-pointer
+                  className={`daisy-badge font-medium hover:shadow hover:cursor-pointer
                   ${
                     filter?.tag && Array.isArray(filter.tag) && filter.tag.includes(tag)
-                      ? 'tw:daisy-badge-success hover:tw:daisy-badge-error'
-                      : 'tw:daisy-badge-primary hover:tw:daisy-badge-success'
+                      ? 'daisy-badge-success hover:daisy-badge-error'
+                      : 'daisy-badge-primary hover:daisy-badge-success'
                   }`}
                   onClick={() => toggle('tag', tag)}
                 >
@@ -134,16 +134,16 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 </button>
               ))}
             </div>
-            <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center tw:justify-center tw:flex-wrap tw:my-4">
+            <div className="flex flex-row gap-1 items-center justify-center flex-wrap my-4">
               <b>Techniques</b>
               {techniques.sort().map((tech) => (
                 <button
                   key={tech}
-                  className={`tw:daisy-badge tw:font-medium tw:hover:shadow
+                  className={`daisy-badge font-medium hover:shadow
                  ${
                    filter?.tech && Array.isArray(filter.tech) && filter.tech.includes(tech)
-                     ? 'tw:daisy-badge tw:daisy-badge-success hover:tw:daisy-badge-error'
-                     : 'tw:daisy-badge tw:daisy-badge-accent hover:tw:daisy-badge-success'
+                     ? 'daisy-badge daisy-badge-success hover:daisy-badge-error'
+                     : 'daisy-badge daisy-badge-accent hover:daisy-badge-success'
                  }`}
                   onClick={() => toggle('tech', tech)}
                 >
@@ -151,39 +151,39 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 </button>
               ))}
             </div>
-            <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:justify-center tw:flex-wrap tw:my-4">
+            <div className="flex flex-row gap-2 items-center justify-center flex-wrap my-4">
               <b>Difficulty:</b>
               {[1, 2, 3, 4, 5].map((score) => (
                 <button
                   onClick={() => updateFilter('difficulty', score)}
                   key={score}
-                  className={`tw:daisy-btn tw:daisy-btn-sm ${
+                  className={`daisy-btn daisy-btn-sm ${
                     filter.difficulty === score
-                      ? 'tw:daisy-btn-secondary tw:daisy-btn-outline'
-                      : 'tw:daisy-btn-ghost'
+                      ? 'daisy-btn-secondary daisy-btn-outline'
+                      : 'daisy-btn-ghost'
                   }`}
                 >
                   <Difficulty score={score} />
                 </button>
               ))}
             </div>
-            <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:flex-wrap tw:my-2">
+            <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
               <button
-                className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline"
+                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
                 onClick={() => updateFilter('ld', !filter.ld)}
               >
                 {filter.ld ? <CisFemaleIcon /> : <ShowcaseIcon />}
                 {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
               </button>
               <button
-                className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline"
+                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
                 onClick={() => setFilter({ ld: filter.ld })}
               >
                 <ResetIcon />
                 Clear Filters
               </button>
               <button
-                className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline"
+                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
                 onClick={() => setShowFilters(false)}
               >
                 <FilterIcon />
@@ -192,16 +192,16 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
             </div>
           </>
         ) : (
-          <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:flex-wrap tw:my-2">
+          <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
             <button
-              className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline"
+              className="daisy-btn daisy-btn-secondary daisy-btn-outline"
               onClick={() => updateFilter('ld', !filter.ld)}
             >
               {filter.ld ? <ShowcaseIcon /> : <CisFemaleIcon />}
               {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
             </button>
             <button
-              className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline"
+              className="daisy-btn daisy-btn-secondary daisy-btn-outline"
               onClick={() => setShowFilters(true)}
             >
               <FilterIcon />
@@ -211,7 +211,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
         )}
       </div>
       <div
-        className={`tw:grid tw:grid-cols-2 tw:gap-2 tw:mt-4 tw:justify-center tw:sm:grid-cols-3 tw:md:grid-cols-4 ${editor ? 'tw:lg:grid-cols-6 tw:2xl:grid-cols-12' : ''} tw:mb-8`}
+        className={`grid grid-cols-2 gap-2 mt-4 justify-center sm:grid-cols-3 md:grid-cols-4 ${editor ? 'lg:grid-cols-6 2xl:grid-cols-12' : ''} mb-8`}
       >
         {Object.keys(filtered)
           .sort()
@@ -243,30 +243,30 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
 
   const inner = (
     <div
-      className={`tw:flex tw:flex-col tw:flex-nowrap tw:justify-between tw:gap-2 tw:border-neutral-500 tw:group-hover:border-secondary
-      tw:w-full tw:h-full tw:border tw:border-2 tw:border-solid tw:p-0 tw:relative tw:rounded-lg`}
+      className={`flex flex-col flex-nowrap justify-between gap-2 border-neutral-500 group-hover:border-secondary
+      w-full h-full border border-2 border-solid p-0 relative rounded-lg`}
       style={bg}
     >
       <h5
-        className={`tw:text-center tw:py-2 tw:px-4 tw:rounded-t tw:m-0 tw:group-hover:no-underline tw:group-hover:bg-secondary/80 tw:group-hover:text-secondary-content
-      ${lineDrawing ? '' : 'tw:bg-neutral/80'}`}
+        className={`text-center py-2 px-4 rounded-t m-0 group-hover:no-underline group-hover:bg-secondary/80 group-hover:text-secondary-content
+      ${lineDrawing ? '' : 'bg-neutral/80'}`}
       >
-        <span className={lineDrawing ? 'tw:text-base-100-content' : 'tw:text-neutral-content'}>
+        <span className={lineDrawing ? 'text-base-100-content' : 'text-neutral-content'}>
           {about[name].name}
         </span>
       </h5>
       {lineDrawing ? (
-        <div className="tw:flex-auto tw:flex tw:justify-center">
-          <LineDrawing className="tw:w-5/6 tw:text-base-content" />
+        <div className="flex-auto flex justify-center">
+          <LineDrawing className="w-5/6 text-base-content" />
         </div>
       ) : (
         <span />
       )}
       <div
-        className={`tw:flex tw:flex-row tw:items-center tw:justify-center tw:py-1 tw:px-2 tw:rounded-b tw:m-0
-      ${lineDrawing ? '' : `tw:text-neutral-content`}`}
+        className={`flex flex-row items-center justify-center py-1 px-2 rounded-b m-0
+      ${lineDrawing ? '' : `text-neutral-content`}`}
       >
-        <Difficulty score={about[name].difficulty} className="tw:group-hover:text-secondary" />
+        <Difficulty score={about[name].difficulty} className="group-hover:text-secondary" />
       </div>
     </div>
   )
@@ -274,7 +274,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
   return onClick ? (
     <button
       onClick={() => onClick(name)}
-      className="tw:hover:bg-secondary/10 tw:rounded-lg tw:group tw:hover:no-underline tw:bg-transparent tw:border-0 tw:hover:cursor-pointer tw:p-0"
+      className="hover:bg-secondary/10 rounded-lg group hover:no-underline bg-transparent border-0 hover:cursor-pointer p-0"
       title={about[name].description}
       data-component="Collection/DesignCard"
     >
@@ -283,7 +283,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
   ) : (
     <Link
       href={linkBuilders[linkTo](name)}
-      className="tw:hover:bg-secondary/10 tw:rounded-lg tw:group tw:hover:no-underline"
+      className="hover:bg-secondary/10 rounded-lg group hover:no-underline"
       title={about[name].description}
       data-component="Collection/DesignCard"
     >
@@ -299,9 +299,9 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
  * @param {number} props.score - The difficulty score of the design (1-5)
  */
 const Difficulty = ({ score = 0, className = '' }) => (
-  <div className={`tw:flex tw:flex-row tw:items-center ${className}`}>
+  <div className={`flex flex-row items-center ${className}`}>
     {[0, 1, 2, 3, 4].map((i) => (
-      <CircleIcon key={i} fill={i < score ? true : false} className={`tw:w-4 tw:h-4`} />
+      <CircleIcon key={i} fill={i < score ? true : false} className={`w-4 h-4`} />
     ))}
   </div>
 )
@@ -347,9 +347,9 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
   const techniques = about[design].techniques || []
 
   const makeButton = (
-    <div className={`tw:grid tw:grid-cols-1 tw:gap-2 tw:mb-4`}>
+    <div className={`grid grid-cols-1 gap-2 mb-4`}>
       <IconButton href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`} color="primary">
-        <NewPatternIcon className="tw:w-8 tw:h-8" />
+        <NewPatternIcon className="w-8 h-8" />
         New {capitalize(design)} pattern
       </IconButton>
     </div>
@@ -357,9 +357,9 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
   const buttons = noDocsLink ? (
     makeButton
   ) : (
-    <div className={`tw:grid tw:grid-cols-1 tw:lg:grid-cols-2 tw:gap-2 tw:mb-4`}>
+    <div className={`grid grid-cols-1 lg:grid-cols-2 gap-2 mb-4`}>
       <IconButton href={`/docs/designs/${design}`} color="secondary">
-        <DocsIcon className="tw:w-8 tw:h-8" />
+        <DocsIcon className="w-8 h-8" />
         Documentation
       </IconButton>
       {makeButton}
@@ -382,15 +382,13 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
           </Popout>
         </div>
       ) : null}
-      <div className="tw:lg:hidden">{buttons}</div>
-      <div className={`tw:grid tw:grid-cols-1 tw:lg:grid-cols-2 tw:gap-2`}>
-        <div className="tw:relative">
-          <div className="tw tw:top-0 tw:left-0">
-            {back ? <LineDrawingBack /> : <LineDrawing />}
-          </div>
+      <div className="lg:hidden">{buttons}</div>
+      <div className={`grid grid-cols-1 lg:grid-cols-2 gap-2`}>
+        <div className="relative">
+          <div className="tw top-0 left-0">{back ? <LineDrawingBack /> : <LineDrawing />}</div>
           {LineDrawingBack ? (
             <button
-              className="tw:absolute tw:top-2 tw:right-4 tw:start-auto tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-outline tw:daisy-btn-xs"
+              className="absolute top-2 right-4 start-auto daisy-btn daisy-btn-neutral daisy-btn-outline daisy-btn-xs"
               onClick={() => setBack(!back)}
             >
               {back ? 'Front' : 'Back'} view
@@ -398,11 +396,11 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
           ) : null}
         </div>
         <div className="">
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Description</div>
-          <span className="tw:text-xl">{about[design].description}</span>
+          <div className="mt-2 text-sm opacity-70 font-medium">Description</div>
+          <span className="text-xl">{about[design].description}</span>
 
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">By</div>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 items-center">
+          <div className="mt-2 text-sm opacity-70 font-medium">By</div>
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             {codeBy.map((code) => (
               <KeyVal key={code} k="code" val={code} color="secondary" />
             ))}
@@ -411,14 +409,12 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
             ))}
           </div>
 
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Difficulty</div>
+          <div className="mt-2 text-sm opacity-70 font-medium">Difficulty</div>
           <Difficulty score={about[design].difficulty} />
 
           {optionalMeasurements[design].length > 0 ? (
             <>
-              <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">
-                Optional Measurements
-              </div>
+              <div className="mt-2 text-sm opacity-70 font-medium">Optional Measurements</div>
               <div className="">
                 {optionalMeasurements[design].map((m, i) => (
                   <Fragment key={m}>
@@ -438,9 +434,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
 
           {requiredMeasurements[design].length > 0 ? (
             <>
-              <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">
-                Required Measurements
-              </div>
+              <div className="mt-2 text-sm opacity-70 font-medium">Required Measurements</div>
               <div className="">
                 {requiredMeasurements[design].map((m, i) => (
                   <Fragment key={m}>
@@ -458,33 +452,33 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
             </>
           ) : null}
 
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Tags</div>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 items-center">
+          <div className="mt-2 text-sm opacity-70 font-medium">Tags</div>
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             {tags.map((tag) => (
               <Link
                 key={tag}
-                className="tw:daisy-badge tw:daisy-badge-primary tw:font-medium tw:hover:shadow tw:hover:cursor-pointer"
+                className="daisy-badge daisy-badge-primary font-medium hover:shadow hover:cursor-pointer"
                 href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
               >
-                <span className="tw:text-primary-content">{tag}</span>
+                <span className="text-primary-content">{tag}</span>
               </Link>
             ))}
           </div>
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Techniques</div>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 items-center">
+          <div className="mt-2 text-sm opacity-70 font-medium">Techniques</div>
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             {techniques.map((tech) => (
               <Link
                 key={tech}
-                className="tw:daisy-badge tw:daisy-badge-accent tw:font-medium tw:hover:shadow tw:hover:cursor-pointer"
+                className="daisy-badge daisy-badge-accent font-medium hover:shadow hover:cursor-pointer"
                 href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
               >
-                <span className="tw:text-accent-content">{tech}</span>
+                <span className="text-accent-content">{tech}</span>
               </Link>
             ))}
           </div>
 
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Examples</div>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 items-center">
+          <div className="mt-2 text-sm opacity-70 font-medium">Examples</div>
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             <KeyVal
               k="FreeSewing"
               val="showcase"
@@ -500,8 +494,8 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
             />
           </div>
 
-          <div className="tw:mt-2 tw:text-sm tw:opacity-70 tw:font-medium">Documentation</div>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 items-center">
+          <div className="mt-2 text-sm opacity-70 font-medium">Documentation</div>
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             <Link href={`/docs/designs/${design}/#notes`}>Designer Notes</Link>,
             <Link href={`/docs/designs/${design}/#needs`}>What You Need</Link>,
             <Link href={`/docs/designs/${design}/#fabric`}>Fabric Options</Link>,
@@ -509,7 +503,7 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
             <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>,
             <Link href={`/docs/designs/${design}/instructions/`}>Sewing Instructions</Link>
           </div>
-          <div className="tw:my-4">{buttons}</div>
+          <div className="my-4">{buttons}</div>
         </div>
       </div>
     </>

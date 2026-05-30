@@ -8,7 +8,7 @@ import { Collection } from '@freesewing/react/components/Collection'
  * @param {Object} update - ViewWrapper state update object
  */
 export const DesignsView = ({ update }) => (
-  <div className="tw:text-center tw:mt-8 tw:mb-24 tw:p-2 lg: tw:p-8">
+  <div className="text-center mt-8 mb-24 p-2 lg: p-8">
     <h1>Choose a design from the FreeSewing collection</h1>
     <Collection
       editor

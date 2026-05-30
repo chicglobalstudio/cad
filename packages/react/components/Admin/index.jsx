@@ -57,37 +57,37 @@ export const SubscriberAdministration = () => {
       {subscribers ? (
         <>
           <h5>Search subscribers</h5>
-          <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
+          <div className="flex flex-row gap-2 items-center">
             <input
               autoFocus
               value={q}
               onChange={(evt) => setQ(evt.target.value)}
-              className="tw:daisy-input tw:w-full tw:daisy-input-bordered tw:flex tw:flex-row"
+              className="daisy-input w-full daisy-input-bordered flex flex-row"
               type="text"
               placeholder="Username, ID, or E-mail address"
             />
-            <button onClick={search} className="tw:daisy-btn tw:daisy-btn-primary">
+            <button onClick={search} className="daisy-btn daisy-btn-primary">
               <SearchIcon />
             </button>
           </div>
-          <table className="tw:table tw:my-4">
+          <table className="table my-4">
             <thead>
               <tr>
-                <th className="tw:text-right">Email</th>
-                <th className="tw:w-12">Language</th>
+                <th className="text-right">Email</th>
+                <th className="w-12">Language</th>
                 <th>Unsubscribe</th>
               </tr>
             </thead>
             <tbody>
               {hits.map((hit, i) => (
                 <tr key={i}>
-                  <td className="tw:text-right">
+                  <td className="text-right">
                     <b>{hit.email}</b>
                   </td>
-                  <td className="tw:w-12">{hit.lang.toUpperCase()}</td>
-                  <td className="tw:w-full">
+                  <td className="w-12">{hit.lang.toUpperCase()}</td>
+                  <td className="w-full">
                     <button
-                      className="tw:daisy-btn tw:daisy-btn-link"
+                      className="daisy-btn daisy-btn-link"
                       onClick={() => unsubscribe(hit.ehash)}
                     >
                       Unsubscribe
@@ -99,10 +99,7 @@ export const SubscriberAdministration = () => {
           </table>
         </>
       ) : (
-        <button
-          className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-lg"
-          onClick={loadSubscribers}
-        >
+        <button className="daisy-btn daisy-btn-primary daisy-btn-lg" onClick={loadSubscribers}>
           Load Subscribers
         </button>
       )}
@@ -139,21 +136,21 @@ export const UserAdministration = ({ Link = false }) => {
 
   return (
     <>
-      <div className="tw:flex tw:flex-row tw:gap-8 tw:items-start tw:w-full">
-        <div className="tw:grow">
+      <div className="flex flex-row gap-8 items-start w-full">
+        <div className="grow">
           <h5>Search users</h5>
-          <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
+          <div className="flex flex-row gap-2 items-center">
             <input
               autoFocus
               value={q}
               onChange={(evt) => setQ(evt.target.value)}
-              className="tw:daisy-input tw:w-full tw:daisy-input-bordered tw:flex tw:flex-row"
+              className="daisy-input w-full daisy-input-bordered flex flex-row"
               type="text"
               placeholder="Username, ID, or E-mail address"
             />
             <button
               onClick={search}
-              className="tw:daisy-btn tw:daisy-btn-primary"
+              className="daisy-btn daisy-btn-primary"
               disabled={q.length < 3}
             >
               <SearchIcon />
@@ -233,9 +230,9 @@ const User = ({ user, Link }) => {
   }
 
   return (
-    <div className="tw:flex tw:flex-row tw:w-full tw:gap-4 tw:my-2">
+    <div className="flex flex-row w-full gap-4 my-2">
       <button
-        className="tw:w-24 tw:h-24 tw:bg-base-100 tw:rounded-lg tw:shadow tw:shrink-0"
+        className="w-24 h-24 bg-base-100 rounded-lg shadow shrink-0"
         onClick={() =>
           setModal(
             <ModalWrapper>
@@ -249,18 +246,18 @@ const User = ({ user, Link }) => {
           backgroundColor: '#ccc',
         }}
       ></button>
-      <div className="tw:w-full tw:flex tw:flex-col tw:gap-1">
-        <div className="tw:w-full tw:flex tw:flex-row tw:flex-wrap tw:gap-1">
+      <div className="w-full flex flex-col gap-1">
+        <div className="w-full flex flex-row flex-wrap gap-1">
           <Link href={`/users/?id=${user.id}`}>{user.username}</Link>
           <KeyVal k="id" val={user.id} />
         </div>
-        <div className="tw:w-full tw:flex tw:flex-row tw:flex-wrap tw:gap-1">
+        <div className="w-full flex flex-row flex-wrap gap-1">
           <UserRole role={user.role} />
           <AccountStatus status={user.status} />
         </div>
-        <div className="tw:w-full tw:flex tw:flex-row tw:flex-wrap tw:gap-1">
+        <div className="w-full flex flex-row flex-wrap gap-1">
           <button
-            className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-sm tw:daisy-btn-outline"
+            className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
             onClick={() =>
               setModal(
                 <ModalWrapper>
@@ -273,28 +270,19 @@ const User = ({ user, Link }) => {
           </button>
           <ImpersonateButton userId={user.uuid} />
           {user.mfaEnabled ? (
-            <button
-              className="tw:daisy-btn tw:daisy-btn-warning tw:daisy-btn-sm"
-              onClick={disableMfa}
-            >
+            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={disableMfa}>
               Disable MFA
             </button>
           ) : null}
 
           {user.consent < 1 ? (
-            <button
-              className="tw:daisy-btn tw:daisy-btn-warning tw:daisy-btn-sm"
-              onClick={setConsent}
-            >
+            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={setConsent}>
               Grant Consent
             </button>
           ) : null}
 
           {user.status === -1 ? (
-            <button
-              className="tw:daisy-btn tw:daisy-btn-warning tw:daisy-btn-sm"
-              onClick={unfreezeAccount}
-            >
+            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={unfreezeAccount}>
               Unfreeze Account
             </button>
           ) : null}
@@ -322,7 +310,7 @@ const ImpersonateButton = ({ userId }) => {
 
   return (
     <button
-      className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-sm tw:daisy-btn-outline"
+      className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
       onClick={impersonateUser}
     >
       Impersonate

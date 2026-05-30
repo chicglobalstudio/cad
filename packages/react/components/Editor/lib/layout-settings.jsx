@@ -58,15 +58,15 @@ export function menuLayoutSettingsStructure(units) {
       list: ['portrait', 'landscape'],
       choiceTitles: {
         portrait: (
-          <div className="tw:flex tw:flex-row tw:items-center tw:gap-4">
-            <PatternIcon className="tw:h-5 tw:w-5" />
-            <span className="tw:grow">Portrait (tall)</span>
+          <div className="flex flex-row items-center gap-4">
+            <PatternIcon className="h-5 w-5" />
+            <span className="grow">Portrait (tall)</span>
           </div>
         ),
         landscape: (
-          <div className="tw:flex tw:flex-row tw:items-center tw:gap-4">
-            <PatternIcon className="tw:h-5 tw:w-5 tw:-rotate-90" />
-            <span className="tw:grow">Landscape (wide)</span>
+          <div className="flex flex-row items-center gap-4">
+            <PatternIcon className="h-5 w-5 -rotate-90" />
+            <span className="grow">Landscape (wide)</span>
           </div>
         ),
       },

@@ -7,44 +7,44 @@ import { CloseIcon } from '@freesewing/react/components/Icon'
  */
 const types = {
   comment: {
-    bg: 'tw:bg-success/5',
-    border: 'tw:border-success',
-    text: 'tw:text-success',
+    bg: 'bg-success/5',
+    border: 'border-success',
+    text: 'text-success',
   },
   error: {
-    bg: 'tw:bg-error/5',
-    border: 'tw:border-error',
-    text: 'tw:text-error',
+    bg: 'bg-error/5',
+    border: 'border-error',
+    text: 'text-error',
   },
   fixme: {
-    bg: 'tw:bg-neutral/5',
-    border: 'tw:border-neutral',
-    text: 'tw:text-error',
+    bg: 'bg-neutral/5',
+    border: 'border-neutral',
+    text: 'text-error',
   },
   link: {
-    bg: 'tw:bg-secondary/5',
-    border: 'tw:border-secondary',
-    text: 'tw:text-secondary',
+    bg: 'bg-secondary/5',
+    border: 'border-secondary',
+    text: 'text-secondary',
   },
   note: {
-    bg: 'tw:bg-primary/5',
-    border: 'tw:border-primary',
-    text: 'tw:text-primary',
+    bg: 'bg-primary/5',
+    border: 'border-primary',
+    text: 'text-primary',
   },
   related: {
-    bg: 'tw:bg-info/5',
-    border: 'tw:border-info',
-    text: 'tw:text-info',
+    bg: 'bg-info/5',
+    border: 'border-info',
+    text: 'text-info',
   },
   tip: {
-    bg: 'tw:bg-accent/5',
-    border: 'tw:border-accent',
-    text: 'tw:text-accent',
+    bg: 'bg-accent/5',
+    border: 'border-accent',
+    text: 'text-accent',
   },
   warning: {
-    bg: 'tw:bg-warning/5',
-    border: 'tw:border-warning',
-    text: 'tw:text-warning',
+    bg: 'bg-warning/5',
+    border: 'border-warning',
+    text: 'text-warning',
   },
 }
 
@@ -86,34 +86,30 @@ export const Popout = ({
 }
 
 const RegularPopout = ({ by, children, hideable, type, title, setHide }) => (
-  <div className={`tw:relative tw:my-8 tw:-ml-4 tw:-mr-4 tw:sm:ml-0 tw:sm:mr-0 ${types[type].bg}`}>
+  <div className={`relative my-8 -ml-4 -mr-4 sm:ml-0 sm:mr-0 ${types[type].bg}`}>
     <div
       className={`
-        tw:border-y-4 tw:border-x-0 tw:sm:border-0 tw:sm:border-l-4 tw:px-6 tw:sm:px-8 tw:py-4 tw:sm:py-2
-        tw:shadow tw:text-base ${types[type].border} tw:border-solid
+        border-y-4 border-x-0 sm:border-0 sm:border-l-4 px-6 sm:px-8 py-4 sm:py-2
+        shadow text-base ${types[type].border} border-solid
       `}
     >
       <PopoutTitle {...{ by, hideable, setHide, title, type }} />
-      <div className="tw:py-1 tw:first:mt-0 tw:popout-content">{children}</div>
-      {type === 'comment' && (
-        <div className={`tw:font-bold tw:italic ${types[type].text}`}>{by}</div>
-      )}
+      <div className="py-1 first:mt-0 popout-content">{children}</div>
+      {type === 'comment' && <div className={`font-bold italic ${types[type].text}`}>{by}</div>}
     </div>
   </div>
 )
 
 const CompactPopout = ({ by, children, compact, dense, hideable, type, title, setHide }) => (
   <div
-    className={`tw:relative ${
-      dense ? 'tw:my-1' : 'tw:my-8'
-    } ${types[type].bg} tw:-ml-4 tw:-mr-4 tw:sm:ml-0 tw:sm:mr-0`}
+    className={`relative ${dense ? 'my-1' : 'my-8'} ${types[type].bg} -ml-4 -mr-4 sm:ml-0 sm:mr-0`}
   >
     <div
       className={`
-        tw:border-y-4 tw:sm:border-0 tw:sm:border-l-4 tw:px-4
-        tw:shadow tw:text-base ${types[type].border}
-        tw:flex tw:flex-row tw:items-center
-        ${dense ? 'tw:py-1' : 'tw:py-2'}
+        border-y-4 sm:border-0 sm:border-l-4 px-4
+        shadow text-base ${types[type].border}
+        flex flex-row items-center
+        ${dense ? 'py-1' : 'py-2'}
       `}
     >
       <PopoutTitle {...{ by, compact, hideable, setHide, title, type }} />
@@ -123,14 +119,14 @@ const CompactPopout = ({ by, children, compact, dense, hideable, type, title, se
 )
 
 const PopoutTitle = ({ by, compact, hideable, setHide, title, type }) => (
-  <div className={`tw:font-bold tw:flex tw:flex-row tw:gap-1 tw:items-end tw:justify-between`}>
+  <div className={`font-bold flex flex-row gap-1 items-end justify-between`}>
     <div>
-      <span className={`tw:font-bold tw:uppercase ${types[type].text}`}>
+      <span className={`font-bold uppercase ${types[type].text}`}>
         {title ? title : types[type].title ? types[type].title : type.toUpperCase()}
-        {compact ? <span className="tw:px-2">|</span> : null}
+        {compact ? <span className="px-2">|</span> : null}
       </span>
       {type === 'comment' && by && (
-        <span className={`tw:font-normal tw:text-base tw:pr-2 ${types[type].text}`}>
+        <span className={`font-normal text-base pr-2 ${types[type].text}`}>
           {' '}
           by <b>{by}</b>
         </span>
@@ -139,7 +135,7 @@ const PopoutTitle = ({ by, compact, hideable, setHide, title, type }) => (
     {hideable && (
       <button
         onClick={() => setHide(true)}
-        className={`${types[type].text} tw:hover:text-neutral tw:hover:cursor-pointer`}
+        className={`${types[type].text} hover:text-neutral hover:cursor-pointer`}
         title="Close"
       >
         <CloseIcon />

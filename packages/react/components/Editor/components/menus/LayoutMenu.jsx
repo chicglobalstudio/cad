@@ -36,7 +36,7 @@ export const LayoutSettingsMenu = ({ update, state, Design }) => {
     orientation: ({ current, changed }) => (
       <MenuHighlightValue changed={changed}>
         <PatternIcon
-          className={`tw:w-6 tw:h-6 tw:text-inherit ${current === 'landscape' ? 'tw:-rotate-90' : ''}`}
+          className={`w-6 h-6 text-inherit ${current === 'landscape' ? '-rotate-90' : ''}`}
         />
       </MenuHighlightValue>
     ),

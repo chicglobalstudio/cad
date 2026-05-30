@@ -33,7 +33,7 @@ export const MeasurementsEditor = ({ Design, update, state }) => {
   const { settings = {} } = state
 
   return (
-    <div className="tw:max-w-xl tw:w-full tw:mx-auto">
+    <div className="max-w-xl w-full mx-auto">
       <h4>Required Measurements</h4>
       {Object.keys(Design.patternConfig.measurements).length === 0 ? (
         <p>This design does not require any measurements.</p>

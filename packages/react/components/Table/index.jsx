@@ -10,7 +10,7 @@ import React from 'react'
  */
 export const Table = ({ children }) => (
   <TableWrapper>
-    <table className="tw:table tw:table-auto">{children}</table>
+    <table className="table table-auto">{children}</table>
   </TableWrapper>
 )
 
@@ -28,5 +28,5 @@ export const Table = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const TableWrapper = ({ children }) => (
-  <div className="tw:max-w-full tw:overflow-x-auto">{children}</div>
+  <div className="max-w-full overflow-x-auto">{children}</div>
 )

@@ -85,20 +85,20 @@ export const TestView = ({ Design, state, update, config }) => {
     'ASC'
   )
   const btnClasses =
-    'tw:my-0.5 tw:block tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:daisy-btn-xs tw:flex tw:flex-row tw:items-center tw:justify-between tw:w-full tw:max-w-64'
+    'my-0.5 block daisy-btn daisy-btn-primary daisy-btn-outline daisy-btn-xs flex flex-row items-center justify-between w-full max-w-64'
 
   return (
     <>
       <HeaderMenu state={state} {...{ config, update, Design }} />
-      <div className="tw:m-auto tw:mt-8 tw:max-w-4xl tw:px-4 tw:mb-8">
+      <div className="m-auto mt-8 max-w-4xl px-4 mb-8">
         <H1>Test Pattern</H1>
-        <div className="tw:grid tw:grid-cols-1 tw:lg:grid-cols-2 tw:lg:gap-4">
-          <div className="tw:flex tw:flex-col tw:gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-4">
+          <div className="flex flex-col gap-4">
             <H3>Test Design Options</H3>
             <SampleOptionsMenu {...{ Design, state, update }} />
           </div>
           {trm.length > 0 ? (
-            <div className="tw:flex tw:flex-col tw:gap-4">
+            <div className="flex flex-col gap-4">
               <H3>Test Measurements</H3>
               <H4>Required Measurements</H4>
               <div className="">
@@ -110,13 +110,13 @@ export const TestView = ({ Design, state, update, config }) => {
                       update.settings(['sample'], { type: 'measurement', measurement: m })
                     }
                   >
-                    <MeasurementsIcon className="tw:w-4 tw:h-4" />
+                    <MeasurementsIcon className="w-4 h-4" />
                     <span>{t}</span>
                   </button>
                 ))}
               </div>
               {tom.length > 0 ? (
-                <div className="tw:flex tw:flex-col tw:gap-4">
+                <div className="flex flex-col gap-4">
                   <H4>Optional Measurements</H4>
                   <div className="">
                     {tom.map(({ t, m }) => (
@@ -127,7 +127,7 @@ export const TestView = ({ Design, state, update, config }) => {
                           update.settings(['sample'], { type: 'measurement', measurement: m })
                         }
                       >
-                        <MeasurementsIcon className="tw:w-4 tw:h-4" />
+                        <MeasurementsIcon className="w-4 h-4" />
                         <span>{t}</span>
                       </button>
                     ))}
@@ -160,7 +160,7 @@ const SampleOptionsMenu = ({ Design, state, update }) => {
 const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
   const output = []
   const btnClasses =
-    'tw:my-0.5 tw:block tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline tw:daisy-btn-xs tw:flex tw:flex-row tw:items-center tw:justify-between tw:w-full tw:max-w-64'
+    'my-0.5 block daisy-btn daisy-btn-primary daisy-btn-outline daisy-btn-xs flex flex-row items-center justify-between w-full max-w-64'
   /*
    * Show entries alphabetic, but force groups last, and advanced last among them
    */
@@ -181,7 +181,7 @@ const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
           className={btnClasses}
           onClick={() => update.settings(['sample'], { type: 'option', option: name })}
         >
-          <OptionsIcon className="tw:w-4 tw:h-4" />
+          <OptionsIcon className="w-4 h-4" />
           <span>{struct.title}</span>
         </button>
       )
@@ -192,7 +192,7 @@ const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
     if (struct.isGroup) {
       output.push(
         <H5 key={name}>
-          <span className="tw:capitalize">{name}</span>
+          <span className="capitalize">{name}</span>
         </H5>
       )
       output.push(
@@ -206,5 +206,5 @@ const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
     }
   }
 
-  return <div className="tw:pl-2 tw:border-l-2">{output}</div>
+  return <div className="pl-2 border-l-2">{output}</div>
 }

@@ -73,7 +73,7 @@ export const PathXray = ({
       }}
       strokeWidth="12"
       strokeDasharray="20 10"
-      className="tw:hover:cursor-pointer tw:opacity-0 tw:hover:opacity-30"
+      className="hover:cursor-pointer opacity-0 hover:opacity-30"
       onClick={() =>
         info?.set ? info.set(<PathXrayInfo {...{ path, pathName, part, stackName }} />) : null
       }
@@ -101,14 +101,14 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
   const rounder = rounded ? round : (val) => val
 
   return (
-    <div className="tw:max-w-2xl">
+    <div className="max-w-2xl">
       <H5>
         Path <code>{pathName}</code> of <code>{stackName}</code>
       </H5>
       {Object.keys(path.attributes.list).length > 0 ? (
         <>
           <H6>Attributes</H6>
-          <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
+          <div className="flex flex-row flex-wrap gap-1 items-center">
             {Object.entries(path.attributes.list).map(([k, val]) => (
               <KeyVal color="secondary" key={k} k={k} val={val} />
             ))}
@@ -121,14 +121,14 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
         </>
       ) : null}
       <H6>Dimensions</H6>
-      <table className="tw:table tw:table-auto tw:font-fixed tw:w-full">
+      <table className="table table-auto font-fixed w-full">
         <thead>
           <tr>
             <th>Type</th>
-            <th className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:justify-between">
+            <th className="flex flex-row flex-wrap items-center justify-between">
               <span>Coordinates</span>
               <button
-                className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-sm tw:daisy-btn-outline"
+                className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
                 onClick={() => setRounded(!rounded)}
               >
                 {rounded ? 'Show raw' : 'Show rounded'}
@@ -138,33 +138,33 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
         </thead>
         <tbody>
           <tr>
-            <td className="tw:text-right tw:font-bold tw:w-16">TopLeft</td>
-            <td className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
+            <td className="text-right font-bold w-16">TopLeft</td>
+            <td className="flex flex-row flex-wrap gap-1 items-center">
               <KeyVal k="x" val={rounder(path.topLeft.x)} />
               <KeyVal k="y" val={rounder(path.topLeft.y)} />
             </td>
           </tr>
           <tr>
-            <td className="tw:text-right tw:font-bold tw:w-16">BottomRight</td>
-            <td className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
+            <td className="text-right font-bold w-16">BottomRight</td>
+            <td className="flex flex-row flex-wrap gap-1 items-center">
               <KeyVal k="x" val={rounder(path.bottomRight.x)} />
               <KeyVal k="y" val={rounder(path.bottomRight.y)} />
             </td>
           </tr>
           <tr>
-            <td className="tw:text-right tw:font-bold tw:w-16">Width</td>
+            <td className="text-right font-bold w-16">Width</td>
             <td>
               <KeyVal k="mm" val={rounder(path.width)} />
             </td>
           </tr>
           <tr>
-            <td className="tw:text-right tw:font-bold tw:w-16">Height</td>
+            <td className="text-right font-bold w-16">Height</td>
             <td>
               <KeyVal k="mm" val={rounder(path.height)} />
             </td>
           </tr>
           <tr>
-            <td className="tw:text-right tw:font-bold tw:w-16">Path Length</td>
+            <td className="text-right font-bold w-16">Path Length</td>
             <td>
               <KeyVal k="mm" val={rounder(pathLength(path))} />
             </td>
@@ -172,14 +172,14 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
         </tbody>
       </table>
       <H6>Drawing operations</H6>
-      <table className="tw:table tw:table-auto tw:font-fixed tw:w-full">
+      <table className="table table-auto font-fixed w-full">
         <thead>
           <tr>
             <th>Type</th>
-            <th className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:justify-between">
+            <th className="flex flex-row flex-wrap items-center justify-between">
               <span>Coordinates</span>
               <button
-                className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-sm tw:daisy-btn-outline"
+                className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
                 onClick={() => setRounded(!rounded)}
               >
                 {rounded ? 'Show raw' : 'Show rounded'}
@@ -190,29 +190,29 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
         <tbody>
           {path.ops.map((op, i) => (
             <tr key={i}>
-              <td className="tw:text-right tw:font-bold tw:w-16">{op.type}</td>
+              <td className="text-right font-bold w-16">{op.type}</td>
               {['move', 'line'].includes(op.type) ? (
-                <td className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
-                  <b className="tw:text-xs tw:opacity-80 tw:block tw:w-8">To:</b>
+                <td className="flex flex-row flex-wrap gap-1 items-center">
+                  <b className="text-xs opacity-80 block w-8">To:</b>
                   <KeyVal k="x" val={rounder(op.to.x)} />
                   <KeyVal k="y" val={rounder(op.to.y)} />
                 </td>
               ) : null}
               {op.type === 'close' ? <td></td> : null}
               {op.type === 'curve' ? (
-                <td className="tw:flex tw:flex-col tw:gap-1">
-                  <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
-                    <b className="tw:text-xs tw:opacity-80 tw:block tw:w-8">Cp1:</b>
+                <td className="flex flex-col gap-1">
+                  <div className="flex flex-row flex-wrap gap-1 items-center">
+                    <b className="text-xs opacity-80 block w-8">Cp1:</b>
                     <KeyVal k="x" val={rounder(op.cp1.x)} />
                     <KeyVal k="y" val={rounder(op.cp1.y)} />
                   </div>
-                  <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
-                    <b className="tw:text-xs tw:opacity-80 tw:block tw:w-8">Cp2:</b>
+                  <div className="flex flex-row flex-wrap gap-1 items-center">
+                    <b className="text-xs opacity-80 block w-8">Cp2:</b>
                     <KeyVal k="x" val={rounder(op.cp2.x)} />
                     <KeyVal k="y" val={rounder(op.cp2.y)} />
                   </div>
-                  <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-1 tw:items-center">
-                    <b className="tw:text-xs tw:opacity-80 tw:block tw:w-8">To:</b>
+                  <div className="flex flex-row flex-wrap gap-1 items-center">
+                    <b className="text-xs opacity-80 block w-8">To:</b>
                     <KeyVal k="x" val={rounder(op.to.x)} />
                     <KeyVal k="y" val={rounder(op.to.y)} />
                   </div>

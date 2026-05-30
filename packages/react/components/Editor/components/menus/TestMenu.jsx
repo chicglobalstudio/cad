@@ -82,12 +82,12 @@ export const TestMeasurementsMenu = ({ Design, state, update }) => {
 const SampleOptionButton = ({ name, i18n, update }) => (
   <button
     className={
-      'tw:daisy-btn tw:daisy-btn-outline tw:daisy-btn-sm tw:mx-2 ' +
-      'tw:daisy-btn-secondary tw:flex tw:flex-row tw:items-center tw:justify-between'
+      'daisy-btn daisy-btn-outline daisy-btn-sm mx-2 ' +
+      'daisy-btn-secondary flex flex-row items-center justify-between'
     }
     onClick={() => update.settings('sample', { type: 'option', option: name })}
   >
-    <OptionsIcon className="tw:w-5 tw:h-5" />
+    <OptionsIcon className="w-5 h-5" />
     <span>{i18n.en?.o[name]?.t ?? name}</span>
   </button>
 )
@@ -95,12 +95,12 @@ const SampleOptionButton = ({ name, i18n, update }) => (
 const SampleMeasurementButton = ({ name, update }) => (
   <button
     className={
-      'tw:daisy-btn tw:daisy-btn-outline tw:daisy-btn-sm tw:mx-2 ' +
-      'tw:daisy-btn-secondary tw:flex tw:flex-row tw:items-center tw:justify-between'
+      'daisy-btn daisy-btn-outline daisy-btn-sm mx-2 ' +
+      'daisy-btn-secondary flex flex-row items-center justify-between'
     }
     onClick={() => update.settings('sample', { type: 'measurement', measurement: name })}
   >
-    <MeasurementsIcon className="tw:w-5 tw:h-5" />
+    <MeasurementsIcon className="w-5 h-5" />
     <span>{measurementsTranslations[name]}</span>
   </button>
 )

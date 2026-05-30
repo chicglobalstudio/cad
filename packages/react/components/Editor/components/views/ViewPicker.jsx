@@ -20,16 +20,16 @@ export const ViewPicker = ({ Design, update, state }) => {
    */
   if (state._.missingMeasurements.length > 1)
     return (
-      <div className="tw:text-center tw:mt-8 tw:mb-24 tw:px-4 tw:max-w-xl tw:mx-auto">
+      <div className="text-center mt-8 mb-24 px-4 max-w-xl mx-auto">
         <H2>Choose a view</H2>
-        <div className="tw:flex tw:flex-col tw:mx-auto tw:justify-center tw:gap-2 tw:mt-4">
+        <div className="flex flex-col mx-auto justify-center gap-2 mt-4">
           {config.measurementsFreeViews
             .filter((view) => view !== 'picker')
             .map((view) => (
               <MainCard key={view} {...{ view, update, Design }} />
             ))}
           <Popout type="note">
-            <div className="tw:text-left">
+            <div className="text-left">
               <H5>pe:measurementsFreeViewsOnly.t:</H5>
               <p>pe:measurementsFreeViewsOnly.d</p>
             </div>
@@ -39,30 +39,27 @@ export const ViewPicker = ({ Design, update, state }) => {
     )
 
   return (
-    <div className="tw:text-center tw:mt-8 tw:mb-24 tw:px-4">
+    <div className="text-center mt-8 mb-24 px-4">
       <H2>Choose an Editor View</H2>
-      <div className="tw:max-w-6xl tw:grid tw:grid-cols-1 tw:lg:grid-cols-2 tw:mx-auto tw:justify-center tw:gap-2 tw:lg:gap-4 tw:mt-4">
+      <div className="max-w-6xl grid grid-cols-1 lg:grid-cols-2 mx-auto justify-center gap-2 lg:gap-4 mt-4">
         {config.mainViews.map((view) => (
           <MainCard key={view} {...{ view, update, Design }} />
         ))}
       </div>
-      <div className="tw:max-w-6xl tw:grid tw:grid-cols-1 tw:lg:grid-cols-4 tw:mx-auto tw:justify-center tw:gap-2 tw:lg:gap-4 tw:mt-4">
+      <div className="max-w-6xl grid grid-cols-1 lg:grid-cols-4 mx-auto justify-center gap-2 lg:gap-4 mt-4">
         {config.extraViews.map((view) => (
           <ExtraCard key={view} {...{ view, update }} />
         ))}
       </div>
       {showDev || state.ui.ux > 3 ? (
-        <div className="tw:max-w-6xl tw:grid tw:grid-cols-1 tw:lg:grid-cols-4 tw:mx-auto tw:justify-center tw:gap-2 tw:lg:gap-4 tw:mt-4">
+        <div className="max-w-6xl grid grid-cols-1 lg:grid-cols-4 mx-auto justify-center gap-2 lg:gap-4 mt-4">
           {config.devViews.map((view) => (
             <ExtraCard key={view} {...{ view, update }} />
           ))}
         </div>
       ) : null}
       {state.ui.ux < 4 ? (
-        <button
-          className="tw:daisy-btn tw:daisy-btn-ghost tw:mt-2"
-          onClick={() => setShowDev(!showDev)}
-        >
+        <button className="daisy-btn daisy-btn-ghost mt-2" onClick={() => setShowDev(!showDev)}>
           {showDev ? 'Hide' : 'Show'} Advanced Views
         </button>
       ) : null}
@@ -75,21 +72,17 @@ const MainCard = ({ view, update }) => {
 
   return (
     <button
-      className={`tw:border tw:shadow tw:p-4 tw:rounded-lg tw:w-full tw:hover:bg-secondary/20 tw:flex tw:flex-col`}
+      className={`border shadow p-4 rounded-lg w-full hover:bg-secondary/20 flex flex-col`}
       title={viewLabels[view].t}
       onClick={() => update.view(view)}
     >
       <H4>
-        <div
-          className={`tw:flex tw:flex-row tw:items-start tw:justify-between tw:p-0 tw:mb-2 tw:text-left`}
-        >
+        <div className={`flex flex-row items-start justify-between p-0 mb-2 text-left`}>
           <span>{viewLabels[view].t}</span>
-          <Icon className="tw:w-10 tw:h-10" />
+          <Icon className="w-10 h-10" />
         </div>
       </H4>
-      <p className={`tw:text-left tw:text-lg tw:m-0 tw:p-0 tw:grow-2 tw:font-medium`}>
-        {viewLabels[view].d}
-      </p>
+      <p className={`text-left text-lg m-0 p-0 grow-2 font-medium`}>{viewLabels[view].d}</p>
     </button>
   )
 }
@@ -98,17 +91,17 @@ const ExtraCard = ({ view, update }) => {
   const Icon = viewIcons[view]
   return (
     <button
-      className="tw:border tw:shadow tw:p-3 tw:rounded-lg tw:w-full tw:hover:bg-secondary/20 tw:flex tw:flex-col"
+      className="border shadow p-3 rounded-lg w-full hover:bg-secondary/20 flex flex-col"
       title={viewLabels[view].t}
       onClick={() => update.view(view)}
     >
       <H5>
-        <div className="tw:flex tw:flex-row tw:items-center tw:justify-between tw:p-0 tw:mb-1 tw:text-left">
+        <div className="flex flex-row items-center justify-between p-0 mb-1 text-left">
           <span>{viewLabels[view].t}</span>
-          <Icon className="tw:w-8 tw:h-8" />
+          <Icon className="w-8 h-8" />
         </div>
       </H5>
-      <p className="tw:text-left tw:m-0 tw:p-0 tw:grow-2">{viewLabels[view].d}</p>
+      <p className="text-left m-0 p-0 grow-2">{viewLabels[view].d}</p>
     </button>
   )
 }

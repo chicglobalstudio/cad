@@ -92,10 +92,10 @@ export const Bookmarks = () => {
   for (const type in types) perType[type] = bookmarks.filter((b) => b.type === type)
 
   return (
-    <div className="tw:w-full">
-      <p className="tw:text-center tw:md:text-right">
+    <div className="w-full">
+      <p className="text-center md:text-right">
         <button
-          className="tw:daisy-btn tw:daisy-btn-primary tw:capitalize tw:w-full tw:md:w-auto tw:hover:text-primary-content tw:hover:no-underline"
+          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:text-primary-content hover:no-underline"
           onClick={() =>
             setModal(
               <ModalWrapper
@@ -104,7 +104,7 @@ export const Bookmarks = () => {
                 slideFrom="right"
                 keepOpenOnClick
               >
-                <div className="tw:w-full">
+                <div className="w-full">
                   <h2>New Bookmark</h2>
                   <NewBookmark onCreated={() => setRefresh(refresh + 1)} />
                 </div>
@@ -118,7 +118,7 @@ export const Bookmarks = () => {
       </p>
       {bookmarks.length > 0 ? (
         <button
-          className="tw:daisy-btn tw:daisy-btn-error"
+          className="daisy-btn daisy-btn-error"
           onClick={removeSelectedBookmarks}
           disabled={selCount < 1}
         >
@@ -129,18 +129,18 @@ export const Bookmarks = () => {
         perType[type].length > 0 ? (
           <Fragment key={type}>
             <h2>{title}</h2>
-            <table className="tw:table tw:w-full">
-              <thead className="tw:border tw:border-base-300 tw:border-b-2 tw:border-t-0 tw:border-x-0">
+            <table className="table w-full">
+              <thead className="border border-base-300 border-b-2 border-t-0 border-x-0">
                 <tr>
-                  <th className="tw:text-base-300 tw:text-base tw:text-left tw:w-8">
+                  <th className="text-base-300 text-base text-left w-8">
                     <input
                       type="checkbox"
-                      className="tw:daisy-checkbox tw:daisy-checkbox-secondary"
+                      className="daisy-checkbox daisy-checkbox-secondary"
                       onClick={toggleSelectAll}
                       checked={bookmarks.length === selCount}
                     />
                   </th>
-                  <th className="tw:w-1/2">Title</th>
+                  <th className="w-1/2">Title</th>
                   <th>Location</th>
                 </tr>
               </thead>
@@ -149,16 +149,16 @@ export const Bookmarks = () => {
                   .filter((bookmark) => bookmark.type === type)
                   .map((bookmark, i) => (
                     <tr key={i}>
-                      <td className="tw:text-base tw:font-medium">
+                      <td className="text-base font-medium">
                         <input
                           type="checkbox"
                           checked={selected[bookmark.uuid] ? true : false}
-                          className="tw:daisy-checkbox tw:daisy-checkbox-secondary"
+                          className="daisy-checkbox daisy-checkbox-secondary"
                           onClick={() => toggleSelect(bookmark.uuid)}
                         />
                       </td>
-                      <td className="tw:text-base tw:font-medium">{bookmark.title}</td>
-                      <td className="tw:text-base tw:font-medium">
+                      <td className="text-base font-medium">{bookmark.title}</td>
+                      <td className="text-base font-medium">
                         <WebLink href={bookmark.url}>
                           {bookmark.url.length > 30
                             ? bookmark.url.slice(0, 30) + '...'
@@ -214,7 +214,7 @@ const NewBookmark = ({ onCreated = false }) => {
 
   // Render the form
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       <StringInput
         id="bookmark-title"
         label="Title"
@@ -233,9 +233,9 @@ const NewBookmark = ({ onCreated = false }) => {
         valid={(val) => val.length > 0}
         placeholder={relPath('account')}
       />
-      <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:w-full tw:my-8">
+      <div className="flex flex-row gap-2 items-center w-full my-8">
         <button
-          className="tw:daisy-btn tw:daisy-btn-primary tw:grow tw:capitalize"
+          className="daisy-btn daisy-btn-primary grow capitalize"
           disabled={!(title.length > 0 && url.length > 0)}
           onClick={createBookmark}
         >
@@ -262,7 +262,7 @@ export const BookmarkButton = ({ slug, type, title }) => {
 
   return (
     <button
-      className={`tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline ${horFlexClasses}`}
+      className={`daisy-btn daisy-btn-secondary daisy-btn-outline ${horFlexClasses}`}
       onClick={() =>
         setModal(
           <ModalWrapper
@@ -318,10 +318,10 @@ const CreateBookmark = ({ type, title, slug }) => {
   }
 
   return (
-    <div className="tw:mt-12">
+    <div className="mt-12">
       <h2>New bookmark</h2>
       <StringInput label="Title" current={name} update={setName} valid={notEmpty} labelBL={url} />
-      <button className="tw:daisy-btn tw:daisy-btn-primary tw:w-full tw:mt-4" onClick={bookmark}>
+      <button className="daisy-btn daisy-btn-primary w-full mt-4" onClick={bookmark}>
         Create bookmark
       </button>
     </div>

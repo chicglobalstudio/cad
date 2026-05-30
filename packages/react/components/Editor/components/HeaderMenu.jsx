@@ -63,7 +63,7 @@ export const HeaderMenuIcon = (props) => {
   // FIXME: Remove this when ready
   if (!headerMenuIcons[name]) console.log('FIXME: Add headerMenuIcon for ', name)
 
-  return <Icon {...props} className={`tw:h-5 tw:w-5 ${extraClasses}`} />
+  return <Icon {...props} className={`h-5 w-5 ${extraClasses}`} />
 }
 
 export const HeaderMenuDraftView = (props) => {
@@ -72,7 +72,7 @@ export const HeaderMenuDraftView = (props) => {
 
   return (
     <>
-      <div className="tw:flex tw:flex-row tw:items-center tw:gap-0.5 tw:lg:gap-1">
+      <div className="flex flex-row items-center gap-0.5 lg:gap-1">
         <HeaderMenuDraftViewDesignOptions {...props} i18n={i18n} />
         <HeaderMenuDraftViewCoreSettings {...props} i18n={i18n} />
         <HeaderMenuDraftViewUiPreferences {...props} i18n={i18n} />
@@ -105,8 +105,8 @@ export const HeaderMenuTestViewDesignOptions = (props) => {
       tooltip="See how design options influence the pattern being generated."
       toggle={
         <>
-          <HeaderMenuIcon name="options" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">Test Options</span>
+          <HeaderMenuIcon name="options" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">Test Options</span>
         </>
       }
     >
@@ -123,8 +123,8 @@ export const HeaderMenuTestViewDesignMeasurements = (props) => {
       tooltip="See how changes to a measurement influence the pattern being generated."
       toggle={
         <>
-          <HeaderMenuIcon name="measurements" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">Test Measurements</span>
+          <HeaderMenuIcon name="measurements" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">Test Measurements</span>
         </>
       }
     >
@@ -153,22 +153,22 @@ export const HeaderMenuDropdown = (props) => {
       data-component="Editor/HeaderMenuDropdown"
       tabIndex={0}
       role="button"
-      className={`tw:daisy-btn tw:daisy-btn-ghost tw:hover:bg-secondary/20 tw:hover:border-solid tw:hover:border-2 tw:hover:border-secondary tw:border tw:border-secondary tw:border-2 tw:border-dotted tw:daisy-btn-sm tw:px-2 tw:z-20 tw:relative`}
+      className={`daisy-btn daisy-btn-ghost hover:bg-secondary/20 hover:border-solid hover:border-2 hover:border-secondary border border-secondary border-2 border-dotted daisy-btn-sm px-2 z-20 relative`}
     >
       {toggle}
     </button>
   ) : (
     <>
       <details
-        className="tw:daisy-dropdown"
+        className="daisy-dropdown"
         open={localOpen}
         data-component="Editor/HeaderMenuDropdown"
       >
-        <summary className="tw:daisy-btn tw:m-1" onClick={() => setOpen(id)}>
+        <summary className="daisy-btn m-1" onClick={() => setOpen(id)}>
           {toggle}
         </summary>
         <ul
-          className="tw:daisy-menu tw:daisy-dropdown-content tw:flex-nowrap tw:bg-base-200 tw:rounded-box tw:z-1 tw:w-screen tw:md:max-w-md tw:overflow-y-scroll tw:m-0 tw:p-0 tw:pl-0"
+          className="daisy-menu daisy-dropdown-content flex-nowrap bg-base-200 rounded-box z-1 w-screen md:max-w-md overflow-y-scroll m-0 p-0 pl-0"
           style={{ padding: 0, maxHeight: 'calc(100vh - 8rem)' }}
         >
           {props.children}
@@ -176,7 +176,7 @@ export const HeaderMenuDropdown = (props) => {
       </details>
       {localOpen && (
         <div
-          className="tw:w-screen tw:h-screen tw:fixed tw:top-10 tw:left-0 tw:opacity-100"
+          className="w-screen h-screen fixed top-10 left-0 opacity-100"
           style={{ width: '200vw', transform: 'translateX(-100vw)' }}
           onClick={() => {
             setOpen(false)
@@ -195,8 +195,8 @@ export const HeaderMenuDraftViewDesignOptions = (props) => (
     tooltip="These options are specific to this design. You can use them to customize your pattern in a variety of ways."
     toggle={
       <>
-        <HeaderMenuIcon name="options" extraClasses="tw:text-secondary" />
-        <span className="tw:hidden tw:lg:inline tw:capitalize">
+        <HeaderMenuIcon name="options" extraClasses="text-secondary" />
+        <span className="hidden lg:inline capitalize">
           {props.state.design ? props.state.design : 'Design'} Options
         </span>
       </>
@@ -214,8 +214,8 @@ export const HeaderMenuDraftViewCoreSettings = (props) => {
       id="coreSettings"
       toggle={
         <>
-          <HeaderMenuIcon name="settings" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">Core Settings</span>
+          <HeaderMenuIcon name="settings" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">Core Settings</span>
         </>
       }
     >
@@ -232,8 +232,8 @@ export const HeaderMenuDraftViewUiPreferences = (props) => {
       id="uiPreferences"
       toggle={
         <>
-          <HeaderMenuIcon name="ui" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">UI Preferences</span>
+          <HeaderMenuIcon name="ui" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">UI Preferences</span>
         </>
       }
     >
@@ -255,8 +255,8 @@ export const HeaderMenuDraftViewFlags = (props) => {
       id="flags"
       toggle={
         <>
-          <HeaderMenuIcon name="flag" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">
+          <HeaderMenuIcon name="flag" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">
             Flags
             <NumberBadge
               value={count}
@@ -274,7 +274,7 @@ export const HeaderMenuDraftViewFlags = (props) => {
 const NumberBadge = ({ value, color = 'secondary', className = '' }) => {
   return (
     <div
-      className={`tw:ml-2 tw:inline-flex tw:items-center tw:justify-center tw:rounded-full tw:bg-${color} tw:text-${color}-content tw:text-xs tw:w-5 tw:h-5 tw:leading-none tw:font-semibold ${className}`}
+      className={`ml-2 inline-flex items-center justify-center rounded-full bg-${color} text-${color}-content text-xs w-5 h-5 leading-none font-semibold ${className}`}
       style={{ lineHeight: '1rem' }}
     >
       {value}
@@ -288,7 +288,7 @@ export const HeaderMenuDraftViewIcons = (props) => {
   const { account } = useAccount() // we need to know the user's preferred units
   const accountUnits = account.imperial ? 'imperial' : 'metric'
   const Button = HeaderMenuButton
-  const size = 'tw:w-5 tw:h-5'
+  const size = 'w-5 h-5'
   const ux = state.ui.ux
   const levels = {
     ...props.config.uxLevels.core,
@@ -297,12 +297,12 @@ export const HeaderMenuDraftViewIcons = (props) => {
 
   // Visual indication between default and non-default settings
   const style = {
-    dflt: 'tw:text-current tw:opacity-50',
-    custom: 'tw:text-accent',
+    dflt: 'text-current opacity-50',
+    custom: 'text-accent',
   }
 
   return (
-    <div className="tw:hidden tw:lg:flex tw:flex-row tw:items-center tw:min-h-12  tw:flex-wrap tw:items-center tw:justify-center tw:px-0.5 tw:lg:px-1">
+    <div className="hidden lg:flex flex-row items-center min-h-12  flex-wrap items-center justify-center px-0.5 lg:px-1">
       {ux >= levels.sa ? (
         <Button
           lgOnly
@@ -392,18 +392,18 @@ export const HeaderMenuDraftViewIcons = (props) => {
 export const HeaderMenuUndoIcons = (props) => {
   const { update, state, Design } = props
   const Button = HeaderMenuButton
-  const size = 'tw:w-5 tw:h-5'
+  const size = 'w-5 h-5'
   const undos = state._?.undos && state._.undos.length > 0 ? state._.undos : false
 
   return (
-    <div className="tw:flex tw:flex-row tw:items-center tw:min-h-12 tw:flex-wrap tw:items-center tw:justify-center tw:px-0.5 tw:lg:px-1">
+    <div className="flex flex-row items-center min-h-12 flex-wrap items-center justify-center px-0.5 lg:px-1">
       <Button
         lgOnly
         updateHandler={() => update.restore(0, state._)}
         tooltip="Undo the most recent change"
         disabled={undos ? false : true}
       >
-        <UndoIcon className={`${size} ${undos ? 'tw:text-secondary' : ''}`} text="1" />
+        <UndoIcon className={`${size} ${undos ? 'text-secondary' : ''}`} text="1" />
       </Button>
       <Button
         lgOnly
@@ -411,7 +411,7 @@ export const HeaderMenuUndoIcons = (props) => {
         tooltip="Undo all changes since the last save point"
         disabled={undos ? false : true}
       >
-        <UndoIcon className={`${size} ${undos ? 'tw:text-secondary' : ''}`} text="A" />
+        <UndoIcon className={`${size} ${undos ? 'text-secondary' : ''}`} text="A" />
       </Button>
       <HeaderMenuDropdown
         end
@@ -421,8 +421,8 @@ export const HeaderMenuUndoIcons = (props) => {
         disabled={undos ? false : true}
         toggle={
           <>
-            <UndoIcon className="tw:w-4 tw:h-4" stroke={3} />
-            <span className="tw:hidden tw:lg:inline">Undo</span>
+            <UndoIcon className="w-4 h-4" stroke={3} />
+            <span className="hidden lg:inline">Undo</span>
           </>
         }
       >
@@ -435,9 +435,9 @@ export const HeaderMenuUndoIcons = (props) => {
             ))}
             <li key="view">
               <ButtonFrame dense onClick={() => update.view('undos')}>
-                <div className="tw:flex tw:flex-row tw:items-center tw:align-center tw:justify-between tw:gap-2 tw:w-full">
-                  <div className="tw:flex tw:flex-row tw:items-center tw:align-start tw:gap-2 tw:grow">
-                    <UndoIcon className="tw:w-5 tw:h-5 tw:text-secondary" />
+                <div className="flex flex-row items-center align-center justify-between gap-2 w-full">
+                  <div className="flex flex-row items-center align-start gap-2 grow">
+                    <UndoIcon className="w-5 h-5 text-secondary" />
                     {viewLabels.undos.t}
                   </div>
                   {undos.length}
@@ -451,10 +451,10 @@ export const HeaderMenuUndoIcons = (props) => {
         updateHandler={update.clearPattern}
         tooltip="Reset all settings, but keep the design and measurements"
       >
-        <TrashIcon className={`${size} tw:text-secondary`} />
+        <TrashIcon className={`${size} text-secondary`} />
       </Button>
       <Button updateHandler={update.clearAll} tooltip="Reset the editor completely">
-        <ResetAllIcon className={`${size} tw:text-secondary`} />
+        <ResetAllIcon className={`${size} text-secondary`} />
       </Button>
     </div>
   )
@@ -465,12 +465,12 @@ export const HeaderMenuTestIcons = (props) => {
   const Button = HeaderMenuButton
 
   return (
-    <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:justify-center tw:px-0.5 tw:lg:px-1 tw:items-center">
+    <div className="flex flex-row flex-wrap items-center justify-center px-0.5 lg:px-1 items-center">
       <Button
         updateHandler={() => update.settings('sample', undefined)}
         tooltip="Clear the test so you can select another"
       >
-        <ResetIcon /> <span className="tw:hidden tw:lg:inline">Clear Test</span>
+        <ResetIcon /> <span className="hidden lg:inline">Clear Test</span>
       </Button>
     </div>
   )
@@ -481,7 +481,7 @@ export const HeaderMenuSaveIcons = (props) => {
   const { settings = {} } = state // Guard against undefined settings
   const backend = useBackend()
   const Button = HeaderMenuButton
-  const size = 'tw:w-5 tw:h-5'
+  const size = 'w-5 h-5'
   const saveable = state._?.undos && state._.undos.length > 0
 
   /*
@@ -503,22 +503,22 @@ export const HeaderMenuSaveIcons = (props) => {
   }
 
   return (
-    <div className="tw:flex tw:flex-row tw:items-center tw:min-h-12 tw:flex-wrap tw:items-center tw:justify-center tw:px-2">
+    <div className="flex flex-row items-center min-h-12 flex-wrap items-center justify-center px-2">
       <Button updateHandler={savePattern} tooltip="Save pattern" disabled={saveable ? false : true}>
-        <SaveIcon className={`${size} ${saveable ? 'tw:text-success' : ''}`} />
+        <SaveIcon className={`${size} ${saveable ? 'text-success' : ''}`} />
       </Button>
       <Button updateHandler={() => update.view('save')} tooltip="Save pattern as...">
-        <SaveAsIcon className={`${size} tw:text-secondary`} />
+        <SaveAsIcon className={`${size} text-secondary`} />
       </Button>
       <Button updateHandler={() => update.view('export')} tooltip="Export pattern">
-        <ExportIcon className={`${size} tw:text-secondary`} />
+        <ExportIcon className={`${size} text-secondary`} />
       </Button>
     </div>
   )
 }
 
 export const HeaderMenuIconSpacer = () => (
-  <span className="tw:hidden tw:lg:inline tw:px-1 tw:font-bold tw:opacity-30">|</span>
+  <span className="hidden lg:inline px-1 font-bold opacity-30">|</span>
 )
 
 export const HeaderMenuButton = ({
@@ -530,7 +530,7 @@ export const HeaderMenuButton = ({
 }) => (
   <Tooltip tip={tooltip}>
     <button
-      className={`${lgOnly ? 'tw:hidden tw:lg:inline' : ''} tw:daisy-btn tw:daisy-btn-ghost tw:my-1 tw:px-1 tw:disabled:bg-transparent`}
+      className={`${lgOnly ? 'hidden lg:inline' : ''} daisy-btn daisy-btn-ghost my-1 px-1 disabled:bg-transparent`}
       onClick={updateHandler}
       disabled={disabled}
     >
@@ -563,21 +563,18 @@ export const HeaderMenuViewMenu = (props) => {
       (config.measurementsFreeViews.includes(viewName) || state._.missingMeasurements.length < 1)
     )
       output.push(
-        <li
-          key={i}
-          className="tw:mb-1 tw:flex tw:flex-row tw:items-center tw:justify-between tw:w-full"
-        >
+        <li key={i} className="mb-1 flex flex-row items-center justify-between w-full">
           <a
-            className={`tw:w-full tw:text-base-content
-            tw:flex tw:flex-row tw:items-center tw:gap-2 tw:md:gap-4 tw:p-2 tw:px-4
-            tw:hover:cursor-pointer tw:hover:text-base-content tw:hover:cursor-pointer`}
+            className={`w-full text-base-content
+            flex flex-row items-center gap-2 md:gap-4 p-2 px-4
+            hover:cursor-pointer hover:text-base-content hover:cursor-pointer`}
             onClick={() => update.view(viewName)}
           >
             <ViewIcon
               view={viewName}
-              className={`tw:w-6 tw:h-6 tw:grow-0 ${viewName === state.view ? 'tw:text-secondary' : 'tw:text-base-content'}`}
+              className={`w-6 h-6 grow-0 ${viewName === state.view ? 'text-secondary' : 'text-base-content'}`}
             />
-            <span className="tw:text-left tw:grow tw:font-medium tw:text-base-content">
+            <span className="text-left grow font-medium text-base-content">
               {viewLabels[viewName]?.t || viewName}
             </span>
           </a>
@@ -593,8 +590,8 @@ export const HeaderMenuViewMenu = (props) => {
       id="views"
       toggle={
         <>
-          <HeaderMenuIcon name="right" stroke={3} extraClasses="tw:text-secondary tw:rotate-90" />
-          <span className="tw:hidden tw:lg:inline">
+          <HeaderMenuIcon name="right" stroke={3} extraClasses="text-secondary rotate-90" />
+          <span className="hidden lg:inline">
             {viewLabels[state.view] ? viewLabels[state.view].t : 'Views'}
           </span>
         </>
@@ -606,15 +603,15 @@ export const HeaderMenuViewMenu = (props) => {
 }
 
 export const HeaderMenuLayoutView = (props) => (
-  <div className="tw:flex tw:flex-row tw:items-center">
+  <div className="flex flex-row items-center">
     <HeaderMenuDropdown
       {...props}
       id="layoutOptions"
       tooltip="These options are specific to this design. You can use them to customize your pattern in a variety of ways."
       toggle={
         <>
-          <HeaderMenuIcon name="layout" extraClasses="tw:text-secondary" />
-          <span className="tw:hidden tw:lg:inline">Print Settings</span>
+          <HeaderMenuIcon name="layout" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">Print Settings</span>
         </>
       }
     >
@@ -661,10 +658,10 @@ export const HeaderMenuLayoutViewIcons = (props) => {
   return (
     <>
       <Tooltip tip="Number of pages required for the current layout">
-        <span className="tw:px-1 tw:font-bold tw:text-sm tw:block tw:h-8 tw:py-1 tw:opacity-80">
+        <span className="px-1 font-bold text-sm block h-8 py-1 opacity-80">
           <span className="">
             {count} pages
-            <span className="tw:pl-1 tw:text-xs tw:font-medium">
+            <span className="pl-1 text-xs font-medium">
               ({cols}x{rows}, {blank} blank)
             </span>
           </span>
@@ -672,7 +669,7 @@ export const HeaderMenuLayoutViewIcons = (props) => {
       </Tooltip>
       <Tooltip tip="Generate a PDF that you can print">
         <button
-          className="tw:daisy-btn tw:daisy-btn-ghost tw:daisy-btn-sm tw:px-1 tw:disabled:bg-transparent tw:text-secondary"
+          className="daisy-btn daisy-btn-ghost daisy-btn-sm px-1 disabled:bg-transparent text-secondary"
           onClick={() => update.view('export')}
         >
           <PrintIcon />
@@ -680,7 +677,7 @@ export const HeaderMenuLayoutViewIcons = (props) => {
       </Tooltip>
       <Tooltip tip="Reset the custom layout">
         <button
-          className="tw:daisy-btn tw:daisy-btn-ghost tw:daisy-btn-sm tw:px-1 tw:disabled:bg-transparent tw:text-secondary"
+          className="daisy-btn daisy-btn-ghost daisy-btn-sm px-1 disabled:bg-transparent text-secondary"
           onClick={resetLayout}
         >
           <ResetIcon />
@@ -710,12 +707,12 @@ export const HeaderMenu = ({ config, Design, pattern, state, update, strings }) 
 
   return (
     <div
-      className={`tw:flex tw:sticky tw:top-0 ${
-        state.ui.kiosk ? 'tw:z-50' : 'tw:z-20'
-      } tw:transition-[top] tw:duration-300 tw:ease-in-out`}
+      className={`flex sticky top-0 ${
+        state.ui.kiosk ? 'z-50' : 'z-20'
+      } transition-[top] duration-300 ease-in-out`}
     >
       <div
-        className={`tw:flex tw:flex-row tw:items-center tw:flex-wrap tw:gap-0.5 tw:lg:gap-1 tw:w-full tw:items-start tw:justify-center tw:py-1 tw:md:py-1.5`}
+        className={`flex flex-row items-center flex-wrap gap-0.5 lg:gap-1 w-full items-start justify-center py-1 md:py-1.5`}
       >
         <HeaderMenuViewMenu {...{ config, state, update, open, setOpen, strings }} />
         <ViewSpecificMenu {...{ config, state, update, Design, pattern, open, setOpen, strings }} />

@@ -86,19 +86,19 @@ export const Sets = ({ Link = false }) => {
   }
 
   return (
-    <div className="tw:max-w-7xl tw:xl:pl-4">
-      <p className="tw:text-center tw:md:text-right">
+    <div className="max-w-7xl xl:pl-4">
+      <p className="text-center md:text-right">
         <Link
-          className="tw:daisy-btn tw:daisy-btn-secondary tw:capitalize tw:w-full tw:md:w-auto tw:mr-2 tw:hover:no-underline tw:hover:text-primary-content no-hover-decoration"
+          className="daisy-btn daisy-btn-secondary capitalize w-full md:w-auto mr-2 hover:no-underline hover:text-primary-content no-hover-decoration"
           bottom
           primary
           href="/account/actions/import"
         >
-          <UploadIcon className="tw:w-6 tw:h-6 tw:text-secondary-content" />
-          <span className="tw:text-secondary-content">Import Measurements Sets</span>
+          <UploadIcon className="w-6 h-6 text-secondary-content" />
+          <span className="text-secondary-content">Import Measurements Sets</span>
         </Link>
         <button
-          className="tw:daisy-btn tw:daisy-btn-primary tw:capitalize tw:w-full tw:md:w-auto tw:hover:no-underline tw:hover:text-primary-content"
+          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:no-underline hover:text-primary-content"
           onClick={() =>
             setModal(
               <ModalWrapper keepOpenOnClick>
@@ -111,41 +111,39 @@ export const Sets = ({ Link = false }) => {
           Create a new Measurements Set
         </button>
       </p>
-      <div className="tw:flex tw:flex-row tw:gap-2 tw:border-b-2 tw:mb-4 tw:pb-4 tw:mt-8 tw:h-14 tw:items-center">
+      <div className="flex flex-row gap-2 border-b-2 mb-4 pb-4 mt-8 h-14 items-center">
         <input
           type="checkbox"
-          className="tw:daisy-checkbox tw:daisy-checkbox-secondary"
+          className="daisy-checkbox daisy-checkbox-secondary"
           onClick={toggleSelectAll}
           checked={sets.length === selCount}
         />
         <button
-          className="tw:daisy-btn tw:daisy-btn-error"
+          className="daisy-btn daisy-btn-error"
           onClick={removeSelectedSets}
           disabled={selCount < 1}
         >
           <TrashIcon /> {selCount} Measurements Sets
         </button>
       </div>
-      <div className="tw:grid tw:grid-cols-2 tw:lg:grid-cols-4 tw:gap-2">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
         {sets.map((set, i) => (
           <div
             key={i}
-            className={`tw:flex tw:flex-row tw:items-start tw:gap-1 tw:border-2
+            className={`flex flex-row items-start gap-1 border-2
           ${
-            selected[set.uuid]
-              ? 'tw:border-solid tw:border-secondary'
-              : 'tw:border-dotted tw:border-base-300'
-          } tw:rounded-lg p-2`}
+            selected[set.uuid] ? 'border-solid border-secondary' : 'border-dotted border-base-300'
+          } rounded-lg p-2`}
           >
-            <label className="tw:w-8 tw:h-full tw:shrink-0">
+            <label className="w-8 h-full shrink-0">
               <input
                 type="checkbox"
                 checked={selected[set.uuid] ? true : false}
-                className="tw:daisy-checkbox tw:daisy-checkbox-secondary"
+                className="daisy-checkbox daisy-checkbox-secondary"
                 onClick={() => toggleSelect(set.uuid)}
               />
             </label>
-            <div className="tw:w-full">
+            <div className="w-full">
               <MsetCard
                 control={control}
                 href={`/account/data/sets/set?uuid=${set.uuid}`}
@@ -194,9 +192,9 @@ export const MsetCard = ({
   const s = sizes[size]
 
   const wrapperProps = {
-    className: `tw:bg-base-300 tw:aspect-square tw:h-${s} tw:w-${s} tw:mb-2 tw:grow tw:w-full
-      tw:hover:cursor-pointer tw:border-0 tw:opacity-80 tw:hover:opacity-100
-      tw:mx-auto tw:flex tw:flex-col tw:items-start tw:text-center tw:justify-between tw:rounded-none tw:md:rounded shadow`,
+    className: `bg-base-300 aspect-square h-${s} w-${s} mb-2 grow w-full
+      hover:cursor-pointer border-0 opacity-80 hover:opacity-100
+      mx-auto flex flex-col items-start text-center justify-between rounded-none md:rounded shadow`,
     style: {
       backgroundImage: `url(${imageStaticUrl({ type: 'set', id: set.uuid })})`,
       backgroundSize: 'cover',
@@ -217,11 +215,11 @@ export const MsetCard = ({
       set.measies,
       true
     )
-    const iconClasses = 'tw:w-8 tw:h-8 tw:p-1 tw:rounded-full tw:-mt-2 tw:-ml-2 tw:shadow'
+    const iconClasses = 'w-8 h-8 p-1 rounded-full -mt-2 -ml-2 shadow'
     icon = hasMeasies ? (
-      <OkIcon className={`${iconClasses} tw:bg-success tw:text-success-content`} stroke={4} />
+      <OkIcon className={`${iconClasses} bg-success text-success-content`} stroke={4} />
     ) : (
-      <NoIcon className={`${iconClasses} tw:bg-error tw:text-error-content`} stroke={3} />
+      <NoIcon className={`${iconClasses} bg-error text-error-content`} stroke={3} />
     )
     if (missing.length > 0) {
       const translated = missing.map((m) => measurementsTranslations[m])
@@ -230,7 +228,7 @@ export const MsetCard = ({
         const lastSpace = missingString.lastIndexOf(', ', maxLength)
         missingString = missingString.substring(0, lastSpace) + ', and more...'
       }
-      const measieClasses = 'tw:font-normal tw:text-xs'
+      const measieClasses = 'font-normal text-xs'
       missingMeasies = <span className={`${measieClasses}`}>{missingString}</span>
       linebreak = <br />
     }
@@ -239,7 +237,7 @@ export const MsetCard = ({
   const inner = (
     <>
       {icon}
-      <span className="tw:bg-neutral/50 tw:text-neutral-content tw:px-4 tw:w-full tw:py-2 tw:rounded tw:rounded-t-none tw:font-bold tw:leading-5">
+      <span className="bg-neutral/50 text-neutral-content px-4 w-full py-2 rounded rounded-t-none font-bold leading-5">
         {set.name}
         {linebreak}
         {missingMeasies}

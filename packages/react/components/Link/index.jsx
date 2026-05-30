@@ -59,11 +59,11 @@ const BaseLink = Link
 export const SuccessLink = ({ children, href, title = false, Link }) =>
   Link ? (
     <Link href={href} className={linkClasses} title={title ? title : ''}>
-      <span className="tw:text-success-content tw:hover:text-success-content">{children}</span>
+      <span className="text-success-content hover:text-success-content">{children}</span>
     </Link>
   ) : (
     <a href={href} className={linkClasses} title={title ? title : ''}>
-      <span className="tw:text-success-content tw:hover:text-success-content">{children}</span>
+      <span className="text-success-content hover:text-success-content">{children}</span>
     </a>
   )
 
@@ -73,7 +73,7 @@ export const SuccessLink = ({ children, href, title = false, Link }) =>
  * @component
  * @param {object} props - All component props
  * @param {JSX.Element} props.children - The component children, will be rendered inside the link
- * @param {string} [props.className = @freesewing/utils/linkClasses + "tw:text-success-content tw:hover:text-success-content"] - Any non-default CSS classes to apply
+ * @param {string} [props.className = @freesewing/utils/linkClasses + "text-success-content hover:text-success-content"] - Any non-default CSS classes to apply
  * @param {string} props.href - The URL to link to
  * @param {string} [props.title = false] - An optional link title
  * @param {JSX.Element} props.icon - An icon to render
@@ -82,7 +82,7 @@ export const SuccessLink = ({ children, href, title = false, Link }) =>
  */
 export const CardLink = ({
   children,
-  className = 'tw:bg-base-200 tw:text-base-content',
+  className = 'bg-base-200 text-base-content',
   href,
   title,
   icon,
@@ -93,15 +93,15 @@ export const CardLink = ({
   return (
     <Link
       href={href}
-      className={`tw:px-8 tw:py-10 tw:rounded-lg tw:block ${className}
-      tw:hover:bg-secondary/5 tw:shadow-lg tw:bg-base-200
-      tw:transition-color tw:duration-300 grow tw:hover:no-underline no-hover-decoration`}
+      className={`px-8 py-10 rounded-lg block ${className}
+      hover:bg-secondary/5 shadow-lg bg-base-200
+      transition-color duration-300 grow hover:no-underline no-hover-decoration`}
     >
-      <h2 className="tw:mb-4 tw:text-base-content tw:flex tw:flex-row tw:gap-4 tw:justify-between tw:items-center">
-        <span className="tw:text-base-content">{title}</span>
-        <span className="tw:shrink-0 tw:text-base-content">{icon}</span>
+      <h2 className="mb-4 text-base-content flex flex-row gap-4 justify-between items-center">
+        <span className="text-base-content">{title}</span>
+        <span className="shrink-0 text-base-content">{icon}</span>
       </h2>
-      <div className="tw:text-base-content">{children}</div>
+      <div className="text-base-content">{children}</div>
     </Link>
   )
 }

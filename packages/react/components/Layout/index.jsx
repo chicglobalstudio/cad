@@ -18,10 +18,10 @@ export const Layout = ({ children = [], crumbs = [], Link = false, title }) => {
 
   return (
     <BaseLayout>
-      <div className="tw:max-w-xl tw:w-full tw:mx-auto">
+      <div className="max-w-xl w-full mx-auto">
         <Breadcrumbs {...{ crumbs, title, Link }} />
-        <h1 className="tw:break-words">{title}</h1>
-        <div className="tw:xl:pl-4">{children}</div>
+        <h1 className="break-words">{title}</h1>
+        <div className="xl:pl-4">{children}</div>
       </div>
     </BaseLayout>
   )
@@ -36,7 +36,7 @@ export const Layout = ({ children = [], crumbs = [], Link = false, title }) => {
  * @returns {JSX.Element}
  */
 export const BaseLayout = ({ children }) => (
-  <div className="tw:flex tw:flex-row tw:items-start tw:w-full tw:justify-between tw:2xl:px-36 tw:xl:px-12 tw:px-4 tw:gap-0 tw:lg:gap-4 tw:xl:gap-8 3xl:tw:gap-12">
+  <div className="flex flex-row items-start w-full justify-between 2xl:px-36 xl:px-12 px-4 gap-0 lg:gap-4 xl:gap-8 3xl:gap-12">
     {children}
   </div>
 )
@@ -50,7 +50,7 @@ export const BaseLayout = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const BaseLayoutLeft = ({ children = [] }) => (
-  <div className="tw:max-w-96 tw:w-1/4 tw:hidden tw:lg:block tw:shrink-0 tw:my-8 tw:sticky tw:top-4 tw:max-h-screen tw:overflow-scroll">
+  <div className="max-w-96 w-1/4 hidden lg:block shrink-0 my-8 sticky top-4 max-h-screen overflow-scroll">
     {children}
   </div>
 )
@@ -64,9 +64,7 @@ export const BaseLayoutLeft = ({ children = [] }) => (
  * @returns {JSX.Element}
  */
 export const BaseLayoutRight = ({ children = [] }) => (
-  <div className="tw:max-w-96 tw:w-1/4 tw:hidden tw:xl:block tw:my-8 tw:sticky tw:top-2">
-    {children}
-  </div>
+  <div className="max-w-96 w-1/4 hidden xl:block my-8 sticky top-2">{children}</div>
 )
 
 /**
@@ -79,9 +77,7 @@ export const BaseLayoutRight = ({ children = [] }) => (
  * @returns {JSX.Element}
  */
 export const BaseLayoutProse = ({ children = [], wide = false }) => (
-  <div className={`tw:grow tw:w-full tw:m-auto tw:max-w-${wide ? 'full' : 'prose'} tw:my-8`}>
-    {children}
-  </div>
+  <div className={`grow w-full m-auto max-w-${wide ? 'full' : 'prose'} my-8`}>{children}</div>
 )
 
 /**
@@ -93,7 +89,7 @@ export const BaseLayoutProse = ({ children = [], wide = false }) => (
  * @returns {JSX.Element}
  */
 export const BaseLayoutWide = ({ children = [] }) => (
-  <div className="tw:grow tw:w-full tw:m-auto tw:my-8 tw:grow">{children}</div>
+  <div className="grow w-full m-auto my-8 grow">{children}</div>
 )
 
 /**
@@ -107,7 +103,7 @@ export const BaseLayoutWide = ({ children = [] }) => (
 export const NoTitleLayout = ({ children }) => {
   return (
     <BaseLayout>
-      <div className="tw:max-w-xl tw:w-full tw:mx-auto">
+      <div className="max-w-xl w-full mx-auto">
         <div>{children}</div>
       </div>
     </BaseLayout>

@@ -36,35 +36,35 @@ const flagIcons = {
 export const FlagTypeIcon = ({ type, size = 'md' }) => {
   const Icon = flagIcons[type] || FixmeIcon
 
-  if (size === 'sm') return <Icon className="tw:w-5 tw:h-6 tw:sm:w-6 tw:h-6" />
-  if (size === 'lg') return <Icon className="tw:w-8 tw:h-8" />
+  if (size === 'sm') return <Icon className="w-5 h-6 sm:w-6 h-6" />
+  if (size === 'lg') return <Icon className="w-8 h-8" />
 
-  return <Icon className="tw:w-6 tw:h-6" />
+  return <Icon className="w-6 h-6" />
 }
 
 export const FlagErrorIconHeader = () => (
-  <div className="tw:no-shrink tw:text-error">
+  <div className="no-shrink text-error">
     <FlagTypeIcon type="error" />
   </div>
 )
 export const FlagWarningIconHeader = () => (
-  <div className="tw:no-shrink tw:text-warning">
+  <div className="no-shrink text-warning">
     <FlagTypeIcon type="warning" />
   </div>
 )
 export const FlagNoteIconHeader = () => (
-  <div className="tw:no-shrink tw:text-secondary">
+  <div className="no-shrink text-secondary">
     <FlagTypeIcon type="note" />
   </div>
 )
 export const FlagTipIconHeader = () => (
-  <div className="tw:no-shrink tw:text-success">
+  <div className="no-shrink text-success">
     <FlagTypeIcon type="tip" />
   </div>
 )
 
 export const FlagWrapper = (props) => (
-  <div className="tw:flex tw:flex-col tw:gap-2 tw:items-start tw:bg-base-800 tw:px-4">
+  <div className="flex flex-col gap-2 items-start bg-base-800 px-4">
     <Flag {...props} />
   </div>
 )
@@ -85,7 +85,7 @@ export const Flag = ({ data, handleUpdate, strings }) => {
     data.suggest?.text && data.suggest?.update ? (
       btnIcon ? (
         <button
-          className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:flex tw:flex-row tw:items-center tw:gap-6"
+          className="daisy-btn daisy-btn-secondary daisy-btn-outline flex flex-row items-center gap-6"
           onClick={() => handleUpdate(data.suggest.update)}
         >
           {btnIcon}
@@ -93,7 +93,7 @@ export const Flag = ({ data, handleUpdate, strings }) => {
         </button>
       ) : (
         <button
-          className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:flex tw:flex-row tw:items-center"
+          className="daisy-btn daisy-btn-secondary daisy-btn-outline flex flex-row items-center"
           onClick={() => handleUpdate(data.suggest.update)}
         >
           {btnIcon}
@@ -122,12 +122,10 @@ export const Flag = ({ data, handleUpdate, strings }) => {
     : null
 
   return (
-    <div className="tw:first:mt-0 tw:last:mb-0 tw:grow md flag tw:flex tw:flex-col tw:gap-2">
+    <div className="first:mt-0 last:mb-0 grow md flag flex flex-col gap-2">
       {desc ? <Markdown>{strings[desc] || desc}</Markdown> : null}
       {notes ? <Markdown>{strings[notes] || notes}</Markdown> : null}
-      {button ? (
-        <div className="tw:mt-2 tw:w-full tw:flex tw:flex-row tw:justify-end">{button}</div>
-      ) : null}
+      {button ? <div className="mt-2 w-full flex flex-row justify-end">{button}</div> : null}
     </div>
   )
 }
@@ -151,12 +149,12 @@ export const FlagsAccordionEntries = ({ flags, update, strings, Design }) => {
         const FlagIconHeader = flagIconHeaders[flag.type] || FlagTipIconHeader
 
         return [
-          <div className="tw:w-full tw:flex tw:flex-row tw:gap2 tw:justify-between" key={i}>
-            <div className="tw:flex tw:flex-row tw:items-center tw:gap-2">
+          <div className="w-full flex flex-row gap2 justify-between" key={i}>
+            <div className="flex flex-row items-center gap-2">
               <FlagIconHeader />
-              <span className="tw:font-medium tw:text-left">{title}</span>
+              <span className="font-medium text-left">{title}</span>
             </div>
-            <span className="tw:uppercase tw:font-bold">{flag.type}</span>
+            <span className="uppercase font-bold">{flag.type}</span>
           </div>,
           <FlagWrapper
             key={key}

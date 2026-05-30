@@ -58,13 +58,13 @@ export const SignUp = ({ embed = false }) => {
     if (status === 201 && body.result === 'created') setResult('success')
     else if (status === 429) {
       setModal(
-        <ModalWrapper bg="tw:base-100 tw:lg:bg-base-300">
-          <div className="tw:bg-base-100 tw:rounded-lg tw:p-4 tw:lg:px-8 tw:max-w-xl">
+        <ModalWrapper bg="base-100 lg:bg-base-300">
+          <div className="bg-base-100 rounded-lg p-4 lg:px-8 max-w-xl">
             <h3>Your sign up request was rate limited</h3>
-            <p className="tw:text-lg">
+            <p className="text-lg">
               The backend returned status code 429 <b>Too Many Requests</b>
             </p>
-            <p className="tw:text-lg">
+            <p className="text-lg">
               This indicates that your request was <em>rate limited</em>. In other words, you have
               sent too many sign up requests in a short period of time.
             </p>
@@ -73,7 +73,7 @@ export const SignUp = ({ embed = false }) => {
               that this is not an error, but a deliberate throttling of sign up requests to fight
               bots and abuse.
             </p>
-            <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:p-8 tw:flex-wrap">
+            <div className="flex flex-row gap-4 items-center justify-center p-8 flex-wrap">
               <IconButton onClick={() => setResult(false)}>
                 <LeftIcon />
                 Back
@@ -84,22 +84,22 @@ export const SignUp = ({ embed = false }) => {
       )
     } else {
       setModal(
-        <ModalWrapper bg="tw:base-100 tw:lg:bg-base-300">
-          <div className="tw:bg-base-100 tw:rounded-lg tw:p-4 tw:lg:px-8 tw:max-w-xl tw:lg:shadow-lg">
+        <ModalWrapper bg="base-100 lg:bg-base-300">
+          <div className="bg-base-100 rounded-lg p-4 lg:px-8 max-w-xl lg:shadow-lg">
             <h3>An error occured while trying to process your request</h3>
-            <p className="tw:text-lg">
+            <p className="text-lg">
               Unfortunately, we cannot recover from this error, we need a human being to look into
               this.
             </p>
-            <p className="tw:text-lg">
+            <p className="text-lg">
               Feel free to try again, or reach out to support so we can assist you.
             </p>
-            <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:p-8 tw:flex-wrap">
+            <div className="flex flex-row gap-4 items-center justify-center p-8 flex-wrap">
               <IconButton onClick={() => setResult(false)}>
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="tw:daisy-btn-outline">
+              <IconButton href="/support" className="daisy-btn-outline">
                 <HelpIcon />
                 Contact support
               </IconButton>
@@ -111,12 +111,12 @@ export const SignUp = ({ embed = false }) => {
   }
 
   const Heading = embed
-    ? ({ children }) => <h2 className="tw:text-inherit">{children}</h2>
-    : ({ children }) => <h1 className="tw:text-inherit">{children}</h1>
+    ? ({ children }) => <h2 className="text-inherit">{children}</h2>
+    : ({ children }) => <h1 className="text-inherit">{children}</h1>
 
   return (
-    <div className="tw:w-full tw:my-16">
-      <Heading className="tw:text-inherit">
+    <div className="w-full my-16">
+      <Heading className="text-inherit">
         {result ? (
           result === 'success' ? (
             <span>Now check your inbox</span>
@@ -132,12 +132,12 @@ export const SignUp = ({ embed = false }) => {
         result === 'success' ? (
           <>
             <EmailHelp type="signup" />
-            <div className="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:gap-2 tw:mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
               <IconButton onClick={() => setResult(false)}>
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="tw:daisy-btn-outline">
+              <IconButton href="/support" className="daisy-btn-outline">
                 <HelpIcon />
                 Contact support
               </IconButton>
@@ -145,18 +145,18 @@ export const SignUp = ({ embed = false }) => {
           </>
         ) : (
           <>
-            <p className="tw:text-inherit tw:text-lg">
+            <p className="text-inherit text-lg">
               Unfortunately, we cannot recover from this error, we need a human being to look into
               this.
             </p>
-            <p className="tw:text-inherit tw:text-lg">
+            <p className="text-inherit text-lg">
               Feel free to try again, or reach out to support so we can assist you.
             </p>
-            <div className="tw:flex tw:flex-row tw:gap-4 tw:items-center tw:justify-center tw:p-8">
-              <button className="tw:daisy-btn tw:daisy-btn-ghost" onClick={() => setResult(false)}>
+            <div className="flex flex-row gap-4 items-center justify-center p-8">
+              <button className="daisy-btn daisy-btn-ghost" onClick={() => setResult(false)}>
                 Back
               </button>
-              <Link href="/support" className="tw:daisy-btn tw:daisy-btn-ghost">
+              <Link href="/support" className="daisy-btn daisy-btn-ghost">
                 Contact support
               </Link>
             </div>
@@ -164,8 +164,8 @@ export const SignUp = ({ embed = false }) => {
         )
       ) : (
         <>
-          <fieldset className="tw:daisy-fieldset tw:border-base-300 tw:border tw:rounded-box tw:p-4 tw:mb-4">
-            <legend className="tw:daisy-fieldset-legend">Join FreeSewing</legend>
+          <fieldset className="daisy-fieldset border-base-300 border rounded-box p-4 mb-4">
+            <legend className="daisy-fieldset-legend">Join FreeSewing</legend>
             <form onSubmit={signupHandler}>
               <EmailInput
                 id="signup-email"
@@ -179,18 +179,18 @@ export const SignUp = ({ embed = false }) => {
               <IconButton
                 onClick={signupHandler}
                 btnProps={{ type: 'submit' }}
-                className="tw:lg:w-full tw:grow tw:mt-2"
+                className="lg:w-full grow mt-2"
               >
                 <EmailIcon />
                 Send me an invite
               </IconButton>
             </form>
           </fieldset>
-          <IconButton color="neutral" href="/signin" className="tw:daisy-btn-lg tw:mt-4">
-            <span className="tw:hidden tw:md:block tw:text-neutral-content">
-              <KeyIcon className="tw:h-8 tw:w-8" />
+          <IconButton color="neutral" href="/signin" className="daisy-btn-lg mt-4">
+            <span className="hidden md:block text-neutral-content">
+              <KeyIcon className="h-8 w-8" />
             </span>
-            <span className="tw:text-neutral-content">Sign in here</span>
+            <span className="text-neutral-content">Sign in here</span>
           </IconButton>
         </>
       )}
@@ -239,7 +239,7 @@ export const SignUpConfirmation = () => {
   if (!check || !checkConfirmed)
     return (
       <>
-        <h1 className="tw:mt-24">Enter your confirmation code</h1>
+        <h1 className="mt-24">Enter your confirmation code</h1>
         <OtpInput onComplete={checkOtp} valid={checkConfirmed} />
         {check && check.length === 4 ? null : (
           <p>Enter the 4-digit confirmation code that was included in your FreeSewing invite.</p>
@@ -260,7 +260,7 @@ export const SignUpConfirmation = () => {
   return (
     <>
       <h1>One moment please</h1>
-      <Spinner className="tw:w-8 tw:h-8 tw:m-auto tw:animate-spin" />
+      <Spinner className="w-8 h-8 m-auto animate-spin" />
     </>
   )
 }

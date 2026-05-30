@@ -23,16 +23,16 @@ export const UndosView = ({ Design, update, state, config }) => {
   return (
     <>
       <HeaderMenu {...{ update, Design, config, state }} />
-      <div className="tw:text-left tw:mt-8 tw:mb-24 tw:px-4 tw:max-w-xl tw:mx-auto">
+      <div className="text-left mt-8 mb-24 px-4 max-w-xl mx-auto">
         <H1>Undo History</H1>
-        <p className="tw:mb-4">Time-travel through your recent pattern changes.</p>
+        <p className="mb-4">Time-travel through your recent pattern changes.</p>
         {steps.length < 1 ? (
           <Popout type="note">
             <h4>Your undo history is currently empty</h4>
             <p>When you make changes to your pattern, they will show up here.</p>
             <p>For example, you can click the button below to change the pattern rotation:</p>
             <button
-              className="tw:daisy-btn tw:daisy-btn-primary tw:capitalize"
+              className="daisy-btn daisy-btn-primary capitalize"
               onClick={() => update.settings('ui.rotate', settings.ui?.rotate ? 0 : 1)}
             >
               Example: Rotate pattern
@@ -44,7 +44,7 @@ export const UndosView = ({ Design, update, state, config }) => {
             <MiniTip>
               Click on any change to undo all changes up to, and including, that change.
             </MiniTip>
-            <div className="tw:flex tw:flex-col tw:gap-2 tw:mt-4">
+            <div className="flex flex-col gap-2 mt-4">
               {steps.map((step, index) => (
                 <UndoStep key={step.time} {...{ step, update, state, Design, index }} />
               ))}
@@ -99,8 +99,8 @@ export const UndoStep = ({ update, state, step, Design, compact = false, index =
   if (compact)
     return (
       <ButtonFrame dense onClick={() => update.restore(index, state._)}>
-        <div className="tw:flex tw:flex-row tw:items-center tw:align-start tw:gap-2 tw:w-full">
-          <UndoIcon text={index} className="tw:w-5 tw:h-5 tw:text-secondary" />
+        <div className="flex flex-row items-center align-start gap-2 w-full">
+          <UndoIcon text={index} className="w-5 h-5 text-secondary" />
           {data.msg ? data.msg : data.title}
         </div>
       </ButtonFrame>
@@ -109,18 +109,18 @@ export const UndoStep = ({ update, state, step, Design, compact = false, index =
   return (
     <>
       <ButtonFrame onClick={() => update.restore(index, state._)}>
-        <div className="tw:flex tw:flex-col tw:font-medium tw:items-end tw:w-full tw:-mb-2">
-          <div className="tw:text-sm tw:-mt-2 tw:italic">
+        <div className="flex flex-col font-medium items-end w-full -mb-2">
+          <div className="text-sm -mt-2 italic">
             <UndoStepTimeAgo step={step} />
           </div>
-          <div className="tw:flex tw:flex-row tw:items-center tw:justify-start tw:gap-2 tw:w-full tw:text-lg tw:-mt-2">
-            <span className="tw:opacity-70 tw:flex tw:flex-row tw:gap-1 tw:items-center tw:text-base">
+          <div className="flex flex-row items-center justify-start gap-2 w-full text-lg -mt-2">
+            <span className="opacity-70 flex flex-row gap-1 items-center text-base">
               {data.menu}
             </span>
             <span>&raquo;</span>
-            <span className="tw:flex tw:flex-row tw:gap-2 tw:items-center">{data.title}</span>
+            <span className="flex flex-row gap-2 items-center">{data.title}</span>
           </div>
-          <div className="tw:flex tw:flex-row tw:gap-1 tw:items-center tw:align-start tw:w-full">
+          <div className="flex flex-row gap-1 items-center align-start w-full">
             {data.msg ? (
               data.msg
             ) : (
@@ -128,8 +128,8 @@ export const UndoStep = ({ update, state, step, Design, compact = false, index =
                 <span className="">
                   {Array.isArray(data.newVal) ? data.newVal.join(', ') : data.newVal}
                 </span>
-                <LeftIcon className="tw:w-4 tw:h-4 tw:text-secondary tw:shrink-0" stroke={4} />
-                <span className="tw:line-through tw:decoration-1 tw:opacity-70">
+                <LeftIcon className="w-4 h-4 text-secondary shrink-0" stroke={4} />
+                <span className="line-through decoration-1 opacity-70">
                   {Array.isArray(data.oldVal) ? data.oldVal.join(', ') : data.oldVal}
                 </span>
               </>

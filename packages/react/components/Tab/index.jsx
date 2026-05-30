@@ -36,12 +36,12 @@ export const Tabs = ({ tabs = '', active = 0, children, withModal = false }) => 
   )
 
   return (
-    <div className="tw:border tw:border-base-300 tw:rounded-lg tw:pt-2">
-      <div className="tw:daisy-tabs tw:daisy-tabs-border" role="tablist">
+    <div className="border border-base-300 rounded-lg pt-2">
+      <div className="daisy-tabs daisy-tabs-border" role="tablist">
         {tablist.map((title, tabId) => {
-          const btnClasses = `tw:text-lg tw:font-bold tw:capitalize tw:daisy-tab tw:h-auto tw:grow tw:py-1 ${
-            activeTab === tabId ? 'tw:daisy-tab-active' : ''
-          } tw:border-b-2 tw:border-solid tw:border-x-0 tw:border-t-0 tw:bg-transparent`
+          const btnClasses = `text-lg font-bold capitalize daisy-tab h-auto grow py-1 ${
+            activeTab === tabId ? 'daisy-tab-active' : ''
+          } border-b-2 border-solid border-x-0 border-t-0 bg-transparent`
 
           return withModal && activeTab === tabId ? (
             <button
@@ -52,7 +52,7 @@ export const Tabs = ({ tabs = '', active = 0, children, withModal = false }) => 
                 setModal(
                   <ModalWrapper
                     flex="col"
-                    justify="top tw:lg:justify-center"
+                    justify="top lg:justify-center"
                     slideFrom="right"
                     fullWidth
                   >
@@ -61,8 +61,8 @@ export const Tabs = ({ tabs = '', active = 0, children, withModal = false }) => 
                 )
               }
             >
-              <span className="tw:pr-2">{title}</span>
-              <KioskIcon className="tw:w-6 tw:h-6 hover:tw:tw:text-secondary" />
+              <span className="pr-2">{title}</span>
+              <KioskIcon className="w-6 h-6 hover:text-secondary" />
             </button>
           ) : (
             <button key={tabId} className={btnClasses} onClick={() => setActiveTab(tabId)}>
@@ -71,7 +71,7 @@ export const Tabs = ({ tabs = '', active = 0, children, withModal = false }) => 
           )
         })}
       </div>
-      <div className="tw:p-4 tw:pb-2">{childrenWithTabSetter}</div>
+      <div className="p-4 pb-2">{childrenWithTabSetter}</div>
     </div>
   )
 }

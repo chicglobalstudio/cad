@@ -22,7 +22,7 @@ import {
 import { Fieldset } from '@freesewing/react/components/Input'
 import { MiniTip } from '@freesewing/react/components/Mini'
 
-const iconButtonClass = 'tw:daisy-btn tw:daisy-btn-xs tw:daisy-btn-ghost tw:px-0 tw:text-accent'
+const iconButtonClass = 'daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-accent'
 
 /**
  * A generic component for handling a menu item.
@@ -89,7 +89,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="tw:daisy-btn tw:daisy-btn-xs tw:daisy-btn-ghost tw:px-0 tw:text-success"
+        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
         onClick={() => modalDesignOptionHelp(Design.designConfig.data.id, name, setModal)}
         title="Show help for this design option"
       >
@@ -100,7 +100,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="tw:daisy-btn tw:daisy-btn-xs tw:daisy-btn-ghost tw:px-0 tw:text-success"
+        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
         onClick={() => modalCoreSettingHelp(name, setModal)}
         title="Show help for this core setting"
       >
@@ -111,7 +111,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="tw:daisy-btn tw:daisy-btn-xs tw:daisy-btn-ghost tw:px-0 tw:text-success"
+        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
         onClick={() => modalUiPreferenceHelp(name, setModal)}
         title="Show help for this UI preference"
       >
@@ -129,8 +129,8 @@ export const MenuItem = ({
         }}
       >
         <EditIcon
-          className={`tw:w-6 tw:h-6 ${
-            override ? 'tw:bg-secondary tw:text-secondary-content tw:rounded' : 'tw:text-secondary'
+          className={`w-6 h-6 ${
+            override ? 'bg-secondary text-secondary-content rounded' : 'text-secondary'
           }`}
         />
       </button>
@@ -155,10 +155,10 @@ export const MenuItem = ({
       <Fieldset
         label={false}
         id={config.name}
-        labelBR={<div className="tw:flex tw:flex-row tw:items-center tw:gap-2">{buttons}</div>}
+        labelBR={<div className="flex flex-row items-center gap-2">{buttons}</div>}
         labelBL={
           <span
-            className={`tw:text-sm tw:-mt-2 tw:block ${changed ? 'tw:text-accent' : 'tw:text-base-100-content'}`}
+            className={`text-sm -mt-2 block ${changed ? 'text-accent' : 'text-base-100-content'}`}
           >
             {changed ? 'This is a custom value' : 'This is the default value'}
           </span>
@@ -238,9 +238,9 @@ export const MenuItemGroup = ({
           : () => <span role="img">fixme-icon</span>
     const Value = item.isGroup
       ? () => (
-          <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:font-medium">
+          <div className="flex flex-row gap-2 items-center font-medium">
             {Object.keys(item).filter((i) => i !== 'isGroup').length}
-            <OptionsIcon className="tw:w-5 tw:h-5" />
+            <OptionsIcon className="w-5 h-5" />
           </div>
         )
       : isDesignOptionsGroup
@@ -250,14 +250,14 @@ export const MenuItemGroup = ({
           : () => <span>¯\_(ツ)_/¯</span>
 
     return [
-      <div className="tw:flex tw:flex-row tw:items-center tw:justify-between tw:w-full" key="a">
-        <div className="tw:flex tw:flex-row tw:items-center tw:gap-4 tw:w-full">
+      <div className="flex flex-row items-center justify-between w-full" key="a">
+        <div className="flex flex-row items-center gap-4 w-full">
           <ItemIcon />
-          <span className="tw:font-medium tw:capitalize">
+          <span className="font-medium capitalize">
             {item.title ? item.title : getItemLabel(i18n, itemName)}
           </span>
         </div>
-        <div className="tw:font-bold">
+        <div className="font-bold">
           <Value
             current={currentValues[itemName]}
             config={item}
@@ -323,14 +323,12 @@ export const MenuItemGroup = ({
  * @param  {String}  options.emoji   the emoji icon of the menu item
  */
 export const MenuItemTitle = ({ name, current = null, open = false, emoji = '', Icon = false }) => (
-  <div
-    className={`tw:flex tw:flex-row tw:gap-1 tw:items-center tw:w-full ${open ? '' : 'tw:justify-between'}`}
-  >
-    <span className="tw:font-medium tw:capitalize tw:flex tw:flex-row tw:gap-2">
+  <div className={`flex flex-row gap-1 items-center w-full ${open ? '' : 'justify-between'}`}>
+    <span className="font-medium capitalize flex flex-row gap-2">
       {Icon ? <Icon /> : <span role="img">{emoji}</span>}
       fixme: {name}
     </span>
-    <span className="tw:font-bold">{current}</span>
+    <span className="font-bold">{current}</span>
   </div>
 )
 
@@ -367,25 +365,22 @@ export const MenuButtonGroup = ({ structure, Button = false, Design, Icon, i18n 
             : () => <span role="img">fixme-icon</span>
       const Value = item.isGroup
         ? () => (
-            <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center tw:font-medium">
+            <div className="flex flex-row gap-2 items-center font-medium">
               {Object.keys(item).filter((i) => i !== 'isGroup').length}
-              <OptionsIcon className="tw:w-5 tw:h-5" />
+              <OptionsIcon className="w-5 h-5" />
             </div>
           )
         : null
 
       content.push([
-        <div
-          className="tw:flex tw:flex-row tw:items-center tw:justify-between tw:w-full tw:pl-0 tw:pr-4 tw:py-2"
-          key="a"
-        >
-          <div className="tw:flex tw:flex-row tw:items-center tw:gap-4 tw:w-full">
+        <div className="flex flex-row items-center justify-between w-full pl-0 pr-4 py-2" key="a">
+          <div className="flex flex-row items-center gap-4 w-full">
             <ItemIcon />
-            <span className="tw:font-medium tw:capitalize">
+            <span className="font-medium capitalize">
               {item.title ? item.title : getItemLabel(i18n, itemName)}
             </span>
           </div>
-          <div className="tw:font-bold">
+          <div className="font-bold">
             <Value config={item} Design={Design} />
           </div>
         </div>,
@@ -403,9 +398,5 @@ export const MenuButtonGroup = ({ structure, Button = false, Design, Icon, i18n 
     }
   }
 
-  return (
-    <div className="tw:flex tw:flex-col tw:gap-0.5 tw:ml-4">
-      {content.filter((item) => item !== null)}
-    </div>
-  )
+  return <div className="flex flex-col gap-0.5 ml-4">{content.filter((item) => item !== null)}</div>
 }

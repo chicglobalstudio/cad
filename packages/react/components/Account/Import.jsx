@@ -59,7 +59,7 @@ export const ImportSet = () => {
   }
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       <FileInput
         label="Measurements file (YAML / JSON)"
         update={uploadSet}

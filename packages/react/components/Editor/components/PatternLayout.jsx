@@ -24,15 +24,13 @@ export const PatternLayout = (props) => {
 
   return (
     <ZoomContextProvider>
-      <div className="tw:flex tw:flex-col tw:h-full">
+      <div className="flex flex-col h-full">
         <HeaderMenu
           state={props.state}
           {...{ update, Design, pattern, config, strings: props.strings }}
         />
-        <div className="tw:flex tw:lg:flex-row tw:grow tw:lg:max-h-[90vh] tw:max-h-[calc(100vh-3rem)] tw:h-full tw:py-2 tw:lg:mt-2">
-          <div className="tw:lg:w-2/3 tw:flex tw:flex-col tw:h-full tw:grow tw:p-2 tw:shadow tw:mx-2">
-            {props.output}
-          </div>
+        <div className="flex lg:flex-row grow lg:max-h-[90vh] max-h-[calc(100vh-3rem)] h-full py-2 lg:mt-2">
+          <div className="lg:w-2/3 flex flex-col h-full grow p-2 shadow mx-2">{props.output}</div>
           <PatternAsideMenu {...props} i18n={i18n} />
         </div>
       </div>
@@ -45,7 +43,7 @@ const PatternAsideMenu = (props) => {
   if (props.state.view === 'draft' || props.state.view === 'inspect')
     return (
       <PatternAsideWrapper>
-        <h5 className="tw:capitalize">{props.pattern.designConfig.data.id} Options</h5>
+        <h5 className="capitalize">{props.pattern.designConfig.data.id} Options</h5>
         <SideMenuUl>
           <DesignOptionsMenu {...props} />
         </SideMenuUl>
@@ -86,16 +84,14 @@ const PatternAsideMenu = (props) => {
 }
 
 const PatternAsideWrapper = ({ children }) => (
-  <div
-    className={`tw:hidden tw:md:block tw:w-1/3 tw:shrink tw:grow-0 tw:lg:p-4 tw:max-w-2xl tw:h-full tw:overflow-scroll`}
-  >
+  <div className={`hidden md:block w-1/3 shrink grow-0 lg:p-4 max-w-2xl h-full overflow-scroll`}>
     {children}
   </div>
 )
 
 export const SideMenuUl = ({ children }) => (
   <ul
-    className="tw:daisy-menu tw:daisy-dropdown-content tw:flex-nowrap tw:bg-base-200 tw:rounded-box tw:z-50 tw:w-full tw:p-0 tw:pl-0"
+    className="daisy-menu daisy-dropdown-content flex-nowrap bg-base-200 rounded-box z-50 w-full p-0 pl-0"
     style={{ padding: 0 }}
   >
     {children}

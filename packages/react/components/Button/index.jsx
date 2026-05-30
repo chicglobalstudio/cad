@@ -22,7 +22,7 @@ const handleCopied = (content, setCopied, setLoadingStatus, label, handler = fal
  * @component
  * @param {object} props - All component props
  * @param {JSX.element} props.children - The component children
- * @param {string} [props.btnClasses = 'tw:daisy-btn tw:daisy-btn-ghost tw:hover:border-transparent w:hover:border-transparent tw:hover:shadow-none'] - The content that should be copied to the clipboard
+ * @param {string} [props.btnClasses = 'daisy-btn daisy-btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none'] - The content that should be copied to the clipboard
  * @param {string} props.content - The content that should be copied to the clipboard
  * @param {string} props.label - The label to show when the content is copied
  * @param {function} [props.onCopy=false] - An optional handler to call after copying to the clipboard, receives content, label as parameters
@@ -34,31 +34,31 @@ export const CopyToClipboardButton = ({
   content,
   label = false,
   sup = false,
-  btnClasses = 'tw:daisy-btn tw:daisy-btn-ghost tw:hover:border-transparent w:hover:border-transparent tw:hover:shadow-none',
+  btnClasses = 'daisy-btn daisy-btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none',
   onCopy = false,
 }) => {
   const [copied, setCopied] = useState(false)
   const { setLoadingStatus } = useContext(LoadingStatusContext)
 
-  const style = sup ? 'tw:w-4 tw:h-4 tw:-mt-4 tw:-ml-1' : 'tw:w-5 tw:h-5'
+  const style = sup ? 'w-4 h-4 -mt-4 -ml-1' : 'w-5 h-5'
 
   return (
     <button
       className={
-        (copied ? 'tw:text-success ' : '') +
+        (copied ? 'text-success ' : '') +
         btnClasses +
-        ' tw:w-full tw:lg:w-auto tw:group tw:flex tw:flex-row tw:justify-between'
+        ' w-full lg:w-auto group flex flex-row justify-between'
       }
       onClick={() => handleCopied(content, setCopied, setLoadingStatus, label, onCopy)}
     >
       {sup ? children : null}
       {copied ? (
         <OkIcon
-          className={`${style} tw:text-success-content tw:bg-success tw:rounded-full tw:p-1`}
+          className={`${style} text-success-content bg-success rounded-full p-1`}
           stroke={4}
         />
       ) : (
-        <CopyIcon className={`${style} tw:text-inherit tw:group-hover:text-secondary`} />
+        <CopyIcon className={`${style} text-inherit group-hover:text-secondary`} />
       )}
       {sup ? null : children}
     </button>
@@ -89,7 +89,7 @@ export const IconButton = ({
   title = '',
 }) => {
   const allProps = {
-    className: `tw:daisy-btn-${color} hover:tw:text-${color}-content ${className}`,
+    className: `daisy-btn-${color} hover:text-${color}-content ${className}`,
     title: title,
     ...btnProps,
   }
@@ -98,15 +98,15 @@ export const IconButton = ({
 
   return onClick ? (
     <button {...allProps}>
-      <div className={`tw:text-${color}-content ${staticLinkClasses}`}>{children}</div>
+      <div className={`text-${color}-content ${staticLinkClasses}`}>{children}</div>
     </button>
   ) : (
     <a {...allProps}>
-      <div className={`tw:text-${color}-content ${staticLinkClasses}`}>{children}</div>
+      <div className={`text-${color}-content ${staticLinkClasses}`}>{children}</div>
     </a>
   )
 }
 
 const staticLinkClasses =
-  'tw:flex tw:flex-row tw:gap-2 tw:lg:gap-6 tw:items-center tw:grow ' +
-  'tw:justify-between tw:w-full tw:md:w-auto tw:daisy-btn tw:hover:no-underline tw:capitalize'
+  'flex flex-row gap-2 lg:gap-6 items-center grow ' +
+  'justify-between w-full md:w-auto daisy-btn hover:no-underline capitalize'

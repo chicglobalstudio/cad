@@ -14,14 +14,12 @@ import {
 /*
  * A component to display a row of data
  */
-export const DisplayRow = ({ title, children, keyWidth = 'tw:w-24' }) => (
-  <div className="tw:flex tw:flex-row tw:flex-wrap tw:items-center tw:lg:gap-4 tw:my-2 tw:w-full">
-    <div
-      className={`${keyWidth} tw:text-left tw:md:text-right tw:block tw:md:inline tw:font-bold tw:pr-4 tw:shrink-0`}
-    >
+export const DisplayRow = ({ title, children, keyWidth = 'w-24' }) => (
+  <div className="flex flex-row flex-wrap items-center lg:gap-4 my-2 w-full">
+    <div className={`${keyWidth} text-left md:text-right block md:inline font-bold pr-4 shrink-0`}>
       {title}
     </div>
-    <div className="tw:grow">{children}</div>
+    <div className="grow">{children}</div>
   </div>
 )
 
@@ -34,15 +32,12 @@ export const welcomeSteps = {
 }
 
 export const WelcomeDoneIcon = ({ href }) => (
-  <Link href={`/welcome/${href}`} className="tw:text-success tw:hover:text-secondary">
+  <Link href={`/welcome/${href}`} className="text-success hover:text-secondary">
     <WelcomeTopicIcon href={href} />
   </Link>
 )
 export const WelcomeTodoIcon = ({ href }) => (
-  <Link
-    href={`/welcome/${href}`}
-    className="tw:text-secondary tw:w-6 tw:h-6 tw:opacity-50 tw:hover:opacity-100"
-  >
+  <Link href={`/welcome/${href}`} className="text-secondary w-6 h-6 opacity-50 hover:opacity-100">
     <WelcomeTopicIcon href={href} />
   </Link>
 )
@@ -59,11 +54,11 @@ const WelcomeTopicIcon = (props) => {
 }
 
 const WelcomeDoingIcon = ({ href }) => (
-  <WelcomeTopicIcon href={href} className="tw:w-6 tw:h-6 tw:text-base-content" />
+  <WelcomeTopicIcon href={href} className="w-6 h-6 text-base-content" />
 )
 
 export const WelcomeIcons = ({ done = [], todo = [], current = '' }) => (
-  <div className="tw:m-auto tw:flex tw:flex-row tw:items-center tw:justify-center tw:gap-2">
+  <div className="m-auto flex flex-row items-center justify-center gap-2">
     {done.map((href) => (
       <WelcomeDoneIcon href={href} key={href} />
     ))}

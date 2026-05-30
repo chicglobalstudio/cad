@@ -11,9 +11,9 @@ import React from 'react'
  */
 export const NumberCircle = ({ nr, color = 'secondary' }) => (
   <span
-    className={`tw:p-2 tw:w-8 tw:h-8 tw:flex tw:flex-col tw:items-center tw:justify-center tw:shrink-0 tw:rounded-full tw:text-center tw:p-0 tw:py-2 tw:bg-${
+    className={`p-2 w-8 h-8 flex flex-col items-center justify-center shrink-0 rounded-full text-center p-0 py-2 bg-${
       color
-    } tw:text-${color}-content tw:border-2 tw:border-base-100`}
+    } text-${color}-content border-2 border-base-100`}
   >
     {nr}
   </span>

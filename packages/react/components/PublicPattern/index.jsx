@@ -81,7 +81,7 @@ export const PublicPattern = ({ uuid, Link }) => {
   const header = <PatternHeader {...{ pattern, Link, account, setModal, clone, backend }} />
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       {header}
       {control >= controlConfig.account.patterns.notes && (
         <>
@@ -99,18 +99,18 @@ export const PublicPattern = ({ uuid, Link }) => {
 const PatternHeader = ({ pattern, Link, account, setModal, clone, backend }) => (
   <>
     <h2>{pattern.name}</h2>
-    <div className="tw:flex tw:flex-row tw:flex-wrap tw:gap-2 tw:text-sm tw:items-center tw:mb-2">
+    <div className="flex flex-row flex-wrap gap-2 text-sm items-center mb-2">
       <KeyVal k="UUID" val={pattern.uuid} color="secondary" />
       <KeyVal k="Created" val={<TimeAgo iso={pattern.createdAt} />} color="secondary" />
       <KeyVal k="Updated" val={<TimeAgo iso={pattern.updatedAt} />} color="secondary" />
     </div>
-    <div className="tw:flex tw:flex-wrap tw:md:flex-nowrap tw:flex-row tw:gap-2 tw:w-full">
-      <div className="tw:w-full tw:md:w-96 tw:shrink-0">
+    <div className="flex flex-wrap md:flex-nowrap flex-row gap-2 w-full">
+      <div className="w-full md:w-96 shrink-0">
         <PatternCard pattern={pattern} size="md" Link={Link} />
       </div>
-      <div className="tw:flex tw:flex-col tw:justify-end tw:gap-2 tw:mb-2 tw:grow">
+      <div className="flex flex-col justify-end gap-2 mb-2 grow">
         {account.control > 3 ? (
-          <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
+          <div className="flex flex-row gap-2 items-center">
             <BadgeLink label="JSON" href={`${backend.url}/patterns/${pattern.uuid}.json`} />
             <BadgeLink label="YAML" href={`${backend.url}/patterns/${pattern.uuid}.yaml`} />
           </div>
@@ -120,25 +120,25 @@ const PatternHeader = ({ pattern, Link, account, setModal, clone, backend }) => 
         <button
           onClick={() =>
             setModal(
-              <ModalWrapper flex="col" justify="top tw:lg:justify-center" slideFrom="right">
+              <ModalWrapper flex="col" justify="top lg:justify-center" slideFrom="right">
                 <img src={imageCdnUrl({ type: 'pattern', id: pattern.uuid })} />
               </ModalWrapper>
             )
           }
-          className={`tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline ${horFlexClasses}`}
+          className={`daisy-btn daisy-btn-secondary daisy-btn-outline ${horFlexClasses}`}
         >
           <ShowcaseIcon />
           Show Image
         </button>
         <button
           onClick={() => (window.location = patternUrlFromState(pattern, true))}
-          className={`tw:daisy-btn tw:daisy-btn-primary ${horFlexClasses}`}
+          className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
         >
           <FreeSewingIcon /> View Pattern
         </button>
         {account.control > 3 && account.username ? (
           <button
-            className={`tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline ${horFlexClasses}`}
+            className={`daisy-btn daisy-btn-primary daisy-btn-outline ${horFlexClasses}`}
             onClick={clone}
           >
             <CloneIcon /> Clone Pattern

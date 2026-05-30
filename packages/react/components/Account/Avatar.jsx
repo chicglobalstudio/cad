@@ -53,12 +53,12 @@ export const Avatar = ({ welcome = false, Link = false }) => {
   const nextHref = '/docs/about/'
 
   return (
-    <div className="tw:w-full">
+    <div className="w-full">
       {!welcome || img !== false ? (
         <img
           alt="img"
           src={img || imageStaticUrl({ type: 'user', id: account.uuid })}
-          className="tw:shadow tw:mb-4"
+          className="shadow mb-4"
         />
       ) : null}
       <PassiveImageInput
@@ -75,17 +75,17 @@ export const Avatar = ({ welcome = false, Link = false }) => {
             <SaveIcon />
             Save
           </IconButton>
-          <IconButton href={nextHref} className="tw:mt-4 tw:block">
+          <IconButton href={nextHref} className="mt-4 block">
             <RightIcon stroke={3} /> Continue
           </IconButton>
           {welcomeSteps[account.control].length > 0 ? (
             <>
               <progress
-                className="tw:progress tw:progress-primary tw:w-full tw:mt-12"
+                className="progress progress-primary w-full mt-12"
                 value={700 / welcomeSteps[account.control].length}
                 max="100"
               ></progress>
-              <span className="tw:pt-4 tw:text-sm tw:font-bold tw:opacity-50">
+              <span className="pt-4 text-sm font-bold opacity-50">
                 7 / {welcomeSteps[account.control].length}
               </span>
               <WelcomeIcons
@@ -98,11 +98,8 @@ export const Avatar = ({ welcome = false, Link = false }) => {
         </>
       ) : (
         <>
-          <p className="tw:text-right">
-            <button
-              className="tw:daisy-btn tw:daisy-btn-primary tw:w-full tw:lg:w-auto tw:mt-4"
-              onClick={save}
-            >
+          <p className="text-right">
+            <button className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-4" onClick={save}>
               <SaveIcon /> Save Avatar
             </button>
           </p>

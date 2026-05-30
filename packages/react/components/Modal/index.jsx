@@ -3,10 +3,10 @@ import { ModalContext } from '@freesewing/react/context/Modal'
 import { CloseIcon } from '@freesewing/react/components/Icon'
 
 const slideClasses = {
-  left: 'tw:-translate-x-full',
-  right: 'tw:translate-x-full',
-  top: 'tw:-translate-y-full',
-  bottom: 'tw:translate-y-full',
+  left: '-translate-x-full',
+  right: 'translate-x-full',
+  top: '-translate-y-full',
+  bottom: 'translate-y-full',
 }
 
 /**
@@ -57,8 +57,8 @@ export const ModalWrapper = ({
 
   // CSS classes for animation
   const animation = animate
-    ? `tw:lg:opacity-0 ${slideClasses[slideFrom]} tw:lg:translate-x-0 tw:lg:translate-y-0`
-    : 'tw:opacity-100 tw:translate-none'
+    ? `lg:opacity-0 ${slideClasses[slideFrom]} lg:translate-x-0 lg:translate-y-0`
+    : 'opacity-100 translate-none'
 
   const stopClick = (evt) => {
     /*
@@ -70,10 +70,10 @@ export const ModalWrapper = ({
 
   return (
     <div
-      className={`tw:fixed tw:top-0 tw:left-0 tw:m-0 tw:p-0 tw:shadow tw:w-full tw:h-screen
-        tw:transform-all tw:duration-150 ${animation}
-        tw:bg-${bg}/${bgOpacity} tw:hover:cursor-pointer
-        tw:flex tw:flex-${flex} tw:justify-${justify} tw:items-${items} tw:lg:p-12 tw:backdrop-blur-md`}
+      className={`fixed top-0 left-0 m-0 p-0 shadow w-full h-screen
+        transform-all duration-150 ${animation}
+        bg-${bg}/${bgOpacity} hover:cursor-pointer
+        flex flex-${flex} justify-${justify} items-${items} lg:p-12 backdrop-blur-md`}
       onClick={close}
       style={{ zIndex: 250 }}
     >
@@ -82,16 +82,16 @@ export const ModalWrapper = ({
       ) : (
         <div
           onClick={keepOpenOnClick ? stopClick : null}
-          className={`tw:z-30 tw:bg-base-100 tw:p-4 tw:lg:px-8 tw:lg:rounded-lg tw:lg:shadow-lg tw:max-h-full tw:overflow-auto tw:hover:cursor-default ${
-            fullWidth ? 'tw:w-full' : ''
-          } ${wide ? 'tw:max-w-5xl tw:w-full' : ''} `}
+          className={`z-30 bg-base-100 p-4 lg:px-8 lg:rounded-lg lg:shadow-lg max-h-full overflow-auto hover:cursor-default ${
+            fullWidth ? 'w-full' : ''
+          } ${wide ? 'max-w-5xl w-full' : ''} `}
         >
           {children}
           <button
-            className="tw:fixed tw:bottom-2 tw:right-2 tw:daisy-btn tw:daisy-btn-neutral tw:daisy-btn-circle tw:lg:hidden"
+            className="fixed bottom-2 right-2 daisy-btn daisy-btn-neutral daisy-btn-circle lg:hidden"
             onClick={close}
           >
-            <CloseIcon className="tw:w-8 tw:h-8" />
+            <CloseIcon className="w-8 h-8" />
           </button>
         </div>
       )}

@@ -25,13 +25,13 @@ export const DocsView = ({ state, config, update }) => {
   return (
     <>
       <HeaderMenu state={state} {...{ config, update }} />
-      <div className="tw:m-auto tw:mt-8 tw:max-w-2xl tw:px-4 tw:mb-8">
+      <div className="m-auto mt-8 max-w-2xl px-4 mb-8">
         <H1>Documentation</H1>
         {state?.design ? (
           <>
             <H2>Design Documentation</H2>
             <Popout type="link" compact dense>
-              <div className="tw:font-bold tw:py-1">
+              <div className="font-bold py-1">
                 <a
                   className={linkClasses}
                   href={relPath(`docs/designs/${state.design}`)}
@@ -39,7 +39,7 @@ export const DocsView = ({ state, config, update }) => {
               </div>
             </Popout>
             <button
-              className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:mt-4"
+              className="daisy-btn daisy-btn-secondary daisy-btn-outline mt-4"
               onClick={() => modalDocsHelp(`docs/designs/${state.design}`, setModal)}
             >
               Open without leaving the Editor
@@ -48,7 +48,7 @@ export const DocsView = ({ state, config, update }) => {
         ) : null}
         <H2>Editor Documentation</H2>
         <Popout type="link" compact dense>
-          <div className="tw:font-bold tw:py-1">
+          <div className="font-bold py-1">
             <a
               className={linkClasses}
               href={relPath('docs/editor')}
@@ -56,7 +56,7 @@ export const DocsView = ({ state, config, update }) => {
           </div>
         </Popout>
         <button
-          className="tw:daisy-btn tw:daisy-btn-secondary tw:daisy-btn-outline tw:mt-4"
+          className="daisy-btn daisy-btn-secondary daisy-btn-outline mt-4"
           onClick={() => modalDocsHelp(`docs/editor`, setModal)}
         >
           Open without leaving the Editor

@@ -34,11 +34,11 @@ export const Export = () => {
   }
 
   return (
-    <div className="tw:max-w-xl">
+    <div className="max-w-xl">
       {link ? (
         <Popout type="link">
           <h5>Your data was exported and is available for download at the following location:</h5>
-          <p className="tw:text-lg">
+          <p className="text-lg">
             <WebLink href={link}>{link}</WebLink>
           </p>
         </Popout>

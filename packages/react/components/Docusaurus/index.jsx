@@ -153,12 +153,12 @@ const AccountNavbarItem = ({ Link }) => {
 
 const SimpleNavbarItem = ({ label, Icon, href, Link }) => (
   <Link
-    className="tw:daisy-btn tw:daisy-btn-ghost tw:hover:no-underline tw:hover:text-base-content custom-navbar-item no-hover-decoration"
+    className="daisy-btn daisy-btn-ghost hover:no-underline hover:text-base-content custom-navbar-item no-hover-decoration"
     href={href}
   >
-    <div className="tw:flex tw:flex-row tw:gap-2 tw:items-center">
-      <Icon className="tw:w-6 tw:h-6 tw:text-base-content" />
-      <span className="tw:text-lg tw:text-base-content">{label}</span>
+    <div className="flex flex-row gap-2 items-center">
+      <Icon className="w-6 h-6 text-base-content" />
+      <span className="text-lg text-base-content">{label}</span>
     </div>
   </Link>
 )

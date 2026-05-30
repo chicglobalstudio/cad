@@ -12,13 +12,9 @@ import { BulletIcon } from '@freesewing/react/components/Icon'
  */
 export const ControlScore = ({ control }) =>
   control ? (
-    <div className={`tw:flex tw:flex-row tw:items-center tw:text-base-content`}>
+    <div className={`flex flex-row items-center text-base-content`}>
       {Object.keys(controlDesc).map((score) => (
-        <BulletIcon
-          fill={control >= score ? true : false}
-          className="tw:w-6 tw:h-6 tw:-ml-1"
-          key={score}
-        />
+        <BulletIcon fill={control >= score ? true : false} className="w-6 h-6 -ml-1" key={score} />
       ))}
     </div>
   ) : null

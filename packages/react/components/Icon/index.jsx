@@ -12,7 +12,7 @@ const page =
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -21,7 +21,7 @@ const page =
  * @returns {JSX.Element}
  */
 export const IconWrapper = ({
-  className = 'tw:w-6 tw:h-6',
+  className = 'w-6 h-6',
   stroke = 2,
   children = null,
   fill = false,
@@ -50,7 +50,7 @@ export const IconWrapper = ({
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -69,7 +69,7 @@ export const ApplyIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -88,7 +88,7 @@ export const AsideIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -107,7 +107,7 @@ export const BeakerIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -116,7 +116,7 @@ export const BeakerIcon = (props) => (
  * @returns {JSX.Element}
  */
 export const BackIcon = (props) => (
-  <IconWrapper {...props} className={`${props.className || 'tw:w-6 tw:h-6'} tw:-rotate-45`}>
+  <IconWrapper {...props} className={`${props.className || 'w-6 h-6'} -rotate-45`}>
     <path d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
   </IconWrapper>
 )
@@ -126,7 +126,7 @@ export const BackIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -135,7 +135,7 @@ export const BackIcon = (props) => (
  * @returns {JSX.Element}
  */
 export const BoolNoIcon = ({ size = 6 }) => (
-  <NoIcon className={`tw:w-${size} tw:h-${size} tw:text-error`} stroke={4} />
+  <NoIcon className={`w-${size} h-${size} text-error`} stroke={4} />
 )
 
 /**
@@ -143,7 +143,7 @@ export const BoolNoIcon = ({ size = 6 }) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -152,7 +152,7 @@ export const BoolNoIcon = ({ size = 6 }) => (
  * @returns {JSX.Element}
  */
 export const BoolYesIcon = ({ size = 6 }) => (
-  <OkIcon className={`tw:w-${size} tw:h-${size} tw:text-success`} stroke={4} />
+  <OkIcon className={`w-${size} h-${size} text-success`} stroke={4} />
 )
 
 /**
@@ -160,7 +160,7 @@ export const BoolYesIcon = ({ size = 6 }) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -179,7 +179,7 @@ export const BookmarkIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -198,7 +198,7 @@ export const BulletIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -217,7 +217,7 @@ export const ChatIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -242,7 +242,7 @@ export const CircleIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -261,7 +261,7 @@ export const CisFemaleIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -280,7 +280,7 @@ export const CisMaleIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -299,7 +299,7 @@ export const CloneIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -318,7 +318,7 @@ export const CloseIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -337,7 +337,7 @@ export const CodeIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -356,7 +356,7 @@ export const CompactIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -375,7 +375,7 @@ export const CompareIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -394,7 +394,7 @@ export const ControlIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -413,7 +413,7 @@ export const CopyIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -435,7 +435,7 @@ export const CoverPageIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -454,7 +454,7 @@ export const CuratedMeasurementsSetIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -473,7 +473,7 @@ export const DesignIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -492,7 +492,7 @@ export const DetailIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -511,7 +511,7 @@ export const DocsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -535,7 +535,7 @@ export const DownIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -554,7 +554,7 @@ export const DownloadIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -573,7 +573,7 @@ export const EditIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -592,7 +592,7 @@ export const EmailIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -611,7 +611,7 @@ export const ErrorIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -630,7 +630,7 @@ export const ExpandIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -656,7 +656,7 @@ export const ExportIcon = (props) => (
  * @returns {JSX.Element}
  */
 export const FailureIcon = ({ size = 6 }) => (
-  <NoIcon className={`tw:w-${size} tw:h-${size} tw:text-secondary-content`} stroke={4} />
+  <NoIcon className={`w-${size} h-${size} text-secondary-content`} stroke={4} />
 )
 
 /**
@@ -664,7 +664,7 @@ export const FailureIcon = ({ size = 6 }) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -683,7 +683,7 @@ export const FilterIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -702,7 +702,7 @@ export const FingerprintIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -721,7 +721,7 @@ export const FixmeIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -740,7 +740,7 @@ export const FlagIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -759,7 +759,7 @@ export const FlipIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -778,7 +778,7 @@ export const FreeSewingIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -798,7 +798,7 @@ export const GaugeIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -821,7 +821,7 @@ export const CodebergIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -840,7 +840,7 @@ export const GoogleIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -859,7 +859,7 @@ export const GroupIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -878,7 +878,7 @@ export const HeartIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -897,7 +897,7 @@ export const HelpIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -917,7 +917,7 @@ export const IncludeIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -936,7 +936,7 @@ export const KeyIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -955,7 +955,7 @@ export const KioskIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -974,7 +974,7 @@ export const LeftIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -993,7 +993,7 @@ export const LinkIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1012,7 +1012,7 @@ export const ListIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1031,7 +1031,7 @@ export const LockIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1050,7 +1050,7 @@ export const MarginIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1069,7 +1069,7 @@ export const MastodonIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1088,7 +1088,7 @@ export const MeasurementsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1107,7 +1107,7 @@ export const MeasurementsSetIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1126,7 +1126,7 @@ export const MenuIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1145,7 +1145,7 @@ export const NewMeasurementsSetIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1164,7 +1164,7 @@ export const NewPatternIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1183,7 +1183,7 @@ export const NewsletterIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1202,7 +1202,7 @@ export const NoIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1221,7 +1221,7 @@ export const OkIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1240,7 +1240,7 @@ export const OptionsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1266,7 +1266,7 @@ export const PageMarginIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1286,7 +1286,7 @@ export const PageOrientationIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1306,7 +1306,7 @@ export const PageSizeIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1329,7 +1329,7 @@ export const PaperlessIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1348,7 +1348,7 @@ export const PatternIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1367,7 +1367,7 @@ export const PlusIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1386,7 +1386,7 @@ export const PrintIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1405,7 +1405,7 @@ export const PrivacyIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1424,7 +1424,7 @@ export const ReloadIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1443,7 +1443,7 @@ export const ResetIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1462,7 +1462,7 @@ export const ResetAllIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1481,7 +1481,7 @@ export const RightIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1500,7 +1500,7 @@ export const RocketIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1524,7 +1524,7 @@ export const RotateIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1543,7 +1543,7 @@ export const RssIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1562,7 +1562,7 @@ export const SaveIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1581,7 +1581,7 @@ export const SaveAsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1601,7 +1601,7 @@ export const SaIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1622,7 +1622,7 @@ export const ScaleIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1641,7 +1641,7 @@ export const SearchIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1661,7 +1661,7 @@ export const SettingsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1680,7 +1680,7 @@ export const ShieldIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1700,7 +1700,7 @@ export const ShowcaseIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1719,7 +1719,7 @@ export const SignoutIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1730,10 +1730,10 @@ export const SignoutIcon = (props) => (
 export const SpinnerIcon = (props) => (
   <IconWrapper
     {...props}
-    className={`${props.className ? props.className : 'tw:h-6 tw:w-6'} tw:animate-spin`}
+    className={`${props.className ? props.className : 'h-6 w-6'} animate-spin`}
   >
     <circle
-      className="tw:opacity-25"
+      className="opacity-25"
       cx="12"
       cy="12"
       r="10"
@@ -1741,7 +1741,7 @@ export const SpinnerIcon = (props) => (
       strokeWidth="4"
     ></circle>
     <path
-      className="tw:opacity-85"
+      className="opacity-85"
       fill="currentColor"
       stroke="none"
       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
@@ -1760,7 +1760,7 @@ export const SpinnerIcon = (props) => (
  * @returns {JSX.Element}
  */
 export const SuccessIcon = ({ size = 6 }) => (
-  <OkIcon className={`tw:w-${size} tw:h-${size} tw:text-secondary-content`} stroke={4} />
+  <OkIcon className={`w-${size} h-${size} text-secondary-content`} stroke={4} />
 )
 
 /**
@@ -1768,7 +1768,7 @@ export const SuccessIcon = ({ size = 6 }) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1787,7 +1787,7 @@ export const TipIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1806,7 +1806,7 @@ export const TrashIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1825,7 +1825,7 @@ export const UiIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1859,7 +1859,7 @@ export const UndoIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1882,7 +1882,7 @@ export const UnitsIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1906,7 +1906,7 @@ export const UpIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1925,7 +1925,7 @@ export const UploadIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1944,7 +1944,7 @@ export const UserIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1963,7 +1963,7 @@ export const UxIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -1982,7 +1982,7 @@ export const WarningIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -2001,7 +2001,7 @@ export const WrenchIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -2020,7 +2020,7 @@ export const XrayIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon
@@ -2039,7 +2039,7 @@ export const ZoomInIcon = (props) => (
  *
  * @component
  * @param {object} props - All component props
- * @param {boolean} [props.className = 'tw:m-6 tw:h-6'] - The CSS classes to apply to the SVG element
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
  * @param {number} [props.stroke = 2] - The stroke width
  * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
  * @param {boolean} [props.fill = false] - Whether or not to fill the icon

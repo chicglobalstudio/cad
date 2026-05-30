@@ -28,9 +28,9 @@ export const EditSettingsView = (props) => {
   return (
     <>
       <HeaderMenu state={state} {...{ config, update }} />
-      <div className="tw:m-auto tw:mt-8 tw:max-w-4xl tw:px-4 tw:mb-8">
+      <div className="m-auto mt-8 max-w-4xl px-4 mb-8">
         <H1>Edit settings by hand</H1>
-        <p className="tw:mb-4">
+        <p className="mb-4">
           You can hand-edit your pattern settings below.
           <br />
           The changes will not take effect until you click the <b>Save Settings</b> button at the
@@ -112,22 +112,22 @@ export const PrimedSettingsEditor = (props) => {
         <>
           <H4>You have made changes</H4>
           <p>Your settings have been edited, and are now different from the editor settings.</p>
-          <div className="tw:grid tw:grid-cols-1 tw:lg:grid-cols-3 tw:gap-2 tw:w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 w-full">
             <button
-              className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline"
+              className="daisy-btn daisy-btn-primary daisy-btn-outline"
               onClick={() => setShowDelta(!showDelta)}
             >
               {showDelta ? 'Hide' : 'Show'} Changes
             </button>
             <button
-              className="tw:daisy-btn tw:daisy-btn-primary tw:flex tw:flex-row tw:items-center tw:justify-between"
+              className="daisy-btn daisy-btn-primary flex flex-row items-center justify-between"
               onClick={save}
             >
               <OkIcon stroke={3} />
               Save Settings
             </button>
             <button
-              className="tw:daisy-btn tw:daisy-btn-error tw:daisy-btn-outline tw:flex tw:flex-row tw:items-center tw:justify-between"
+              className="daisy-btn daisy-btn-error daisy-btn-outline flex flex-row items-center justify-between"
               onClick={revert}
             >
               <ResetIcon />
@@ -135,7 +135,7 @@ export const PrimedSettingsEditor = (props) => {
             </button>
           </div>
           {showDelta ? (
-            <div className="tw:my-4 tw:w-full tw:overflow-scroll">
+            <div className="my-4 w-full overflow-scroll">
               <DiffViewer
                 oldValue={yaml.stringify(stateSettings)}
                 newValue={yaml.stringify(settings)}
