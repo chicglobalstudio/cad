@@ -337,7 +337,7 @@ function draftPaulBack({
   // This breaks the samples for reason not clear. See #
   // points.anchor = points.fork.clone()
 
-  paths.template = drawPath().addClass('help')
+  paths.template = drawPath().addClass('help').hide()
   //
   paths.saBase = drawPath(true)
   paths.seam = paths.saBase
