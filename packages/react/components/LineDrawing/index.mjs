@@ -44,6 +44,7 @@ import { Sandy, SandyFront } from './sandy.mjs'
 import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
 import { Shelly, ShellyFront } from './shelly.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
+import { Simone, SimoneFront } from './simone.mjs'
 import { Shin, ShinFront } from './shin.mjs'
 import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.mjs'
 import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
@@ -108,13 +109,13 @@ export const lineDrawingsFront = {
   onyx: OnyxFront,
   otis: OtisFront,
   penelope: PenelopeFront,
-  percy: PercyFront,
   sabrina: SabrinaFront,
   sandy: SandyFront,
   sarah: SarahFront,
   shelly: ShellyFront,
   shin: ShinFront,
   simon: SimonFront,
+  simone: SimoneFront,
   skully: SkullyFront,
   sven: SvenFront,
   sophie: SophieFront,
@@ -169,6 +170,7 @@ export const lineDrawingsBack = {
   sabrina: SabrinaBack,
   sarah: SarahBack,
   simon: SimonBack,
+  simone: SimonBack,
   /* skully: SkullyBack, */
   sophie: SophieBack,
   teagan: TeaganBack,
@@ -237,6 +239,7 @@ export const lineDrawings = {
   shelly: Shelly,
   skully: Skully,
   simon: Simon,
+  simone: Simone,
   sophie: Sophie,
   sven: Sven,
   teagan: Teagan,
