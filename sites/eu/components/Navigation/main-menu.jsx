@@ -43,10 +43,12 @@ const MainMenuTopLevelItem = ({ page }) => {
   const css = [...navClasses]
   // Add specific classes based on context
   const active = pathname.split('/')[1] === page.section
+  let current = false
   if (active) {
     // We're in the current section, but is it this actual page?
     // Note that path is without the trailing slash
     if (path === page.path) {
+      current = true
       css.push('bg-primary bg-opacity-30 font-bold text-base-content')
     } else {
       css.push('text-base-content')
@@ -59,8 +61,8 @@ const MainMenuTopLevelItem = ({ page }) => {
   return (
     <>
       <Link href={page.path} title={page.title} className={css.join(' ')}>
-        <TitleSpan page={page} />
-        <IconDiv page={page} />
+        <TitleSpan page={page} active current />
+        <IconDiv page={page} active current />
       </Link>
       {page.children && Object.keys(page.children).length > 0 && active
         ? Object.entries(page.children).map(([subPath, subPage]) => (
@@ -84,7 +86,9 @@ const MainMenuSubLevelItem = ({ page, path }) => {
   // Base style for our link
   const css = [...navClasses, 'italic text-base-content']
   // We're in the current section, but is it this actual page?
+  let current = false
   if (path === page.path) {
+    current = true
     css.push('bg-primary bg-opacity-30 font-bold')
   } else {
     css.push('font-thin text-sm italic')
@@ -93,8 +97,8 @@ const MainMenuSubLevelItem = ({ page, path }) => {
   // Now return
   return (
     <Link href={page.path} title={page.title} className={css.join(' ')}>
-      <TitleSpan page={page} sub />
-      <IconDiv page={page} sub stroke={1.25} />
+      <TitleSpan {...{ current, page }} sub />
+      <IconDiv {...{ current, page }} stroke={1.25} sub />
     </Link>
   )
 }
@@ -105,11 +109,18 @@ const MainMenuSubLevelItem = ({ page, path }) => {
  * @component
  * @param {object} props - All component props are passed through
  * @param {object} props.page - The page object from the site structure tree
+ * @param {boolean} props.sub - True if it is a sub (second level) menu entry
+ * @param {boolean} props.current - Whether this represents the current page
+ * @param {number} props.stroke - The stroke value to use for the icon
  * @returns {JSX.Element}
  */
-const IconDiv = ({ page, stroke = 2 }) => (
+const IconDiv = ({ page, sub = false, current = false, stroke = 2 }) => (
   <div className="-mr-4 w-12 text-center flex items-center justify-center">
-    <AutoPageIcon path={page.path} stroke={stroke} className="w-6 h-6 shrink-0 grow-0" />
+    <AutoPageIcon
+      path={page.path}
+      stroke={stroke}
+      className={`${sub ? 'w-4 h-4 mr-4' : 'w-6 h-6'} shrink-0 grow-0 ${current ? 'text-primary-content' : ''}`}
+    />
   </div>
 )
 
@@ -120,10 +131,15 @@ const IconDiv = ({ page, stroke = 2 }) => (
  * @param {object} props - All component props are passed through
  * @param {object} props.page - The page object from the site structure tree
  * @param {boolean} props.sub - True if it is a sub (second level) menu entry
+ * @param {boolean} props.current - Whether this represents the current page
  * @returns {JSX.Element}
  */
-const TitleSpan = ({ page, sub = false }) => (
-  <span className={`block grow text-left ${sub ? 'pl-4' : 'pl-0'}`}>{page.title}</span>
+const TitleSpan = ({ page, sub = false, current = false }) => (
+  <span
+    className={`block grow text-left ${sub ? 'pl-4 font-medium' : 'pl-0'} ${current ? 'text-primary-content' : ''}`}
+  >
+    {page.title}
+  </span>
 )
 
 /**
