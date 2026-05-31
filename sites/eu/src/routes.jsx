@@ -8,6 +8,7 @@
  */
 import { Routes, Route } from 'react-router'
 import { lazy, Suspense } from 'react'
+import { PageWrapper } from 'components/Layout'
 
 /*
  * Loading fallback (shows daisyUI spinner)
@@ -25,25 +26,36 @@ const PageLoading = () => (
  */
 const page = (loader) => lazy(loader)
 
-
 /*
  * Pages
  */
 
-
+// Home & misc pages
 const HomePage = page(() => import('pages/index.jsx'))
+const ThemePage = page(() => import('pages/theme.jsx'))
 
+// Designs
+const DesignsPage = page(() => import('mdx/designs/index.mdx'))
 
 /*
  * Routing
  */
 
 export function AppRoutes() {
-
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/theme" element={<ThemePage />} />
+
+        <Route
+          path="/designs"
+          element={
+            <PageWrapper title="Designs">
+              <DesignsPage />
+            </PageWrapper>
+          }
+        />
       </Routes>
     </Suspense>
   )

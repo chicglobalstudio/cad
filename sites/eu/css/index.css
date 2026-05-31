@@ -1,29 +1,37 @@
-@import 'tailwindcss' prefix(tw);
+@import 'tailwindcss';
 
 @plugin "daisyui" {
-  prefix: 'daisy-';
+  themes:
+    light --default,
+    dark --prefersdark,
+    dracula,
+    dim,
+    nord,
+    emerald;
 }
 
-/* Shared theme CSS from FreeSewing (light/dark themes, code, patterns) */
-@import '../../org/src/css/light.css';
-@import '../../org/src/css/dark.css';
-@import '../../org/src/css/code.css';
-@import '../../org/src/css/patterns.css';
+/* Custom CSS from FreeSewing (light/dark themes, code, patterns, prose) */
+@import './light.css';
+@import './dark.css';
+@import './hax0r.css';
+@import './code.css';
+@import './patterns.css';
+@import './prose.css';
 
 /* Source scanning for Tailwind class generation */
-@source '../src/**/*.{jsx,js,mjs}';
-@source '../docs/**/*.mdx';
-@source '../blog/**/*.mdx';
-@source '../showcase/**/*.mdx';
-@source '../newsletter/**/*.mdx';
-@source '../../packages/react/components/**/*.mjs';
-@source '../../packages/react/context/**/*.mjs';
-@source '../../packages/react/hooks/**/*.mjs';
+@source './src/**/*.{jsx,js,mjs}';
+@source './docs/**/*.mdx';
+@source './blog/**/*.mdx';
+@source './showcase/**/*.mdx';
+@source './newsletter/**/*.mdx';
+@source '../../packages/react/components/**/*.jsx';
+@source '../../packages/react/context/**/*.jsx';
+@source '../../packages/react/hooks/**/*.jsx';
 @source '../node_modules/daisyui/**/*.{js,mjs,ts,tsx}';
 
-/* Dark mode variant */
+/* Dark mode variant
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
+*/
 /* Aspect ratio utility */
 @theme {
   --aspect-9\/16: 9 / 16;
@@ -45,30 +53,34 @@
 /* Heading styles */
 @layer components {
   h1 {
-    @apply tw:text-5xl tw:pt-5 tw:pb-4 tw:font-light tw:tracking-tight tw:lg:text-6xl;
+    @apply text-5xl pt-5 pb-4 font-black tracking-tight lg:text-6xl;
   }
   h2 {
-    @apply tw:text-3xl tw:pt-4 tw:pb-3 tw:font-black tw:m-0 tw:tracking-tight tw:lg:text-4xl;
+    @apply text-3xl pt-4 pb-3 font-black m-0 tracking-tight lg:text-4xl;
   }
   h3 {
-    @apply tw:text-2xl tw:pt-3 tw:pb-2 tw:font-extrabold tw:tracking-tight tw:m-0 tw:lg:text-3xl;
+    @apply text-2xl pt-3 pb-2 font-extrabold tracking-tight m-0 lg:text-3xl;
   }
   h4 {
-    @apply tw:text-xl tw:pt-2 tw:pb-1 tw:font-bold tw:m-0 tw:tracking-tight tw:lg:text-2xl;
+    @apply text-xl pt-2 pb-1 font-bold m-0 tracking-tight lg:text-2xl;
   }
   h5 {
-    @apply tw:text-lg tw:py-1 tw:font-semibold tw:m-0 tw:tracking-tight tw:lg:text-xl;
+    @apply text-lg py-1 font-semibold m-0 tracking-tight lg:text-xl;
   }
   h6 {
-    @apply tw:text-base tw:py-1 tw:font-medium tw:italic tw:m-0 tw:tracking-tight tw:lg:text-lg;
+    @apply text-base py-1 font-medium italic m-0 tracking-tight lg:text-lg;
   }
 }
 
-/* Link hover fix */
+/* Base font size */
+html {
+  font-size: 20px;
+}
+
+/*
 a.no-hover-decoration:hover {
   text-decoration: none;
 }
-
 a.tw\:daisy-btn {
   color: inherit;
 }
@@ -86,13 +98,14 @@ a.tw\:daisy-btn-primary.tw\:daisy-btn-outline:hover {
   --daisy-menu-active-fg: currentColor;
   --daisy-menu-active-bg: var(--bg-transparent);
 }
+*/
 
-/* Don't add whitespace after the last paragraph */
+/* Don't add whitespace after the last paragraph
 div.mini > p:last-child {
   margin-bottom: 0;
 }
 
-/* Code block highlight/strikeout lines */
+/* Code block highlight/strikeout lines
 .fs-code-block-highlight-line {
   background-color: #00ff0020;
   display: block;
@@ -109,8 +122,8 @@ div.mini > p:last-child {
   border-left: 3px solid #ff000080;
   text-decoration: line-through;
 }
-
-/* Figures in MDX */
+*/
+/* Figures in MDX
 figure.mdx {
   margin: 0;
   padding: 1rem 0 0;
@@ -127,21 +140,21 @@ figcaption.mdx {
   padding: 0 0.5rem;
   font-size: 90%;
 }
-
 .mdx p {
   margin: 0.75rem 0;
 }
 
-/* Caption for examples */
+/* Caption for examples
 .caption {
   text-align: center;
   font-style: italic;
   margin-top: -1rem;
 }
 
-/* Embed mode: hide navbar, sidebar, footer */
+/* Embed mode: hide navbar, sidebar, footer
 html[data-fs-embed='true'] nav,
 html[data-fs-embed='true'] aside,
 html[data-fs-embed='true'] footer {
   display: none;
 }
+*/

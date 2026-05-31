@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react'
 import { Link } from 'react-router'
+import { PageWrapper } from 'components/Layout'
 import { recentBlogPosts } from 'site/recent-blog-posts.mjs'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { ModalContext } from '@freesewing/react/context/Modal'
@@ -28,8 +29,8 @@ import { CardLink } from '@freesewing/react/components/Link'
 import { PleaseSubscribe } from '@freesewing/react/components/Patrons'
 
 const Card = ({ title, children, icon }) => (
-  <div className="tw:px-8 tw:bg-primary/5 tw:py-10 tw:rounded-lg tw:block tw:shadow-lg tw:grow">
-    <h2 className="tw:mb-4 tw:text-inherit tw:flex tw:flex-row tw:gap-4 tw:justify-between tw:items-center tw:font-medium">
+  <div className="px-8 bg-primary/5 py-10 rounded-lg block shadow-lg grow">
+    <h2 className="mb-4 text-inherit flex flex-row gap-4 justify-between items-center font-medium">
       {title}
       {icon}
     </h2>
@@ -38,13 +39,13 @@ const Card = ({ title, children, icon }) => (
 )
 
 const lineDrawings = [
-  <AaronFront key={1} className="tw:h-72 tw:md:h-96" />,
-  <HiFront key={2} className="tw:h-72 tw:md:h-96" />,
-  <TeaganFront key={3} className="tw:h-72 tw:md:h-96" />,
-  <AlbertFront key={4} className="tw:h-72 tw:md:h-96" />,
-  <BruceFront key={5} className="tw:h-72 tw:md:h-96" />,
-  <SimonFront key={6} className="tw:h-72 tw:md:h-96" />,
-  <HortensiaFront key={7} className="tw:h-72 tw:md:h-96" />,
+  <AaronFront key={1} className="h-72 md:h-96" />,
+  <HiFront key={2} className="h-72 md:h-96" />,
+  <TeaganFront key={3} className="h-72 md:h-96" />,
+  <AlbertFront key={4} className="h-72 md:h-96" />,
+  <BruceFront key={5} className="h-72 md:h-96" />,
+  <SimonFront key={6} className="h-72 md:h-96" />,
+  <HortensiaFront key={7} className="h-72 md:h-96" />,
 ]
 
 const patternTweaks = [
@@ -88,7 +89,7 @@ const PatternSvg = ({ i }) => (
     stroke="currentColor"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="tw:fill-primary tw:h-72 tw:md:h-96"
+    className="fill-primary h-72 md:h-96"
     strokeWidth="4"
     fillOpacity="0.25"
   >
@@ -97,16 +98,16 @@ const PatternSvg = ({ i }) => (
 )
 
 const Nr = ({ nr }) => (
-  <div className="tw:absolute tw:top-8 tw:w-full tw:-ml-20">
-    <span className="tw:bg-primary tw:text-primary-content tw:font-bold tw:rounded-full tw:w-12 tw:h-12 tw:flex tw:items-center tw:justify-center tw:m-auto tw:text-3xl">
+  <div className="absolute top-8 w-full -ml-20">
+    <span className="bg-primary text-primary-content font-bold rounded-full w-12 h-12 flex items-center justify-center m-auto text-3xl">
       {nr}
     </span>
   </div>
 )
 
 const Title = ({ txt }) => (
-  <div className="tw:absolute tw:top-28 tw:left-0 tw:w-full">
-    <h3 className="tw:text-2xl tw:-rotate-12 tw:w-48 tw:text-center tw:m-auto">{txt}</h3>
+  <div className="absolute top-28 left-0 w-full">
+    <h3 className="text-2xl -rotate-12 w-48 text-center m-auto">{txt}</h3>
   </div>
 )
 
@@ -123,15 +124,15 @@ const HowDoesItWorkAnimation = () => {
   }, [step])
 
   return (
-    <div className="tw:flex tw:flex-col tw:md:grid tw:md:grid-cols-3 tw:my-12 tw:bg-transparent">
-      <div className="tw:relative tw:w-full">
-        <div className="tw:relative tw:h-72 tw:md:h-96 tw:overflow-hidden">
+    <div className="flex flex-col md:grid md:grid-cols-3 my-12 bg-transparent">
+      <div className="relative w-full">
+        <div className="relative h-72 md:h-96 overflow-hidden">
           {slides.map((i) => (
             <div
               key={i}
-              className={`tw:duration-700 tw:ease-in-out tw:transition-all ${step === i ? 'tw:opacity-100' : 'tw:opacity-0'} tw:absolute tw:top-0 tw:text-center tw:w-full`}
+              className={`duration-700 ease-in-out transition-all ${step === i ? 'opacity-100' : 'opacity-0'} absolute top-0 text-center w-full`}
             >
-              <div className="tw:w-full tw:flex tw:flex-row tw:items-center tw:h-72 tw:md:h-96 tw:justify-center">
+              <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
                 {lineDrawings[i]}
               </div>
             </div>
@@ -140,18 +141,15 @@ const HowDoesItWorkAnimation = () => {
         <Nr nr={1} />
         <Title txt="Pick Any Design" />
       </div>
-      <div className="tw:relative tw:w-full">
-        <div className="tw:relative tw:h-72 tw:md:h-96 tw:overflow-hidden">
+      <div className="relative w-full">
+        <div className="relative h-72 md:h-96 overflow-hidden">
           {slides.map((i) => (
             <div
               key={i}
-              className={`tw:duration-700 tw:ease-in-out tw:transition-all ${Math.floor(halfStep) === i ? 'tw:opacity-100' : 'tw:opacity-0'} tw:absolute tw:top-0 tw:text-center tw:w-full`}
+              className={`duration-700 ease-in-out transition-all ${Math.floor(halfStep) === i ? 'opacity-100' : 'opacity-0'} absolute top-0 text-center w-full`}
             >
-              <div className="tw:w-full tw:flex tw:flex-row tw:items-center tw:h-72 tw:md:h-96 tw:justify-center">
-                <img
-                  src={`/img/models/model-${i}.png`}
-                  className="tw:h-72 tw:md:h-96 tw:shrink-0 tw:px-8"
-                />
+              <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
+                <img src={`/img/models/model-${i}.png`} className="h-72 md:h-96 shrink-0 px-8" />
               </div>
             </div>
           ))}
@@ -159,9 +157,9 @@ const HowDoesItWorkAnimation = () => {
           <Title txt="Add a set of measurements" />
         </div>
       </div>
-      <div className="tw:relative tw:w-full">
-        <div className="tw:relative tw:h-96 tw:overflow-hidden">
-          <div className="tw:w-full tw:flex tw:flex-row tw:items-center tw:h-72 tw:md:h-96 tw:justify-center">
+      <div className="relative w-full">
+        <div className="relative h-96 overflow-hidden">
+          <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
             <PatternSvg key={step} i={step} />
           </div>
           <Nr nr={3} />
@@ -182,11 +180,11 @@ const reasonsToJoin = [
 const BlogPostTeaser = ({ post }) => (
   <Link
     to={post.permalink}
-    className="tw:block tw:p-4 tw:rounded-lg tw:bg-base-200 tw:hover:bg-base-300 tw:no-underline tw:text-base-content"
+    className="block p-4 rounded-lg bg-base-200 hover:bg-base-300 no-underline text-base-content"
   >
-    <h3 className="tw:text-lg tw:font-semibold tw:m-0">{post.title}</h3>
+    <h3 className="text-lg font-semibold m-0">{post.title}</h3>
     {post.date && (
-      <p className="tw:text-sm tw:opacity-60 tw:mt-1">
+      <p className="text-sm opacity-60 mt-1">
         {new Date(post.date).toLocaleDateString('en-US', {
           year: 'numeric',
           month: 'long',
@@ -197,165 +195,165 @@ const BlogPostTeaser = ({ post }) => (
   </Link>
 )
 
-export default function Home() {
+export default function HomePage() {
   const { setModal } = useContext(ModalContext)
 
   return (
-    <div className="tw:max-w-7xl tw:mx-auto tw:my-12 tw:px-4">
-      <div className="tw:text-center">
-        <FreeSewingIcon className="tw:w-48 tw:h-48 tw:mx-auto tw:pr-3" />
-        <h1 className="tw:font-black tw:text-5xl tw:lg:text-7xl tw:tracking-tighter tw:mb-0 tw:pb-0">
-          FreeSewing
-        </h1>
-        <button
-          onClick={() =>
-            setModal(
-              <ModalWrapper>
-                <p>Hello</p>
-              </ModalWrapper>
-            )
-          }
-        >
-          modal
-        </button>
-        <h2 className="tw:text-xl tw:lg:text-3xl tw:font-medium tw:tracking-tighter tw:mt-0 tw:pt-0">
-          Free Bespoke Sewing Patterns
-        </h2>
-      </div>
+    <PageWrapper wide>
+      <div className="max-w-7xl mx-auto my-12 px-4">
+        <div className="text-center">
+          <FreeSewingIcon className="w-48 h-48 mx-auto pr-3" />
+          <h1 className="font-black text-5xl lg:text-7xl tracking-tighter mb-0 pb-0">FreeSewing</h1>
+          <button
+            onClick={() =>
+              setModal(
+                <ModalWrapper>
+                  <p>Hello</p>
+                </ModalWrapper>
+              )
+            }
+          >
+            modal
+          </button>
+          <h2 className="text-xl lg:text-3xl font-medium tracking-tighter mt-0 pt-0">
+            Free Bespoke Sewing Patterns
+          </h2>
+        </div>
 
-      <div className="tw:flex tw:flex-col tw:gap-8 tw:md:grid tw:md:grid-cols-2 tw:md:gap-4 tw:mt-12 tw:md:mt-20 tw:md:px-4">
-        <Card
-          title="What is FreeSewing?"
-          icon={<OkIcon className="tw:w-12 tw:h-12 tw:text-success" stroke={4} />}
-        >
-          <p className="tw:font-medium tw:text-lg tw:mb-4">
-            FreeSewing is open source software to generate bespoke sewing patterns, loved by home
-            sewers and fashion entrepreneurs alike.
-          </p>
-          <p className="tw:font-medium tw:text-lg tw:mb-4">
-            Industry sizing is a bunch of lies. Join the slow fashion revolution and enjoy clothes
-            that fit you.
-          </p>
-        </Card>
-        <Card
-          title="What is FreeSewing not?"
-          icon={<NoIcon className="tw:w-12 tw:h-12 tw:text-error" stroke={3} />}
-        >
-          <p className="tw:font-medium tw:text-lg tw:mb-4">
-            FreeSewing is not a company. We do not sell anything. We do not have staff or employees.
-            We do not have an office. We do not get paid.
-          </p>
-          <p className="tw:font-medium tw:text-lg">
-            Our website does not contain any advertising. We do not track you. We do not sell your
-            personal data, or use it to train AI algorithms. We do not violate your privacy.
-          </p>
-        </Card>
-      </div>
+        <div className="flex flex-col gap-8 md:grid md:grid-cols-2 md:gap-4 mt-12 md:mt-20 md:px-4">
+          <Card
+            title="What is FreeSewing?"
+            icon={<OkIcon className="w-12 h-12 text-success" stroke={4} />}
+          >
+            <p className="font-medium text-lg mb-4">
+              FreeSewing is open source software to generate bespoke sewing patterns, loved by home
+              sewers and fashion entrepreneurs alike.
+            </p>
+            <p className="font-medium text-lg mb-4">
+              Industry sizing is a bunch of lies. Join the slow fashion revolution and enjoy clothes
+              that fit you.
+            </p>
+          </Card>
+          <Card
+            title="What is FreeSewing not?"
+            icon={<NoIcon className="w-12 h-12 text-error" stroke={3} />}
+          >
+            <p className="font-medium text-lg mb-4">
+              FreeSewing is not a company. We do not sell anything. We do not have staff or
+              employees. We do not have an office. We do not get paid.
+            </p>
+            <p className="font-medium text-lg">
+              Our website does not contain any advertising. We do not track you. We do not sell your
+              personal data, or use it to train AI algorithms. We do not violate your privacy.
+            </p>
+          </Card>
+        </div>
 
-      <div className="tw:text-center tw:mt-20">
-        <HowDoesItWorkAnimation />
-      </div>
+        <div className="text-center mt-20">
+          <HowDoesItWorkAnimation />
+        </div>
 
-      <div className="tw:p-1 tw:-mx-4 tw:bg-primary/5 tw:mt-12 tw:rounded-none tw:md:rounded-lg tw:lg:rounded-xl tw:md:shadow-lg tw:md:mx-4 tw:p-8 tw:lg:px-12 tw:md:py-0">
-        <div className="tw:flex tw:flex-col tw:md:gap-8 tw:lg:gap-12 tw:md:flex tw:md:flex-row tw:m-auto">
-          <div className="tw:-mx-4 tw:md:mx-0 tw:md:pt-8 tw:pb-8 tw:lg:py-12 tw:grow tw:m-auto tw:max-w-prose">
-            <SignUp embed />
-          </div>
-          <div className="tw:-mx-4 tw:md:mx-0 tw:md:mt-0 tw:pt-0 tw:md:pt-8 tw:pb-8 tw:lg:py-12 tw:max-w-prose tw:m-auto">
-            <h2 className="tw:text-inherit tw:mb-4 tw:hidden tw:md:block">Reasons to join</h2>
-            <ul>
-              {reasonsToJoin.map((reason, i) => (
-                <li className="tw:flex tw:flex-row tw:gap-2 tw:my-2" key={i}>
-                  <OkIcon stroke={4} /> {reason}
-                </li>
-              ))}
-            </ul>
+        <div className="p-1 -mx-4 bg-primary/5 mt-12 rounded-none md:rounded-lg lg:rounded-xl md:shadow-lg md:mx-4 p-8 lg:px-12 md:py-0">
+          <div className="flex flex-col md:gap-8 lg:gap-12 md:flex md:flex-row m-auto">
+            <div className="-mx-4 md:mx-0 md:pt-8 pb-8 lg:py-12 grow m-auto max-w-prose">
+              <SignUp embed />
+            </div>
+            <div className="-mx-4 md:mx-0 md:mt-0 pt-0 md:pt-8 pb-8 lg:py-12 max-w-prose m-auto">
+              <h2 className="text-inherit mb-4 hidden md:block">Reasons to join</h2>
+              <ul>
+                {reasonsToJoin.map((reason, i) => (
+                  <li className="flex flex-row gap-2 my-2" key={i}>
+                    <OkIcon stroke={4} /> {reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="tw:grid tw:grid-cols-1 tw:gap-2 tw:lg:grid-cols-2 tw:max-w-7xl tw:my-16">
-        {recentBlogPosts.map((post) => (
-          <BlogPostTeaser
-            key={post.slug}
-            post={{ permalink: `/blog/${post.slug}`, title: post.title, date: post.date }}
-          />
-        ))}
-      </div>
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 max-w-7xl my-16">
+          {recentBlogPosts.map((post) => (
+            <BlogPostTeaser
+              key={post.slug}
+              post={{ permalink: `/blog/${post.slug}`, title: post.title, date: post.date }}
+            />
+          ))}
+        </div>
 
-      <div className="tw:flex tw:flex-col tw:md:grid tw:md:grid-cols-2 tw:gap-4 tw:max-w-7xl tw:m-auto tw:mb-24">
-        <CardLink
-          Link={Link}
-          href="/designs"
-          title="Designs"
-          icon={<DesignIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Browse our collection of designs, and turn them into sewing patterns that are
-            made-to-measure just for you.
-          </p>
-        </CardLink>
-        <CardLink
-          Link={Link}
-          href="/showcase"
-          title="Showcase"
-          icon={<ShowcaseIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Get inspiration from the FreeSewing community, and see how others have applied their
-            creativity to our designs.
-          </p>
-        </CardLink>
-        <CardLink
-          Link={Link}
-          href="/docs/about"
-          title="Getting Started"
-          icon={<DocsIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            FreeSewing.eu is unlike any sewing pattern website you know. Read this short guide to
-            get the most out of our platform.
-          </p>
-        </CardLink>
-        <CardLink
-          Link={Link}
-          href="/docs/about/faq"
-          title="Frequently Asked Questions"
-          icon={<HelpIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Some of the questions that come up often when people discover our platform are answered
-            here.
-          </p>
-        </CardLink>
-      </div>
+        <div className="flex flex-col md:grid md:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+          <CardLink
+            Link={Link}
+            href="/designs"
+            title="Designs"
+            icon={<DesignIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              Browse our collection of designs, and turn them into sewing patterns that are
+              made-to-measure just for you.
+            </p>
+          </CardLink>
+          <CardLink
+            Link={Link}
+            href="/showcase"
+            title="Showcase"
+            icon={<ShowcaseIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              Get inspiration from the FreeSewing community, and see how others have applied their
+              creativity to our designs.
+            </p>
+          </CardLink>
+          <CardLink
+            Link={Link}
+            href="/docs/about"
+            title="Getting Started"
+            icon={<DocsIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              FreeSewing.eu is unlike any sewing pattern website you know. Read this short guide to
+              get the most out of our platform.
+            </p>
+          </CardLink>
+          <CardLink
+            Link={Link}
+            href="/docs/about/faq"
+            title="Frequently Asked Questions"
+            icon={<HelpIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              Some of the questions that come up often when people discover our platform are
+              answered here.
+            </p>
+          </CardLink>
+        </div>
 
-      <div className="lg:px-4 max-w-7xl mx-auto">
-        <PleaseSubscribe />
-      </div>
+        <div className="lg:px-4 max-w-7xl mx-auto">
+          <PleaseSubscribe />
+        </div>
 
-      <div className="tw:flex tw:flex-col tw:md:grid tw:md:grid-cols-2 tw:gap-4 tw:max-w-7xl tw:m-auto tw:mb-24">
-        <CardLink
-          href="/newsletter"
-          title="FreeSewing Newsletter"
-          icon={<NewsletterIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            Subscribe to our newsletter and once every 3 months you&apos;ll receive an email from us
-            with honest wholesome content. No tracking, no ads, no nonsense.
-          </p>
-        </CardLink>
-        <CardLink
-          href="/support"
-          title="Need Help?"
-          icon={<ChatIcon className="tw:w-12 tw:h-12 tw:shrink-0" />}
-        >
-          <p className="tw:font-medium tw:text-inherit tw:italic tw:text-lg">
-            While we are all volunteers, we have a good track record of helping people. So
-            don&apos;t be shy to reach out.
-          </p>
-        </CardLink>
+        <div className="flex flex-col md:grid md:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+          <CardLink
+            href="/newsletter"
+            title="FreeSewing Newsletter"
+            icon={<NewsletterIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              Subscribe to our newsletter and once every 3 months you&apos;ll receive an email from
+              us with honest wholesome content. No tracking, no ads, no nonsense.
+            </p>
+          </CardLink>
+          <CardLink
+            href="/support"
+            title="Need Help?"
+            icon={<ChatIcon className="w-12 h-12 shrink-0" />}
+          >
+            <p className="font-medium text-inherit italic text-lg">
+              While we are all volunteers, we have a good track record of helping people. So
+              don&apos;t be shy to reach out.
+            </p>
+          </CardLink>
+        </div>
       </div>
-    </div>
+    </PageWrapper>
   )
 }

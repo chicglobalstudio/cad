@@ -47,10 +47,7 @@ const LoadingStatus = ({ loadingStatus }) => {
   }
 
   return (
-    <div
-      className="fixed bottom-14 md:bottom-auto md:top-28 left-0 z-50 md:px-4 w-full"
-      style={{ zIndex: 500 }}
-    >
+    <div className="fixed bottom-0 left-0 z-50 md:px-4 w-full mb-2" style={{ zIndex: 500 }}>
       <div
         className={`w-full md:max-w-2xl m-auto bg-${color} flex flex-row items-center gap-4 p-4 px-4 ${fade}
         transition-opacity delay-[${timeout * 1000 - 400}ms] duration-300

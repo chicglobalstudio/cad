@@ -1,0 +1,121 @@
+// Context
+import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
+import { ModalContext } from '@freesewing/react/context/Modal'
+// Hooks
+import { useContext, useEffect, useState } from 'react'
+import { useAccount } from '@freesewing/react/hooks/useAccount'
+import { useTheme } from '@freesewing/react/hooks/useTheme'
+// Components
+import { Helmet } from 'react-helmet'
+import { DefaultLayout } from './layouts.jsx'
+//import { AuthWrapper } from 'components/Auth'
+//import { MorioWordmark } from 'components/Brand'
+import { NarrowIcon, WideIcon } from '@freesewing/react/components/Icon'
+import { Breadcrumbs } from '@freesewing/react/components/Breadcrumbs'
+import { Header } from './header.jsx'
+import { Footer } from './footer.jsx'
+
+export const ContentWrapper = ({ title, Icon, wide = false, children = null, ...extraProps }) => {
+  const [showWide, setShowWide] = useState(wide)
+  const wClass = showWide ? 'max-w-screen' : 'max-w-4xl'
+
+  return (
+    <div className="p-8 w-full">
+      <div className={`flex flex-row items-start justify-between ${wClass}`}>
+        <Breadcrumbs title={title} {...extraProps} />
+        <button
+          className="btn btn-ghost btn-sm"
+          onClick={() => setShowWide(!showWide)}
+          title="Toggle between narrow and wide views"
+        >
+          {showWide ? <NarrowIcon /> : <WideIcon />}
+        </button>
+      </div>
+      <h1 className={`flex justify-between ${wClass}`}>
+        {title}
+        {typeof Icon === 'function' ? <Icon className="w-16 h-16" /> : Icon}
+      </h1>
+      <div className={wClass}>{children}</div>
+    </div>
+  )
+}
+
+/*
+ * This React component should wrap all pages
+ */
+export const PageWrapper = ({
+  children = [],
+  footer = true,
+  header = true,
+  layout = DefaultLayout,
+  withoutContentWrapper = false,
+  ...props
+}) => {
+  /*
+   * Contexts that are provided to all pages
+   * - Modal: Simple access to modal window
+   * - Loading: Simple access to loading indicator
+   */
+  const { modalContent } = useContext(ModalContext)
+  const { LoadingStatus } = useContext(LoadingStatusContext)
+
+  /*
+   * Load the account so signing out forces a rerender
+   */
+  const { account, setAccount, logout } = useAccount()
+
+  /*
+   * This forces a re-render upon initial bootstrap of the app
+   * This is needed to avoid hydration errors because theme can't be set reliably in SSR
+   */
+  const { theme, toggleTheme } = useTheme()
+  const [currentTheme, setCurrentTheme] = useState()
+  useEffect(() => {
+    if (currentTheme !== theme) {
+      setCurrentTheme(theme)
+    }
+  }, [currentTheme, theme])
+
+  /*
+   * Make layout prop into a (uppercase) component
+   */
+  const Layout = layout
+
+  /*
+   * Wrap children in ContentWrapper by default
+   */
+  const content = withoutContentWrapper ? (
+    children
+  ) : (
+    <ContentWrapper {...props}>{children}</ContentWrapper>
+  )
+
+  /*
+   * Return wrapper
+   */
+  return (
+    <div
+      data-theme={currentTheme} // This facilitates CSS selectors
+      key={currentTheme} // This forces the data-theme update
+    >
+      <Helmet>
+        <title>{props.title || 'FreeSewing'}</title>
+      </Helmet>
+      <LoadingStatus />
+      <div className="flex flex-col justify-between bg-base-100 w-full">
+        {header && <Header {...{ theme, toggleTheme }} />}
+        <main className={`bg-base-100 grow ${header ? 'mt-12' : ''}`}>
+          {Layout ? (
+            <Layout {...props} role={account?.role}>
+              {content}
+            </Layout>
+          ) : (
+            content
+          )}
+        </main>
+        {footer && <Footer />}
+      </div>
+      {modalContent}
+    </div>
+  )
+}

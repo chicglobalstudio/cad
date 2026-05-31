@@ -28,9 +28,9 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
 // Local components/hooks/context we'll create aliases for
-const components = [ ]
-const hooks = [ ]
-const context = [ ]
+const components = ['Layout', 'Link', 'Navigation']
+const hooks = ['usePath']
+const context = []
 
 // The vite config object
 const config = {
@@ -49,7 +49,7 @@ const config = {
         try {
           const parsed = matter(processed)
           frontmatterData = parsed.data || {}
-        } catch(err) {
+        } catch (err) {
           // ignore frontmatter parse errors but log them
           console.warn('Frontmatter parse error:', id, err)
         }
@@ -70,7 +70,7 @@ const config = {
         if (frontmatterEnd !== -1) {
           processed =
             processed.slice(0, frontmatterEnd + 5) +
-            frontmatterExport +
+            //frontmatterExport +
             processed.slice(frontmatterEnd + 5)
         } else {
           processed = frontmatterExport + processed
@@ -88,7 +88,7 @@ const config = {
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
       }),
     },
-     // React plugin handles .jsx/.tsx natively
+    // React plugin handles .jsx/.tsx natively
     //react(),
     // Transform JSX in .js and .mjs files (org components use JSX with non-jsx extension)
     {
@@ -106,16 +106,13 @@ const config = {
   resolve: {
     // Import aliases
     alias: {
-      // Site alias
-      'site': resolve('./'),
-      // MDX alias
-      'mdx': resolve('./mdx'),
-      // Components
-      'components': resolve('./components'),
-      // Docs alias
-      'docs': resolve('./mdx/docs'),
-      // Pages alias
-      'pages': resolve('./pages'),
+      site: resolve('./'),
+      mdx: resolve('./mdx'),
+      components: resolve('./components'),
+      docs: resolve('./mdx/docs'),
+      lib: resolve('./lib'),
+      pages: resolve('./pages'),
+      prebuild: resolve('./prebuild'),
       //MDX components shims
       //'@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
       //'@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
@@ -154,6 +151,11 @@ const config = {
   },
 }
 
+// Add import aliases for local components/hooks/context:
+for (const [type, list] of Object.entries({ components, hooks, context })) {
+  for (const alias of list)
+    config.resolve.alias[`${type}/${alias}`] = resolve(`./${type}/${alias}/index.jsx`)
+}
+
 // Default export is the Vite config
 export default defineConfig(config)
-

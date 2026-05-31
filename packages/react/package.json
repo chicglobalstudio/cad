@@ -23,11 +23,11 @@
     "sewing"
   ],
   "type": "module",
-  "module": "src/index.jsx",
+  "module": "src/index.mjs",
   "exports": {
     ".": {
       "internal": "./src/index.jsx",
-      "default": "./dist/index.mjs"
+      "default": "./dist/index.jsx"
     },
     "./linedrawings": "./src/linedrawings/index.jsx",
     "./pattern": "./src/pattern/index.jsx",
@@ -92,12 +92,13 @@
     "./hooks/useFilter": "./hooks/useFilter/index.jsx",
     "./hooks/useSelection": "./hooks/useSelection/index.jsx",
     "./hooks/useStateObject": "./hooks/useStateObject/index.jsx",
+    "./hooks/useTheme": "./hooks/useTheme/index.jsx",
     "./lib/RestClient": "./lib/RestClient/index.jsx",
     "./lib/logoPath": "./components/Logo/path.jsx"
   },
   "scripts": {
-    "lint": "eslint 'components/**/*.jsx' 'hooks/**/*.jsx' 'lib/**/*.jsx' 'context/**/*.jsx' 'config/**/*.jsx'",
-    "prettier": "npx prettier --write 'components/**/*.jsx' 'hooks/**/*.jsx' 'lib/**/*.jsx' 'context/**/*.jsx' 'config/**/*.jsx'"
+    "lint": "eslint 'components/**/*.jsx' 'hooks/**/*.jsx' 'lib/**/*.mjs' 'context/**/*.jsx' 'config/**/*.mjs'",
+    "prettier": "npx prettier --write 'components/**/*.jsx' 'hooks/**/*.jsx' 'lib/**/*.mjs' 'context/**/*.jsx' 'config/**/*.mjs'"
   },
   "peerDependencies": {
     "react": "^19.0.0",

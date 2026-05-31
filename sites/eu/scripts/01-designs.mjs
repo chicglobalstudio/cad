@@ -33,6 +33,16 @@ function writeDesignInfo() {
 }
 
 /*
+ * Write design sitetree
+ */
+function writeDesignSitetree() {
+  const tree = {}
+  for (const design of Object.values(designInfo)) tree[`/designs/${design.id}`] = design.name
+  const content = [header, `export const designTree = ${JSON.stringify(tree)}`, '']
+  fs.promises.writeFile(`./prebuild/sitetree-designs.mjs`, content.join('\n'))
+}
+
+/*
  * Simple and stupid YAML loader
  *
  * @arg {String} file - (relative) path to the file to load
@@ -65,7 +75,9 @@ function generateDesignsLib() {
   const content = [header, `import { designInfo } from './designinfo.mjs'`]
   // Add designs
   for (const [name, design] of Object.entries(designInfo)) {
-    if (design.org) content.push(`import * as ${name} from '@freesewing/${name}'`)
+    if (design.org) {
+      content.push(`import * as ${name} from '@freesewing/${name}'`)
+    }
   }
 
   // Add the rest of the file
@@ -91,6 +103,7 @@ function prebuild() {
   generateDesignsLib()
   writeTranslations()
   writeDesignInfo()
+  writeDesignSitetree()
 }
 
 prebuild()
