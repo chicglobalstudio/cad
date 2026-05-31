@@ -3,7 +3,6 @@ import { themes } from 'lib/themes.mjs'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useLocation } from 'react-router'
 import { useState } from 'react'
-import { useWindowScrollPosition } from '@n8tb1t/use-scroll-position'
 import { useTheme } from '@freesewing/react/hooks/useTheme'
 // Components
 import { Link } from 'components/Link'
@@ -121,79 +120,69 @@ const NavbarButton = ({
  * @returns {JSX.Element}
  */
 export const Header = () => {
-  const [scrolled, setScrolled] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const { account } = useAccount()
 
-  // Style header differently upon scroll (add shadow)
-  useWindowScrollPosition(
-    ({ currPos }) => {
-      if (!scrolled && currPos.y > 20) setScrolled(true)
-      else if (scrolled && currPos.y < 5) setScrolled(false)
-    },
-    [scrolled]
-  )
-
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 bg-base-100 w-full z-20 ${
-          scrolled ? 'drop-shadow' : ''
-        } transition-shadow duration-200 ease-in`}
-      >
-        <div className="m-auto p-2 py-0 md:px-8">
-          <div className="p-0 flex flex-row gap-0 justify-between items-center">
-            <Link href="/" label="Home" title="Home" className="text-current hover:text-primary">
-              <FreeSewingIcon className="h-6" shadow />
-            </Link>
-            <div className="flex lg:px-2 flex-row items-start justify-between w-full max-w-6xl mx-auto">
-              <div className="grow pl-4 justify-start flex flex-row">
-                <NavbarButton href="/designs" label="Designs">
-                  Designs
-                </NavbarButton>
-                <NavbarButton href="/docs" label="Documentation">
-                  Documentation
-                </NavbarButton>
-                <NavbarButton href="/showcase" label="Showcase">
-                  Showcase
-                </NavbarButton>
-                <NavbarButton href="/blog" label="Blog">
-                  Blog
-                </NavbarButton>
-                <NavbarButton href="/editor" label="Editor">
-                  Editor
-                </NavbarButton>
-              </div>
-              <div className="flex flex-row">
-                <NavbarButton
-                  href={account.username ? '/account' : '/signin'}
-                  label={account.username ? 'Your Account' : 'Sign In'}
-                >
-                  {account.username ? 'Your Account' : 'Sign In'}
-                </NavbarButton>
-                <NavbarButton
-                  href="https://forum.freesewing.eu/"
-                  label="FreeSewing Forum"
-                  target="_BLANK"
-                  extraClasses="hidden lg:flex"
-                >
-                  Forum
-                </NavbarButton>
-              </div>
+    <header className="{bg-base-100 w-full z-20" id="top">
+      <div className="m-auto p-2 py-0 md:px-8">
+        <div className="p-0 flex flex-row gap-0 justify-between items-center">
+          <Link
+            href="/"
+            label="Home"
+            title="Home"
+            className="text-current hover:text-secondary flex flex-row gap-2 items-center"
+          >
+            <FreeSewingIcon className="h-6" shadow />
+            <span className="font-black text-xl tracking-tighter">FreeSewing</span>
+          </Link>
+          <div className="flex lg:px-2 flex-row items-start justify-between w-full max-w-6xl mx-auto">
+            <div className="grow pl-4 justify-start flex flex-row">
+              <NavbarButton href="/designs" label="Designs">
+                Designs
+              </NavbarButton>
+              <NavbarButton href="/docs" label="Documentation">
+                Documentation
+              </NavbarButton>
+              <NavbarButton href="/showcase" label="Showcase">
+                Showcase
+              </NavbarButton>
+              <NavbarButton href="/blog" label="Blog">
+                Blog
+              </NavbarButton>
+              <NavbarButton href="/editor" label="Editor">
+                Editor
+              </NavbarButton>
             </div>
-            <ThemePicker themes={themes} />
-            <NavbarButton href="/support" label="Get help">
-              <HelpIcon />
-            </NavbarButton>
-            <NavbarButton
-              href="https://codeberg.org/freesewing/freesewing"
-              label="Source code on Codeberg"
-            >
-              <CodebergIcon />
-            </NavbarButton>
+            <div className="flex flex-row">
+              <NavbarButton
+                href={account.username ? '/account' : '/signin'}
+                label={account.username ? 'Your Account' : 'Sign In'}
+              >
+                {account.username ? 'Your Account' : 'Sign In'}
+              </NavbarButton>
+              <NavbarButton
+                href="https://forum.freesewing.eu/"
+                label="FreeSewing Forum"
+                target="_BLANK"
+                extraClasses="hidden lg:flex"
+              >
+                Forum
+              </NavbarButton>
+            </div>
           </div>
+          <ThemePicker themes={themes} />
+          <NavbarButton href="/support" label="Get help">
+            <HelpIcon />
+          </NavbarButton>
+          <NavbarButton
+            href="https://codeberg.org/freesewing/freesewing"
+            label="Source code on Codeberg"
+          >
+            <CodebergIcon />
+          </NavbarButton>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   )
 }

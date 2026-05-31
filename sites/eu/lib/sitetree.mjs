@@ -48,3 +48,41 @@ function buildTree(structure) {
 
   return root.children
 }
+
+/**
+ * Extract a breadcrumbs path from the page path
+ *
+ * This is suitable to pass to @freesewing/components/Breadcrumbs
+ *
+ * @param {string} path - The current page path
+ * @return {array} crumbs - The breadcrumbs array
+ */
+export const getBreadcrumbsAndTitle = (path) => {
+  const segments = path.split('/').filter(Boolean)
+  const breadcrumbs = []
+
+  // Start at the top
+  let current = siteTree
+  let currentPath = ''
+
+  // Walk the pages
+  for (let i = 0; i < segments.length; i++) {
+    const segment = segments[i]
+    currentPath += `/${segment}`
+    const node = Object.values(current).find((item) => item.path === currentPath)
+    if (!node) break
+
+    if (i < segments.length - 1) {
+      breadcrumbs.push({
+        label: node.title,
+        href: node.path,
+      })
+    } else return [breadcrumbs, node.title]
+
+    // Switch current to the children
+    current = node.children
+  }
+
+  // Fallback
+  return [breadcrumbs, 'FreeSewing']
+}

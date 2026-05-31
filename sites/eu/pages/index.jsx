@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react'
 import { Link } from 'react-router'
 import { PageWrapper } from 'components/Layout'
-import { recentBlogPosts } from 'site/recent-blog-posts.mjs'
+import { recentBlogPosts } from 'prebuild/recent-blog-posts.mjs'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { ModalContext } from '@freesewing/react/context/Modal'
 import {

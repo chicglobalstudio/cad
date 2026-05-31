@@ -32,19 +32,18 @@ export const orderBy = _orderBy
 /*
  * CSS classes to  spread icon + text horizontally on a button
  */
-export const horFlexClasses =
-  'tw:flex tw:flex-row tw:items-center tw:justify-between tw:gap-4 tw:w-full'
+export const horFlexClasses = 'flex flex-row items-center justify-between gap-4 w-full'
 
 /*
  * CSS classes to  spread icon + text horizontally on a button, only from md upwards
  */
 export const horFlexClassesNoSm =
-  'tw:md:flex tw:md:flex-row tw:md:items-center tw:md:justify-between tw:md:gap-4 tw:w-full'
+  'md:flex md:flex-row md:items-center md:justify-between md:gap-4 w-full'
 
 /*
  * These classes are what makes a link a link
  */
-export const linkClasses = 'tw:text-secondary tw:hover:underline tw:hover:cursor-pointer'
+export const linkClasses = 'text-secondary hover:underline hover:cursor-pointer'
 
 /*
  * FUNCTIONS

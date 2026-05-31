@@ -109,7 +109,7 @@ import { DesignInfo } from '@freesewing/react/components/Collection'
 import { DesignExamples } from 'components/Examples'
 import Notes from 'docs/designs/${design}/_notes.mdx'
 
-<PageWrapper title="${i18n[design].en.t}">
+<PageWrapper title="${i18n[design].en.t}" wide>
 
 <DesignInfo design="${design}" Link={Link} />
 

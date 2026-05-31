@@ -1,4 +1,4 @@
-import React from 'react'
+import { linkClasses } from '@freesewing/utils'
 import { Link as ClientSideLink } from 'react-router'
 
 /**
@@ -11,17 +11,17 @@ import { Link as ClientSideLink } from 'react-router'
  * @param {string} [props.href = ''] - The href prop sets the href for a native link
  * @returns {JSX.Element}
  */
-export const Link = ({ href, to, children, ...props }) => {
+export const Link = ({ href, to, styled = true, children, ...props }) => {
   // We support both href and to because people used to react-router will use to
   const destination = href || to || '/'
 
   // Use a native a tag for external links
   return destination.startsWith('http') || destination.startsWith('//') ? (
-    <a href={destination} {...props}>
+    <a href={destination} className={styled ? linkClasses : ''} {...props}>
       {children}
     </a>
   ) : (
-    <ClientSideLink to={destination} {...props}>
+    <ClientSideLink to={destination} className={styled ? linkClasses : ''} {...props}>
       {children}
     </ClientSideLink>
   )

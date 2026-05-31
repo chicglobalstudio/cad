@@ -1,6 +1,7 @@
 // Context
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 import { ModalContext } from '@freesewing/react/context/Modal'
+import { useWindowScrollPosition } from '@n8tb1t/use-scroll-position'
 // Hooks
 import { useContext, useEffect, useState } from 'react'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
@@ -10,8 +11,8 @@ import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
 //import { AuthWrapper } from 'components/Auth'
 //import { MorioWordmark } from 'components/Brand'
-import { NarrowIcon, WideIcon } from '@freesewing/react/components/Icon'
-import { Breadcrumbs } from '@freesewing/react/components/Breadcrumbs'
+import { NarrowIcon, UpIcon, WideIcon } from '@freesewing/react/components/Icon'
+import { Breadcrumbs } from 'components/Navigation'
 import { Header } from './header.jsx'
 import { Footer } from './footer.jsx'
 
@@ -70,12 +71,21 @@ export const PageWrapper = ({
    */
   const { theme, toggleTheme } = useTheme()
   const [currentTheme, setCurrentTheme] = useState()
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     if (currentTheme !== theme) {
       setCurrentTheme(theme)
     }
   }, [currentTheme, theme])
 
+  // Add scroll-to-top button when scrolled
+  useWindowScrollPosition(
+    ({ currPos }) => {
+      if (!scrolled && currPos.y > 300) setScrolled(true)
+      else if (scrolled && currPos.y < 300) setScrolled(false)
+    },
+    [scrolled]
+  )
   /*
    * Make layout prop into a (uppercase) component
    */
@@ -116,6 +126,18 @@ export const PageWrapper = ({
         {footer && <Footer />}
       </div>
       {typeof modalContent === 'function' ? modalContent() : modalContent}
+      {scrolled ? (
+        <button
+          className="btn btn-accent btn-lg -mt-3 btn-base-100 fixed top-0 right-8 drop-shadow rounded-lg pt-3 hover:bg-accent"
+          title="Scroll to top"
+          onClick={() => {
+            console.log('scroll')
+            window.scrollTo(0, 10)
+          }}
+        >
+          <UpIcon stroke={3} />
+        </button>
+      ) : null}
     </div>
   )
 }

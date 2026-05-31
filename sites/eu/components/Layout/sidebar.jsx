@@ -14,7 +14,7 @@ export const Sidebar = ({ page, role }) => {
       transition-all
       ${dense ? 'lg:-ml-[13rem] 2xl:-ml-[21rem]' : 'ml-0'}`}
     >
-      <aside className="sticky top-4 lg:top-24">
+      <aside>
         <div className="flex flex-col items-center w-full">
           <button
             onClick={() => setDense(!dense)}
