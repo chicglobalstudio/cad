@@ -121,14 +121,17 @@ async function prebuild() {
     }
     //await sleep()
   }
-  fs.writeFileSync(`./authors.json`, JSON.stringify(all, null, 2))
+  fs.writeFileSync(`./prebuild/authors.json`, JSON.stringify(all, null, 2))
   fs.writeFileSync(
-    `./showcase-tags.mjs`,
+    `./prebuild/showcase-tags.mjs`,
     `export const tags = ${JSON.stringify([...new Set(tags.sort())])}`
   )
-  fs.writeFileSync(`./design-examples.mjs`, `export const examples = ${JSON.stringify(examples)}`)
   fs.writeFileSync(
-    `./recent-blog-posts.mjs`,
+    `./prebuild/design-examples.mjs`,
+    `export const examples = ${JSON.stringify(examples)}`
+  )
+  fs.writeFileSync(
+    `./prebuild/recent-blog-posts.mjs`,
     `export const recentBlogPosts = ${JSON.stringify(recentBlogPosts, 0, 2)}`
   )
 }

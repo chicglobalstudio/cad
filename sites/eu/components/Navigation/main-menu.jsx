@@ -61,12 +61,12 @@ const MainMenuTopLevelItem = ({ page }) => {
   return (
     <>
       <Link href={page.path} title={page.title} className={css.join(' ')}>
-        <TitleSpan page={page} active current />
-        <IconDiv page={page} active current />
+        <TitleSpan {...{ page, active, current }} />
+        <IconDiv {...{ page, active, current }} />
       </Link>
       {page.children && Object.keys(page.children).length > 0 && active
         ? Object.entries(page.children).map(([subPath, subPage]) => (
-            <MainMenuSubLevelItem page={subPage} key={subPath} path={path} />
+            <MainMenuSubLevelItem page={subPage} key={subPath} {...{ path, current, active }} />
           ))
         : null}
     </>
@@ -82,7 +82,7 @@ const MainMenuTopLevelItem = ({ page }) => {
  * @param {string} props.path - The result of withoutTrailingSlash(props.pathname)
  * @returns {JSX.Element}
  */
-const MainMenuSubLevelItem = ({ page, path }) => {
+const MainMenuSubLevelItem = ({ page, path, active = false }) => {
   // Base style for our link
   const css = [...navClasses, 'italic text-base-content']
   // We're in the current section, but is it this actual page?
@@ -97,8 +97,8 @@ const MainMenuSubLevelItem = ({ page, path }) => {
   // Now return
   return (
     <Link href={page.path} title={page.title} className={css.join(' ')}>
-      <TitleSpan {...{ current, page }} sub />
-      <IconDiv {...{ current, page }} stroke={1.25} sub />
+      <TitleSpan {...{ active, current, page }} sub />
+      <IconDiv {...{ active, current, page }} stroke={1.25} sub />
     </Link>
   )
 }

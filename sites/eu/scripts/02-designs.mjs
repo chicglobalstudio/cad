@@ -103,14 +103,13 @@ description: ${i18n[design].en.d}
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
-
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
+import { PageWrapper } from 'components/Layout'
+import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
-import Link from '@docusaurus/Link'
-import Notes from '@docs/designs/${design}/_notes.mdx'
-import DesignExamples from '@components/DesignExamples.mjs'
+import { DesignExamples } from 'components/Examples'
+import Notes from 'docs/designs/${design}/_notes.mdx'
 
-<DocusaurusDoc>
+<PageWrapper title="${i18n[design].en.t}">
 
 <DesignInfo design="${design}" Link={Link} />
 
@@ -122,8 +121,7 @@ import DesignExamples from '@components/DesignExamples.mjs'
 
 <DesignExamples design="${design}" Link={Link} />
 
-</DocusaurusDoc>
-
+</PageWrapper>
 `
 
 /*
@@ -132,7 +130,15 @@ import DesignExamples from '@components/DesignExamples.mjs'
  */
 async function generateDesignsDocs() {
   // Iterate over designs
+  const routing = { pages: {}, routes: {} }
   for (const [name, design] of Object.entries(designs)) {
+    // Routing for the top-level design page
+    const Name = capitalize(name)
+    const pathname = `mdx/designs/${name}`
+    routing.pages[`DesignPage${Name}`] = pathname
+    routing.routes[pathname] = `<Route path="/designs/${name}" element={<DesignPage${Name} />} />`
+
+    // Docs
     if (!skip.includes(name)) {
       const imports = Object.keys(designs[name].patternConfig.options)
         .filter(
@@ -207,6 +213,7 @@ async function generateDesignsDocs() {
         fs.writeFileSync(`${dir}/index.mdx`, content.join('\n'))
       }
       fs.writeFileSync(`./mdx/designs/${name}.mdx`, designPageTemplate(name))
+      fs.writeFileSync(`./prebuild/design-routes.json`, JSON.stringify(routing, null, 2))
     }
   }
 }

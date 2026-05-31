@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && node scripts/01-designs.mjs && node scripts/prebuild-step2.mjs && node scripts/prebuild-step3.mjs && node scripts/prebuild-step4.mjs",
+    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/prebuild-step4.mjs",
     "lint": "npx eslint 'src/**.jsx'",
     "predev": "npm run prebuild",
     "preview": "vite preview"

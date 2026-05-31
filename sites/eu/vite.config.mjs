@@ -28,7 +28,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
 // Local components/hooks/context we'll create aliases for
-const components = ['Layout', 'Link', 'Navigation']
+const components = ['Examples', 'Layout', 'Link', 'Navigation']
 const hooks = ['usePath']
 const context = []
 
@@ -73,7 +73,8 @@ const config = {
             //frontmatterExport +
             processed.slice(frontmatterEnd + 5)
         } else {
-          processed = frontmatterExport + processed
+          // FIXME: Results in double frontmatter export
+          //processed = frontmatterExport + processed
         }
 
         return { code: processed, map: null }

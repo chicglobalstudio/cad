@@ -4,14 +4,13 @@ description: Albert is an apron.
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
-
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
+import { PageWrapper } from 'components/Layout'
+import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
-import Link from '@docusaurus/Link'
-import Notes from '@docs/designs/albert/_notes.mdx'
-import DesignExamples from '@components/DesignExamples.mjs'
+import { DesignExamples } from 'components/Examples'
+import Notes from 'docs/designs/albert/\_notes.mdx'
 
-<DocusaurusDoc>
+<PageWrapper title="Albert apron">
 
 <DesignInfo design="albert" Link={Link} />
 
@@ -23,5 +22,4 @@ import DesignExamples from '@components/DesignExamples.mjs'
 
 <DesignExamples design="albert" Link={Link} />
 
-</DocusaurusDoc>
-
+</PageWrapper>

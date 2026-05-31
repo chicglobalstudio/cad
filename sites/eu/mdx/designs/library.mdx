@@ -4,14 +4,13 @@ description: A library of FreeSewing design parts
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
-
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
+import { PageWrapper } from 'components/Layout'
+import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
-import Link from '@docusaurus/Link'
-import Notes from '@docs/designs/library/_notes.mdx'
-import DesignExamples from '@components/DesignExamples.mjs'
+import { DesignExamples } from 'components/Examples'
+import Notes from 'docs/designs/library/\_notes.mdx'
 
-<DocusaurusDoc>
+<PageWrapper title="Library">
 
 <DesignInfo design="library" Link={Link} />
 
@@ -23,5 +22,4 @@ import DesignExamples from '@components/DesignExamples.mjs'
 
 <DesignExamples design="library" Link={Link} />
 
-</DocusaurusDoc>
-
+</PageWrapper>

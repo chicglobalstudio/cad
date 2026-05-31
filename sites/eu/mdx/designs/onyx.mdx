@@ -4,14 +4,13 @@ description: Onyx is a versatile one-piece garment with several forms.
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
-
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
+import { PageWrapper } from 'components/Layout'
+import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
-import Link from '@docusaurus/Link'
-import Notes from '@docs/designs/onyx/_notes.mdx'
-import DesignExamples from '@components/DesignExamples.mjs'
+import { DesignExamples } from 'components/Examples'
+import Notes from 'docs/designs/onyx/\_notes.mdx'
 
-<DocusaurusDoc>
+<PageWrapper title="Onyx one-piece">
 
 <DesignInfo design="onyx" Link={Link} />
 
@@ -23,5 +22,4 @@ import DesignExamples from '@components/DesignExamples.mjs'
 
 <DesignExamples design="onyx" Link={Link} />
 
-</DocusaurusDoc>
-
+</PageWrapper>
