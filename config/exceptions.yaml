@@ -75,6 +75,7 @@ packageJson:
       "./components/Admin": "./components/Admin/index.jsx"
       "./components/Breadcrumbs": "./components/Breadcrumbs/index.jsx"
       "./components/Button": "./components/Button/index.jsx"
+      "./components/Card": "./components/Card/index.jsx"
       "./components/Collection": "./components/Collection/index.jsx"
       "./components/Control": "./components/Control/index.jsx"
       "./components/CopyToClipboardButton": "./components/CopyToClipboardButton/index.jsx"

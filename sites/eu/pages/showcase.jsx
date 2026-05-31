@@ -56,7 +56,10 @@ export default function ShowcaseListPage() {
               {item.designs?.length > 0 && (
                 <div className="tw:flex tw:flex-wrap tw:gap-1 tw:mt-2">
                   {item.designs.map((d) => (
-                    <span key={d} className="tw:text-xs tw:bg-primary/10 tw:text-primary tw:px-2 tw:py-0.5 tw:rounded-full">
+                    <span
+                      key={d}
+                      className="tw:text-xs tw:bg-primary/10 tw:text-primary tw:px-2 tw:py-0.5 tw:rounded-full"
+                    >
                       {d}
                     </span>
                   ))}
@@ -69,7 +72,10 @@ export default function ShowcaseListPage() {
 
       {page < totalPages && (
         <div className="tw:text-center tw:mt-12">
-          <button onClick={() => setPage((p) => p + 1)} className="tw:daisy-btn tw:daisy-btn-outline">
+          <button
+            onClick={() => setPage((p) => p + 1)}
+            className="tw:daisy-btn tw:daisy-btn-outline"
+          >
             Load more
           </button>
         </div>

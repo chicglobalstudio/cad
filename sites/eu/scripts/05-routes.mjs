@@ -1,11 +1,18 @@
 import fs from 'fs'
 import designRoutes from '../prebuild/design-routes.json' with { type: 'json' }
+import blogRoutes from '../prebuild/blog-routes.json' with { type: 'json' }
+import showcaseRoutes from '../prebuild/showcase-routes.json' with { type: 'json' }
+import newsletterRoutes from '../prebuild/newsletter-routes.json' with { type: 'json' }
 
 // Non-dynamic pages/routes
 const pages = [
   `// Home & misc pages`,
   `const HomePage = page(() => import('pages/index.jsx'))`,
   `const ThemePage = page(() => import('pages/theme.jsx'))`,
+  `// Index pages for posts of various types`,
+  `const BlogPage = page(() => import('pages/blog.jsx'))`,
+  `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
+  `const NewsletterPage = page(() => import('pages/newsletter.jsx'))`,
   '',
   `// Designs`,
   `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
@@ -14,6 +21,10 @@ const routes = [
   `{/* Home & misc */}`,
   `<Route path="/" element={<HomePage />} />`,
   `<Route path="/theme" element={<ThemePage />} />`,
+  `{/* Index pages for posts of various types */}`,
+  `<Route path="/blog" element={<BlogPage />} />`,
+  `<Route path="/showcase" element={<ShowcasePage />} />`,
+  `<Route path="/newsletter" element={<NewsletterPage />} />`,
   `{/* designs */}`,
   `<Route path="/designs" element={<PageWrapper title="Designs" Icon={DesignIcon} wide><DesignsPage /></PageWrapper>} />`,
 ]
@@ -35,6 +46,9 @@ const routesTemplate = `/*
 import { Routes, Route } from 'react-router'
 import { lazy, Suspense } from 'react'
 import { PageWrapper } from 'components/Layout'
+import { BlogPost } from 'components/Blog'
+import { ShowcasePost } from 'components/Showcase'
+import { NewsletterPost } from 'components/Newsletter'
 import { DesignIcon } from '@freesewing/react/components/Icon'
 
 /*
@@ -78,12 +92,23 @@ function generateRoutes() {
   }
 
   // Cycle through pages to generate import code
-  for (const [Name, path] of Object.entries(designRoutes.pages)) {
-    all.pages.push(`const ${Name} = page(() => import("${path}.mdx"))`)
+  for (const [Name, path] of Object.entries({
+    ...designRoutes.pages,
+    ...blogRoutes.pages,
+    ...showcaseRoutes.pages,
+    ...newsletterRoutes.pages,
+  })) {
+    all.pages.push(`const ${Name} = page(() => import("${path}"))`)
   }
 
   // Cycle through elements to generate routing entries
-  for (const route of Object.values(designRoutes.routes)) all.routes.push(route)
+  for (const route of Object.values({
+    ...designRoutes.routes,
+    ...blogRoutes.routes,
+    ...showcaseRoutes.routes,
+    ...newsletterRoutes.routes,
+  }))
+    all.routes.push(route)
 
   // Write routing file to disk
   fs.writeFileSync(

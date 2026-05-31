@@ -51,11 +51,15 @@ const MainMenuTopLevelItem = ({ page }) => {
       current = true
       css.push('bg-primary bg-opacity-30 font-bold text-base-content')
     } else {
-      css.push('text-base-content')
+      css.push('text-base-content font-bold')
     }
   } else {
     css.push('text-base-content font-medium')
   }
+
+  // Do not show children of posts pages in the sidebar
+  const isPostPage =
+    ['blog', 'showcase', 'newsletter'].filter((item) => path.startsWith(`/${item}`)).length > 0
 
   // Now return
   return (
@@ -64,7 +68,7 @@ const MainMenuTopLevelItem = ({ page }) => {
         <TitleSpan {...{ page, active, current }} />
         <IconDiv {...{ page, active, current }} />
       </Link>
-      {page.children && Object.keys(page.children).length > 0 && active
+      {page.children && !isPostPage && Object.keys(page.children).length > 0 && active
         ? Object.entries(page.children).map(([subPath, subPage]) => (
             <MainMenuSubLevelItem page={subPage} key={subPath} {...{ path, current, active }} />
           ))

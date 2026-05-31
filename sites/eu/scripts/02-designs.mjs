@@ -134,7 +134,7 @@ async function generateDesignsDocs() {
   for (const [name, design] of Object.entries(designs)) {
     // Routing for the top-level design page
     const Name = capitalize(name)
-    const pathname = `mdx/designs/${name}`
+    const pathname = `mdx/designs/${name}.mdx`
     routing.pages[`DesignPage${Name}`] = pathname
     routing.routes[pathname] = `<Route path="/designs/${name}" element={<DesignPage${Name} />} />`
 

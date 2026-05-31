@@ -1,3 +1,3 @@
-import { PageWrapper } from './wrappers.jsx'
+import { PageWrapper, PostWrapper } from './wrappers.jsx'
 
-export { PageWrapper }
+export { PageWrapper, PostWrapper }

@@ -1,4 +1,7 @@
 import { designTree } from 'prebuild/sitetree-designs.mjs'
+import { blogTree } from 'prebuild/sitetree-blog.mjs'
+import { showcaseTree } from 'prebuild/sitetree-showcase.mjs'
+import { newsletterTree } from 'prebuild/sitetree-newsletter.mjs'
 
 /*
  * This object represents the navigation structure
@@ -8,11 +11,14 @@ import { designTree } from 'prebuild/sitetree-designs.mjs'
  */
 const siteStructure = {
   '/designs': 'Designs',
-  ...designTree,
   '/docs': 'Documentation',
   '/showcase': 'Showcase',
   '/blog': 'Blog',
   '/editor': 'Editor',
+  ...designTree,
+  ...blogTree,
+  ...showcaseTree,
+  ...newsletterTree,
 }
 
 // Run this once only as it never changes

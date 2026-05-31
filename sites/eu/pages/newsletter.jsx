@@ -39,11 +39,17 @@ export default function NewsletterListPage() {
         {allNewsletters.map((item) => (
           <article key={item.slug} className="tw:border-b tw:border-base-300 tw:pb-6">
             <Link to={item.path} className="tw:no-underline tw:text-base-content">
-              <h2 className="tw:text-xl tw:font-bold tw:hover:text-primary tw:transition-colors">{item.title}</h2>
+              <h2 className="tw:text-xl tw:font-bold tw:hover:text-primary tw:transition-colors">
+                {item.title}
+              </h2>
             </Link>
             {item.date && (
               <p className="tw:text-sm tw:opacity-60 tw:mt-1">
-                {new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                {new Date(item.date).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
               </p>
             )}
             {item.intro && <p className="tw:mt-2 tw:opacity-80">{item.intro}</p>}

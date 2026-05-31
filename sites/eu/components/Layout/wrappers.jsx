@@ -141,3 +141,12 @@ export const PageWrapper = ({
     </div>
   )
 }
+
+export const PostWrapper = ({ children, ...props }) => {
+  return (
+    <div>
+      <pre>{JSON.stringify(props, null, 2)}</pre>
+      {props.children}
+    </div>
+  )
+}

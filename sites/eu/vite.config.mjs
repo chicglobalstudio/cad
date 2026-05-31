@@ -28,7 +28,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
 // Local components/hooks/context we'll create aliases for
-const components = ['Examples', 'Layout', 'Link', 'Navigation']
+const components = ['Blog', 'Examples', 'Layout', 'Link', 'Navigation', 'Newsletter', 'Showcase']
 const hooks = ['usePath']
 const context = []
 
@@ -107,13 +107,16 @@ const config = {
   resolve: {
     // Import aliases
     alias: {
-      site: resolve('./'),
-      mdx: resolve('./mdx'),
+      blog: resolve('./blog'),
       components: resolve('./components'),
       docs: resolve('./mdx/docs'),
       lib: resolve('./lib'),
+      mdx: resolve('./mdx'),
+      newsletter: resolve('./newsletter'),
       pages: resolve('./pages'),
       prebuild: resolve('./prebuild'),
+      showcase: resolve('./showcase'),
+      site: resolve('./'),
       //MDX components shims
       //'@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
       //'@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
