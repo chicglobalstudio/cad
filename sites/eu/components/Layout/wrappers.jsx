@@ -115,7 +115,7 @@ export const PageWrapper = ({
         </main>
         {footer && <Footer />}
       </div>
-      {modalContent}
+      {typeof modalContent === 'function' ? modalContent() : modalContent}
     </div>
   )
 }
