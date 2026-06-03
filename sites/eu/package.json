@@ -4,11 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run prebuild && vite",
     "build": "vite build",
-    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/prebuild-step4.mjs && node scripts/05*",
+    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/prebuild-step4.mjs && node scripts/05*",
     "lint": "npx eslint 'src/**.jsx'",
-    "predev": "npm run prebuild",
     "preview": "vite preview"
   },
   "dependencies": {
