@@ -16,7 +16,10 @@ export function useColorMode() {
     const observer = new MutationObserver(() => {
       setColorMode(document.documentElement.getAttribute('data-theme') || 'light')
     })
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
     return () => observer.disconnect()
   }, [])
 

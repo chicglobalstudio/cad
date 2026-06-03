@@ -146,8 +146,8 @@ const BlogPost27 = page(() => import('blog/privacy-choices/index.mdx'))
 const BlogPost28 = page(() => import('blog/our-newest-design-is-the-tristan-top/index.mdx'))
 const BlogPost29 = page(() => import('blog/open-for-business/index.mdx'))
 const BlogPost30 = page(() => import('blog/open-backend-api/index.mdx'))
-const BlogPost31 = page(() => import('blog/meet-paco/index.mdx'))
-const BlogPost32 = page(() => import('blog/lets-meet-up-in-2019/index.mdx'))
+const BlogPost31 = page(() => import('blog/lets-meet-up-in-2019/index.mdx'))
+const BlogPost32 = page(() => import('blog/meet-paco/index.mdx'))
 const BlogPost33 = page(() => import('blog/huey-hoodie-beta/index.mdx'))
 const BlogPost34 = page(() => import('blog/holmes-deerstalker-hat/index.mdx'))
 const BlogPost35 = page(() => import('blog/halloween-ideas-2021/index.mdx'))
@@ -1119,9 +1119,9 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/blog/meet-paco"
+          path="/blog/lets-meet-up-in-2019"
           element={
-            <PageWrapper title={`Meet Paco: Our new unisex pattern for stylish summer pants`}>
+            <PageWrapper title={`Let's meet up in 2019! And other end-of-year musings`}>
               <BlogPost path={path}>
                 <BlogPost31 />
               </BlogPost>
@@ -1129,9 +1129,9 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/blog/lets-meet-up-in-2019"
+          path="/blog/meet-paco"
           element={
-            <PageWrapper title={`Let's meet up in 2019! And other end-of-year musings`}>
+            <PageWrapper title={`Meet Paco: Our new unisex pattern for stylish summer pants`}>
               <BlogPost path={path}>
                 <BlogPost32 />
               </BlogPost>
