@@ -31,7 +31,10 @@ export default function BlogLayout({ children, frontmatter = {} }) {
   return (
     <div className="tw:max-w-7xl tw:mx-auto tw:px-4 tw:py-8">
       <nav className="tw:text-sm tw:mb-6 tw:opacity-60">
-        <Link to={sectionInfo.href} className="tw:hover:opacity-100 tw:no-underline hover:tw:underline">
+        <Link
+          to={sectionInfo.href}
+          className="tw:hover:opacity-100 tw:no-underline hover:tw:underline"
+        >
           ← Back to {sectionInfo.title}
         </Link>
       </nav>
@@ -46,7 +49,9 @@ export default function BlogLayout({ children, frontmatter = {} }) {
         )}
 
         {intro && (
-          <p className="tw:text-lg tw:font-medium tw:opacity-80 tw:mb-8 tw:leading-relaxed">{intro}</p>
+          <p className="tw:text-lg tw:font-medium tw:opacity-80 tw:mb-8 tw:leading-relaxed">
+            {intro}
+          </p>
         )}
 
         <div>{children}</div>

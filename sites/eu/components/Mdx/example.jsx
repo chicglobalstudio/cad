@@ -16,9 +16,7 @@ export const asText = (reactEl) => {
   if (typeof reactEl === 'string') return reactEl
   if (typeof reactEl.props?.children === 'string') return reactEl.props.children
   if (Array.isArray(reactEl.props?.children)) {
-    return reactEl.props.children
-      .map((el) => (typeof el === 'string' ? el : asText(el)))
-      .join('')
+    return reactEl.props.children.map((el) => (typeof el === 'string' ? el : asText(el))).join('')
   }
   if (typeof reactEl.props?.children === 'object') return asText(reactEl.props.children)
   return ''
@@ -54,9 +52,7 @@ const buildPattern = (children, settings = { margin: 5 }, tutorial = false, pape
   }
   const design = new Design({
     parts: [part],
-    data: tutorial
-      ? { name: 'Tutorial', version: '0.0.1' }
-      : { name: 'Example', version: '0.0.1' },
+    data: tutorial ? { name: 'Tutorial', version: '0.0.1' } : { name: 'Example', version: '0.0.1' },
   })
   if (tutorial) settings.measurements = { head: 380 }
   if (paperless) settings.paperless = true

@@ -1,4 +1,4 @@
-import newsletterFM from 'prebuild/frontmatter-blog.json' with { type: 'json' }
+import frontmatter from 'prebuild/frontmatter-newsletter.json' with { type: 'json' }
 
 export const ShowcasePost = ({ children, ...props }) => {
   console.log(props)

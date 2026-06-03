@@ -67,7 +67,9 @@ export const Term = ({ children }) => {
     Promise.all([getJargon(), getTerminology()]).then(([jargon, terminology]) => {
       if (!cancelled) setTerm(findTerm(jargon, terminology, children))
     })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [children])
 
   // Not loaded yet or not a term — render as regular em
@@ -77,12 +79,11 @@ export const Term = ({ children }) => {
 
   if (term.content) {
     return (
-      <button
-        onClick={() => setModal(<JargonModal term={term} />)}
-        className={className}
-      >
+      <button onClick={() => setModal(<JargonModal term={term} />)} className={className}>
         {children}{' '}
-        <span className="tw:inline-block tw:-translate-y-2 tw:-translate-x-0.5 tw:font-bold tw:text-sm">?</span>
+        <span className="tw:inline-block tw:-translate-y-2 tw:-translate-x-0.5 tw:font-bold tw:text-sm">
+          ?
+        </span>
       </button>
     )
   }

@@ -10,7 +10,10 @@ export default function Tabs({ children, defaultValue }) {
 
   return (
     <div className="tw:my-4">
-      <div role="tablist" className="tw:flex tw:flex-row tw:gap-1 tw:border-b tw:border-base-300 tw:mb-4">
+      <div
+        role="tablist"
+        className="tw:flex tw:flex-row tw:gap-1 tw:border-b tw:border-base-300 tw:mb-4"
+      >
         {tabs.map((tab) => {
           if (!tab?.props) return null
           const { value, label } = tab.props
@@ -21,9 +24,10 @@ export default function Tabs({ children, defaultValue }) {
               aria-selected={active === value}
               onClick={() => setActive(value)}
               className={`tw:px-4 tw:py-2 tw:text-sm tw:font-medium tw:border-b-2 tw:-mb-px tw:transition-colors
-                ${active === value
-                  ? 'tw:border-primary tw:text-primary'
-                  : 'tw:border-transparent tw:text-base-content tw:opacity-60 tw:hover:opacity-100'
+                ${
+                  active === value
+                    ? 'tw:border-primary tw:text-primary'
+                    : 'tw:border-transparent tw:text-base-content tw:opacity-60 tw:hover:opacity-100'
                 }`}
             >
               {label || value}
@@ -31,9 +35,7 @@ export default function Tabs({ children, defaultValue }) {
           )
         })}
       </div>
-      <div>
-        {tabs.find((tab) => tab?.props?.value === active)}
-      </div>
+      <div>{tabs.find((tab) => tab?.props?.value === active)}</div>
     </div>
   )
 }
