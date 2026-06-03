@@ -8,6 +8,7 @@
     "build": "vite build",
     "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/prebuild-step4.mjs && node scripts/05*",
     "lint": "npx eslint 'src/**.jsx'",
+    "prettier": "npx prettier --write .",
     "preview": "vite preview"
   },
   "dependencies": {
