@@ -31,13 +31,17 @@ export default function OidcFlowPage() {
             <h3 className="tw:text-center">
               <a href="https://forum.freesewing.eu/">forum.freesewing.eu</a>
               <br />
-              <span className="tw:font-medium tw:text-xl">wants to access your FreeSewing account</span>
+              <span className="tw:font-medium tw:text-xl">
+                wants to access your FreeSewing account
+              </span>
             </h3>
             <table className="tw:table tw:mx-auto tw:border-0">
               <tbody>
                 {['Avatar', 'Bio', 'Email Address', 'User ID'].map((item) => (
                   <tr key={item} className="tw:bg-transparent tw:border-0">
-                    <td className="tw:w-10 tw:border-0 tw:bg-transparent"><BoolYesIcon /></td>
+                    <td className="tw:w-10 tw:border-0 tw:bg-transparent">
+                      <BoolYesIcon />
+                    </td>
                     <td className="tw:border-0 tw:font-bold">Your {item}</td>
                   </tr>
                 ))}
@@ -50,15 +54,20 @@ export default function OidcFlowPage() {
             >
               <input type="hidden" name="token" value={token} />
               <div className="tw:grid tw:grid-cols-2 tw:gap-2 tw:mt-2">
-                <a href="https://forum.freesewing.eu/" className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline">
+                <a
+                  href="https://forum.freesewing.eu/"
+                  className="tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline"
+                >
                   Deny
                 </a>
-                <button type="submit" className="tw:daisy-btn tw:daisy-btn-primary">Allow</button>
+                <button type="submit" className="tw:daisy-btn tw:daisy-btn-primary">
+                  Allow
+                </button>
               </div>
             </form>
             <MiniTip>
-              You should only share your FreeSewing account data with sites you trust. In this case, as{' '}
-              <b>forum.freesewing.eu</b> is an official FreeSewing site, there is no risk.
+              You should only share your FreeSewing account data with sites you trust. In this case,
+              as <b>forum.freesewing.eu</b> is an official FreeSewing site, there is no risk.
             </MiniTip>
           </div>
         </div>
@@ -82,10 +91,15 @@ const InvalidUrlWarning = () => (
             Your request lacks a valid interaction ID for the OpenID Connect (OIDC) flow.
           </p>
           <p className="tw:mb-2">
-            In other words, this page only works if you were sent here by our backend with the proper paperwork.
+            In other words, this page only works if you were sent here by our backend with the
+            proper paperwork.
           </p>
           <p className="tw:mb-2">
-            Try <Link to="/" className={linkClasses}>the home page</Link> if you are not certain what to do next.
+            Try{' '}
+            <Link to="/" className={linkClasses}>
+              the home page
+            </Link>{' '}
+            if you are not certain what to do next.
           </p>
         </Popout>
       </details>

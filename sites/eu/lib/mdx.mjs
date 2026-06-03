@@ -36,4 +36,3 @@ export function convertPopouts(code) {
 
   return result.join('\n')
 }
-

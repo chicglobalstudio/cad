@@ -9,10 +9,7 @@ export default function NotFound() {
       <p className="tw:text-lg tw:opacity-70 tw:mb-8">
         The page you were looking for doesn&apos;t exist or has been moved.
       </p>
-      <Link
-        to="/"
-        className="tw:daisy-btn tw:daisy-btn-primary"
-      >
+      <Link to="/" className="tw:daisy-btn tw:daisy-btn-primary">
         Go Home
       </Link>
     </div>
