@@ -146,8 +146,8 @@ const BlogPost27 = page(() => import('blog/privacy-choices/index.mdx'))
 const BlogPost28 = page(() => import('blog/our-newest-design-is-the-tristan-top/index.mdx'))
 const BlogPost29 = page(() => import('blog/open-for-business/index.mdx'))
 const BlogPost30 = page(() => import('blog/open-backend-api/index.mdx'))
-const BlogPost31 = page(() => import('blog/lets-meet-up-in-2019/index.mdx'))
-const BlogPost32 = page(() => import('blog/meet-paco/index.mdx'))
+const BlogPost31 = page(() => import('blog/meet-paco/index.mdx'))
+const BlogPost32 = page(() => import('blog/lets-meet-up-in-2019/index.mdx'))
 const BlogPost33 = page(() => import('blog/huey-hoodie-beta/index.mdx'))
 const BlogPost34 = page(() => import('blog/holmes-deerstalker-hat/index.mdx'))
 const BlogPost35 = page(() => import('blog/halloween-ideas-2021/index.mdx'))
@@ -792,7 +792,7 @@ export function AppRoutes() {
           path="/blog/welcome-to-freesewining-3"
           element={
             <PageWrapper title={`Welcome to the new FreeSewing.org site, powered by v3`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/welcome-to-freesewining-3">
                 <BlogPost1 />
               </BlogPost>
             </PageWrapper>
@@ -802,7 +802,7 @@ export function AppRoutes() {
           path="/blog/v4-6-0-crux"
           element={
             <PageWrapper title={`FreeSewing 4.6 brings Crux, the climbing pants`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v4-6-0-crux">
                 <BlogPost2 />
               </BlogPost>
             </PageWrapper>
@@ -812,7 +812,7 @@ export function AppRoutes() {
           path="/blog/v4-5-0-library"
           element={
             <PageWrapper title={`Announcing the FreeSewing Library`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v4-5-0-library">
                 <BlogPost3 />
               </BlogPost>
             </PageWrapper>
@@ -822,7 +822,7 @@ export function AppRoutes() {
           path="/blog/v4-4-0-sophie"
           element={
             <PageWrapper title={`FreeSewing 4.4 brings Sophie, a slip dress design`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v4-4-0-sophie">
                 <BlogPost4 />
               </BlogPost>
             </PageWrapper>
@@ -832,7 +832,7 @@ export function AppRoutes() {
           path="/blog/v4-3-0-percy"
           element={
             <PageWrapper title={`FreeSewing 4.3 adds our new Percy design`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v4-3-0-percy">
                 <BlogPost5 />
               </BlogPost>
             </PageWrapper>
@@ -842,7 +842,7 @@ export function AppRoutes() {
           path="/blog/v3-umbrella-post"
           element={
             <PageWrapper title={`Everything about FreeSewing v3: Umbrella post`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v3-umbrella-post">
                 <BlogPost6 />
               </BlogPost>
             </PageWrapper>
@@ -852,7 +852,7 @@ export function AppRoutes() {
           path="/blog/v3-2-0"
           element={
             <PageWrapper title={`FreeSewing v3.2.0 is out, brings 3 new designs`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v3-2-0">
                 <BlogPost7 />
               </BlogPost>
             </PageWrapper>
@@ -864,7 +864,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing v2.22 is out, and will be the final minor release before v3`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/v2-22-then-v3">
                 <BlogPost8 />
               </BlogPost>
             </PageWrapper>
@@ -876,7 +876,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Putting some distance between our users and the new US administration`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/us-and-eu">
                 <BlogPost9 />
               </BlogPost>
             </PageWrapper>
@@ -888,7 +888,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The Refashioners 2017 - Now with a Blake Blazer preview and 100% more zebra`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/the-refashioners-2017">
                 <BlogPost10 />
               </BlogPost>
             </PageWrapper>
@@ -898,7 +898,7 @@ export function AppRoutes() {
           path="/blog/roundup-2019-01"
           element={
             <PageWrapper title={`Monthly roundup - January 2019: The big beta update`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2019-01">
                 <BlogPost11 />
               </BlogPost>
             </PageWrapper>
@@ -910,7 +910,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - November 2018: New showcases and a (false) security alarm`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-11">
                 <BlogPost12 />
               </BlogPost>
             </PageWrapper>
@@ -920,7 +920,7 @@ export function AppRoutes() {
           path="/blog/roundup-2018-10"
           element={
             <PageWrapper title={`Monthly roundup - October 2018: Progress on beta.freesewing.org`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-10">
                 <BlogPost13 />
               </BlogPost>
             </PageWrapper>
@@ -932,7 +932,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - September 2018: Shin, loads of JavaScript, and a long TODO list`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-09">
                 <BlogPost14 />
               </BlogPost>
             </PageWrapper>
@@ -942,7 +942,7 @@ export function AppRoutes() {
           path="/blog/roundup-2018-07"
           element={
             <PageWrapper title={`Monthly roundup - July 2018: French and waiting for Sandy`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-07">
                 <BlogPost15 />
               </BlogPost>
             </PageWrapper>
@@ -954,7 +954,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - June 2018: German, Penelope, and more womenswear on the horizon`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-06">
                 <BlogPost16 />
               </BlogPost>
             </PageWrapper>
@@ -964,7 +964,7 @@ export function AppRoutes() {
           path="/blog/roundup-2018-05"
           element={
             <PageWrapper title={`Monthly roundup - May 2018: The post-GDPR era is upon us`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-05">
                 <BlogPost17 />
               </BlogPost>
             </PageWrapper>
@@ -974,7 +974,7 @@ export function AppRoutes() {
           path="/blog/roundup-2018-04"
           element={
             <PageWrapper title={`Monthly roundup - April 2018: Calm before the storm`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-04">
                 <BlogPost18 />
               </BlogPost>
             </PageWrapper>
@@ -986,7 +986,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - March 2018: Parlez-vous français? Sprechen Sie Deutsch? ¿Hablas español? 你會說中文嗎？`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-03">
                 <BlogPost19 />
               </BlogPost>
             </PageWrapper>
@@ -998,7 +998,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - February 2018: Core 1.7.0 with Sven, Carlton, and Carlita improvements. Plus GDRP, vim, and Jaeger`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-02">
                 <BlogPost20 />
               </BlogPost>
             </PageWrapper>
@@ -1010,7 +1010,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - January 2018: Inkscape DPI, version awareness, Bail, and Carlita`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2018-01">
                 <BlogPost21 />
               </BlogPost>
             </PageWrapper>
@@ -1022,7 +1022,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - December 2017: Patrons, Bent, Carlton, Florent, and the looming Inkscape issue`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2017-12">
                 <BlogPost22 />
               </BlogPost>
             </PageWrapper>
@@ -1034,7 +1034,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - November 2017: Benjamin, on-boarding, showcases, and our on-demand tiler`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2017-11">
                 <BlogPost23 />
               </BlogPost>
             </PageWrapper>
@@ -1046,7 +1046,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - October 2017: Huey, Roy, community building and pattern cover pages`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2017-10">
                 <BlogPost24 />
               </BlogPost>
             </PageWrapper>
@@ -1058,7 +1058,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Monthly roundup - September 2017: Simon complications, email issues, and donations are up this year.`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/roundup-2017-09">
                 <BlogPost25 />
               </BlogPost>
             </PageWrapper>
@@ -1068,7 +1068,7 @@ export function AppRoutes() {
           path="/blog/react-17"
           element={
             <PageWrapper title={`FreeSewing 2.16 comes with React 17 and Webpack 5`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/react-17">
                 <BlogPost26 />
               </BlogPost>
             </PageWrapper>
@@ -1080,7 +1080,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The choices I've made to protect your privacy. Or why you won't be getting any cookies.`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/privacy-choices">
                 <BlogPost27 />
               </BlogPost>
             </PageWrapper>
@@ -1090,7 +1090,7 @@ export function AppRoutes() {
           path="/blog/our-newest-design-is-the-tristan-top"
           element={
             <PageWrapper title={`Our newest design is the Tristan top`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/our-newest-design-is-the-tristan-top">
                 <BlogPost28 />
               </BlogPost>
             </PageWrapper>
@@ -1102,7 +1102,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Freesewing.org is open for business. That is, the business of giving away free sewing patterns`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/open-for-business">
                 <BlogPost29 />
               </BlogPost>
             </PageWrapper>
@@ -1112,18 +1112,8 @@ export function AppRoutes() {
           path="/blog/open-backend-api"
           element={
             <PageWrapper title={`Opening up the FreeSewing backend API`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/open-backend-api">
                 <BlogPost30 />
-              </BlogPost>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/blog/lets-meet-up-in-2019"
-          element={
-            <PageWrapper title={`Let's meet up in 2019! And other end-of-year musings`}>
-              <BlogPost path={path}>
-                <BlogPost31 />
               </BlogPost>
             </PageWrapper>
           }
@@ -1132,7 +1122,17 @@ export function AppRoutes() {
           path="/blog/meet-paco"
           element={
             <PageWrapper title={`Meet Paco: Our new unisex pattern for stylish summer pants`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/meet-paco">
+                <BlogPost31 />
+              </BlogPost>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/blog/lets-meet-up-in-2019"
+          element={
+            <PageWrapper title={`Let's meet up in 2019! And other end-of-year musings`}>
+              <BlogPost path="/blog/lets-meet-up-in-2019">
                 <BlogPost32 />
               </BlogPost>
             </PageWrapper>
@@ -1144,7 +1144,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The Huey Hoodie is now available in beta. Which begs the question, what does it mean for a pattern to be in Beta?`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/huey-hoodie-beta">
                 <BlogPost33 />
               </BlogPost>
             </PageWrapper>
@@ -1154,7 +1154,7 @@ export function AppRoutes() {
           path="/blog/holmes-deerstalker-hat"
           element={
             <PageWrapper title={`New pattern: The Holmes Deerstalker Hat`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/holmes-deerstalker-hat">
                 <BlogPost34 />
               </BlogPost>
             </PageWrapper>
@@ -1164,7 +1164,7 @@ export function AppRoutes() {
           path="/blog/halloween-ideas-2021"
           element={
             <PageWrapper title={`Get your Halloween going with these inspirational costume ideas`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/halloween-ideas-2021">
                 <BlogPost35 />
               </BlogPost>
             </PageWrapper>
@@ -1176,7 +1176,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`10 cosplays you can make from FreeSewing patterns to get you in the Halloween mood`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/halloween-cosplays-2021">
                 <BlogPost36 />
               </BlogPost>
             </PageWrapper>
@@ -1188,7 +1188,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Welcome to our new website. It's GDPR compliant, speaks 3 languages, and smells of wet paint`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/gdpr-ready">
                 <BlogPost37 />
               </BlogPost>
             </PageWrapper>
@@ -1200,7 +1200,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The General Data Protection Regulation of the European Union: Our battle plan.`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/gdpr-plan">
                 <BlogPost38 />
               </BlogPost>
             </PageWrapper>
@@ -1212,7 +1212,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing v3.1 is out with two new designs, and a reminder that we now stream updates`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-v3-1">
                 <BlogPost39 />
               </BlogPost>
             </PageWrapper>
@@ -1224,7 +1224,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing v2.7: Titan, changes to measurements, and a long list of improvements`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-v2-7">
                 <BlogPost40 />
               </BlogPost>
             </PageWrapper>
@@ -1236,7 +1236,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing v2.1: Three new patterns, expert mode, and help with measurements`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-v2-1">
                 <BlogPost41 />
               </BlogPost>
             </PageWrapper>
@@ -1246,7 +1246,7 @@ export function AppRoutes() {
           path="/blog/freesewing-is-now-pay-what-you-want"
           element={
             <PageWrapper title={`FreeSewing is now pay-what-you-want`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-is-now-pay-what-you-want">
                 <BlogPost42 />
               </BlogPost>
             </PageWrapper>
@@ -1258,7 +1258,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`We're JAMstack, we're JAMstack, we're JAMstack, we're JAMstack, we're JAMstack, we're JAMstack, we're JAMstack, and I hope you like JAMstack too`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-goes-jamstack">
                 <BlogPost43 />
               </BlogPost>
             </PageWrapper>
@@ -1268,7 +1268,7 @@ export function AppRoutes() {
           path="/blog/freesewing-2-21"
           element={
             <PageWrapper title={`FreeSewing 2.21 adds Bob, Hi, Lucy, Noble and Unice designs`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-2-21">
                 <BlogPost44 />
               </BlogPost>
             </PageWrapper>
@@ -1280,7 +1280,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing 2.19 brings Bee, Lunetius, Tiberius, Walburga, a new plugin, and a bunch of improvements and fixes`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/freesewing-2-19">
                 <BlogPost45 />
               </BlogPost>
             </PageWrapper>
@@ -1292,7 +1292,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The Florent Flat Cap pattern is now available in beta. That's another gift sorted.`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/florent-flat-cap-beta">
                 <BlogPost46 />
               </BlogPost>
             </PageWrapper>
@@ -1302,7 +1302,7 @@ export function AppRoutes() {
           path="/blog/florence-face-mask"
           element={
             <PageWrapper title={`We just published a face mask pattern, because coronavirus`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/florence-face-mask">
                 <BlogPost47 />
               </BlogPost>
             </PageWrapper>
@@ -1314,7 +1314,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Calling all makers: Here's a 1-page PDF facemask pattern; Now go make some and help beat this thing`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/facemask-frenzy">
                 <BlogPost48 />
               </BlogPost>
             </PageWrapper>
@@ -1324,7 +1324,7 @@ export function AppRoutes() {
           path="/blog/email-spam-problems"
           element={
             <PageWrapper title={`Thanks for nothing Microsoft; Email shouldn't be this hard`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/email-spam-problems">
                 <BlogPost49 />
               </BlogPost>
             </PageWrapper>
@@ -1334,7 +1334,7 @@ export function AppRoutes() {
           path="/blog/email-breakdown-post-mortem"
           element={
             <PageWrapper title={`Email communication breakdown post-mortem`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/email-breakdown-post-mortem">
                 <BlogPost50 />
               </BlogPost>
             </PageWrapper>
@@ -1346,7 +1346,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`These Cornelius cycling breeches are Wouter's latest gift to us all`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/cornelius-cycling-breeches">
                 <BlogPost51 />
               </BlogPost>
             </PageWrapper>
@@ -1358,7 +1358,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Freesewing core v1.3.0 is out; Comes with fixes so good that we back-ported them to all your drafts`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/core-v1-3-0-is-out">
                 <BlogPost52 />
               </BlogPost>
             </PageWrapper>
@@ -1370,7 +1370,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Freesewing core 1.8: Jaeger Jacket is in, across back measurement is out`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/core-1-8-jaeger-across-back">
                 <BlogPost53 />
               </BlogPost>
             </PageWrapper>
@@ -1380,7 +1380,7 @@ export function AppRoutes() {
           path="/blog/claim-your-showcase-posts-for-eternal-glory"
           element={
             <PageWrapper title={`Claim your showcase posts for eternal glory`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/claim-your-showcase-posts-for-eternal-glory">
                 <BlogPost54 />
               </BlogPost>
             </PageWrapper>
@@ -1390,7 +1390,7 @@ export function AppRoutes() {
           path="/blog/calling-all-patrons"
           element={
             <PageWrapper title={`Calling all Patrons; Join our bedrock of loyal supporters.`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/calling-all-patrons">
                 <BlogPost55 />
               </BlogPost>
             </PageWrapper>
@@ -1400,7 +1400,7 @@ export function AppRoutes() {
           path="/blog/bye-2020"
           element={
             <PageWrapper title={`The year 2020 was something alright`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/bye-2020">
                 <BlogPost56 />
               </BlogPost>
             </PageWrapper>
@@ -1412,7 +1412,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`A look at what's new in FreeSewing 2.2, including Breanna, our bodice block for womenswear`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/breanna-measurements-sizes-in-2-2">
                 <BlogPost57 />
               </BlogPost>
             </PageWrapper>
@@ -1424,7 +1424,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The Benjamin Bow Tie pattern is now available in beta. And I didn't even have to do anything.`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/benjamin-bow-tie-beta">
                 <BlogPost58 />
               </BlogPost>
             </PageWrapper>
@@ -1434,7 +1434,7 @@ export function AppRoutes() {
           path="/blog/bella-bodice-block"
           element={
             <PageWrapper title={`The Bella bodice block for womenswear`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/bella-bodice-block">
                 <BlogPost59 />
               </BlogPost>
             </PageWrapper>
@@ -1446,7 +1446,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Post-Disclosure Report: FreeSewing v4.7.0 fixes several security issues in FreeSewing backend code`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/backend-vuln-202603">
                 <BlogPost60 />
               </BlogPost>
             </PageWrapper>
@@ -1456,7 +1456,7 @@ export function AppRoutes() {
           path="/blog/announcing-v4"
           element={
             <PageWrapper title={`Announcing FreeSewing v4`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-v4">
                 <BlogPost61 />
               </BlogPost>
             </PageWrapper>
@@ -1466,7 +1466,7 @@ export function AppRoutes() {
           path="/blog/announcing-v2"
           element={
             <PageWrapper title={`Announcing FreeSewing v2.0`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-v2">
                 <BlogPost62 />
               </BlogPost>
             </PageWrapper>
@@ -1478,7 +1478,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Announcing Ursula, a basic, highly-customizable underwear pattern`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-ursula">
                 <BlogPost63 />
               </BlogPost>
             </PageWrapper>
@@ -1488,7 +1488,7 @@ export function AppRoutes() {
           path="/blog/announcing-teagan"
           element={
             <PageWrapper title={`FreeSewing 2.9 brings our Teagan T-shirt pattern`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-teagan">
                 <BlogPost64 />
               </BlogPost>
             </PageWrapper>
@@ -1500,7 +1500,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Announcing the Sven Sweater; A basic sweater based on the Brian body block`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-sven">
                 <BlogPost65 />
               </BlogPost>
             </PageWrapper>
@@ -1510,7 +1510,7 @@ export function AppRoutes() {
           path="/blog/announcing-shin"
           element={
             <PageWrapper title={`Announcing Shin, a swim trunks pattern`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-shin">
                 <BlogPost66 />
               </BlogPost>
             </PageWrapper>
@@ -1520,7 +1520,7 @@ export function AppRoutes() {
           path="/blog/announcing-sandy"
           element={
             <PageWrapper title={`Announcing Sandy, a circle skirt designed by @AlfyLyr`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-sandy">
                 <BlogPost67 />
               </BlogPost>
             </PageWrapper>
@@ -1530,7 +1530,7 @@ export function AppRoutes() {
           path="/blog/announcing-sabrina"
           element={
             <PageWrapper title={`FreeSewing 4.1 brings the Sabrina Sports Bra`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-sabrina">
                 <BlogPost68 />
               </BlogPost>
             </PageWrapper>
@@ -1540,7 +1540,7 @@ export function AppRoutes() {
           path="/blog/announcing-penelope"
           element={
             <PageWrapper title={`Announcing the Penelope Pencil Skirt; And our womenswear roadmap`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-penelope">
                 <BlogPost69 />
               </BlogPost>
             </PageWrapper>
@@ -1550,7 +1550,7 @@ export function AppRoutes() {
           path="/blog/announcing-hortensia"
           element={
             <PageWrapper title={`Say hi to our latest pattern: The Hortensia handbag`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-hortensia">
                 <BlogPost70 />
               </BlogPost>
             </PageWrapper>
@@ -1560,7 +1560,7 @@ export function AppRoutes() {
           path="/blog/announcing-freesewing-v30"
           element={
             <PageWrapper title={`Announcing FreeSewing v3.0`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-freesewing-v30">
                 <BlogPost71 />
               </BlogPost>
             </PageWrapper>
@@ -1570,7 +1570,7 @@ export function AppRoutes() {
           path="/blog/announcing-freesewing-social"
           element={
             <PageWrapper title={`Announcing FreeSewing.social`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-freesewing-social">
                 <BlogPost72 />
               </BlogPost>
             </PageWrapper>
@@ -1582,7 +1582,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Celebrating one year of freesewing.org: Announcing the freesewing library`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-freesewing-library">
                 <BlogPost73 />
               </BlogPost>
             </PageWrapper>
@@ -1594,7 +1594,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Announcing freesewing, an open source platform for made-to-measure sewing patterns`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-freesewing">
                 <BlogPost74 />
               </BlogPost>
             </PageWrapper>
@@ -1604,7 +1604,7 @@ export function AppRoutes() {
           path="/blog/announcing-forum"
           element={
             <PageWrapper title={`Announcing the FreeSewing Forum`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-forum">
                 <BlogPost75 />
               </BlogPost>
             </PageWrapper>
@@ -1616,7 +1616,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`FreeSewing 4.2 adds four new designs: the Devon and Jett jackets, and the Sarah and Sunny skirts`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-devon-jett-sarah-sunny">
                 <BlogPost76 />
               </BlogPost>
             </PageWrapper>
@@ -1626,7 +1626,7 @@ export function AppRoutes() {
           path="/blog/announcing-charlie"
           element={
             <PageWrapper title={`Charlie Chinos: who wants some new trousers?`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-charlie">
                 <BlogPost77 />
               </BlogPost>
             </PageWrapper>
@@ -1638,7 +1638,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Announcing Carlton, aka the Sherlock Holmes coat, and the Bent Body Block`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-carlton-and-bent">
                 <BlogPost78 />
               </BlogPost>
             </PageWrapper>
@@ -1648,7 +1648,7 @@ export function AppRoutes() {
           path="/blog/announcing-carlita"
           element={
             <PageWrapper title={`Announcing Carlita, the womenswear version of our Carlton coat.`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/announcing-carlita">
                 <BlogPost79 />
               </BlogPost>
             </PageWrapper>
@@ -1658,7 +1658,7 @@ export function AppRoutes() {
           path="/blog/annnouncing-yuri"
           element={
             <PageWrapper title={`Announcing FreeSewing v2.18: Congratulations, it's a Yuri`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/annnouncing-yuri">
                 <BlogPost80 />
               </BlogPost>
             </PageWrapper>
@@ -1668,7 +1668,7 @@ export function AppRoutes() {
           path="/blog/all-contributors"
           element={
             <PageWrapper title={`Calling all contributors`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/all-contributors">
                 <BlogPost81 />
               </BlogPost>
             </PageWrapper>
@@ -1680,7 +1680,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`We haz apron now: FreeSewing 2.10 brings you Albert, a humble apron pattern`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/albert-apron">
                 <BlogPost82 />
               </BlogPost>
             </PageWrapper>
@@ -1690,7 +1690,7 @@ export function AppRoutes() {
           path="/blog/a-call-for-help"
           element={
             <PageWrapper title={`Please help grow FreeSewing beyond what I can do on my own`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/a-call-for-help">
                 <BlogPost83 />
               </BlogPost>
             </PageWrapper>
@@ -1702,7 +1702,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`2021 wrap-up: A new FreeSewing.dev and announcing our bug bounty program`}
             >
-              <BlogPost path={path}>
+              <BlogPost path="/blog/2021-wrapup">
                 <BlogPost84 />
               </BlogPost>
             </PageWrapper>
@@ -1712,7 +1712,7 @@ export function AppRoutes() {
           path="/blog/2019-yearly-report"
           element={
             <PageWrapper title={`4109 reasons to be happy about 2019`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/2019-yearly-report">
                 <BlogPost85 />
               </BlogPost>
             </PageWrapper>
@@ -1722,7 +1722,7 @@ export function AppRoutes() {
           path="/blog/2-20-for-dolls"
           element={
             <PageWrapper title={`FreeSewing 2.20: Would you like it smaller?`}>
-              <BlogPost path={path}>
+              <BlogPost path="/blog/2-20-for-dolls">
                 <BlogPost86 />
               </BlogPost>
             </PageWrapper>
@@ -1732,7 +1732,7 @@ export function AppRoutes() {
           path="/showcase/zees-lunetius-lacerna"
           element={
             <PageWrapper title={`Zee's handsewn Lunetius lacerna`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/zees-lunetius-lacerna">
                 <ShowcasePost1 />
               </ShowcasePost>
             </PageWrapper>
@@ -1742,7 +1742,7 @@ export function AppRoutes() {
           path="/showcase/yuri-by-its-designer"
           element={
             <PageWrapper title={`The original Yuri by its designer`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/yuri-by-its-designer">
                 <ShowcasePost2 />
               </ShowcasePost>
             </PageWrapper>
@@ -1752,7 +1752,7 @@ export function AppRoutes() {
           path="/showcase/yoga-set-by-paul"
           element={
             <PageWrapper title={`Yoga Outfit by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/yoga-set-by-paul">
                 <ShowcasePost3 />
               </ShowcasePost>
             </PageWrapper>
@@ -1762,7 +1762,7 @@ export function AppRoutes() {
           path="/showcase/yellow-button-simon"
           element={
             <PageWrapper title={`Just look how happy JV is with his Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/yellow-button-simon">
                 <ShowcasePost4 />
               </ShowcasePost>
             </PageWrapper>
@@ -1772,7 +1772,7 @@ export function AppRoutes() {
           path="/showcase/xl-octoplushy-by-lasermonkey12"
           element={
             <PageWrapper title={`XL Octoplushy by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/xl-octoplushy-by-lasermonkey12">
                 <ShowcasePost5 />
               </ShowcasePost>
             </PageWrapper>
@@ -1782,7 +1782,7 @@ export function AppRoutes() {
           path="/showcase/woolen-wahid"
           element={
             <PageWrapper title={`Woolen Wahid`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/woolen-wahid">
                 <ShowcasePost6 />
               </ShowcasePost>
             </PageWrapper>
@@ -1792,7 +1792,7 @@ export function AppRoutes() {
           path="/showcase/wonderful-waralees-by-tuesday"
           element={
             <PageWrapper title={`Wonderful Waralees by Tuesday`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wonderful-waralees-by-tuesday">
                 <ShowcasePost7 />
               </ShowcasePost>
             </PageWrapper>
@@ -1802,7 +1802,7 @@ export function AppRoutes() {
           path="/showcase/wonder-woman-simon"
           element={
             <PageWrapper title={`A Wonder Women simon by JV`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wonder-woman-simon">
                 <ShowcasePost8 />
               </ShowcasePost>
             </PageWrapper>
@@ -1814,7 +1814,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`A wonder woman themed jacket based on the Brian Body Block by Myxter Hyde`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wonder-warrior-jacket">
                 <ShowcasePost9 />
               </ShowcasePost>
             </PageWrapper>
@@ -1824,7 +1824,7 @@ export function AppRoutes() {
           path="/showcase/who-can-resist-a-cuddly-shark-named-hi"
           element={
             <PageWrapper title={`Who can resist a cuddly shark named Hi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/who-can-resist-a-cuddly-shark-named-hi">
                 <ShowcasePost10 />
               </ShowcasePost>
             </PageWrapper>
@@ -1834,7 +1834,7 @@ export function AppRoutes() {
           path="/showcase/white-satin-sophie"
           element={
             <PageWrapper title={`Sophie in white Satin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/white-satin-sophie">
                 <ShowcasePost11 />
               </ShowcasePost>
             </PageWrapper>
@@ -1844,7 +1844,7 @@ export function AppRoutes() {
           path="/showcase/watermelon-charlie-chinos"
           element={
             <PageWrapper title={`Watermelon Charlie Chinos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/watermelon-charlie-chinos">
                 <ShowcasePost12 />
               </ShowcasePost>
             </PageWrapper>
@@ -1854,7 +1854,7 @@ export function AppRoutes() {
           path="/showcase/waralees-by-moderndragon-featuring-a-fancy-seam-finish"
           element={
             <PageWrapper title={`Waralees by moderndragon, featuring a fancy seam finish`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralees-by-moderndragon-featuring-a-fancy-seam-finish">
                 <ShowcasePost13 />
               </ShowcasePost>
             </PageWrapper>
@@ -1864,7 +1864,7 @@ export function AppRoutes() {
           path="/showcase/waralees-by-gaelle"
           element={
             <PageWrapper title={`Waralees by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralees-by-gaelle">
                 <ShowcasePost14 />
               </ShowcasePost>
             </PageWrapper>
@@ -1874,7 +1874,7 @@ export function AppRoutes() {
           path="/showcase/waralee-wrap-pants-by-wouter"
           element={
             <PageWrapper title={`Waralee wrap pants by Wouter`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralee-wrap-pants-by-wouter">
                 <ShowcasePost15 />
               </ShowcasePost>
             </PageWrapper>
@@ -1884,7 +1884,7 @@ export function AppRoutes() {
           path="/showcase/waralee-with-pocket-by-nael"
           element={
             <PageWrapper title={`Waralee with pocket, by Naël`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralee-with-pocket-by-nael">
                 <ShowcasePost16 />
               </ShowcasePost>
             </PageWrapper>
@@ -1894,7 +1894,7 @@ export function AppRoutes() {
           path="/showcase/waralee-shorts-by-space"
           element={
             <PageWrapper title={`Waralee shorts by Space`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralee-shorts-by-space">
                 <ShowcasePost17 />
               </ShowcasePost>
             </PageWrapper>
@@ -1904,7 +1904,7 @@ export function AppRoutes() {
           path="/showcase/waralee-by-wouter"
           element={
             <PageWrapper title={`Waralee by Wouter`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/waralee-by-wouter">
                 <ShowcasePost18 />
               </ShowcasePost>
             </PageWrapper>
@@ -1914,7 +1914,7 @@ export function AppRoutes() {
           path="/showcase/walburga-the-wappenrock"
           element={
             <PageWrapper title={`Walburga the Wappenrock`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/walburga-the-wappenrock">
                 <ShowcasePost19 />
               </ShowcasePost>
             </PageWrapper>
@@ -1924,7 +1924,7 @@ export function AppRoutes() {
           path="/showcase/wahid-waistcoat-by-womp"
           element={
             <PageWrapper title={`Wahid waistcoat by womp`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-waistcoat-by-womp">
                 <ShowcasePost20 />
               </ShowcasePost>
             </PageWrapper>
@@ -1934,7 +1934,7 @@ export function AppRoutes() {
           path="/showcase/wahid-kaena"
           element={
             <PageWrapper title={`Purple Wahid by Kaena`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-kaena">
                 <ShowcasePost21 />
               </ShowcasePost>
             </PageWrapper>
@@ -1944,7 +1944,7 @@ export function AppRoutes() {
           path="/showcase/wahid-jeroen"
           element={
             <PageWrapper title={`Red Plaid Wahid Waistcoat by Jeroen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-jeroen">
                 <ShowcasePost22 />
               </ShowcasePost>
             </PageWrapper>
@@ -1954,7 +1954,7 @@ export function AppRoutes() {
           path="/showcase/wahid-in-dark-green"
           element={
             <PageWrapper title={`Wahid in dark green`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-in-dark-green">
                 <ShowcasePost23 />
               </ShowcasePost>
             </PageWrapper>
@@ -1964,7 +1964,7 @@ export function AppRoutes() {
           path="/showcase/wahid-grey-windowpane"
           element={
             <PageWrapper title={`A grey windowpane Wahid`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-grey-windowpane">
                 <ShowcasePost24 />
               </ShowcasePost>
             </PageWrapper>
@@ -1974,7 +1974,7 @@ export function AppRoutes() {
           path="/showcase/wahid-by-pho"
           element={
             <PageWrapper title={`Wahid by Pho`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-by-pho">
                 <ShowcasePost25 />
               </ShowcasePost>
             </PageWrapper>
@@ -1984,7 +1984,7 @@ export function AppRoutes() {
           path="/showcase/wahid-by-ogredandy"
           element={
             <PageWrapper title={`Wahid by ogredandy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-by-ogredandy">
                 <ShowcasePost26 />
               </ShowcasePost>
             </PageWrapper>
@@ -1994,7 +1994,7 @@ export function AppRoutes() {
           path="/showcase/wahid-by-minty"
           element={
             <PageWrapper title={`Wahid by Minty`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-by-minty">
                 <ShowcasePost27 />
               </ShowcasePost>
             </PageWrapper>
@@ -2004,7 +2004,7 @@ export function AppRoutes() {
           path="/showcase/wahid-by-adam"
           element={
             <PageWrapper title={`Wahid by Adam`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/wahid-by-adam">
                 <ShowcasePost28 />
               </ShowcasePost>
             </PageWrapper>
@@ -2014,7 +2014,7 @@ export function AppRoutes() {
           path="/showcase/ursulas-with-lace"
           element={
             <PageWrapper title={`Ursulas with lace`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursulas-with-lace">
                 <ShowcasePost29 />
               </ShowcasePost>
             </PageWrapper>
@@ -2024,7 +2024,7 @@ export function AppRoutes() {
           path="/showcase/ursula-undies-by-cakeymcdoodle"
           element={
             <PageWrapper title={`Ursula undies by cakeymcdoodle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursula-undies-by-cakeymcdoodle">
                 <ShowcasePost30 />
               </ShowcasePost>
             </PageWrapper>
@@ -2034,7 +2034,7 @@ export function AppRoutes() {
           path="/showcase/ursula-test-pairs"
           element={
             <PageWrapper title={`Early tests of Ursula`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursula-test-pairs">
                 <ShowcasePost31 />
               </ShowcasePost>
             </PageWrapper>
@@ -2044,7 +2044,7 @@ export function AppRoutes() {
           path="/showcase/ursula-by-starf"
           element={
             <PageWrapper title={`Ursula by Starf`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursula-by-starf">
                 <ShowcasePost32 />
               </ShowcasePost>
             </PageWrapper>
@@ -2054,7 +2054,7 @@ export function AppRoutes() {
           path="/showcase/ursula-by-karen"
           element={
             <PageWrapper title={`A jazzy pair of Ursula undies`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursula-by-karen">
                 <ShowcasePost33 />
               </ShowcasePost>
             </PageWrapper>
@@ -2064,7 +2064,7 @@ export function AppRoutes() {
           path="/showcase/ursula-and-bee"
           element={
             <PageWrapper title={`A reversible Ursula and Bee swimsuit`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ursula-and-bee">
                 <ShowcasePost34 />
               </ShowcasePost>
             </PageWrapper>
@@ -2074,7 +2074,7 @@ export function AppRoutes() {
           path="/showcase/two-tone-teagan"
           element={
             <PageWrapper title={`Two-Tone Teagan`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/two-tone-teagan">
                 <ShowcasePost35 />
               </ShowcasePost>
             </PageWrapper>
@@ -2084,7 +2084,7 @@ export function AppRoutes() {
           path="/showcase/two-short-sleeved-simons-by-lasermonkey12"
           element={
             <PageWrapper title={`Two short-sleeved Simons by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/two-short-sleeved-simons-by-lasermonkey12">
                 <ShowcasePost36 />
               </ShowcasePost>
             </PageWrapper>
@@ -2094,7 +2094,7 @@ export function AppRoutes() {
           path="/showcase/two-non-binary-hi"
           element={
             <PageWrapper title={`Two Non-binary Hi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/two-non-binary-hi">
                 <ShowcasePost37 />
               </ShowcasePost>
             </PageWrapper>
@@ -2104,7 +2104,7 @@ export function AppRoutes() {
           path="/showcase/two-bruce-boxer-briefs"
           element={
             <PageWrapper title={`Two Bruce boxer briefs`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/two-bruce-boxer-briefs">
                 <ShowcasePost38 />
               </ShowcasePost>
             </PageWrapper>
@@ -2114,7 +2114,7 @@ export function AppRoutes() {
           path="/showcase/tristan-tap-pants"
           element={
             <PageWrapper title={`Tristan tap pants`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tristan-tap-pants">
                 <ShowcasePost39 />
               </ShowcasePost>
             </PageWrapper>
@@ -2124,7 +2124,7 @@ export function AppRoutes() {
           path="/showcase/trayvon-tie-square"
           element={
             <PageWrapper title={`Trayvon Tie + Square`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/trayvon-tie-square">
                 <ShowcasePost40 />
               </ShowcasePost>
             </PageWrapper>
@@ -2134,7 +2134,7 @@ export function AppRoutes() {
           path="/showcase/trayvon-tie-by-aneconradie"
           element={
             <PageWrapper title={`Trayvon tie by Aneconradie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/trayvon-tie-by-aneconradie">
                 <ShowcasePost41 />
               </ShowcasePost>
             </PageWrapper>
@@ -2144,7 +2144,7 @@ export function AppRoutes() {
           path="/showcase/trans-octopus"
           element={
             <PageWrapper title={`A small Octoplushy in the colors of the trans flag by halbmoki`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/trans-octopus">
                 <ShowcasePost42 />
               </ShowcasePost>
             </PageWrapper>
@@ -2154,7 +2154,7 @@ export function AppRoutes() {
           path="/showcase/trans-hi-by-halbmoki"
           element={
             <PageWrapper title={`Trans Hi by Halbmoki`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/trans-hi-by-halbmoki">
                 <ShowcasePost43 />
               </ShowcasePost>
             </PageWrapper>
@@ -2166,7 +2166,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Trampoline Punk: A Punk Suit Made from a Trampoline Using the Jaeger Jacket and Charlie Chinos Patterns`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/trampoline-punk-a-punk-suit-made-from-a-trampoline-using-the-jaeger-jacket-and-charlie-chinos-patterns">
                 <ShowcasePost44 />
               </ShowcasePost>
             </PageWrapper>
@@ -2176,7 +2176,7 @@ export function AppRoutes() {
           path="/showcase/titan-by-deby"
           element={
             <PageWrapper title={`Titan by Deby`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/titan-by-deby">
                 <ShowcasePost45 />
               </ShowcasePost>
             </PageWrapper>
@@ -2186,7 +2186,7 @@ export function AppRoutes() {
           path="/showcase/tinysharks"
           element={
             <PageWrapper title={`A shiver of tiny sharks by halbmoki`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tinysharks">
                 <ShowcasePost46 />
               </ShowcasePost>
             </PageWrapper>
@@ -2196,7 +2196,7 @@ export function AppRoutes() {
           path="/showcase/tight-aaron"
           element={
             <PageWrapper title={`Aaron in signature purple, but arguably too tight`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tight-aaron">
                 <ShowcasePost47 />
               </ShowcasePost>
             </PageWrapper>
@@ -2206,7 +2206,7 @@ export function AppRoutes() {
           path="/showcase/tiberius-the-tunica"
           element={
             <PageWrapper title={`Tiberius the Tunica`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tiberius-the-tunica">
                 <ShowcasePost48 />
               </ShowcasePost>
             </PageWrapper>
@@ -2216,7 +2216,7 @@ export function AppRoutes() {
           path="/showcase/theo-jeroen"
           element={
             <PageWrapper title={`Red Plaid Theo Shorts by Jeroen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/theo-jeroen">
                 <ShowcasePost49 />
               </ShowcasePost>
             </PageWrapper>
@@ -2226,7 +2226,7 @@ export function AppRoutes() {
           path="/showcase/theo-by-theodore"
           element={
             <PageWrapper title={`Theodore makes cropped Theo trousers`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/theo-by-theodore">
                 <ShowcasePost50 />
               </ShowcasePost>
             </PageWrapper>
@@ -2236,7 +2236,7 @@ export function AppRoutes() {
           path="/showcase/the-first-devon"
           element={
             <PageWrapper title={`The first devon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/the-first-devon">
                 <ShowcasePost51 />
               </ShowcasePost>
             </PageWrapper>
@@ -2246,7 +2246,7 @@ export function AppRoutes() {
           path="/showcase/the-bella-block-by-rockerkitten"
           element={
             <PageWrapper title={`The Bella block by RockerKitten`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/the-bella-block-by-rockerkitten">
                 <ShowcasePost52 />
               </ShowcasePost>
             </PageWrapper>
@@ -2256,7 +2256,7 @@ export function AppRoutes() {
           path="/showcase/teagans-for-swimming"
           element={
             <PageWrapper title={`Two Teagans for Swimming`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/teagans-for-swimming">
                 <ShowcasePost53 />
               </ShowcasePost>
             </PageWrapper>
@@ -2266,7 +2266,7 @@ export function AppRoutes() {
           path="/showcase/teagan-karen"
           element={
             <PageWrapper title={`Teagan T-Shirt by Karen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/teagan-karen">
                 <ShowcasePost54 />
               </ShowcasePost>
             </PageWrapper>
@@ -2276,7 +2276,7 @@ export function AppRoutes() {
           path="/showcase/teagan-by-karen"
           element={
             <PageWrapper title={`Scalloped Hem Teagan T-Shirt by Karen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/teagan-by-karen">
                 <ShowcasePost55 />
               </ShowcasePost>
             </PageWrapper>
@@ -2286,7 +2286,7 @@ export function AppRoutes() {
           path="/showcase/teagan-by-daryl"
           element={
             <PageWrapper title={`Daryl's cropped Teagan t-shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/teagan-by-daryl">
                 <ShowcasePost56 />
               </ShowcasePost>
             </PageWrapper>
@@ -2296,7 +2296,7 @@ export function AppRoutes() {
           path="/showcase/tartan-fu-mask"
           element={
             <PageWrapper title={`A Florence face mask in red and blue`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tartan-fu-mask">
                 <ShowcasePost57 />
               </ShowcasePost>
             </PageWrapper>
@@ -2306,7 +2306,7 @@ export function AppRoutes() {
           path="/showcase/tamiko-by-gaelle"
           element={
             <PageWrapper title={`Tamiko by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/tamiko-by-gaelle">
                 <ShowcasePost58 />
               </ShowcasePost>
             </PageWrapper>
@@ -2316,7 +2316,7 @@ export function AppRoutes() {
           path="/showcase/sven-nr3"
           element={
             <PageWrapper title={`A green Sven with a black shoulder detail and ribbing`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sven-nr3">
                 <ShowcasePost59 />
               </ShowcasePost>
             </PageWrapper>
@@ -2326,7 +2326,7 @@ export function AppRoutes() {
           path="/showcase/sven-nr2"
           element={
             <PageWrapper title={`The world's most boring sweater, perfect for the office`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sven-nr2">
                 <ShowcasePost60 />
               </ShowcasePost>
             </PageWrapper>
@@ -2336,7 +2336,7 @@ export function AppRoutes() {
           path="/showcase/sven-nr1"
           element={
             <PageWrapper title={`An era-appropriate Sven`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sven-nr1">
                 <ShowcasePost61 />
               </ShowcasePost>
             </PageWrapper>
@@ -2346,7 +2346,7 @@ export function AppRoutes() {
           path="/showcase/surprise-giant-hi-by-lasermonkey12"
           element={
             <PageWrapper title={`Surprise-giant Hi by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/surprise-giant-hi-by-lasermonkey12">
                 <ShowcasePost62 />
               </ShowcasePost>
             </PageWrapper>
@@ -2356,7 +2356,7 @@ export function AppRoutes() {
           path="/showcase/suit"
           element={
             <PageWrapper title={`I made a Suit!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/suit">
                 <ShowcasePost63 />
               </ShowcasePost>
             </PageWrapper>
@@ -2366,7 +2366,7 @@ export function AppRoutes() {
           path="/showcase/stripey-teagan"
           element={
             <PageWrapper title={`A Spectacular Stripey Teagan`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/stripey-teagan">
                 <ShowcasePost64 />
               </ShowcasePost>
             </PageWrapper>
@@ -2376,7 +2376,7 @@ export function AppRoutes() {
           path="/showcase/sterling42-wahid"
           element={
             <PageWrapper title={`Sterling42's Wahid`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sterling42-wahid">
                 <ShowcasePost65 />
               </ShowcasePost>
             </PageWrapper>
@@ -2386,7 +2386,7 @@ export function AppRoutes() {
           path="/showcase/speckles-simon"
           element={
             <PageWrapper title={`A speckled simon by Allie for her husband`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/speckles-simon">
                 <ShowcasePost66 />
               </ShowcasePost>
             </PageWrapper>
@@ -2396,7 +2396,7 @@ export function AppRoutes() {
           path="/showcase/sophie-mockup-1"
           element={
             <PageWrapper title={`A Sophie Mockup`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sophie-mockup-1">
                 <ShowcasePost67 />
               </ShowcasePost>
             </PageWrapper>
@@ -2406,7 +2406,7 @@ export function AppRoutes() {
           path="/showcase/sophie-dress-added-lace-details"
           element={
             <PageWrapper title={`Sophie Dress with added lace details`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sophie-dress-added-lace-details">
                 <ShowcasePost68 />
               </ShowcasePost>
             </PageWrapper>
@@ -2416,7 +2416,7 @@ export function AppRoutes() {
           path="/showcase/small-calico-skully-and-a-bit-of-a-pattern-test-too"
           element={
             <PageWrapper title={`Small calico Skully (and a bit of a pattern test too)`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/small-calico-skully-and-a-bit-of-a-pattern-test-too">
                 <ShowcasePost69 />
               </ShowcasePost>
             </PageWrapper>
@@ -2426,7 +2426,7 @@ export function AppRoutes() {
           path="/showcase/sleeveless-simon-by-lasermonkey12"
           element={
             <PageWrapper title={`Sleeveless Simone by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sleeveless-simon-by-lasermonkey12">
                 <ShowcasePost70 />
               </ShowcasePost>
             </PageWrapper>
@@ -2436,7 +2436,7 @@ export function AppRoutes() {
           path="/showcase/simone-by-jackseye"
           element={
             <PageWrapper title={`Simone by Jackseye`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simone-by-jackseye">
                 <ShowcasePost71 />
               </ShowcasePost>
             </PageWrapper>
@@ -2446,7 +2446,7 @@ export function AppRoutes() {
           path="/showcase/simone-by-gaelle"
           element={
             <PageWrapper title={`Simone by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simone-by-gaelle">
                 <ShowcasePost72 />
               </ShowcasePost>
             </PageWrapper>
@@ -2456,7 +2456,7 @@ export function AppRoutes() {
           path="/showcase/simon-white-stripe"
           element={
             <PageWrapper title={`White Striped Simon Shirt by Michele`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-white-stripe">
                 <ShowcasePost73 />
               </ShowcasePost>
             </PageWrapper>
@@ -2466,7 +2466,7 @@ export function AppRoutes() {
           path="/showcase/simon-shirt-by-solstice"
           element={
             <PageWrapper title={`Simon shirt by Solstice`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-shirt-by-solstice">
                 <ShowcasePost74 />
               </ShowcasePost>
             </PageWrapper>
@@ -2476,7 +2476,7 @@ export function AppRoutes() {
           path="/showcase/simon-shirt-by-sewingdentist"
           element={
             <PageWrapper title={`Simon shirt by sewingdentist`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-shirt-by-sewingdentist">
                 <ShowcasePost75 />
               </ShowcasePost>
             </PageWrapper>
@@ -2486,7 +2486,7 @@ export function AppRoutes() {
           path="/showcase/simon-on-snook"
           element={
             <PageWrapper title={`A Simon shirt by Kris for her Snook`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-on-snook">
                 <ShowcasePost76 />
               </ShowcasePost>
             </PageWrapper>
@@ -2496,7 +2496,7 @@ export function AppRoutes() {
           path="/showcase/simon-for-schorsch"
           element={
             <PageWrapper title={`A Simon for Schorsch`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-for-schorsch">
                 <ShowcasePost77 />
               </ShowcasePost>
             </PageWrapper>
@@ -2506,7 +2506,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-stefan"
           element={
             <PageWrapper title={`Simon shirt by Stefan`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-stefan">
                 <ShowcasePost78 />
               </ShowcasePost>
             </PageWrapper>
@@ -2516,7 +2516,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-sewandrew"
           element={
             <PageWrapper title={`Simon by Andrew`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-sewandrew">
                 <ShowcasePost79 />
               </ShowcasePost>
             </PageWrapper>
@@ -2526,7 +2526,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-ramoth"
           element={
             <PageWrapper title={`Ramoth's first draft of the Simon with fit notes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-ramoth">
                 <ShowcasePost80 />
               </ShowcasePost>
             </PageWrapper>
@@ -2536,7 +2536,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-mick"
           element={
             <PageWrapper title={`Speckled Simon Shirt by Mick`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-mick">
                 <ShowcasePost81 />
               </ShowcasePost>
             </PageWrapper>
@@ -2546,7 +2546,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-lasermonkey12-feat-hand-sewn-buttonholes"
           element={
             <PageWrapper title={`Simon by lasermonkey12, feat. hand-sewn buttonholes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-lasermonkey12-feat-hand-sewn-buttonholes">
                 <ShowcasePost82 />
               </ShowcasePost>
             </PageWrapper>
@@ -2556,7 +2556,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-julian"
           element={
             <PageWrapper title={`Simon by Julian`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-julian">
                 <ShowcasePost83 />
               </ShowcasePost>
             </PageWrapper>
@@ -2566,7 +2566,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-deby"
           element={
             <PageWrapper title={`Simon by Deby`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-deby">
                 <ShowcasePost84 />
               </ShowcasePost>
             </PageWrapper>
@@ -2576,7 +2576,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-anna"
           element={
             <PageWrapper title={`Simon shirt by Anna`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-anna">
                 <ShowcasePost85 />
               </ShowcasePost>
             </PageWrapper>
@@ -2586,7 +2586,7 @@ export function AppRoutes() {
           path="/showcase/simon-by-alan"
           element={
             <PageWrapper title={`Alan's short-sleeved Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-by-alan">
                 <ShowcasePost86 />
               </ShowcasePost>
             </PageWrapper>
@@ -2596,7 +2596,7 @@ export function AppRoutes() {
           path="/showcase/simon-as-overshirt"
           element={
             <PageWrapper title={`Simon as overshirt by Ferdi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/simon-as-overshirt">
                 <ShowcasePost87 />
               </ShowcasePost>
             </PageWrapper>
@@ -2606,7 +2606,7 @@ export function AppRoutes() {
           path="/showcase/side-seams-overlocked"
           element={
             <PageWrapper title={`Simon blue and white dots`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/side-seams-overlocked">
                 <ShowcasePost88 />
               </ShowcasePost>
             </PageWrapper>
@@ -2616,7 +2616,7 @@ export function AppRoutes() {
           path="/showcase/shorts"
           element={
             <PageWrapper title={`Shorts`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/shorts">
                 <ShowcasePost89 />
               </ShowcasePost>
             </PageWrapper>
@@ -2626,7 +2626,7 @@ export function AppRoutes() {
           path="/showcase/short-sleeve-short-leg-onyx-swimsuit"
           element={
             <PageWrapper title={`Short-sleeve, short-leg Onyx swimsuit`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/short-sleeve-short-leg-onyx-swimsuit">
                 <ShowcasePost90 />
               </ShowcasePost>
             </PageWrapper>
@@ -2636,7 +2636,7 @@ export function AppRoutes() {
           path="/showcase/short-sleeve-shelly-rash-guard"
           element={
             <PageWrapper title={`Short-sleeve Shelly rash guard`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/short-sleeve-shelly-rash-guard">
                 <ShowcasePost91 />
               </ShowcasePost>
             </PageWrapper>
@@ -2646,7 +2646,7 @@ export function AppRoutes() {
           path="/showcase/second-newborn-octoplushie"
           element={
             <PageWrapper title={`Another Octoplushie for another newborn!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/second-newborn-octoplushie">
                 <ShowcasePost92 />
               </ShowcasePost>
             </PageWrapper>
@@ -2656,7 +2656,7 @@ export function AppRoutes() {
           path="/showcase/sebastiansew-paco-2"
           element={
             <PageWrapper title={`Another outstanding ourdoorsy pair of Pacos by SebastianSew`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sebastiansew-paco-2">
                 <ShowcasePost93 />
               </ShowcasePost>
             </PageWrapper>
@@ -2666,7 +2666,7 @@ export function AppRoutes() {
           path="/showcase/sebastiansew-paco"
           element={
             <PageWrapper title={`SebastianSew's first-rate Paco pants, with elastic`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sebastiansew-paco">
                 <ShowcasePost94 />
               </ShowcasePost>
             </PageWrapper>
@@ -2676,7 +2676,7 @@ export function AppRoutes() {
           path="/showcase/scifaeries-simon-shirt"
           element={
             <PageWrapper title={`SciFaerie's Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/scifaeries-simon-shirt">
                 <ShowcasePost95 />
               </ShowcasePost>
             </PageWrapper>
@@ -2686,7 +2686,7 @@ export function AppRoutes() {
           path="/showcase/sandy-by-sunshine"
           element={
             <PageWrapper title={`Sandy skirt by Sunshine`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sandy-by-sunshine">
                 <ShowcasePost96 />
               </ShowcasePost>
             </PageWrapper>
@@ -2696,7 +2696,7 @@ export function AppRoutes() {
           path="/showcase/sandy-by-karin"
           element={
             <PageWrapper title={`Sandy by Karin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sandy-by-karin">
                 <ShowcasePost97 />
               </ShowcasePost>
             </PageWrapper>
@@ -2706,7 +2706,7 @@ export function AppRoutes() {
           path="/showcase/sandy-by-jv"
           element={
             <PageWrapper title={`JV's dress made using a Sandy circle skirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sandy-by-jv">
                 <ShowcasePost98 />
               </ShowcasePost>
             </PageWrapper>
@@ -2716,7 +2716,7 @@ export function AppRoutes() {
           path="/showcase/sandy-by-anneke"
           element={
             <PageWrapper title={`Anneke's shiny black Sandy circle skirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sandy-by-anneke">
                 <ShowcasePost99 />
               </ShowcasePost>
             </PageWrapper>
@@ -2726,7 +2726,7 @@ export function AppRoutes() {
           path="/showcase/sandy-by-adam"
           element={
             <PageWrapper title={`Sandy Skirt by Adam`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sandy-by-adam">
                 <ShowcasePost100 />
               </ShowcasePost>
             </PageWrapper>
@@ -2736,7 +2736,7 @@ export function AppRoutes() {
           path="/showcase/sample-wahid"
           element={
             <PageWrapper title={`A blue/greenish Wahid waistcoat by joostdecock`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sample-wahid">
                 <ShowcasePost101 />
               </ShowcasePost>
             </PageWrapper>
@@ -2748,7 +2748,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`Sabrina Sports Bra. Default settings in Viscoes Spandex fabric sewn on overlocker, burrito method`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/sabrina-sports-bra-default-settings-viscoes-spandex-fabric-sewn-overlocker-burrito-method">
                 <ShowcasePost102 />
               </ShowcasePost>
             </PageWrapper>
@@ -2758,7 +2758,7 @@ export function AppRoutes() {
           path="/showcase/rowans-leaf-print-florence"
           element={
             <PageWrapper title={`Rowan's leaf-print Florence`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/rowans-leaf-print-florence">
                 <ShowcasePost103 />
               </ShowcasePost>
             </PageWrapper>
@@ -2768,7 +2768,7 @@ export function AppRoutes() {
           path="/showcase/rowan-reversible-florence"
           element={
             <PageWrapper title={`Rowan's Reversible Florence`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/rowan-reversible-florence">
                 <ShowcasePost104 />
               </ShowcasePost>
             </PageWrapper>
@@ -2778,7 +2778,7 @@ export function AppRoutes() {
           path="/showcase/rostic-wahid"
           element={
             <PageWrapper title={`Rostic's excellent Wahid waistcoat`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/rostic-wahid">
                 <ShowcasePost105 />
               </ShowcasePost>
             </PageWrapper>
@@ -2788,7 +2788,7 @@ export function AppRoutes() {
           path="/showcase/rose-jaeger"
           element={
             <PageWrapper title={`Jaeger jacket in an English Garden print`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/rose-jaeger">
                 <ShowcasePost106 />
               </ShowcasePost>
             </PageWrapper>
@@ -2798,7 +2798,7 @@ export function AppRoutes() {
           path="/showcase/rockerkittens-simone-muslin-with-a-few-modifications"
           element={
             <PageWrapper title={`RockerKitten's Simone muslin with a few modifications`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/rockerkittens-simone-muslin-with-a-few-modifications">
                 <ShowcasePost107 />
               </ShowcasePost>
             </PageWrapper>
@@ -2808,7 +2808,7 @@ export function AppRoutes() {
           path="/showcase/ricos-sven"
           element={
             <PageWrapper title={`Sven by Ricos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ricos-sven">
                 <ShowcasePost108 />
               </ShowcasePost>
             </PageWrapper>
@@ -2818,7 +2818,7 @@ export function AppRoutes() {
           path="/showcase/ricos-huey"
           element={
             <PageWrapper title={`Huey by Ricos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ricos-huey">
                 <ShowcasePost109 />
               </ShowcasePost>
             </PageWrapper>
@@ -2828,7 +2828,7 @@ export function AppRoutes() {
           path="/showcase/reversible-wahid-waistcoat-for-toddler"
           element={
             <PageWrapper title={`A reversible Wahid waistcoat for a toddler`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/reversible-wahid-waistcoat-for-toddler">
                 <ShowcasePost110 />
               </ShowcasePost>
             </PageWrapper>
@@ -2840,7 +2840,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`RedBlaqueGolden's vintage high fashion outfit featuring Simon and Sandy`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/redblaquegolden-simon-sandy">
                 <ShowcasePost111 />
               </ShowcasePost>
             </PageWrapper>
@@ -2850,7 +2850,7 @@ export function AppRoutes() {
           path="/showcase/red-theo"
           element={
             <PageWrapper title={`Red bermuda shorts by Petros`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/red-theo">
                 <ShowcasePost112 />
               </ShowcasePost>
             </PageWrapper>
@@ -2860,7 +2860,7 @@ export function AppRoutes() {
           path="/showcase/red-button-simon"
           element={
             <PageWrapper title={`Joost does Simon again`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/red-button-simon">
                 <ShowcasePost113 />
               </ShowcasePost>
             </PageWrapper>
@@ -2870,7 +2870,7 @@ export function AppRoutes() {
           path="/showcase/ramoth-simon-flannel"
           element={
             <PageWrapper title={`Ramoth's Simon Flannel`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ramoth-simon-flannel">
                 <ShowcasePost114 />
               </ShowcasePost>
             </PageWrapper>
@@ -2880,7 +2880,7 @@ export function AppRoutes() {
           path="/showcase/ramoth-short-sleeve-simon"
           element={
             <PageWrapper title={`Ramoth's short-sleeve Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ramoth-short-sleeve-simon">
                 <ShowcasePost115 />
               </ShowcasePost>
             </PageWrapper>
@@ -2890,7 +2890,7 @@ export function AppRoutes() {
           path="/showcase/ramoth-cathrin-corset"
           element={
             <PageWrapper title={`Cathrin Corset by Ramoth`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ramoth-cathrin-corset">
                 <ShowcasePost116 />
               </ShowcasePost>
             </PageWrapper>
@@ -2900,7 +2900,7 @@ export function AppRoutes() {
           path="/showcase/quilted-jersey-huey"
           element={
             <PageWrapper title={`A Huey in quilted jersey by Andrew Myles, aka Buster`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/quilted-jersey-huey">
                 <ShowcasePost117 />
               </ShowcasePost>
             </PageWrapper>
@@ -2910,7 +2910,7 @@ export function AppRoutes() {
           path="/showcase/quentin-carlita"
           element={
             <PageWrapper title={`Quentin's Carlita coat`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/quentin-carlita">
                 <ShowcasePost118 />
               </ShowcasePost>
             </PageWrapper>
@@ -2920,7 +2920,7 @@ export function AppRoutes() {
           path="/showcase/pyjama-paco-by-gaelle"
           element={
             <PageWrapper title={`Pyjama Paco by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/pyjama-paco-by-gaelle">
                 <ShowcasePost119 />
               </ShowcasePost>
             </PageWrapper>
@@ -2932,7 +2932,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`This was the first ever Huey that's been made and of course it's purple`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/purple-huey">
                 <ShowcasePost120 />
               </ShowcasePost>
             </PageWrapper>
@@ -2942,7 +2942,7 @@ export function AppRoutes() {
           path="/showcase/purple-bruce"
           element={
             <PageWrapper title={`Purple boxers by zephine_malvimavie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/purple-bruce">
                 <ShowcasePost121 />
               </ShowcasePost>
             </PageWrapper>
@@ -2952,7 +2952,7 @@ export function AppRoutes() {
           path="/showcase/printed-charlies-by-william"
           element={
             <PageWrapper title={`Printed Charlies by William`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/printed-charlies-by-william">
                 <ShowcasePost122 />
               </ShowcasePost>
             </PageWrapper>
@@ -2962,7 +2962,7 @@ export function AppRoutes() {
           path="/showcase/pregnant-lady-penelope"
           element={
             <PageWrapper title={`Pregnant-lady Penelope`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/pregnant-lady-penelope">
                 <ShowcasePost123 />
               </ShowcasePost>
             </PageWrapper>
@@ -2972,7 +2972,7 @@ export function AppRoutes() {
           path="/showcase/pirate-bruce"
           element={
             <PageWrapper title={`Boxers for Sjoerd, by Irene`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/pirate-bruce">
                 <ShowcasePost124 />
               </ShowcasePost>
             </PageWrapper>
@@ -2982,7 +2982,7 @@ export function AppRoutes() {
           path="/showcase/patterned-silk-sophie"
           element={
             <PageWrapper title={`Patterned Silk Sophie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/patterned-silk-sophie">
                 <ShowcasePost125 />
               </ShowcasePost>
             </PageWrapper>
@@ -2992,7 +2992,7 @@ export function AppRoutes() {
           path="/showcase/patchwork-leather-wahid"
           element={
             <PageWrapper title={`Patchwork leather wahid!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/patchwork-leather-wahid">
                 <ShowcasePost126 />
               </ShowcasePost>
             </PageWrapper>
@@ -3002,7 +3002,7 @@ export function AppRoutes() {
           path="/showcase/paco-pj-shorts"
           element={
             <PageWrapper title={`Paco PJ shorts, now with added yoke`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/paco-pj-shorts">
                 <ShowcasePost127 />
               </ShowcasePost>
             </PageWrapper>
@@ -3012,7 +3012,7 @@ export function AppRoutes() {
           path="/showcase/paco-by-stefan"
           element={
             <PageWrapper title={`Stefan's stripey Pacos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/paco-by-stefan">
                 <ShowcasePost128 />
               </ShowcasePost>
             </PageWrapper>
@@ -3022,7 +3022,7 @@ export function AppRoutes() {
           path="/showcase/paco-by-karen"
           element={
             <PageWrapper title={`Tropical Pacos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/paco-by-karen">
                 <ShowcasePost129 />
               </ShowcasePost>
             </PageWrapper>
@@ -3032,7 +3032,7 @@ export function AppRoutes() {
           path="/showcase/paco-by-joost"
           element={
             <PageWrapper title={`Joost does Paco`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/paco-by-joost">
                 <ShowcasePost130 />
               </ShowcasePost>
             </PageWrapper>
@@ -3042,7 +3042,7 @@ export function AppRoutes() {
           path="/showcase/packer-pocket-bruce-by-nael-with-mini-tutorial"
           element={
             <PageWrapper title={`Packer pocket Bruce by Naël with mini-tutorial`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/packer-pocket-bruce-by-nael-with-mini-tutorial">
                 <ShowcasePost131 />
               </ShowcasePost>
             </PageWrapper>
@@ -3052,7 +3052,7 @@ export function AppRoutes() {
           path="/showcase/outfit-wahid-theo-simon-by-paul"
           element={
             <PageWrapper title={`Outfit - Simon, Theo & Wahid by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/outfit-wahid-theo-simon-by-paul">
                 <ShowcasePost132 />
               </ShowcasePost>
             </PageWrapper>
@@ -3062,7 +3062,7 @@ export function AppRoutes() {
           path="/showcase/outfit-wahid-theo-florent-by-paul"
           element={
             <PageWrapper title={`Outfit - Florent, Theodore & Wahid by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/outfit-wahid-theo-florent-by-paul">
                 <ShowcasePost133 />
               </ShowcasePost>
             </PageWrapper>
@@ -3072,7 +3072,7 @@ export function AppRoutes() {
           path="/showcase/onyx-full-body-unisuit"
           element={
             <PageWrapper title={`A Onyx full-body unisuit`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/onyx-full-body-unisuit">
                 <ShowcasePost134 />
               </ShowcasePost>
             </PageWrapper>
@@ -3082,7 +3082,7 @@ export function AppRoutes() {
           path="/showcase/onyx-by-thrunic"
           element={
             <PageWrapper title={`Onyx by Thrunic`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/onyx-by-thrunic">
                 <ShowcasePost135 />
               </ShowcasePost>
             </PageWrapper>
@@ -3092,7 +3092,7 @@ export function AppRoutes() {
           path="/showcase/onyx-arica"
           element={
             <PageWrapper title={`Modified Onyx - Arica for Legacy Expo`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/onyx-arica">
                 <ShowcasePost136 />
               </ShowcasePost>
             </PageWrapper>
@@ -3102,7 +3102,7 @@ export function AppRoutes() {
           path="/showcase/octopus-variant-octoplushy"
           element={
             <PageWrapper title={`The “octopus” variant of Octoplushy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/octopus-variant-octoplushy">
                 <ShowcasePost137 />
               </ShowcasePost>
             </PageWrapper>
@@ -3112,7 +3112,7 @@ export function AppRoutes() {
           path="/showcase/octoplushie-newborn"
           element={
             <PageWrapper title={`Octoplushie for a newborn`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/octoplushie-newborn">
                 <ShowcasePost138 />
               </ShowcasePost>
             </PageWrapper>
@@ -3122,7 +3122,7 @@ export function AppRoutes() {
           path="/showcase/nsfw-bruce"
           element={
             <PageWrapper title={`The lesser-spotted shot of Bruce on an actual human being`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/nsfw-bruce">
                 <ShowcasePost139 />
               </ShowcasePost>
             </PageWrapper>
@@ -3132,7 +3132,7 @@ export function AppRoutes() {
           path="/showcase/noble-based-evening-gown-with-sweetheart-neckline"
           element={
             <PageWrapper title={`Noble-based evening gown with sweetheart neckline`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/noble-based-evening-gown-with-sweetheart-neckline">
                 <ShowcasePost140 />
               </ShowcasePost>
             </PageWrapper>
@@ -3142,7 +3142,7 @@ export function AppRoutes() {
           path="/showcase/no-waistband-cornelius-cycling-breeches"
           element={
             <PageWrapper title={`No-waistband Cornelius cycling breeches`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/no-waistband-cornelius-cycling-breeches">
                 <ShowcasePost141 />
               </ShowcasePost>
             </PageWrapper>
@@ -3152,7 +3152,7 @@ export function AppRoutes() {
           path="/showcase/nani-hugo"
           element={
             <PageWrapper title={`Hugo hacked into a zip-up hoodie by Nani Roma`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/nani-hugo">
                 <ShowcasePost142 />
               </ShowcasePost>
             </PageWrapper>
@@ -3162,7 +3162,7 @@ export function AppRoutes() {
           path="/showcase/my-try-hi-shark-pattern"
           element={
             <PageWrapper title={`My try for the Hi the shark pattern`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/my-try-hi-shark-pattern">
                 <ShowcasePost143 />
               </ShowcasePost>
             </PageWrapper>
@@ -3172,7 +3172,7 @@ export function AppRoutes() {
           path="/showcase/my-fisrt-sewing-project"
           element={
             <PageWrapper title={`My fisrt sewing project!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/my-fisrt-sewing-project">
                 <ShowcasePost144 />
               </ShowcasePost>
             </PageWrapper>
@@ -3182,7 +3182,7 @@ export function AppRoutes() {
           path="/showcase/more-wahid-by-adam"
           element={
             <PageWrapper title={`Another Wahid waistcoat by Adam`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/more-wahid-by-adam">
                 <ShowcasePost145 />
               </ShowcasePost>
             </PageWrapper>
@@ -3192,7 +3192,7 @@ export function AppRoutes() {
           path="/showcase/more-shin-swim-shorts"
           element={
             <PageWrapper title={`More Shin swim shorts`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/more-shin-swim-shorts">
                 <ShowcasePost146 />
               </ShowcasePost>
             </PageWrapper>
@@ -3202,7 +3202,7 @@ export function AppRoutes() {
           path="/showcase/modified-tamiko-nursing-cover"
           element={
             <PageWrapper title={`Modified Tamiko as a nursing cover`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/modified-tamiko-nursing-cover">
                 <ShowcasePost147 />
               </ShowcasePost>
             </PageWrapper>
@@ -3212,7 +3212,7 @@ export function AppRoutes() {
           path="/showcase/minthaj-next-his-brother"
           element={
             <PageWrapper title={`Minthaj next to his brother`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/minthaj-next-his-brother">
                 <ShowcasePost148 />
               </ShowcasePost>
             </PageWrapper>
@@ -3222,7 +3222,7 @@ export function AppRoutes() {
           path="/showcase/minoan-jett"
           element={
             <PageWrapper title={`Jett with Minoan fresco appliques`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/minoan-jett">
                 <ShowcasePost149 />
               </ShowcasePost>
             </PageWrapper>
@@ -3232,7 +3232,7 @@ export function AppRoutes() {
           path="/showcase/mini-shin-swim-trunks"
           element={
             <PageWrapper title={`Mini Shin swim trunks`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/mini-shin-swim-trunks">
                 <ShowcasePost150 />
               </ShowcasePost>
             </PageWrapper>
@@ -3242,7 +3242,7 @@ export function AppRoutes() {
           path="/showcase/mid-weight-devon"
           element={
             <PageWrapper title={`This is what I made the design for`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/mid-weight-devon">
                 <ShowcasePost151 />
               </ShowcasePost>
             </PageWrapper>
@@ -3252,7 +3252,7 @@ export function AppRoutes() {
           path="/showcase/microhi"
           element={
             <PageWrapper title={`microHi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/microhi">
                 <ShowcasePost152 />
               </ShowcasePost>
             </PageWrapper>
@@ -3262,7 +3262,7 @@ export function AppRoutes() {
           path="/showcase/mermaid-scale-print-waralees-by-magicantace"
           element={
             <PageWrapper title={`Mermaid scale print Waralees by MagicantAce`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/mermaid-scale-print-waralees-by-magicantace">
                 <ShowcasePost153 />
               </ShowcasePost>
             </PageWrapper>
@@ -3272,7 +3272,7 @@ export function AppRoutes() {
           path="/showcase/meine-erste-badehose"
           element={
             <PageWrapper title={`My first swim trunks`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/meine-erste-badehose">
                 <ShowcasePost154 />
               </ShowcasePost>
             </PageWrapper>
@@ -3282,7 +3282,7 @@ export function AppRoutes() {
           path="/showcase/meet-octoplushy"
           element={
             <PageWrapper title={`Meet Octoplushy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/meet-octoplushy">
                 <ShowcasePost155 />
               </ShowcasePost>
             </PageWrapper>
@@ -3292,7 +3292,7 @@ export function AppRoutes() {
           path="/showcase/matching-simon"
           element={
             <PageWrapper title={`Matching simon shirts for these two cuties`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/matching-simon">
                 <ShowcasePost156 />
               </ShowcasePost>
             </PageWrapper>
@@ -3302,7 +3302,7 @@ export function AppRoutes() {
           path="/showcase/matching-florents"
           element={
             <PageWrapper title={`A matching set of Florents`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/matching-florents">
                 <ShowcasePost157 />
               </ShowcasePost>
             </PageWrapper>
@@ -3312,7 +3312,7 @@ export function AppRoutes() {
           path="/showcase/mark-wears-simon"
           element={
             <PageWrapper title={`Mark wears a simon shirt made by his wife`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/mark-wears-simon">
                 <ShowcasePost158 />
               </ShowcasePost>
             </PageWrapper>
@@ -3322,7 +3322,7 @@ export function AppRoutes() {
           path="/showcase/magicantace-breanna-sandy"
           element={
             <PageWrapper title={`MagicantAce's doll's outfit with Breanna and Sandy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/magicantace-breanna-sandy">
                 <ShowcasePost159 />
               </ShowcasePost>
             </PageWrapper>
@@ -3332,7 +3332,7 @@ export function AppRoutes() {
           path="/showcase/lunetius-walburga-tiberius-ensemble"
           element={
             <PageWrapper title={`Another view of the Lunetius-Walburga-Tiberius ensemble`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lunetius-walburga-tiberius-ensemble">
                 <ShowcasePost160 />
               </ShowcasePost>
             </PageWrapper>
@@ -3342,7 +3342,7 @@ export function AppRoutes() {
           path="/showcase/lunetius-the-lacerna"
           element={
             <PageWrapper title={`Lunetius the lacerna`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lunetius-the-lacerna">
                 <ShowcasePost161 />
               </ShowcasePost>
             </PageWrapper>
@@ -3352,7 +3352,7 @@ export function AppRoutes() {
           path="/showcase/lumira-leggings-with-cycling-chamois"
           element={
             <PageWrapper title={`Lumira leggings with cycling chamois`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lumira-leggings-with-cycling-chamois">
                 <ShowcasePost162 />
               </ShowcasePost>
             </PageWrapper>
@@ -3362,7 +3362,7 @@ export function AppRoutes() {
           path="/showcase/lucy-by-xhex"
           element={
             <PageWrapper title={`Embroidered Lucy Pocket by Xhex`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lucy-by-xhex">
                 <ShowcasePost163 />
               </ShowcasePost>
             </PageWrapper>
@@ -3372,7 +3372,7 @@ export function AppRoutes() {
           path="/showcase/lower-rise-ursula"
           element={
             <PageWrapper title={`Lower rise Ursula`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lower-rise-ursula">
                 <ShowcasePost164 />
               </ShowcasePost>
             </PageWrapper>
@@ -3382,7 +3382,7 @@ export function AppRoutes() {
           path="/showcase/linnen-theo"
           element={
             <PageWrapper title={`Brown greyish linnen Theo trousers by joostdecock`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/linnen-theo">
                 <ShowcasePost165 />
               </ShowcasePost>
             </PageWrapper>
@@ -3392,7 +3392,7 @@ export function AppRoutes() {
           path="/showcase/linnen-jaeger-by-paul"
           element={
             <PageWrapper title={`Jaeger by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/linnen-jaeger-by-paul">
                 <ShowcasePost166 />
               </ShowcasePost>
             </PageWrapper>
@@ -3402,7 +3402,7 @@ export function AppRoutes() {
           path="/showcase/lightweight-waralees-for-summer"
           element={
             <PageWrapper title={`Lightweight Waralees for summer`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lightweight-waralees-for-summer">
                 <ShowcasePost167 />
               </ShowcasePost>
             </PageWrapper>
@@ -3412,7 +3412,7 @@ export function AppRoutes() {
           path="/showcase/liberty-trayvon"
           element={
             <PageWrapper title={`A Trayvon tie in a Liberty silk by Victoria`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/liberty-trayvon">
                 <ShowcasePost168 />
               </ShowcasePost>
             </PageWrapper>
@@ -3422,7 +3422,7 @@ export function AppRoutes() {
           path="/showcase/latex-ursulas"
           element={
             <PageWrapper title={`Latex Ursulas`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/latex-ursulas">
                 <ShowcasePost169 />
               </ShowcasePost>
             </PageWrapper>
@@ -3432,7 +3432,7 @@ export function AppRoutes() {
           path="/showcase/lasermonkeys-modded-bruces"
           element={
             <PageWrapper title={`Lasermonkey's modded Bruces`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/lasermonkeys-modded-bruces">
                 <ShowcasePost170 />
               </ShowcasePost>
             </PageWrapper>
@@ -3442,7 +3442,7 @@ export function AppRoutes() {
           path="/showcase/just-peachy-shin-bee"
           element={
             <PageWrapper title={`Just Peachy Shin and Bee`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/just-peachy-shin-bee">
                 <ShowcasePost171 />
               </ShowcasePost>
             </PageWrapper>
@@ -3452,7 +3452,7 @@ export function AppRoutes() {
           path="/showcase/just-another-simon-shirt"
           element={
             <PageWrapper title={`Just another Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/just-another-simon-shirt">
                 <ShowcasePost172 />
               </ShowcasePost>
             </PageWrapper>
@@ -3462,7 +3462,7 @@ export function AppRoutes() {
           path="/showcase/joosts-most-recent-simon"
           element={
             <PageWrapper title={`Joost's most recent Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/joosts-most-recent-simon">
                 <ShowcasePost173 />
               </ShowcasePost>
             </PageWrapper>
@@ -3472,7 +3472,7 @@ export function AppRoutes() {
           path="/showcase/johnnygaijins-simon-shirt"
           element={
             <PageWrapper title={`Johnnygaijin's first real sewing project, the Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/johnnygaijins-simon-shirt">
                 <ShowcasePost174 />
               </ShowcasePost>
             </PageWrapper>
@@ -3482,7 +3482,7 @@ export function AppRoutes() {
           path="/showcase/jaeger-by-roberta"
           element={
             <PageWrapper title={`Jaeger by Roberta`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/jaeger-by-roberta">
                 <ShowcasePost175 />
               </ShowcasePost>
             </PageWrapper>
@@ -3492,7 +3492,7 @@ export function AppRoutes() {
           path="/showcase/incidentally-mine"
           element={
             <PageWrapper title={`Hugo`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/incidentally-mine">
                 <ShowcasePost176 />
               </ShowcasePost>
             </PageWrapper>
@@ -3502,7 +3502,7 @@ export function AppRoutes() {
           path="/showcase/i-used-a-delicate-fabric-"
           element={
             <PageWrapper title={`My First Simone shirt for my Wife`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/i-used-a-delicate-fabric-">
                 <ShowcasePost177 />
               </ShowcasePost>
             </PageWrapper>
@@ -3512,7 +3512,7 @@ export function AppRoutes() {
           path="/showcase/husband-hugo"
           element={
             <PageWrapper title={`A hugo for the husband, by Sonia`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/husband-hugo">
                 <ShowcasePost178 />
               </ShowcasePost>
             </PageWrapper>
@@ -3522,7 +3522,7 @@ export function AppRoutes() {
           path="/showcase/hugo-with-cats"
           element={
             <PageWrapper title={`Hugo is better with cats`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-with-cats">
                 <ShowcasePost179 />
               </ShowcasePost>
             </PageWrapper>
@@ -3532,7 +3532,7 @@ export function AppRoutes() {
           path="/showcase/hugo-teagan-mashup"
           element={
             <PageWrapper title={`Hugo-Teagan Mashup`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-teagan-mashup">
                 <ShowcasePost180 />
               </ShowcasePost>
             </PageWrapper>
@@ -3542,7 +3542,7 @@ export function AppRoutes() {
           path="/showcase/hugo-saul"
           element={
             <PageWrapper title={`Black Hugo with Pink Ribbing by Saul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-saul">
                 <ShowcasePost181 />
               </ShowcasePost>
             </PageWrapper>
@@ -3552,7 +3552,7 @@ export function AppRoutes() {
           path="/showcase/hugo-by-lainey"
           element={
             <PageWrapper title={`A hacked Hugo by Lainey`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-by-lainey">
                 <ShowcasePost182 />
               </ShowcasePost>
             </PageWrapper>
@@ -3562,7 +3562,7 @@ export function AppRoutes() {
           path="/showcase/hugo-by-karin"
           element={
             <PageWrapper title={`A hacked Hugo Hoodie by Karin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-by-karin">
                 <ShowcasePost183 />
               </ShowcasePost>
             </PageWrapper>
@@ -3572,7 +3572,7 @@ export function AppRoutes() {
           path="/showcase/hugo-by-hellgy-shuttlecock"
           element={
             <PageWrapper title={`Hugo hoodie by Hellgy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-by-hellgy-shuttlecock">
                 <ShowcasePost184 />
               </ShowcasePost>
             </PageWrapper>
@@ -3582,7 +3582,7 @@ export function AppRoutes() {
           path="/showcase/hugo-by-gaelle"
           element={
             <PageWrapper title={`Hugo by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-by-gaelle">
                 <ShowcasePost185 />
               </ShowcasePost>
             </PageWrapper>
@@ -3592,7 +3592,7 @@ export function AppRoutes() {
           path="/showcase/hugo-by-alan"
           element={
             <PageWrapper title={`Hugo by Alan`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hugo-by-alan">
                 <ShowcasePost186 />
               </ShowcasePost>
             </PageWrapper>
@@ -3602,7 +3602,7 @@ export function AppRoutes() {
           path="/showcase/huey-by-paul"
           element={
             <PageWrapper title={`Huey by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/huey-by-paul">
                 <ShowcasePost187 />
               </ShowcasePost>
             </PageWrapper>
@@ -3612,7 +3612,7 @@ export function AppRoutes() {
           path="/showcase/huey-by-minty"
           element={
             <PageWrapper title={`Huey by Minty`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/huey-by-minty">
                 <ShowcasePost188 />
               </ShowcasePost>
             </PageWrapper>
@@ -3622,7 +3622,7 @@ export function AppRoutes() {
           path="/showcase/huey-by-hellgy-dinosaurs"
           element={
             <PageWrapper title={`Huey hoodie by Hellgy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/huey-by-hellgy-dinosaurs">
                 <ShowcasePost189 />
               </ShowcasePost>
             </PageWrapper>
@@ -3632,7 +3632,7 @@ export function AppRoutes() {
           path="/showcase/houseoflief-lucy"
           element={
             <PageWrapper title={`Houseoflief Lucy Pocket`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/houseoflief-lucy">
                 <ShowcasePost190 />
               </ShowcasePost>
             </PageWrapper>
@@ -3642,7 +3642,7 @@ export function AppRoutes() {
           path="/showcase/hortensia-by-wouter"
           element={
             <PageWrapper title={`Hortensia by Wouter`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hortensia-by-wouter">
                 <ShowcasePost191 />
               </ShowcasePost>
             </PageWrapper>
@@ -3652,7 +3652,7 @@ export function AppRoutes() {
           path="/showcase/hortensia-by-saber"
           element={
             <PageWrapper title={`Hortensia by Saber`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hortensia-by-saber">
                 <ShowcasePost192 />
               </ShowcasePost>
             </PageWrapper>
@@ -3662,7 +3662,7 @@ export function AppRoutes() {
           path="/showcase/holmes-wool"
           element={
             <PageWrapper title={`A pair of woolen Holmes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/holmes-wool">
                 <ShowcasePost193 />
               </ShowcasePost>
             </PageWrapper>
@@ -3672,7 +3672,7 @@ export function AppRoutes() {
           path="/showcase/high-vis-yuri"
           element={
             <PageWrapper title={`Hellgy's high vis Yuri hoodie (flashing lights GIFs in post)`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/high-vis-yuri">
                 <ShowcasePost194 />
               </ShowcasePost>
             </PageWrapper>
@@ -3682,7 +3682,7 @@ export function AppRoutes() {
           path="/showcase/hi-the-shark-has-our-hearts"
           element={
             <PageWrapper title={`Hi the shark has our hearts`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hi-the-shark-has-our-hearts">
                 <ShowcasePost195 />
               </ShowcasePost>
             </PageWrapper>
@@ -3692,7 +3692,7 @@ export function AppRoutes() {
           path="/showcase/hi-by-nisaea"
           element={
             <PageWrapper title={`Hi by Nisaea`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hi-by-nisaea">
                 <ShowcasePost196 />
               </ShowcasePost>
             </PageWrapper>
@@ -3702,7 +3702,7 @@ export function AppRoutes() {
           path="/showcase/hi-by-halbmoki"
           element={
             <PageWrapper title={`Hi by halbmoki`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hi-by-halbmoki">
                 <ShowcasePost197 />
               </ShowcasePost>
             </PageWrapper>
@@ -3712,7 +3712,7 @@ export function AppRoutes() {
           path="/showcase/hi-by-gaelle"
           element={
             <PageWrapper title={`Hi by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hi-by-gaelle">
                 <ShowcasePost198 />
               </ShowcasePost>
             </PageWrapper>
@@ -3722,7 +3722,7 @@ export function AppRoutes() {
           path="/showcase/hi-by-amelie"
           element={
             <PageWrapper title={`Hi by Amelie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hi-by-amelie">
                 <ShowcasePost199 />
               </ShowcasePost>
             </PageWrapper>
@@ -3732,7 +3732,7 @@ export function AppRoutes() {
           path="/showcase/hellgys-hugo-hoodie"
           element={
             <PageWrapper title={`Hellgy's Hugo hoodie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hellgys-hugo-hoodie">
                 <ShowcasePost200 />
               </ShowcasePost>
             </PageWrapper>
@@ -3742,7 +3742,7 @@ export function AppRoutes() {
           path="/showcase/hand-stitched-teagans-by-vili-with-explanation-of-the-stitches"
           element={
             <PageWrapper title={`Hand-stitched Teagans by Vili, with explanation of the stitches`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hand-stitched-teagans-by-vili-with-explanation-of-the-stitches">
                 <ShowcasePost201 />
               </ShowcasePost>
             </PageWrapper>
@@ -3752,7 +3752,7 @@ export function AppRoutes() {
           path="/showcase/hand-sewn-test-of-florence"
           element={
             <PageWrapper title={`Hand-sewn test of Florence`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/hand-sewn-test-of-florence">
                 <ShowcasePost202 />
               </ShowcasePost>
             </PageWrapper>
@@ -3762,7 +3762,7 @@ export function AppRoutes() {
           path="/showcase/guin-gingham-simon"
           element={
             <PageWrapper title={`Guin's Gingham Lantern Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/guin-gingham-simon">
                 <ShowcasePost203 />
               </ShowcasePost>
             </PageWrapper>
@@ -3772,7 +3772,7 @@ export function AppRoutes() {
           path="/showcase/gronhaj"
           element={
             <PageWrapper title={`Grönhaj by euphoric.cat`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/gronhaj">
                 <ShowcasePost204 />
               </ShowcasePost>
             </PageWrapper>
@@ -3782,7 +3782,7 @@ export function AppRoutes() {
           path="/showcase/grey-sven"
           element={
             <PageWrapper title={`Sven in grey terry A grey terry Sven`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/grey-sven">
                 <ShowcasePost205 />
               </ShowcasePost>
             </PageWrapper>
@@ -3792,7 +3792,7 @@ export function AppRoutes() {
           path="/showcase/green-wahid"
           element={
             <PageWrapper title={`A green Wahid waistcoat by Rose`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/green-wahid">
                 <ShowcasePost206 />
               </ShowcasePost>
             </PageWrapper>
@@ -3802,7 +3802,7 @@ export function AppRoutes() {
           path="/showcase/green-charlie-wahid"
           element={
             <PageWrapper title={`Green Charlie and Wahid Suit`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/green-charlie-wahid">
                 <ShowcasePost207 />
               </ShowcasePost>
             </PageWrapper>
@@ -3812,7 +3812,7 @@ export function AppRoutes() {
           path="/showcase/green-cathrin"
           element={
             <PageWrapper title={`A green 11-panel Cathrin corset`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/green-cathrin">
                 <ShowcasePost208 />
               </ShowcasePost>
             </PageWrapper>
@@ -3822,7 +3822,7 @@ export function AppRoutes() {
           path="/showcase/gender-euphoric-bruces"
           element={
             <PageWrapper title={`Gender euphoric Bruces`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/gender-euphoric-bruces">
                 <ShowcasePost209 />
               </ShowcasePost>
             </PageWrapper>
@@ -3832,7 +3832,7 @@ export function AppRoutes() {
           path="/showcase/frilly-paco"
           element={
             <PageWrapper title={`Silly frilly Paco shorts`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/frilly-paco">
                 <ShowcasePost210 />
               </ShowcasePost>
             </PageWrapper>
@@ -3842,7 +3842,7 @@ export function AppRoutes() {
           path="/showcase/french-terry-sven"
           element={
             <PageWrapper title={`The Sven sweater in a French Terry with little to no stretch`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/french-terry-sven">
                 <ShowcasePost211 />
               </ShowcasePost>
             </PageWrapper>
@@ -3852,7 +3852,7 @@ export function AppRoutes() {
           path="/showcase/foxy-sven"
           element={
             <PageWrapper title={`Foxy Sven Sweater`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/foxy-sven">
                 <ShowcasePost212 />
               </ShowcasePost>
             </PageWrapper>
@@ -3862,7 +3862,7 @@ export function AppRoutes() {
           path="/showcase/four-versions-of-otis-and-a-bonus-bob"
           element={
             <PageWrapper title={`Four versions of Otis and a bonus Bob`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/four-versions-of-otis-and-a-bonus-bob">
                 <ShowcasePost213 />
               </ShowcasePost>
             </PageWrapper>
@@ -3872,7 +3872,7 @@ export function AppRoutes() {
           path="/showcase/four-more-bruce-boxers-for-an-nb-kid"
           element={
             <PageWrapper title={`Four more Bruce boxers for an NB kid`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/four-more-bruce-boxers-for-an-nb-kid">
                 <ShowcasePost214 />
               </ShowcasePost>
             </PageWrapper>
@@ -3882,7 +3882,7 @@ export function AppRoutes() {
           path="/showcase/formal-aaron"
           element={
             <PageWrapper title={`A formal Aaron, for parties`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/formal-aaron">
                 <ShowcasePost215 />
               </ShowcasePost>
             </PageWrapper>
@@ -3892,7 +3892,7 @@ export function AppRoutes() {
           path="/showcase/fluffhaj"
           element={
             <PageWrapper title={`Fluffhaj`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fluffhaj">
                 <ShowcasePost216 />
               </ShowcasePost>
             </PageWrapper>
@@ -3902,7 +3902,7 @@ export function AppRoutes() {
           path="/showcase/flowery-hawaiian-simon"
           element={
             <PageWrapper title={`Flowery Hawaiian Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/flowery-hawaiian-simon">
                 <ShowcasePost217 />
               </ShowcasePost>
             </PageWrapper>
@@ -3912,7 +3912,7 @@ export function AppRoutes() {
           path="/showcase/florent-lined-with-lasermonkey12s-favorite-dr-seuss-book"
           element={
             <PageWrapper title={`Florent lined with lasermonkey12's favorite Dr Seuss book`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-lined-with-lasermonkey12s-favorite-dr-seuss-book">
                 <ShowcasePost218 />
               </ShowcasePost>
             </PageWrapper>
@@ -3922,7 +3922,7 @@ export function AppRoutes() {
           path="/showcase/florent-cap-by-ferdi"
           element={
             <PageWrapper title={`Florent cap by Ferdi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-cap-by-ferdi">
                 <ShowcasePost219 />
               </ShowcasePost>
             </PageWrapper>
@@ -3934,7 +3934,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`A test of Florent to see if the pattern works for others, by Wouter.vdub`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-wouter">
                 <ShowcasePost220 />
               </ShowcasePost>
             </PageWrapper>
@@ -3944,7 +3944,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-wim"
           element={
             <PageWrapper title={`A Florent flat cap by Wim`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-wim">
                 <ShowcasePost221 />
               </ShowcasePost>
             </PageWrapper>
@@ -3954,7 +3954,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-michele"
           element={
             <PageWrapper title={`Florent by Michele Nel`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-michele">
                 <ShowcasePost222 />
               </ShowcasePost>
             </PageWrapper>
@@ -3964,7 +3964,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-enno"
           element={
             <PageWrapper title={`Florent by Enno`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-enno">
                 <ShowcasePost223 />
               </ShowcasePost>
             </PageWrapper>
@@ -3974,7 +3974,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-elske"
           element={
             <PageWrapper title={`Florent by Elske`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-elske">
                 <ShowcasePost224 />
               </ShowcasePost>
             </PageWrapper>
@@ -3984,7 +3984,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-alexandre"
           element={
             <PageWrapper title={`Florent flat cap by Alexandre`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-alexandre">
                 <ShowcasePost225 />
               </ShowcasePost>
             </PageWrapper>
@@ -3994,7 +3994,7 @@ export function AppRoutes() {
           path="/showcase/florent-by-alberto"
           element={
             <PageWrapper title={`Alberto's double colour flat cap`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florent-by-alberto">
                 <ShowcasePost226 />
               </ShowcasePost>
             </PageWrapper>
@@ -4004,7 +4004,7 @@ export function AppRoutes() {
           path="/showcase/florence-jv"
           element={
             <PageWrapper title={`JV does Florence`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florence-jv">
                 <ShowcasePost227 />
               </ShowcasePost>
             </PageWrapper>
@@ -4014,7 +4014,7 @@ export function AppRoutes() {
           path="/showcase/florence"
           element={
             <PageWrapper title={`Various Florence makers`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/florence">
                 <ShowcasePost228 />
               </ShowcasePost>
             </PageWrapper>
@@ -4024,7 +4024,7 @@ export function AppRoutes() {
           path="/showcase/floral-wahid"
           element={
             <PageWrapper title={`Wahid in a true floral fantasy!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/floral-wahid">
                 <ShowcasePost229 />
               </ShowcasePost>
             </PageWrapper>
@@ -4034,7 +4034,7 @@ export function AppRoutes() {
           path="/showcase/floral-camoflaged-charlie-chinos"
           element={
             <PageWrapper title={`Floral "camouflaged" Charlie chinos`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/floral-camoflaged-charlie-chinos">
                 <ShowcasePost230 />
               </ShowcasePost>
             </PageWrapper>
@@ -4044,7 +4044,7 @@ export function AppRoutes() {
           path="/showcase/floral-bruce-boxer-briefs-by-william"
           element={
             <PageWrapper title={`Floral Bruce boxer briefs by William`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/floral-bruce-boxer-briefs-by-william">
                 <ShowcasePost231 />
               </ShowcasePost>
             </PageWrapper>
@@ -4054,7 +4054,7 @@ export function AppRoutes() {
           path="/showcase/floral-aaron"
           element={
             <PageWrapper title={`Floral Aaron`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/floral-aaron">
                 <ShowcasePost232 />
               </ShowcasePost>
             </PageWrapper>
@@ -4064,7 +4064,7 @@ export function AppRoutes() {
           path="/showcase/flat-front-bruces"
           element={
             <PageWrapper title={`Flat-front Bruces`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/flat-front-bruces">
                 <ShowcasePost233 />
               </ShowcasePost>
             </PageWrapper>
@@ -4074,7 +4074,7 @@ export function AppRoutes() {
           path="/showcase/first-version-dona-simone"
           element={
             <PageWrapper title={`The Simone (soon to be Dona!) shirt dress`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/first-version-dona-simone">
                 <ShowcasePost234 />
               </ShowcasePost>
             </PageWrapper>
@@ -4084,7 +4084,7 @@ export function AppRoutes() {
           path="/showcase/first-crux"
           element={
             <PageWrapper title={`First crux`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/first-crux">
                 <ShowcasePost235 />
               </ShowcasePost>
             </PageWrapper>
@@ -4094,7 +4094,7 @@ export function AppRoutes() {
           path="/showcase/fintastic-simon"
           element={
             <PageWrapper title={`A Fin-tastic Simon Shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fintastic-simon">
                 <ShowcasePost236 />
               </ShowcasePost>
             </PageWrapper>
@@ -4104,7 +4104,7 @@ export function AppRoutes() {
           path="/showcase/fighter-hoodie"
           element={
             <PageWrapper title={`The fighter hoodie: Hugo with a zip`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fighter-hoodie">
                 <ShowcasePost237 />
               </ShowcasePost>
             </PageWrapper>
@@ -4114,7 +4114,7 @@ export function AppRoutes() {
           path="/showcase/fifis-second-simone"
           element={
             <PageWrapper title={`Fifi's second Simone shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fifis-second-simone">
                 <ShowcasePost238 />
               </ShowcasePost>
             </PageWrapper>
@@ -4124,7 +4124,7 @@ export function AppRoutes() {
           path="/showcase/fifis-paco-pjs"
           element={
             <PageWrapper title={`Fifi's Paco PJs`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fifis-paco-pjs">
                 <ShowcasePost239 />
               </ShowcasePost>
             </PageWrapper>
@@ -4134,7 +4134,7 @@ export function AppRoutes() {
           path="/showcase/fifi-simone"
           element={
             <PageWrapper title={`Fifi's positively perfect purple Simone shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fifi-simone">
                 <ShowcasePost240 />
               </ShowcasePost>
             </PageWrapper>
@@ -4144,7 +4144,7 @@ export function AppRoutes() {
           path="/showcase/ferdis-first-simon-shirt"
           element={
             <PageWrapper title={`Ferdi's first Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ferdis-first-simon-shirt">
                 <ShowcasePost241 />
               </ShowcasePost>
             </PageWrapper>
@@ -4154,7 +4154,7 @@ export function AppRoutes() {
           path="/showcase/fantastic-four-hugo"
           element={
             <PageWrapper title={`A Fantastic Four themed Hugo`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/fantastic-four-hugo">
                 <ShowcasePost242 />
               </ShowcasePost>
             </PageWrapper>
@@ -4164,7 +4164,7 @@ export function AppRoutes() {
           path="/showcase/embroidered-opal-shortalls"
           element={
             <PageWrapper title={`Embroidered Opal Shortalls`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/embroidered-opal-shortalls">
                 <ShowcasePost243 />
               </ShowcasePost>
             </PageWrapper>
@@ -4174,7 +4174,7 @@ export function AppRoutes() {
           path="/showcase/ellafay-simon-shirt"
           element={
             <PageWrapper title={`Ellafay's Simon shirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/ellafay-simon-shirt">
                 <ShowcasePost244 />
               </ShowcasePost>
             </PageWrapper>
@@ -4184,7 +4184,7 @@ export function AppRoutes() {
           path="/showcase/duvet-trousers-ahoy"
           element={
             <PageWrapper title={`Duvet trousers ahoy!`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/duvet-trousers-ahoy">
                 <ShowcasePost245 />
               </ShowcasePost>
             </PageWrapper>
@@ -4194,7 +4194,7 @@ export function AppRoutes() {
           path="/showcase/drop-shoulder-sven"
           element={
             <PageWrapper title={`Drop Shoulder Sven`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/drop-shoulder-sven">
                 <ShowcasePost246 />
               </ShowcasePost>
             </PageWrapper>
@@ -4204,7 +4204,7 @@ export function AppRoutes() {
           path="/showcase/doll-waralee-pants"
           element={
             <PageWrapper title={`Doll Waralee pants`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/doll-waralee-pants">
                 <ShowcasePost247 />
               </ShowcasePost>
             </PageWrapper>
@@ -4214,7 +4214,7 @@ export function AppRoutes() {
           path="/showcase/doll-simone"
           element={
             <PageWrapper title={`A doll version of Simone`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/doll-simone">
                 <ShowcasePost248 />
               </ShowcasePost>
             </PageWrapper>
@@ -4224,7 +4224,7 @@ export function AppRoutes() {
           path="/showcase/doll-hugo"
           element={
             <PageWrapper title={`A doll-sized Hugo sweatshirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/doll-hugo">
                 <ShowcasePost249 />
               </ShowcasePost>
             </PageWrapper>
@@ -4234,7 +4234,7 @@ export function AppRoutes() {
           path="/showcase/doll-cathrin"
           element={
             <PageWrapper title={`A doll version of Cathrin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/doll-cathrin">
                 <ShowcasePost250 />
               </ShowcasePost>
             </PageWrapper>
@@ -4244,7 +4244,7 @@ export function AppRoutes() {
           path="/showcase/diana-by-deby"
           element={
             <PageWrapper title={`Deby's sleeveless Diana`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/diana-by-deby">
                 <ShowcasePost251 />
               </ShowcasePost>
             </PageWrapper>
@@ -4254,7 +4254,7 @@ export function AppRoutes() {
           path="/showcase/denim-vest-devon-jacket"
           element={
             <PageWrapper title={`A devon jacket turn to vest`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/denim-vest-devon-jacket">
                 <ShowcasePost252 />
               </ShowcasePost>
             </PageWrapper>
@@ -4264,7 +4264,7 @@ export function AppRoutes() {
           path="/showcase/denim-florant"
           element={
             <PageWrapper title={`Sleek Denim Florant`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/denim-florant">
                 <ShowcasePost253 />
               </ShowcasePost>
             </PageWrapper>
@@ -4274,7 +4274,7 @@ export function AppRoutes() {
           path="/showcase/danyuljohnson-wahid-benjamin"
           element={
             <PageWrapper title={`danyuljohnson's brilliant Wahid and Benjamin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/danyuljohnson-wahid-benjamin">
                 <ShowcasePost254 />
               </ShowcasePost>
             </PageWrapper>
@@ -4284,7 +4284,7 @@ export function AppRoutes() {
           path="/showcase/crux-for-my-daughter"
           element={
             <PageWrapper title={`A pair of crux pants for my daughter`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/crux-for-my-daughter">
                 <ShowcasePost255 />
               </ShowcasePost>
             </PageWrapper>
@@ -4294,7 +4294,7 @@ export function AppRoutes() {
           path="/showcase/creos-bella-body-block-with-tweaks"
           element={
             <PageWrapper title={`Creo's Bella body block with tweaks`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/creos-bella-body-block-with-tweaks">
                 <ShowcasePost256 />
               </ShowcasePost>
             </PageWrapper>
@@ -4304,7 +4304,7 @@ export function AppRoutes() {
           path="/showcase/corset-using-repurposed-denim"
           element={
             <PageWrapper title={`Corset using repurposed denim`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/corset-using-repurposed-denim">
                 <ShowcasePost257 />
               </ShowcasePost>
             </PageWrapper>
@@ -4314,7 +4314,7 @@ export function AppRoutes() {
           path="/showcase/cornelius-by-wouter"
           element={
             <PageWrapper title={`Cornelius by Wouter`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/cornelius-by-wouter">
                 <ShowcasePost258 />
               </ShowcasePost>
             </PageWrapper>
@@ -4324,7 +4324,7 @@ export function AppRoutes() {
           path="/showcase/cornelius-by-drew"
           element={
             <PageWrapper title={`Drew S.'s Cornelius`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/cornelius-by-drew">
                 <ShowcasePost259 />
               </ShowcasePost>
             </PageWrapper>
@@ -4334,7 +4334,7 @@ export function AppRoutes() {
           path="/showcase/cornelius-by-atightshipwreck"
           element={
             <PageWrapper title={`Cornelius cycling breeches by ATightShipwreck`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/cornelius-by-atightshipwreck">
                 <ShowcasePost260 />
               </ShowcasePost>
             </PageWrapper>
@@ -4344,7 +4344,7 @@ export function AppRoutes() {
           path="/showcase/corduroy-theo"
           element={
             <PageWrapper title={`Corduroy trousers for Gus, by Fabricated`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/corduroy-theo">
                 <ShowcasePost261 />
               </ShowcasePost>
             </PageWrapper>
@@ -4354,7 +4354,7 @@ export function AppRoutes() {
           path="/showcase/comixminx-shins"
           element={
             <PageWrapper title={`Shins by Comixminx`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/comixminx-shins">
                 <ShowcasePost262 />
               </ShowcasePost>
             </PageWrapper>
@@ -4364,7 +4364,7 @@ export function AppRoutes() {
           path="/showcase/colorful-hi-by-zag"
           element={
             <PageWrapper title={`Super Colorful Hi by Zag`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/colorful-hi-by-zag">
                 <ShowcasePost263 />
               </ShowcasePost>
             </PageWrapper>
@@ -4374,7 +4374,7 @@ export function AppRoutes() {
           path="/showcase/climbing-pants-for-my-climbing-buddy"
           element={
             <PageWrapper title={`Climbing pants for my climbing buddy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/climbing-pants-for-my-climbing-buddy">
                 <ShowcasePost264 />
               </ShowcasePost>
             </PageWrapper>
@@ -4384,7 +4384,7 @@ export function AppRoutes() {
           path="/showcase/claire-does-sven"
           element={
             <PageWrapper title={`Sven by Claire`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/claire-does-sven">
                 <ShowcasePost265 />
               </ShowcasePost>
             </PageWrapper>
@@ -4394,7 +4394,7 @@ export function AppRoutes() {
           path="/showcase/charlie-shorts"
           element={
             <PageWrapper title={`Charlie shorts`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-shorts">
                 <ShowcasePost266 />
               </ShowcasePost>
             </PageWrapper>
@@ -4404,7 +4404,7 @@ export function AppRoutes() {
           path="/showcase/charlie-on-sorcha"
           element={
             <PageWrapper title={`Charlie on Sorcha`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-on-sorcha">
                 <ShowcasePost267 />
               </ShowcasePost>
             </PageWrapper>
@@ -4414,7 +4414,7 @@ export function AppRoutes() {
           path="/showcase/charlie-for-a-young-man-finding-his-fashion-sense"
           element={
             <PageWrapper title={`Charlie for a young man finding his fashion sense`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-for-a-young-man-finding-his-fashion-sense">
                 <ShowcasePost268 />
               </ShowcasePost>
             </PageWrapper>
@@ -4424,7 +4424,7 @@ export function AppRoutes() {
           path="/showcase/charlie-florent-benjamin-by-elske"
           element={
             <PageWrapper title={`Elske's FreeSewing outfit`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-florent-benjamin-by-elske">
                 <ShowcasePost269 />
               </ShowcasePost>
             </PageWrapper>
@@ -4434,7 +4434,7 @@ export function AppRoutes() {
           path="/showcase/charlie-by-karen"
           element={
             <PageWrapper title={`Purple Charlies`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-by-karen">
                 <ShowcasePost270 />
               </ShowcasePost>
             </PageWrapper>
@@ -4444,7 +4444,7 @@ export function AppRoutes() {
           path="/showcase/charlie-by-joost-2"
           element={
             <PageWrapper title={`Another Charlie by Joost`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-by-joost-2">
                 <ShowcasePost271 />
               </ShowcasePost>
             </PageWrapper>
@@ -4454,7 +4454,7 @@ export function AppRoutes() {
           path="/showcase/charlie-by-joost"
           element={
             <PageWrapper title={`Charlie by Joost`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-by-joost">
                 <ShowcasePost272 />
               </ShowcasePost>
             </PageWrapper>
@@ -4464,7 +4464,7 @@ export function AppRoutes() {
           path="/showcase/charlie-by-bob"
           element={
             <PageWrapper title={`Charlie by Bob3000`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/charlie-by-bob">
                 <ShowcasePost273 />
               </ShowcasePost>
             </PageWrapper>
@@ -4474,7 +4474,7 @@ export function AppRoutes() {
           path="/showcase/celestial-jett"
           element={
             <PageWrapper title={`Celestial-print Jett with white ribbing details`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/celestial-jett">
                 <ShowcasePost274 />
               </ShowcasePost>
             </PageWrapper>
@@ -4484,7 +4484,7 @@ export function AppRoutes() {
           path="/showcase/casual-pink-simon"
           element={
             <PageWrapper title={`Joost does Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/casual-pink-simon">
                 <ShowcasePost275 />
               </ShowcasePost>
             </PageWrapper>
@@ -4494,7 +4494,7 @@ export function AppRoutes() {
           path="/showcase/carlton-coat-by-sewingdentist"
           element={
             <PageWrapper title={`Carlton coat by sewingdentist`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-coat-by-sewingdentist">
                 <ShowcasePost276 />
               </ShowcasePost>
             </PageWrapper>
@@ -4504,7 +4504,7 @@ export function AppRoutes() {
           path="/showcase/carlton-coat"
           element={
             <PageWrapper title={`Carlton coat`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-coat">
                 <ShowcasePost277 />
               </ShowcasePost>
             </PageWrapper>
@@ -4514,7 +4514,7 @@ export function AppRoutes() {
           path="/showcase/carlton-by-sanulleh"
           element={
             <PageWrapper title={`Carlton by Jim`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-by-sanulleh">
                 <ShowcasePost278 />
               </ShowcasePost>
             </PageWrapper>
@@ -4524,7 +4524,7 @@ export function AppRoutes() {
           path="/showcase/carlton-by-rudy"
           element={
             <PageWrapper title={`Carlton coat by Rudy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-by-rudy">
                 <ShowcasePost279 />
               </ShowcasePost>
             </PageWrapper>
@@ -4534,7 +4534,7 @@ export function AppRoutes() {
           path="/showcase/carlton-by-em"
           element={
             <PageWrapper title={`Em's cool Carlton coat`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-by-em">
                 <ShowcasePost280 />
               </ShowcasePost>
             </PageWrapper>
@@ -4544,7 +4544,7 @@ export function AppRoutes() {
           path="/showcase/carlton-by-charlotte"
           element={
             <PageWrapper title={`Carlton by Charlotte`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-by-charlotte">
                 <ShowcasePost281 />
               </ShowcasePost>
             </PageWrapper>
@@ -4554,7 +4554,7 @@ export function AppRoutes() {
           path="/showcase/carlton-by-boris"
           element={
             <PageWrapper title={`Classic Carlton by Boris`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/carlton-by-boris">
                 <ShowcasePost282 />
               </ShowcasePost>
             </PageWrapper>
@@ -4564,7 +4564,7 @@ export function AppRoutes() {
           path="/showcase/burgundy-florent"
           element={
             <PageWrapper title={`Burgundy Florent`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/burgundy-florent">
                 <ShowcasePost283 />
               </ShowcasePost>
             </PageWrapper>
@@ -4574,7 +4574,7 @@ export function AppRoutes() {
           path="/showcase/bulbasaur-huey"
           element={
             <PageWrapper title={`A Bulbasaur Huey Hoodie Hack`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bulbasaur-huey">
                 <ShowcasePost284 />
               </ShowcasePost>
             </PageWrapper>
@@ -4584,7 +4584,7 @@ export function AppRoutes() {
           path="/showcase/bruces-by-paul"
           element={
             <PageWrapper title={`Bruces by Paul`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruces-by-paul">
                 <ShowcasePost285 />
               </ShowcasePost>
             </PageWrapper>
@@ -4594,7 +4594,7 @@ export function AppRoutes() {
           path="/showcase/bruce-with-a-flat-front-and-lengthened-legs"
           element={
             <PageWrapper title={`Bruce with a flat front and lengthened legs`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-with-a-flat-front-and-lengthened-legs">
                 <ShowcasePost286 />
               </ShowcasePost>
             </PageWrapper>
@@ -4604,7 +4604,7 @@ export function AppRoutes() {
           path="/showcase/bruce-three-pack"
           element={
             <PageWrapper title={`A Bruce three-pack`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-three-pack">
                 <ShowcasePost287 />
               </ShowcasePost>
             </PageWrapper>
@@ -4614,7 +4614,7 @@ export function AppRoutes() {
           path="/showcase/bruce-on-doll"
           element={
             <PageWrapper title={`Bruce on this doll because why not?`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-on-doll">
                 <ShowcasePost288 />
               </ShowcasePost>
             </PageWrapper>
@@ -4624,7 +4624,7 @@ export function AppRoutes() {
           path="/showcase/bruce-included"
           element={
             <PageWrapper title={`Bruce Boxer briefs with included waistband`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-included">
                 <ShowcasePost289 />
               </ShowcasePost>
             </PageWrapper>
@@ -4634,7 +4634,7 @@ export function AppRoutes() {
           path="/showcase/bruce-by-william"
           element={
             <PageWrapper title={`Bruce with Fly by William`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-by-william">
                 <ShowcasePost290 />
               </ShowcasePost>
             </PageWrapper>
@@ -4644,7 +4644,7 @@ export function AppRoutes() {
           path="/showcase/bruce-by-victoria"
           element={
             <PageWrapper title={`A shorter version of Bruce`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-by-victoria">
                 <ShowcasePost291 />
               </ShowcasePost>
             </PageWrapper>
@@ -4654,7 +4654,7 @@ export function AppRoutes() {
           path="/showcase/bruce-by-ferdi"
           element={
             <PageWrapper title={`Bruce by Ferdi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-by-ferdi">
                 <ShowcasePost292 />
               </ShowcasePost>
             </PageWrapper>
@@ -4664,7 +4664,7 @@ export function AppRoutes() {
           path="/showcase/bruce-by-clolimb"
           element={
             <PageWrapper title={`Bruce by CloLimb`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-by-clolimb">
                 <ShowcasePost293 />
               </ShowcasePost>
             </PageWrapper>
@@ -4674,7 +4674,7 @@ export function AppRoutes() {
           path="/showcase/bruce-by-bjeppson"
           element={
             <PageWrapper title={`Bruce by bjeppson`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-by-bjeppson">
                 <ShowcasePost294 />
               </ShowcasePost>
             </PageWrapper>
@@ -4684,7 +4684,7 @@ export function AppRoutes() {
           path="/showcase/bruce-boxer-briefs-by-gaelle"
           element={
             <PageWrapper title={`Bruce boxer briefs by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-boxer-briefs-by-gaelle">
                 <ShowcasePost295 />
               </ShowcasePost>
             </PageWrapper>
@@ -4694,7 +4694,7 @@ export function AppRoutes() {
           path="/showcase/bruce-and-aaron-set-by-ogredandy"
           element={
             <PageWrapper title={`Bruce and Aaron set by ogredandy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bruce-and-aaron-set-by-ogredandy">
                 <ShowcasePost296 />
               </ShowcasePost>
             </PageWrapper>
@@ -4704,7 +4704,7 @@ export function AppRoutes() {
           path="/showcase/brown-geometric-simon"
           element={
             <PageWrapper title={`A brown geometric Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brown-geometric-simon">
                 <ShowcasePost297 />
               </ShowcasePost>
             </PageWrapper>
@@ -4714,7 +4714,7 @@ export function AppRoutes() {
           path="/showcase/brian-by-stefan-4"
           element={
             <PageWrapper title={`Stefan makes a T-shirt based on Brian 4/4`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brian-by-stefan-4">
                 <ShowcasePost298 />
               </ShowcasePost>
             </PageWrapper>
@@ -4724,7 +4724,7 @@ export function AppRoutes() {
           path="/showcase/brian-by-stefan-3"
           element={
             <PageWrapper title={`Stefan makes a T-shirt based on Brian 3/4`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brian-by-stefan-3">
                 <ShowcasePost299 />
               </ShowcasePost>
             </PageWrapper>
@@ -4734,7 +4734,7 @@ export function AppRoutes() {
           path="/showcase/brian-by-stefan-2"
           element={
             <PageWrapper title={`Stefan makes a T-shirt based on Brian 2/4`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brian-by-stefan-2">
                 <ShowcasePost300 />
               </ShowcasePost>
             </PageWrapper>
@@ -4744,7 +4744,7 @@ export function AppRoutes() {
           path="/showcase/brian-by-stefan-1"
           element={
             <PageWrapper title={`Stefan makes a T-shirt based on Brian 1/4`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brian-by-stefan-1">
                 <ShowcasePost301 />
               </ShowcasePost>
             </PageWrapper>
@@ -4754,7 +4754,7 @@ export function AppRoutes() {
           path="/showcase/brian-by-eric"
           element={
             <PageWrapper title={`Hoodie based on the Brian body block`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brian-by-eric">
                 <ShowcasePost302 />
               </ShowcasePost>
             </PageWrapper>
@@ -4764,7 +4764,7 @@ export function AppRoutes() {
           path="/showcase/breanna-dress-by-andrea-cretu"
           element={
             <PageWrapper title={`Breanna dress by Andrea Cretu`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/breanna-dress-by-andrea-cretu">
                 <ShowcasePost303 />
               </ShowcasePost>
             </PageWrapper>
@@ -4774,7 +4774,7 @@ export function AppRoutes() {
           path="/showcase/brazenedminstrel-double-ws"
           element={
             <PageWrapper title={`Waralees and Wahid by brazenedMinstrel`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/brazenedminstrel-double-ws">
                 <ShowcasePost304 />
               </ShowcasePost>
             </PageWrapper>
@@ -4784,7 +4784,7 @@ export function AppRoutes() {
           path="/showcase/bound-wahid"
           element={
             <PageWrapper title={`A Wahid Waistcoat with bound buttonholes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bound-wahid">
                 <ShowcasePost305 />
               </ShowcasePost>
             </PageWrapper>
@@ -4794,7 +4794,7 @@ export function AppRoutes() {
           path="/showcase/bob3000-chore-coat"
           element={
             <PageWrapper title={`Bob3000's hand made chore coat based on Brian`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bob3000-chore-coat">
                 <ShowcasePost306 />
               </ShowcasePost>
             </PageWrapper>
@@ -4804,7 +4804,7 @@ export function AppRoutes() {
           path="/showcase/bob-bibs-by-duck"
           element={
             <PageWrapper title={`Bob bibs by Duck`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bob-bibs-by-duck">
                 <ShowcasePost307 />
               </ShowcasePost>
             </PageWrapper>
@@ -4814,7 +4814,7 @@ export function AppRoutes() {
           path="/showcase/blue-wahid-by-bjeppson"
           element={
             <PageWrapper title={`A blue striped Wahid by bjeppson`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/blue-wahid-by-bjeppson">
                 <ShowcasePost308 />
               </ShowcasePost>
             </PageWrapper>
@@ -4824,7 +4824,7 @@ export function AppRoutes() {
           path="/showcase/blue-theo"
           element={
             <PageWrapper title={`Blue cotton Theo trousers by joost`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/blue-theo">
                 <ShowcasePost309 />
               </ShowcasePost>
             </PageWrapper>
@@ -4834,7 +4834,7 @@ export function AppRoutes() {
           path="/showcase/blue-simon"
           element={
             <PageWrapper title={`A blue Simon shirt by feelingmyoats`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/blue-simon">
                 <ShowcasePost310 />
               </ShowcasePost>
             </PageWrapper>
@@ -4844,7 +4844,7 @@ export function AppRoutes() {
           path="/showcase/blue-geometric-simon"
           element={
             <PageWrapper title={`A blue geometric Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/blue-geometric-simon">
                 <ShowcasePost311 />
               </ShowcasePost>
             </PageWrapper>
@@ -4854,7 +4854,7 @@ export function AppRoutes() {
           path="/showcase/blouse-without-collar-in-cotton-batik-fabric"
           element={
             <PageWrapper title={`blouse without collar in cotton batik fabric.`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/blouse-without-collar-in-cotton-batik-fabric">
                 <ShowcasePost312 />
               </ShowcasePost>
             </PageWrapper>
@@ -4864,7 +4864,7 @@ export function AppRoutes() {
           path="/showcase/bleach-dyed-bruce"
           element={
             <PageWrapper title={`Bleach dyed Bruce by Reanna`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bleach-dyed-bruce">
                 <ShowcasePost313 />
               </ShowcasePost>
             </PageWrapper>
@@ -4874,7 +4874,7 @@ export function AppRoutes() {
           path="/showcase/black-hugo"
           element={
             <PageWrapper title={`A black hugo hoodie by Natalie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/black-hugo">
                 <ShowcasePost314 />
               </ShowcasePost>
             </PageWrapper>
@@ -4884,7 +4884,7 @@ export function AppRoutes() {
           path="/showcase/black-bruce"
           element={
             <PageWrapper title={`Black boxers by Judy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/black-bruce">
                 <ShowcasePost315 />
               </ShowcasePost>
             </PageWrapper>
@@ -4894,7 +4894,7 @@ export function AppRoutes() {
           path="/showcase/bibi"
           element={
             <PageWrapper title={`A Bibi shirt with long sleeves`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bibi">
                 <ShowcasePost316 />
               </ShowcasePost>
             </PageWrapper>
@@ -4904,7 +4904,7 @@ export function AppRoutes() {
           path="/showcase/benjamin-by-rika"
           element={
             <PageWrapper title={`Benjamin bowtie by Rika`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/benjamin-by-rika">
                 <ShowcasePost317 />
               </ShowcasePost>
             </PageWrapper>
@@ -4914,7 +4914,7 @@ export function AppRoutes() {
           path="/showcase/benjamin-by-anto"
           element={
             <PageWrapper title={`Bow tie by Anto`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/benjamin-by-anto">
                 <ShowcasePost318 />
               </ShowcasePost>
             </PageWrapper>
@@ -4924,7 +4924,7 @@ export function AppRoutes() {
           path="/showcase/bella-sandy-by-ts"
           element={
             <PageWrapper title={`A Celestial Sanderella`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bella-sandy-by-ts">
                 <ShowcasePost319 />
               </ShowcasePost>
             </PageWrapper>
@@ -4934,7 +4934,7 @@ export function AppRoutes() {
           path="/showcase/bella-by-karen"
           element={
             <PageWrapper title={`Bella by Karen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bella-by-karen">
                 <ShowcasePost320 />
               </ShowcasePost>
             </PageWrapper>
@@ -4944,7 +4944,7 @@ export function AppRoutes() {
           path="/showcase/bella-by-deby"
           element={
             <PageWrapper title={`Deby's FreeSewing creations based on Simon and Bella`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bella-by-deby">
                 <ShowcasePost321 />
               </ShowcasePost>
             </PageWrapper>
@@ -4954,7 +4954,7 @@ export function AppRoutes() {
           path="/showcase/bella-by-bumblebunch"
           element={
             <PageWrapper title={`Bumblebunch's dress based on the Bella block`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bella-by-bumblebunch">
                 <ShowcasePost322 />
               </ShowcasePost>
             </PageWrapper>
@@ -4964,7 +4964,7 @@ export function AppRoutes() {
           path="/showcase/bella-block"
           element={
             <PageWrapper title={`Bella bodice block`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bella-block">
                 <ShowcasePost323 />
               </ShowcasePost>
             </PageWrapper>
@@ -4974,7 +4974,7 @@ export function AppRoutes() {
           path="/showcase/bee-teagan"
           element={
             <PageWrapper title={`A bee-utiful Teagan in woven fabric`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bee-teagan">
                 <ShowcasePost324 />
               </ShowcasePost>
             </PageWrapper>
@@ -4984,7 +4984,7 @@ export function AppRoutes() {
           path="/showcase/bee-by-ts"
           element={
             <PageWrapper title={`Bee with Cross-Back Ties`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/bee-by-ts">
                 <ShowcasePost325 />
               </ShowcasePost>
             </PageWrapper>
@@ -4994,7 +4994,7 @@ export function AppRoutes() {
           path="/showcase/baby-sven-sweatshirt"
           element={
             <PageWrapper title={`Baby Sven sweatshirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/baby-sven-sweatshirt">
                 <ShowcasePost326 />
               </ShowcasePost>
             </PageWrapper>
@@ -5004,7 +5004,7 @@ export function AppRoutes() {
           path="/showcase/baby-paco-pants"
           element={
             <PageWrapper title={`Baby Paco pants`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/baby-paco-pants">
                 <ShowcasePost327 />
               </ShowcasePost>
             </PageWrapper>
@@ -5014,7 +5014,7 @@ export function AppRoutes() {
           path="/showcase/audreyyy-teagan-titan"
           element={
             <PageWrapper title={`Audreyyy's fantastic Teagan shirt and Titan pant`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/audreyyy-teagan-titan">
                 <ShowcasePost328 />
               </ShowcasePost>
             </PageWrapper>
@@ -5024,7 +5024,7 @@ export function AppRoutes() {
           path="/showcase/aorions-first-short-sleeve-simon"
           element={
             <PageWrapper title={`Aorion's first short sleeve Simon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aorions-first-short-sleeve-simon">
                 <ShowcasePost329 />
               </ShowcasePost>
             </PageWrapper>
@@ -5034,7 +5034,7 @@ export function AppRoutes() {
           path="/showcase/aorion-diana"
           element={
             <PageWrapper title={`Aorion's Diana shirt for their wife`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aorion-diana">
                 <ShowcasePost330 />
               </ShowcasePost>
             </PageWrapper>
@@ -5044,7 +5044,7 @@ export function AppRoutes() {
           path="/showcase/another-splendid-simon"
           element={
             <PageWrapper title={`Another splendid Simon shirt by Ferdi`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/another-splendid-simon">
                 <ShowcasePost331 />
               </ShowcasePost>
             </PageWrapper>
@@ -5054,7 +5054,7 @@ export function AppRoutes() {
           path="/showcase/another-day-another-bruce"
           element={
             <PageWrapper title={`Another day, another Bruce`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/another-day-another-bruce">
                 <ShowcasePost332 />
               </ShowcasePost>
             </PageWrapper>
@@ -5064,7 +5064,7 @@ export function AppRoutes() {
           path="/showcase/anora-bee"
           element={
             <PageWrapper title={`A bee bikini made by Anora`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/anora-bee">
                 <ShowcasePost333 />
               </ShowcasePost>
             </PageWrapper>
@@ -5074,7 +5074,7 @@ export function AppRoutes() {
           path="/showcase/anneke-huey-grey"
           element={
             <PageWrapper title={`Another grey Huey by Anneke Caramin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/anneke-huey-grey">
                 <ShowcasePost334 />
               </ShowcasePost>
             </PageWrapper>
@@ -5084,7 +5084,7 @@ export function AppRoutes() {
           path="/showcase/anneke-huey-black"
           element={
             <PageWrapper title={`A Black Huey by Anneke`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/anneke-huey-black">
                 <ShowcasePost335 />
               </ShowcasePost>
             </PageWrapper>
@@ -5094,7 +5094,7 @@ export function AppRoutes() {
           path="/showcase/anneke-huey"
           element={
             <PageWrapper title={`A grey Huey by Anneke Caramin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/anneke-huey">
                 <ShowcasePost336 />
               </ShowcasePost>
             </PageWrapper>
@@ -5104,7 +5104,7 @@ export function AppRoutes() {
           path="/showcase/anchor-simon"
           element={
             <PageWrapper title={`Simon shirt with pocket ⚓️ `}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/anchor-simon">
                 <ShowcasePost337 />
               </ShowcasePost>
             </PageWrapper>
@@ -5114,7 +5114,7 @@ export function AppRoutes() {
           path="/showcase/an-otter-ly-delightful-sven-sweatshirt"
           element={
             <PageWrapper title={`An otter-ly delightful Sven sweatshirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/an-otter-ly-delightful-sven-sweatshirt">
                 <ShowcasePost338 />
               </ShowcasePost>
             </PageWrapper>
@@ -5124,7 +5124,7 @@ export function AppRoutes() {
           path="/showcase/an-initial-sample-of-aaron-for-comixminxs-kid"
           element={
             <PageWrapper title={`An initial sample of Aaron for comixminx's kid`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/an-initial-sample-of-aaron-for-comixminxs-kid">
                 <ShowcasePost339 />
               </ShowcasePost>
             </PageWrapper>
@@ -5134,7 +5134,7 @@ export function AppRoutes() {
           path="/showcase/an-early-uma"
           element={
             <PageWrapper title={`An early Uma`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/an-early-uma">
                 <ShowcasePost340 />
               </ShowcasePost>
             </PageWrapper>
@@ -5144,7 +5144,7 @@ export function AppRoutes() {
           path="/showcase/an-early-bee-bikini-top"
           element={
             <PageWrapper title={`An early Bee bikini top`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/an-early-bee-bikini-top">
                 <ShowcasePost341 />
               </ShowcasePost>
             </PageWrapper>
@@ -5154,7 +5154,7 @@ export function AppRoutes() {
           path="/showcase/an-aaron-undershirt-by-lasermonkey12"
           element={
             <PageWrapper title={`An Aaron undershirt by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/an-aaron-undershirt-by-lasermonkey12">
                 <ShowcasePost342 />
               </ShowcasePost>
             </PageWrapper>
@@ -5166,7 +5166,7 @@ export function AppRoutes() {
             <PageWrapper
               title={`The first version of albert, made for his daughter, by Wouter.vdub`}
             >
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/albert-by-wouter">
                 <ShowcasePost343 />
               </ShowcasePost>
             </PageWrapper>
@@ -5176,7 +5176,7 @@ export function AppRoutes() {
           path="/showcase/albert-apron-from-old-dyed-curtains"
           element={
             <PageWrapper title={`Albert apron from old dyed curtains`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/albert-apron-from-old-dyed-curtains">
                 <ShowcasePost344 />
               </ShowcasePost>
             </PageWrapper>
@@ -5186,7 +5186,7 @@ export function AppRoutes() {
           path="/showcase/albert-apron-by-saber007s-son"
           element={
             <PageWrapper title={`Albert Apron by Saber.007's son`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/albert-apron-by-saber007s-son">
                 <ShowcasePost345 />
               </ShowcasePost>
             </PageWrapper>
@@ -5196,7 +5196,7 @@ export function AppRoutes() {
           path="/showcase/albert-apron-by-links147"
           element={
             <PageWrapper title={`Albert apron by Links147`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/albert-apron-by-links147">
                 <ShowcasePost346 />
               </ShowcasePost>
             </PageWrapper>
@@ -5206,7 +5206,7 @@ export function AppRoutes() {
           path="/showcase/albert-apron-by-brady376"
           element={
             <PageWrapper title={`Albert apron by Brady376`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/albert-apron-by-brady376">
                 <ShowcasePost347 />
               </ShowcasePost>
             </PageWrapper>
@@ -5216,7 +5216,7 @@ export function AppRoutes() {
           path="/showcase/airline-blanket-sven"
           element={
             <PageWrapper title={`A Sven made out of two airline blankets`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/airline-blanket-sven">
                 <ShowcasePost348 />
               </ShowcasePost>
             </PageWrapper>
@@ -5226,7 +5226,7 @@ export function AppRoutes() {
           path="/showcase/aaron-on-a-not-me-sized-dress-form-by-braveness23"
           element={
             <PageWrapper title={`Aaron on a not-me sized dress form by braveness23`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aaron-on-a-not-me-sized-dress-form-by-braveness23">
                 <ShowcasePost349 />
               </ShowcasePost>
             </PageWrapper>
@@ -5236,7 +5236,7 @@ export function AppRoutes() {
           path="/showcase/aaron-dress-by-ts"
           element={
             <PageWrapper title={`Aaron modified to a dress`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aaron-dress-by-ts">
                 <ShowcasePost350 />
               </ShowcasePost>
             </PageWrapper>
@@ -5246,7 +5246,7 @@ export function AppRoutes() {
           path="/showcase/aaron-by-joost"
           element={
             <PageWrapper title={`Joost does Aaron`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aaron-by-joost">
                 <ShowcasePost351 />
               </ShowcasePost>
             </PageWrapper>
@@ -5256,7 +5256,7 @@ export function AppRoutes() {
           path="/showcase/aaron-a-shirt-by-pecatrix"
           element={
             <PageWrapper title={`Aaron A-shirt by pecatrix`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aaron-a-shirt-by-pecatrix">
                 <ShowcasePost352 />
               </ShowcasePost>
             </PageWrapper>
@@ -5266,7 +5266,7 @@ export function AppRoutes() {
           path="/showcase/aaron-a-shirt-by-gaelle"
           element={
             <PageWrapper title={`Aaron A-shirt by Gaëlle`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/aaron-a-shirt-by-gaelle">
                 <ShowcasePost353 />
               </ShowcasePost>
             </PageWrapper>
@@ -5276,7 +5276,7 @@ export function AppRoutes() {
           path="/showcase/a-wearable-sandy-muslin"
           element={
             <PageWrapper title={`A wearable Sandy muslin`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-wearable-sandy-muslin">
                 <ShowcasePost354 />
               </ShowcasePost>
             </PageWrapper>
@@ -5286,7 +5286,7 @@ export function AppRoutes() {
           path="/showcase/a-warm-weather-pair-of-waralees"
           element={
             <PageWrapper title={`A warm weather pair of Waralees`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-warm-weather-pair-of-waralees">
                 <ShowcasePost355 />
               </ShowcasePost>
             </PageWrapper>
@@ -5296,7 +5296,7 @@ export function AppRoutes() {
           path="/showcase/a-very-modified-yuri"
           element={
             <PageWrapper title={`A very modified Yuri`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-very-modified-yuri">
                 <ShowcasePost356 />
               </ShowcasePost>
             </PageWrapper>
@@ -5306,7 +5306,7 @@ export function AppRoutes() {
           path="/showcase/a-top-based-on-sven-with-the-hood-of-hugo"
           element={
             <PageWrapper title={`A top based on Sven with the hood of Hugo`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-top-based-on-sven-with-the-hood-of-hugo">
                 <ShowcasePost357 />
               </ShowcasePost>
             </PageWrapper>
@@ -5316,7 +5316,7 @@ export function AppRoutes() {
           path="/showcase/a-tiny-albert-apron"
           element={
             <PageWrapper title={`A tiny Albert apron`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-tiny-albert-apron">
                 <ShowcasePost358 />
               </ShowcasePost>
             </PageWrapper>
@@ -5326,7 +5326,7 @@ export function AppRoutes() {
           path="/showcase/a-tamiko-top"
           element={
             <PageWrapper title={`A Tamiko top`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-tamiko-top">
                 <ShowcasePost359 />
               </ShowcasePost>
             </PageWrapper>
@@ -5336,7 +5336,7 @@ export function AppRoutes() {
           path="/showcase/a-sturdy-albert-apron-by-ojensen"
           element={
             <PageWrapper title={`A sturdy Albert apron by ojensen`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-sturdy-albert-apron-by-ojensen">
                 <ShowcasePost360 />
               </ShowcasePost>
             </PageWrapper>
@@ -5346,7 +5346,7 @@ export function AppRoutes() {
           path="/showcase/a-squid-friend-for-octopus"
           element={
             <PageWrapper title={`A squid friend for octopus`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-squid-friend-for-octopus">
                 <ShowcasePost361 />
               </ShowcasePost>
             </PageWrapper>
@@ -5356,7 +5356,7 @@ export function AppRoutes() {
           path="/showcase/a-simone-sandy-mashup-with-a-handkerchief-hem-by-rockerkitten"
           element={
             <PageWrapper title={`A Simone + Sandy mashup with a handkerchief hem by RockerKitten`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-simone-sandy-mashup-with-a-handkerchief-hem-by-rockerkitten">
                 <ShowcasePost362 />
               </ShowcasePost>
             </PageWrapper>
@@ -5366,7 +5366,7 @@ export function AppRoutes() {
           path="/showcase/a-shortened-penelope"
           element={
             <PageWrapper title={`A shortened Penelope`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-shortened-penelope">
                 <ShowcasePost363 />
               </ShowcasePost>
             </PageWrapper>
@@ -5376,7 +5376,7 @@ export function AppRoutes() {
           path="/showcase/a-short-sleeved-simon-with-bonus-charlie-and-florent"
           element={
             <PageWrapper title={`A short-sleeved Simon with bonus Charlie and Florent`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-short-sleeved-simon-with-bonus-charlie-and-florent">
                 <ShowcasePost364 />
               </ShowcasePost>
             </PageWrapper>
@@ -5386,7 +5386,7 @@ export function AppRoutes() {
           path="/showcase/a-short-sleeved-simon-by-carcface"
           element={
             <PageWrapper title={`A short-sleeved Simon by Carcface`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-short-sleeved-simon-by-carcface">
                 <ShowcasePost365 />
               </ShowcasePost>
             </PageWrapper>
@@ -5396,7 +5396,7 @@ export function AppRoutes() {
           path="/showcase/a-noble-top-for-the-renaissance-festival"
           element={
             <PageWrapper title={`A Noble top for the Renaissance Festival`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-noble-top-for-the-renaissance-festival">
                 <ShowcasePost366 />
               </ShowcasePost>
             </PageWrapper>
@@ -5406,7 +5406,7 @@ export function AppRoutes() {
           path="/showcase/a-modified-holmes"
           element={
             <PageWrapper title={`A modified Holmes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-modified-holmes">
                 <ShowcasePost367 />
               </ShowcasePost>
             </PageWrapper>
@@ -5416,7 +5416,7 @@ export function AppRoutes() {
           path="/showcase/a-mock-up-of-titan-with-the-fit-to-knee-option-enabled"
           element={
             <PageWrapper title={`A mock-up of Titan with the fit-to-knee option enabled`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-mock-up-of-titan-with-the-fit-to-knee-option-enabled">
                 <ShowcasePost368 />
               </ShowcasePost>
             </PageWrapper>
@@ -5426,7 +5426,7 @@ export function AppRoutes() {
           path="/showcase/a-mini-hi-with-embroidered-eyes"
           element={
             <PageWrapper title={`A mini-Hi with embroidered eyes`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-mini-hi-with-embroidered-eyes">
                 <ShowcasePost369 />
               </ShowcasePost>
             </PageWrapper>
@@ -5436,7 +5436,7 @@ export function AppRoutes() {
           path="/showcase/a-lovely-reversible-tristan-top-by-paula"
           element={
             <PageWrapper title={`A lovely reversible Tristan Top by Paula`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-lovely-reversible-tristan-top-by-paula">
                 <ShowcasePost370 />
               </ShowcasePost>
             </PageWrapper>
@@ -5446,7 +5446,7 @@ export function AppRoutes() {
           path="/showcase/a-lovely-lucy"
           element={
             <PageWrapper title={`A lovely Lucy tie-on pocket`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-lovely-lucy">
                 <ShowcasePost371 />
               </ShowcasePost>
             </PageWrapper>
@@ -5456,7 +5456,7 @@ export function AppRoutes() {
           path="/showcase/a-lined-tristan-top-with-front-lacing"
           element={
             <PageWrapper title={`A lined Tristan top with front lacing`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-lined-tristan-top-with-front-lacing">
                 <ShowcasePost372 />
               </ShowcasePost>
             </PageWrapper>
@@ -5466,7 +5466,7 @@ export function AppRoutes() {
           path="/showcase/a-jersey-huey-hoodie"
           element={
             <PageWrapper title={`A jersey Huey hoodie`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-jersey-huey-hoodie">
                 <ShowcasePost373 />
               </ShowcasePost>
             </PageWrapper>
@@ -5476,7 +5476,7 @@ export function AppRoutes() {
           path="/showcase/a-jaeger-and-charlie-set"
           element={
             <PageWrapper title={`A Jaeger and Charlie set`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-jaeger-and-charlie-set">
                 <ShowcasePost374 />
               </ShowcasePost>
             </PageWrapper>
@@ -5486,7 +5486,7 @@ export function AppRoutes() {
           path="/showcase/a-handsome-simon-by-ogredandy"
           element={
             <PageWrapper title={`A handsome Simon by ogredandy`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-handsome-simon-by-ogredandy">
                 <ShowcasePost375 />
               </ShowcasePost>
             </PageWrapper>
@@ -5496,7 +5496,7 @@ export function AppRoutes() {
           path="/showcase/a-full-body-onyx-swimsuit-with-swim-skirt"
           element={
             <PageWrapper title={`A full body Onyx swimsuit with swim skirt`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-full-body-onyx-swimsuit-with-swim-skirt">
                 <ShowcasePost376 />
               </ShowcasePost>
             </PageWrapper>
@@ -5506,7 +5506,7 @@ export function AppRoutes() {
           path="/showcase/a-flat-fronted-bruce"
           element={
             <PageWrapper title={`A flat-fronted Bruce`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-flat-fronted-bruce">
                 <ShowcasePost377 />
               </ShowcasePost>
             </PageWrapper>
@@ -5516,7 +5516,7 @@ export function AppRoutes() {
           path="/showcase/a-fantastic-outfit-featuring-teagan-simon-and-cornelius"
           element={
             <PageWrapper title={`A fantastic outfit featuring Teagan, Simon, and Cornelius`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-fantastic-outfit-featuring-teagan-simon-and-cornelius">
                 <ShowcasePost378 />
               </ShowcasePost>
             </PageWrapper>
@@ -5526,7 +5526,7 @@ export function AppRoutes() {
           path="/showcase/a-dinosaur-themed-aaron-with-some-customizations"
           element={
             <PageWrapper title={`A dinosaur-themed Aaron with some customizations`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-dinosaur-themed-aaron-with-some-customizations">
                 <ShowcasePost379 />
               </ShowcasePost>
             </PageWrapper>
@@ -5536,7 +5536,7 @@ export function AppRoutes() {
           path="/showcase/a-delightfully-drapey-teagan-by-lasermonkey12"
           element={
             <PageWrapper title={`A delightfully drapey Teagan by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-delightfully-drapey-teagan-by-lasermonkey12">
                 <ShowcasePost380 />
               </ShowcasePost>
             </PageWrapper>
@@ -5546,7 +5546,7 @@ export function AppRoutes() {
           path="/showcase/a-dapper-man-in-dark-wool"
           element={
             <PageWrapper title={`A dapper man in dark wool`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-dapper-man-in-dark-wool">
                 <ShowcasePost381 />
               </ShowcasePost>
             </PageWrapper>
@@ -5556,7 +5556,7 @@ export function AppRoutes() {
           path="/showcase/a-couple-short-sleeved-simons-by-laser"
           element={
             <PageWrapper title={`A couple short-sleeved Simons by laser`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-couple-short-sleeved-simons-by-laser">
                 <ShowcasePost382 />
               </ShowcasePost>
             </PageWrapper>
@@ -5566,7 +5566,7 @@ export function AppRoutes() {
           path="/showcase/a-charming-small-lucy-by-moderndragon"
           element={
             <PageWrapper title={`A charming small Lucy by moderndragon`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-charming-small-lucy-by-moderndragon">
                 <ShowcasePost383 />
               </ShowcasePost>
             </PageWrapper>
@@ -5576,7 +5576,7 @@ export function AppRoutes() {
           path="/showcase/a-casual-test-of-noble"
           element={
             <PageWrapper title={`A casual test of Noble`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/a-casual-test-of-noble">
                 <ShowcasePost384 />
               </ShowcasePost>
             </PageWrapper>
@@ -5586,7 +5586,7 @@ export function AppRoutes() {
           path="/showcase/3d-skully"
           element={
             <PageWrapper title={`Our beloved Skully now available in 3d`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/3d-skully">
                 <ShowcasePost385 />
               </ShowcasePost>
             </PageWrapper>
@@ -5596,7 +5596,7 @@ export function AppRoutes() {
           path="/showcase/100percent-full-sandy-by-lasermonkey12"
           element={
             <PageWrapper title={`100% full Sandy by lasermonkey12`}>
-              <ShowcasePost path={path}>
+              <ShowcasePost path="/showcase/100percent-full-sandy-by-lasermonkey12">
                 <ShowcasePost386 />
               </ShowcasePost>
             </PageWrapper>
@@ -5606,7 +5606,7 @@ export function AppRoutes() {
           path="/newsletter/2026q2"
           element={
             <PageWrapper title={`2026 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2026q2">
                 <NewsletterPost1 />
               </NewsletterPost>
             </PageWrapper>
@@ -5616,7 +5616,7 @@ export function AppRoutes() {
           path="/newsletter/2026q1"
           element={
             <PageWrapper title={`2026 Winter edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2026q1">
                 <NewsletterPost2 />
               </NewsletterPost>
             </PageWrapper>
@@ -5626,7 +5626,7 @@ export function AppRoutes() {
           path="/newsletter/2025q4"
           element={
             <PageWrapper title={`2025 Autumn edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2025q4">
                 <NewsletterPost3 />
               </NewsletterPost>
             </PageWrapper>
@@ -5636,7 +5636,7 @@ export function AppRoutes() {
           path="/newsletter/2025q3"
           element={
             <PageWrapper title={`2025 Summer edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2025q3">
                 <NewsletterPost4 />
               </NewsletterPost>
             </PageWrapper>
@@ -5646,7 +5646,7 @@ export function AppRoutes() {
           path="/newsletter/2025q2"
           element={
             <PageWrapper title={`2025 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2025q2">
                 <NewsletterPost5 />
               </NewsletterPost>
             </PageWrapper>
@@ -5656,7 +5656,7 @@ export function AppRoutes() {
           path="/newsletter/2025q1"
           element={
             <PageWrapper title={`2025 Winter edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2025q1">
                 <NewsletterPost6 />
               </NewsletterPost>
             </PageWrapper>
@@ -5666,7 +5666,7 @@ export function AppRoutes() {
           path="/newsletter/2024q4"
           element={
             <PageWrapper title={`2024 Autumn edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2024q4">
                 <NewsletterPost7 />
               </NewsletterPost>
             </PageWrapper>
@@ -5676,7 +5676,7 @@ export function AppRoutes() {
           path="/newsletter/2024q3"
           element={
             <PageWrapper title={`2024 Summer edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2024q3">
                 <NewsletterPost8 />
               </NewsletterPost>
             </PageWrapper>
@@ -5686,7 +5686,7 @@ export function AppRoutes() {
           path="/newsletter/2024q2"
           element={
             <PageWrapper title={`2024 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2024q2">
                 <NewsletterPost9 />
               </NewsletterPost>
             </PageWrapper>
@@ -5696,7 +5696,7 @@ export function AppRoutes() {
           path="/newsletter/2024q1"
           element={
             <PageWrapper title={`2024 Winter edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2024q1">
                 <NewsletterPost10 />
               </NewsletterPost>
             </PageWrapper>
@@ -5706,7 +5706,7 @@ export function AppRoutes() {
           path="/newsletter/2023q4"
           element={
             <PageWrapper title={`2023 Autumn edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2023q4">
                 <NewsletterPost11 />
               </NewsletterPost>
             </PageWrapper>
@@ -5716,7 +5716,7 @@ export function AppRoutes() {
           path="/newsletter/2023q3"
           element={
             <PageWrapper title={`2023 Summer edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2023q3">
                 <NewsletterPost12 />
               </NewsletterPost>
             </PageWrapper>
@@ -5726,7 +5726,7 @@ export function AppRoutes() {
           path="/newsletter/2023q2"
           element={
             <PageWrapper title={`2023 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2023q2">
                 <NewsletterPost13 />
               </NewsletterPost>
             </PageWrapper>
@@ -5736,7 +5736,7 @@ export function AppRoutes() {
           path="/newsletter/2023q1"
           element={
             <PageWrapper title={`2023 Winter edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2023q1">
                 <NewsletterPost14 />
               </NewsletterPost>
             </PageWrapper>
@@ -5746,7 +5746,7 @@ export function AppRoutes() {
           path="/newsletter/2022q4"
           element={
             <PageWrapper title={`2022 Autumn edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2022q4">
                 <NewsletterPost15 />
               </NewsletterPost>
             </PageWrapper>
@@ -5756,7 +5756,7 @@ export function AppRoutes() {
           path="/newsletter/2022q3"
           element={
             <PageWrapper title={`2022 Summer edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2022q3">
                 <NewsletterPost16 />
               </NewsletterPost>
             </PageWrapper>
@@ -5766,7 +5766,7 @@ export function AppRoutes() {
           path="/newsletter/2022q2"
           element={
             <PageWrapper title={`2022 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2022q2">
                 <NewsletterPost17 />
               </NewsletterPost>
             </PageWrapper>
@@ -5776,7 +5776,7 @@ export function AppRoutes() {
           path="/newsletter/2022q1"
           element={
             <PageWrapper title={`2022 Winter edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2022q1">
                 <NewsletterPost18 />
               </NewsletterPost>
             </PageWrapper>
@@ -5786,7 +5786,7 @@ export function AppRoutes() {
           path="/newsletter/2021q4"
           element={
             <PageWrapper title={`2021 Fall edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2021q4">
                 <NewsletterPost19 />
               </NewsletterPost>
             </PageWrapper>
@@ -5796,7 +5796,7 @@ export function AppRoutes() {
           path="/newsletter/2021q3"
           element={
             <PageWrapper title={`2021 Summer edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2021q3">
                 <NewsletterPost20 />
               </NewsletterPost>
             </PageWrapper>
@@ -5806,7 +5806,7 @@ export function AppRoutes() {
           path="/newsletter/2021q2"
           element={
             <PageWrapper title={`2021 Spring edition`}>
-              <NewsletterPost path={path}>
+              <NewsletterPost path="/newsletter/2021q2">
                 <NewsletterPost21 />
               </NewsletterPost>
             </PageWrapper>

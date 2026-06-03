@@ -63,6 +63,7 @@ function pctOption(option) {
 }
 function degOption(option) {
   return [
+    ``, // Add empty line or prettier will
     `- Type: **Degrees**`,
     `- Default: **${option.deg}°**`,
     `- Minimum: **${option.min}°**`,
@@ -71,6 +72,7 @@ function degOption(option) {
 }
 function countOption(option) {
   return [
+    ``, // Add empty line or prettier will
     `- Type: **Percentage**`,
     `- Default: **${option.pct}**`,
     `- Minimum: **${option.min}**`,
@@ -79,6 +81,7 @@ function countOption(option) {
 }
 function listOption(option) {
   return [
+    ``, // Add empty line or prettier will
     `- Type: **List**`,
     `- Default: **${option.dflt}**`,
     `- options:`,
@@ -86,10 +89,11 @@ function listOption(option) {
   ]
 }
 function boolOption(option) {
-  return [`- Type: **Boolean**`, `- Default: **${option.bool}**`]
+  return [``, `- Type: **Boolean**`, `- Default: **${option.bool}**`]
 }
 function mmOption(option) {
   return [
+    ``, // Add empty line or prettier will
     `- Type: **Millimeter**`,
     `- Default: **${option.mm}mm**`,
     `- Minimum: **${option.min}mm**`,

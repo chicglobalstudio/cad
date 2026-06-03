@@ -35,11 +35,9 @@ export default function BlogListPage() {
             <Link href={post.path} title={post.title}>
               <b>{post.title}</b>
             </Link>
-            (
-            <em>
-              <TimeAgo iso={new Date(post.date).toISOString()} />
-            </em>
-            )
+            <span className="opacity-70 px-2 italic">
+              (<TimeAgo iso={new Date(post.date).toISOString()} />)
+            </span>
           </li>
         ))}
       </ul>

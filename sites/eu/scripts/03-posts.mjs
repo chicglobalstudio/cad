@@ -42,7 +42,7 @@ const parsePostsOnDisk = async () => {
       routing[type].pages[Component] = file
       routing[type].routes[path] = `<Route path="${path}" element={(
           <PageWrapper title={\`${data.data.title}\`}>
-            <${capitalize(type)}Post path={path}><${Component} /></${capitalize(type)}Post>
+            <${capitalize(type)}Post path="${path}"><${Component} /></${capitalize(type)}Post>
           </PageWrapper>
         )} />`
       // Handle tags
