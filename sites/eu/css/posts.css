@@ -1,0 +1,7 @@
+#post-content > p:first-letter {
+  float: left;
+  margin-right: 1rem;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
