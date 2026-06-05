@@ -45,6 +45,7 @@ import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
 import { Shelly, ShellyFront } from './shelly.mjs'
 import { Simon, SimonFront, SimonBack } from './simon.mjs'
 import { Simone, SimoneFront } from './simone.mjs'
+import { Shale, ShaleFront, ShaleBack } from './shale.mjs'
 import { Shin, ShinFront } from './shin.mjs'
 import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.mjs'
 import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
@@ -112,6 +113,7 @@ export const lineDrawingsFront = {
   sabrina: SabrinaFront,
   sandy: SandyFront,
   sarah: SarahFront,
+  shale: ShaleFront,
   shelly: ShellyFront,
   shin: ShinFront,
   simon: SimonFront,
@@ -169,6 +171,7 @@ export const lineDrawingsBack = {
   /*penelope: PenelopeBack,*/
   sabrina: SabrinaBack,
   sarah: SarahBack,
+  shale: ShaleBack,
   simon: SimonBack,
   simone: SimonBack,
   /* skully: SkullyBack, */
@@ -236,6 +239,7 @@ export const lineDrawings = {
   shin: Shin,
   sabrina: Sabrina,
   sandy: Sandy,
+  shale: Shale,
   shelly: Shelly,
   skully: Skully,
   simon: Simon,
