@@ -70,6 +70,7 @@ sites/org/authors.json
 sites/org/src/lib/designinfo.mjs
 sites/eu/src/lib/*
 sites/eu/design-examples.mjs
+sites/eu/src/routes.jsx
 
 # Org prebuild artifacts
 sites/org/src/lib/designs.mjs
