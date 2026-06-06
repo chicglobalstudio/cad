@@ -24,6 +24,7 @@ import { Gozer, GozerFront, GozerBack } from './gozer.mjs'
 import { Hi, HiFront } from './hi.mjs'
 import { Holmes, HolmesFront } from './holmes.mjs'
 import { Hortensia, HortensiaFront } from './hortensia.mjs'
+import { Hannah, HannahFront, HannahBack } from './hannah.mjs'
 import { Huey, HueyFront, HueyBack } from './huey.mjs'
 import { Hugo, HugoFront, HugoBack } from './hugo.mjs'
 import { Jane, JaneFront, JaneBack } from './jane.mjs'
@@ -92,6 +93,7 @@ export const lineDrawingsFront = {
   florence: FlorenceFront,
   florent: FlorentFront,
   gozer: GozerFront,
+  hannah: HannahFront,
   hi: HiFront,
   holmes: HolmesFront,
   hortensia: HortensiaFront,
@@ -159,6 +161,7 @@ export const lineDrawingsBack = {
   /*devon: DevonBack,*/
   diana: DianaBack,
   gozer: GozerBack,
+  hannah: HannahBack,
   huey: HueyBack,
   hugo: HugoBack,
   jane: JaneBack,
@@ -217,6 +220,7 @@ export const lineDrawings = {
   florence: Florence,
   florent: Florent,
   gozer: Gozer,
+  hannah: Hannah,
   hi: Hi,
   holmes: Holmes,
   hortensia: Hortensia,
@@ -349,6 +353,10 @@ export {
   Gozer,
   GozerFront,
   GozerBack,
+  // Hannah
+  Hannah,
+  HannahFront,
+  HannahBack,
   // Hi
   Hi,
   HiFront,
@@ -420,6 +428,10 @@ export {
   Sarah,
   SarahFront,
   SarahBack,
+  //Shale
+  Shale,
+  ShaleFront,
+  ShaleBack,
   //Shelly
   Shelly,
   ShellyFront,
@@ -430,6 +442,9 @@ export {
   Simon,
   SimonFront,
   SimonBack,
+  // Simone
+  Simone,
+  SimoneFront,
   // Sophie
   Sophie,
   SophieFront,
