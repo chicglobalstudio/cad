@@ -1,6 +1,10 @@
+// Dependencies
 import frontmatter from 'prebuild/frontmatter-blog.json' with { type: 'json' }
 import { imageStaticUrl } from '@freesewing/utils'
+// Components
 import { TimeAgo } from '@freesewing/react/components/Time'
+import { PostByline } from 'components/Post'
+import { Link } from 'components/Link'
 
 export const BlogPost = ({ children, ...props }) => {
   const meta = frontmatter[props.path]
@@ -8,8 +12,8 @@ export const BlogPost = ({ children, ...props }) => {
 
   return (
     <article>
-      <div className="text-sm italic flex flex-row justify-end px-2">
-        Written <TimeAgo iso={new Date(meta.date).toISOString()} /> by {meta.authors} (FIXME)
+      <div className="text-sm italic px-2 text-right">
+        <PostByline post={meta} />
       </div>
       <figure>
         <img src={img} className="w-full rounded shadow-lg" />

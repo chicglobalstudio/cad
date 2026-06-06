@@ -23,7 +23,6 @@ const parsePostsOnDisk = async () => {
     newsletter: { pages: {}, routes: {}, frontmatter: {} },
   }
   const tags = []
-  const authors = []
   const examples = {}
   const recentBlogPosts = []
   for (const type of Object.keys(lists)) {
@@ -52,13 +51,6 @@ const parsePostsOnDisk = async () => {
       } else if (type === 'showcase') {
         console.log('Missing design tag in showcase post:', { file, data: data.data })
       }
-      // Handle authors
-      if (data.data.authors) {
-        if (Array.isArray(data.data.authors)) authors.push(...data.data.authors)
-        else authors.push(data.data.authors)
-      } else {
-        console.warn(`Missing authors in ${type} post:`, file)
-      }
       // Showcase-specific logic
       if (type === 'showcase') {
         for (const tag of data.data.tags) {
@@ -78,7 +70,6 @@ const parsePostsOnDisk = async () => {
   }
 
   return {
-    authors: [...new Set(authors.sort())], // Make them unique
     tags: [...new Set(tags.sort())], // Make them unique
     examples,
     recentBlogPosts: orderBy(recentBlogPosts, 'date', 'desc').slice(0, 2),
@@ -91,50 +82,21 @@ const titles = {
   user: 'FreeSewing User',
 }
 
-const userAsAuthor = (user) => {
-  /*
-   * FIXME: This backend endpoint is gone, so we need to provide a new solution
-   * For now, we just hard-code the response
-   */
-  return {
-    name: 'Unknown Author (under construction)',
-    title: 'Author',
-    url: '#',
-    image_url: '#',
-    bio: 'FIXME: This is a temporary placeholder, we are working on this',
-  }
-
-  // Original code below
-  return {
-    name: user.profile.username,
-    title: titles[user.profile.role],
-    url: `https://freesewing.eu/users/?id=${user.profile.id}`,
-    image_url: `https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/uid-${user.profile.ihash}/public`,
-    bio: user.profile.bio,
-  }
-}
-
-const loadUser = async (id) => {
-  /*
-   * FIXME: This backend endpoint is gone, so we need to provide a new solution
-   * For now, we just hard-code the response
-   */
-  return { profile: { id } }
-
-  // Original code below
+const loadAuthorData = async () => {
+  // Fetch author data from the public authors endpoint
   let result
   try {
-    result = await fetch(`https://backend.freesewing.eu/users/${id}`, {
-      headers: {
-        Authorization: `Basic ${CREDENTIALS}`,
-      },
-    })
+    result = await fetch(`https://backend.freesewing.eu/info/authors`)
     if (result) result = await result.json()
   } catch (err) {
     console.warn(`Failed to load user with id ${id}`, err)
   }
 
-  return result
+  // Make it easy to look up an author by ID
+  const authors = {}
+  for (const entry of result) authors[entry.id] = { username: entry.username, uuid: entry.uuid }
+
+  return authors
 }
 
 /*
@@ -176,20 +138,12 @@ function writePostsRouting(type, routing) {
 }
 
 async function prebuild() {
-  const all = {}
-  const { authors, examples, tags, recentBlogPosts, routing } = await parsePostsOnDisk()
-  // Grab author info
-  for (const author of authors) {
-    try {
-      const user = await loadUser(author)
-      if (user.profile.id) all[user.profile.id] = userAsAuthor(user)
-    } catch (err) {
-      console.warn(`Failed to load user with id ${author}`, err)
-    }
-    //await sleep()
-  }
+  // Load data
+  const authors = await loadAuthorData()
+  const { examples, tags, recentBlogPosts, routing } = await parsePostsOnDisk()
+
   // Write to disk
-  fs.writeFileSync(`./prebuild/authors.json`, JSON.stringify(all, null, 2))
+  fs.writeFileSync(`./prebuild/authors.json`, JSON.stringify(authors, null, 2))
   fs.writeFileSync(
     `./prebuild/showcase-tags.mjs`,
     `export const tags = ${JSON.stringify([...new Set(tags.sort())])}`

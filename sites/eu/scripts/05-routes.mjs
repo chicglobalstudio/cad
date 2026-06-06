@@ -3,6 +3,7 @@ import designRoutes from '../prebuild/design-routes.json' with { type: 'json' }
 import blogRoutes from '../prebuild/blog-routes.json' with { type: 'json' }
 import showcaseRoutes from '../prebuild/showcase-routes.json' with { type: 'json' }
 import newsletterRoutes from '../prebuild/newsletter-routes.json' with { type: 'json' }
+import { tags as showcaseTags } from '../prebuild/showcase-tags.mjs'
 
 // Non-dynamic pages/routes
 const pages = [
@@ -12,6 +13,7 @@ const pages = [
   `// Index pages for posts of various types`,
   `const BlogPage = page(() => import('pages/blog.jsx'))`,
   `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
+  `const ShowcaseTagPage = page(() => import('pages/showcasetag.jsx'))`,
   `const NewsletterPage = page(() => import('pages/newsletter.jsx'))`,
   '',
   `// Designs`,
@@ -23,11 +25,20 @@ const routes = [
   `<Route path="/theme" element={<ThemePage />} />`,
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
-  `<Route path="/showcase" element={<ShowcasePage />} />`,
+  `<Route path="/showcase" element={<ShowcasePage page={1}/>} />`,
   `<Route path="/newsletter" element={<NewsletterPage />} />`,
-  `{/* designs */}`,
-  `<Route path="/designs" element={<PageWrapper title="Designs" Icon={DesignIcon} wide><DesignsPage /></PageWrapper>} />`,
+  `{/* Paging for showcase posts */}`,
 ]
+// 20 pages * 20 posts is enough for now. But one day we might need to adapt this.
+for (let i = 1; i < 21; i++)
+  routes.push(`<Route path="/showcase/page/${i}" element={<ShowcasePage page={${i}}/>} />`)
+routes.push(`{/* Tags pages for showcase posts */}`)
+for (const tag of showcaseTags)
+  routes.push(`<Route path="/showcase/tags/${tag}" element={<ShowcaseTagPage tag="${tag}"/>} />`)
+routes.push(
+  `{/* designs */}`,
+  `<Route path="/designs" element={<PageWrapper title="Designs" Icon={DesignIcon} wide><DesignsPage /></PageWrapper>} />`
+)
 
 const routesTemplate = `/*
  * Route configuration for the FreeSewing.eu

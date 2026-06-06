@@ -28,7 +28,16 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
 // Local components/hooks/context we'll create aliases for
-const components = ['Blog', 'Examples', 'Layout', 'Link', 'Navigation', 'Newsletter', 'Showcase']
+const components = [
+  'Blog',
+  'Examples',
+  'Layout',
+  'Link',
+  'Navigation',
+  'Newsletter',
+  'Post',
+  'Showcase',
+]
 const hooks = ['usePath']
 const context = []
 

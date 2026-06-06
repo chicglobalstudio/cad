@@ -1,85 +1,60 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router'
+// Dependencies
+import { orderBy, imageStaticUrl } from '@freesewing/utils'
+import { showcaseTimeline } from 'prebuild/sitetree-showcase.mjs'
+// Components
+import { Link } from 'components/Link'
+import { PageWrapper } from 'components/Layout'
+import { PostByline } from 'components/Post'
+import { ShowcaseTags } from 'components/Showcase'
+import { ShowcaseIcon } from '@freesewing/react/components/Icon'
+import { ImageCard, CardGrid } from '@freesewing/react/components/Card'
+import { TimeAgo } from '@freesewing/react/components/Time'
 
-const showcaseModules = import.meta.glob('/showcase/**/index.{mdx,md}', { eager: true })
+export default function ShowcaseListPage({ page = 1 }) {
+  const perPage = 20 // Amount of posts per page
+  const allPosts = orderBy(Object.values(showcaseTimeline), 'date', 'desc')
+  const pagePosts = allPosts.slice((page - 1) * perPage, page * perPage)
 
-function getShowcases(modules) {
-  return Object.entries(modules)
-    .map(([filePath, mod]) => {
-      const slug = filePath.replace(/^\/showcase\/(.*?)\/index\.(mdx|md)$/, '$1')
-      const fm = mod.frontmatter || {}
-      return {
-        slug,
-        path: `/showcase/${slug}`,
-        title: fm.title || slug,
-        date: fm.date || null,
-        maker: fm.maker || null,
-        designs: fm.designs || [],
-        img: fm.img || null,
-      }
-    })
-    .filter((p) => p.title)
-    .sort((a, b) => {
-      if (!a.date && !b.date) return 0
-      if (!a.date) return 1
-      if (!b.date) return -1
-      return new Date(b.date) - new Date(a.date)
-    })
-}
-
-const allShowcases = getShowcases(showcaseModules)
-
-const ITEMS_PER_PAGE = 50
-
-export default function ShowcaseListPage() {
-  const [page, setPage] = useState(1)
-  const totalPages = Math.ceil(allShowcases.length / ITEMS_PER_PAGE)
-  const items = allShowcases.slice(0, page * ITEMS_PER_PAGE)
+  const pages = []
+  for (let i = 1; i <= Math.ceil(allPosts.length / perPage); i++) pages.push(i)
 
   return (
-    <div className="tw:max-w-7xl tw:mx-auto tw:px-4 tw:py-12">
-      <h1 className="tw:font-black tw:tracking-tighter tw:mb-4">FreeSewing Showcase</h1>
-      <p className="tw:text-lg tw:opacity-70 tw:mb-12">
-        Get inspiration from the FreeSewing community
-      </p>
-
-      <div className="tw:grid tw:grid-cols-1 tw:sm:grid-cols-2 tw:lg:grid-cols-3 tw:gap-6">
-        {items.map((item) => (
-          <Link
-            key={item.slug}
-            to={item.path}
-            className="tw:block tw:rounded-lg tw:bg-base-200 tw:overflow-hidden tw:no-underline tw:text-base-content tw:hover:shadow-lg tw:transition-shadow"
-          >
-            <div className="tw:p-4">
-              <h2 className="tw:text-lg tw:font-semibold tw:mb-1 tw:m-0">{item.title}</h2>
-              {item.maker && <p className="tw:text-sm tw:opacity-60">by {item.maker}</p>}
-              {item.designs?.length > 0 && (
-                <div className="tw:flex tw:flex-wrap tw:gap-1 tw:mt-2">
-                  {item.designs.map((d) => (
-                    <span
-                      key={d}
-                      className="tw:text-xs tw:bg-primary/10 tw:text-primary tw:px-2 tw:py-0.5 tw:rounded-full"
-                    >
-                      {d}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </Link>
+    <PageWrapper title="FreeSewing Showcase" Icon={ShowcaseIcon} wide>
+      <ShowcaseTags />
+      <CardGrid>
+        {pagePosts.map((post) => (
+          <ImageCard
+            key={post.path}
+            title={post.title}
+            href={post.path}
+            img={imageStaticUrl({ type: 'showcase', id: post.path.split('/').pop() })}
+            desc={<PostByline post={post} noLinks />}
+            Link={Link}
+          />
         ))}
-      </div>
+      </CardGrid>
 
-      {page < totalPages && (
-        <div className="tw:text-center tw:mt-12">
-          <button
-            onClick={() => setPage((p) => p + 1)}
-            className="tw:daisy-btn tw:daisy-btn-outline"
-          >
-            Load more
-          </button>
-        </div>
-      )}
-    </div>
+      <div className="flex flex-row flex-wrap gap-2 items-center mt-4 justify-center mx-8">
+        {pages.map((i) =>
+          i === page ? (
+            <Link
+              key={i}
+              href={`/showcase/page/${i}`}
+              className="btn btn-sm btn-secondary btn-disabled"
+            >
+              {i}
+            </Link>
+          ) : (
+            <Link
+              key={i}
+              href={`/showcase/page/${i}`}
+              className="btn btn-sm btn-secondary btn-outline"
+            >
+              {i}
+            </Link>
+          )
+        )}
+      </div>
+    </PageWrapper>
   )
 }

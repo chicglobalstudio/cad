@@ -4,6 +4,7 @@ import { blogTimeline } from 'prebuild/sitetree-blog.mjs'
 // Components
 import { Link } from 'components/Link'
 import { PageWrapper } from 'components/Layout'
+import { PostByline } from 'components/Post'
 import { RssIcon } from '@freesewing/react/components/Icon'
 import { ImageCard, CardGrid } from '@freesewing/react/components/Card'
 import { TimeAgo } from '@freesewing/react/components/Time'
@@ -23,7 +24,7 @@ export default function BlogListPage() {
             title={post.title}
             href={post.path}
             img={imageStaticUrl({ type: 'blog', id: post.path.split('/').pop() })}
-            desc={<TimeAgo iso={new Date(post.date).toISOString()} />}
+            desc={<PostByline post={post} noLinks />}
             Link={Link}
           />
         ))}
