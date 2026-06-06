@@ -17,7 +17,7 @@ export const Breadcrumbs = ({ crumbs = [], title, Link = false }) => {
 
   return (
     <div className="tailwind-container p-0">
-      <ul className="flex flex-row items-center gap-2 m-0 py-4" style={{ paddingLeft: 0 }}>
+      <ul className="flex flex-row items-top gap-2 m-0 py-4" style={{ paddingLeft: 0 }}>
         <li className="inline">
           <Link href="/">
             <b>Home</b>
