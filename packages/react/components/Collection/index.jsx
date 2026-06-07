@@ -23,6 +23,7 @@ import {
   NewPatternIcon,
   ResetIcon,
   ShowcaseIcon,
+  FreeSewingIcon,
 } from '@freesewing/react/components/Icon'
 import {
   lineDrawingsFront as lineDrawings,
@@ -323,10 +324,9 @@ const noExample =
  * @param {object} props - All component props
  * @param {React.Component} props.Link - A framework specific Link component for client-side routing
  * @param {string} props.design - The name/id of the design
- * @param {boolean} props.noDocsLink - Set this to true to not render a link to the documentation
  * @returns {JSX.Element}
  */
-export const DesignInfo = ({ Link = false, design = false, noDocsLink = false }) => {
+export const DesignInfo = ({ Link = false, design = false }) => {
   if (!Link) Link = WebLink
 
   // State
@@ -338,69 +338,156 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
   const LineDrawing = lineDrawings[design] || MissingLinedrawing
   const LineDrawingBack = lineDrawingsBack[design] || null
 
-  // Make sure these always hold arrays, that way we can just map() over them in the JSX output
-  const codeBy = Array.isArray(about[design].code) ? about[design].code : [about[design].code]
-  const designBy = Array.isArray(about[design].design)
-    ? about[design].design
-    : [about[design].design]
-  const tags = about[design].tags || []
-  const techniques = about[design].techniques || []
+  // Some showcases that exist on the site are using legacy designs that are not in the collection
+  // So in a case like this, things will break, so this is how we handle that.
+  const meta = about[design] ? about[design] : { legacy: true }
 
-  const makeButton = (
-    <div className={`grid grid-cols-1 gap-2 mb-4`}>
-      <IconButton href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`} color="primary">
-        <NewPatternIcon className="w-8 h-8" />
-        New {capitalize(design)} pattern
-      </IconButton>
-    </div>
-  )
-  const buttons = noDocsLink ? (
-    makeButton
-  ) : (
-    <div className={`grid grid-cols-1 lg:grid-cols-2 gap-2 mb-4`}>
-      <IconButton href={`/docs/designs/${design}`} color="secondary">
-        <DocsIcon className="w-8 h-8" />
-        Documentation
-      </IconButton>
-      {makeButton}
-    </div>
-  )
+  if (meta.legacy)
+    return (
+      <Popout type="warning" title={<h4>{`${capitalize(design)} is a legacy design`}</h4>}>
+        <p>This design has been retired, and is no longer maintained by FreeSewing.</p>
+      </Popout>
+    )
+
+  // Make sure these always hold arrays, that way we can just map() over them in the JSX output
+  const codeBy = Array.isArray(meta.code) ? meta.code : [meta.code]
+  const designBy = Array.isArray(meta.design) ? meta.design : [meta.design]
+  const tags = meta.tags || []
+  const techniques = meta.techniques || []
 
   return (
-    <>
-      {about[design].block ? (
-        <div>
-          <Popout type="warning" title={`${design} is a block, not a pattern`}>
-            <p>
-              A block is a basic shape on which other patterns are based. They are sometimes also
-              called slopers, although purists will argue that a block and a sloper are different
-              things.
-            </p>
-            <p>
-              Blocks are typically not made as-is but rather serve as a basis for other patterns.
-            </p>
-          </Popout>
-        </div>
-      ) : null}
-      <div className="lg:hidden">{buttons}</div>
-      <div className={`grid grid-cols-1 lg:grid-cols-2 gap-2`}>
-        <div className="relative">
-          <div className="tw top-0 left-0">{back ? <LineDrawingBack /> : <LineDrawing />}</div>
-          {LineDrawingBack ? (
-            <button
-              className="absolute top-2 right-4 start-auto daisy-btn daisy-btn-neutral daisy-btn-outline daisy-btn-xs"
-              onClick={() => setBack(!back)}
-            >
-              {back ? 'Front' : 'Back'} view
-            </button>
-          ) : null}
-        </div>
-        <div className="">
-          <div className="mt-2 text-sm opacity-70 font-medium">Description</div>
-          <span className="text-xl">{about[design].description}</span>
+    <Popout title={<h4>{meta.name || design}</h4>}>
+      {/* flex row for horizontally spaced text and linedrawing */}
+      <div className={`flex flex-row flex-wrap gap-4`}>
+        {/* flex col for vertically spaced text */}
+        <div className="flex flex-col gap-2 max-w-6xl pl-2">
+          {/* description */}
+          <div className="text-xl">{meta.description}</div>
 
-          <div className="mt-2 text-sm opacity-70 font-medium">By</div>
+          {/* create pattern button */}
+          <div className="flex flex-row justify-start my-4">
+            <Link
+              className="btn btn-primary btn-lg"
+              href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`}
+            >
+              <FreeSewingIcon className="w-6 h-6" />
+              <span className="px-2" />
+              Create a bespoke {capitalize(design)} pattern
+            </Link>
+          </div>
+
+          {/* documentation */}
+          <h5 className="-mb-6">Documentation</h5>
+          <ul className="font-medium text-lg">
+            <li>
+              <Link href={`/docs/designs/${design}`}>{meta.name || design} documentation</Link>
+            </li>
+            <li>
+              <Link href={`/showcase/tags/${design}`}>Examples</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/#notes`}>Designer Notes</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/#needs`}>What You Need</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/#fabric`}>Fabric Options</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/#cutting`}>Cutting Instructions</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>
+            </li>
+            <li>
+              <Link href={`/docs/designs/${design}/instructions/`}>Sewing Instructions</Link>
+            </li>
+          </ul>
+
+          {/* difficulty */}
+          <b className="flex flex-row flex-wrap gap-2">
+            Difficulty:
+            <Difficulty score={meta.difficulty} />
+          </b>
+
+          {/* tags */}
+          {tags.length > 0 ? (
+            <div className="flex flex-row flex-wrap gap-1 items-center">
+              <b>Tags:</b>
+              {tags.map((tag) => (
+                <Link
+                  key={tag}
+                  className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                  href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
+                >
+                  {tag}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+
+          {/* techniques */}
+          {techniques.length > 0 ? (
+            <div className="flex flex-row flex-wrap gap-1 items-center">
+              <b>Techniques:</b>
+              {techniques.map((tech) => (
+                <Link
+                  key={tech}
+                  className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                  href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
+                >
+                  {tech}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+
+          {/* required measurements */}
+          {(requiredMeasurements[design] || []).length > 0 ? (
+            <div className="flex flex-row flex-wrap">
+              <b className="pr-2">Required Measurements:</b>
+              {requiredMeasurements[design].map((m, i) => (
+                <Fragment key={m}>
+                  <Link
+                    href={`/docs/measurements/${m.toLowerCase()}`}
+                    key={m}
+                    className={linkClasses}
+                  >
+                    {measurementsTranslations[m]}
+                  </Link>
+                  {i < requiredMeasurements[design].length - 1 ? (
+                    <span className="pr-1">,</span>
+                  ) : null}
+                </Fragment>
+              ))}
+            </div>
+          ) : null}
+
+          {/* optional measurements */}
+          {(optionalMeasurements[design] || []).length > 0 ? (
+            <div className="flex flex-row flex-wrap">
+              <b className="pr-2">Optional Measurements:</b>
+              {optionalMeasurements[design].map((m, i) => (
+                <Fragment key={m}>
+                  <Link
+                    href={`/docs/measurements/${m.toLowerCase()}`}
+                    key={m}
+                    className={linkClasses}
+                  >
+                    {measurementsTranslations[m]}
+                  </Link>
+                  {i < optionalMeasurements[design].length - 1 ? (
+                    <span className="pr-1">,</span>
+                  ) : null}
+                </Fragment>
+              ))}
+            </div>
+          ) : null}
+
+          {/* authors */}
           <div className="flex flex-row flex-wrap gap-1 items-center">
+            <b className="pr-2">Authors:</b>
             {codeBy.map((code) => (
               <KeyVal key={code} k="code" val={code} color="secondary" />
             ))}
@@ -408,104 +495,35 @@ export const DesignInfo = ({ Link = false, design = false, noDocsLink = false })
               <KeyVal key={code} k="design" val={code} color="secondary" />
             ))}
           </div>
+        </div>
 
-          <div className="mt-2 text-sm opacity-70 font-medium">Difficulty</div>
-          <Difficulty score={about[design].difficulty} />
-
-          {optionalMeasurements[design].length > 0 ? (
-            <>
-              <div className="mt-2 text-sm opacity-70 font-medium">Optional Measurements</div>
-              <div className="">
-                {optionalMeasurements[design].map((m, i) => (
-                  <Fragment key={m}>
-                    <Link
-                      href={`/docs/measurements/${m.toLowerCase()}`}
-                      key={m}
-                      className={linkClasses}
-                    >
-                      {measurementsTranslations[m]}
-                    </Link>
-                    {i < optionalMeasurements[design].length - 1 ? <span>, </span> : null}
-                  </Fragment>
-                ))}
-              </div>
-            </>
+        {/* linedrawing */}
+        <div className="relative">
+          <div className="top-0 left-0 max-w-sm">
+            {back ? <LineDrawingBack /> : <LineDrawing />}
+          </div>
+          {LineDrawingBack ? (
+            <button
+              className="absolute top-2 left-2 start-auto btn btn-secondary btn-outline btn-xs"
+              onClick={() => setBack(!back)}
+            >
+              {back ? 'Front' : 'Back'} view
+            </button>
           ) : null}
-
-          {requiredMeasurements[design].length > 0 ? (
-            <>
-              <div className="mt-2 text-sm opacity-70 font-medium">Required Measurements</div>
-              <div className="">
-                {requiredMeasurements[design].map((m, i) => (
-                  <Fragment key={m}>
-                    <Link
-                      href={`/docs/measurements/${m.toLowerCase()}`}
-                      key={m}
-                      className={linkClasses}
-                    >
-                      {measurementsTranslations[m]}
-                    </Link>
-                    {i < requiredMeasurements[design].length - 1 ? <span>, </span> : null}
-                  </Fragment>
-                ))}
-              </div>
-            </>
-          ) : null}
-
-          <div className="mt-2 text-sm opacity-70 font-medium">Tags</div>
-          <div className="flex flex-row flex-wrap gap-1 items-center">
-            {tags.map((tag) => (
-              <Link
-                key={tag}
-                className="daisy-badge daisy-badge-primary font-medium hover:shadow hover:cursor-pointer"
-                href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
-              >
-                <span className="text-primary-content">{tag}</span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-2 text-sm opacity-70 font-medium">Techniques</div>
-          <div className="flex flex-row flex-wrap gap-1 items-center">
-            {techniques.map((tech) => (
-              <Link
-                key={tech}
-                className="daisy-badge daisy-badge-accent font-medium hover:shadow hover:cursor-pointer"
-                href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
-              >
-                <span className="text-accent-content">{tech}</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-2 text-sm opacity-70 font-medium">Examples</div>
-          <div className="flex flex-row flex-wrap gap-1 items-center">
-            <KeyVal
-              k="FreeSewing"
-              val="showcase"
-              color="secondary"
-              href={`/showcase/tags/${design}`}
-              Link={Link}
-            />
-            <KeyVal
-              k="Instagram"
-              val={`#FreeSewing${capitalize(design)}`}
-              color="secondary"
-              href={`https://www.instagram.com/explore/search/keyword/?q=%23FreeSewing${capitalize(design)}`}
-            />
-          </div>
-
-          <div className="mt-2 text-sm opacity-70 font-medium">Documentation</div>
-          <div className="flex flex-row flex-wrap gap-1 items-center">
-            <Link href={`/docs/designs/${design}/#notes`}>Designer Notes</Link>,
-            <Link href={`/docs/designs/${design}/#needs`}>What You Need</Link>,
-            <Link href={`/docs/designs/${design}/#fabric`}>Fabric Options</Link>,
-            <Link href={`/docs/designs/${design}/#cutting`}>Cutting Instructions</Link>,
-            <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>,
-            <Link href={`/docs/designs/${design}/instructions/`}>Sewing Instructions</Link>
-          </div>
-          <div className="my-4">{buttons}</div>
         </div>
       </div>
-    </>
+
+      {/* block warning */}
+      {meta.block ? (
+        <Popout type="warning" title={`${capitalize(design)} is a block, not a pattern`}>
+          <p>
+            A block is a basic shape on which other patterns are based. They are sometimes also
+            called slopers, although purists will argue that a block and a sloper are different
+            things.
+          </p>
+          <p>Blocks are typically not made as-is but rather serve as a basis for other patterns.</p>
+        </Popout>
+      ) : null}
+    </Popout>
   )
 }

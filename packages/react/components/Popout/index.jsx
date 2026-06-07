@@ -21,6 +21,11 @@ const types = {
     border: 'border-neutral',
     text: 'text-error',
   },
+  info: {
+    bg: 'bg-base-200',
+    border: 'border-secondary',
+    text: 'text-base-content',
+  },
   link: {
     bg: 'bg-secondary/5',
     border: 'border-secondary',
@@ -68,7 +73,7 @@ export const Popout = ({
   compact = false,
   dense = false,
   hideable = false,
-  type = 'note',
+  type = 'info',
   title = false,
 }) => {
   // Make this hideable/dismissable
@@ -89,11 +94,13 @@ const RegularPopout = ({ by, children, hideable, type, title, setHide }) => (
   <div className={`relative my-8 -ml-4 -mr-4 sm:ml-0 sm:mr-0 ${types[type].bg}`}>
     <div
       className={`
-        border-y-4 border-x-0 sm:border-0 sm:border-l-4 px-6 sm:px-8 py-4 sm:py-2
-        shadow text-base ${types[type].border} border-solid
+        border-8 border-y-0 border-r-0 p-4
+        shadow text-base ${types[type].border} border-solid rounded
       `}
     >
-      <PopoutTitle {...{ by, hideable, setHide, title, type }} />
+      <div className="text-lg">
+        <PopoutTitle {...{ by, hideable, setHide, title, type }} />
+      </div>
       <div className="py-1 first:mt-0 popout-content">{children}</div>
       {type === 'comment' && <div className={`font-bold italic ${types[type].text}`}>{by}</div>}
     </div>
@@ -106,10 +113,10 @@ const CompactPopout = ({ by, children, compact, dense, hideable, type, title, se
   >
     <div
       className={`
-        border-y-4 sm:border-0 sm:border-l-4 px-4
+        border-l-8 px-4 rounded
         shadow text-base ${types[type].border}
         flex flex-row items-center
-        ${dense ? 'py-1' : 'py-2'}
+        ${dense ? 'py-2' : 'py-4'}
       `}
     >
       <PopoutTitle {...{ by, compact, hideable, setHide, title, type }} />
@@ -120,18 +127,15 @@ const CompactPopout = ({ by, children, compact, dense, hideable, type, title, se
 
 const PopoutTitle = ({ by, compact, hideable, setHide, title, type }) => (
   <div className={`font-bold flex flex-row gap-1 items-end justify-between`}>
-    <div>
-      <span className={`font-bold uppercase ${types[type].text}`}>
-        {title ? title : types[type].title ? types[type].title : type.toUpperCase()}
-        {compact ? <span className="px-2">|</span> : null}
-      </span>
-      {type === 'comment' && by && (
-        <span className={`font-normal text-base pr-2 ${types[type].text}`}>
-          {' '}
-          by <b>{by}</b>
-        </span>
-      )}
+    <div className={`font-bold pr-2 ${types[type].text}`}>
+      {title ? title : types[type].title ? types[type].title : type.toUpperCase()}
     </div>
+    {type === 'comment' && by && (
+      <span className={`font-normal text-base pr-2 ${types[type].text}`}>
+        {' '}
+        by <b>{by}</b>
+      </span>
+    )}
     {hideable && (
       <button
         onClick={() => setHide(true)}

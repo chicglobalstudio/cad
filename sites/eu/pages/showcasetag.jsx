@@ -1,6 +1,7 @@
 // Dependencies
 import { orderBy, imageStaticUrl } from '@freesewing/utils'
 import { showcaseTimeline } from 'prebuild/sitetree-showcase.mjs'
+import { about } from '@freesewing/collection'
 // Components
 import { Link } from 'components/Link'
 import { PageWrapper } from 'components/Layout'
@@ -9,20 +10,19 @@ import { ShowcaseTags } from 'components/Showcase'
 import { ShowcaseIcon } from '@freesewing/react/components/Icon'
 import { ImageCard, CardGrid } from '@freesewing/react/components/Card'
 import { TimeAgo } from '@freesewing/react/components/Time'
+import { DesignInfo } from '@freesewing/react/components/Collection'
 
-export default function ShowcaseListPage({ page = 1 }) {
-  const perPage = 20 // Amount of posts per page
-  const allPosts = orderBy(Object.values(showcaseTimeline), 'date', 'desc')
-  const pagePosts = allPosts.slice((page - 1) * perPage, page * perPage)
-
-  const pages = []
-  for (let i = 1; i <= Math.ceil(allPosts.length / perPage); i++) pages.push(i)
+export default function ShowcaseListPage({ tag = false }) {
+  const tagPosts = orderBy(Object.values(showcaseTimeline), 'date', 'desc').filter((post) =>
+    post.tags.includes(tag)
+  )
 
   return (
-    <PageWrapper title="FreeSewing Showcase" Icon={ShowcaseIcon} wide>
-      <ShowcaseTags />
+    <PageWrapper title={`FreeSewing Showcase: ${about[tag]?.name || tag}`} Icon={ShowcaseIcon} wide>
+      <DesignInfo design={tag} Link={Link} />
+
       <CardGrid>
-        {pagePosts.map((post) => (
+        {tagPosts.map((post) => (
           <ImageCard
             key={post.path}
             title={post.title}
@@ -33,28 +33,6 @@ export default function ShowcaseListPage({ page = 1 }) {
           />
         ))}
       </CardGrid>
-
-      <div className="flex flex-row flex-wrap gap-2 items-center mt-4 justify-center mx-8">
-        {pages.map((i) =>
-          i === page ? (
-            <Link
-              key={i}
-              href={`/showcase/page/${i}`}
-              className="btn btn-sm btn-secondary btn-disabled"
-            >
-              {i}
-            </Link>
-          ) : (
-            <Link
-              key={i}
-              href={`/showcase/page/${i}`}
-              className="btn btn-sm btn-secondary btn-outline"
-            >
-              {i}
-            </Link>
-          )
-        )}
-      </div>
     </PageWrapper>
   )
 }

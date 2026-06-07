@@ -6,6 +6,7 @@ import { imageStaticUrl } from '@freesewing/utils'
 import { TimeAgo } from '@freesewing/react/components/Time'
 import { PostByline } from 'components/Post'
 import { Link } from 'components/Link'
+import { Popout } from '@freesewing/react/components/Popout'
 
 export const ShowcasePost = ({ children, ...props }) => {
   const meta = frontmatter[props.path]
@@ -23,13 +24,19 @@ export const ShowcasePost = ({ children, ...props }) => {
       <section className="prose" id="post-content">
         {children}
       </section>
+      <Popout type="info" title="Designs featured:" compact>
+        {[...meta.tags].sort().map((tag) => (
+          <Link key={tag} href={`/showcase/tags/${tag}`}>
+            <b className="capitalize px-1">{tag}</b>
+          </Link>
+        ))}
+      </Popout>
     </article>
   )
 }
 
 export const ShowcaseTags = () => (
-  <div className="flex flex-col items-start justify-center my-8 border border-l-8 border-y-0 border-r-0 border-secondary p-4">
-    <b className="px-1 text-lg">Browse by design</b>
+  <Popout title="Browse by design">
     <div className="flex flex-row flex-wrap gap1 items-center justify-start">
       {[...tags].sort().map((tag) => (
         <Link key={tag} href={`/showcase/tags/${tag}`}>
@@ -37,5 +44,5 @@ export const ShowcaseTags = () => (
         </Link>
       ))}
     </div>
-  </div>
+  </Popout>
 )

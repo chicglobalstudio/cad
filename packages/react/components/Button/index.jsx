@@ -89,7 +89,7 @@ export const IconButton = ({
   title = '',
 }) => {
   const allProps = {
-    className: `daisy-btn-${color} hover:text-${color}-content ${className}`,
+    className: `btn btn-${color} hover:text-${color}-content ${className}`,
     title: title,
     ...btnProps,
   }
