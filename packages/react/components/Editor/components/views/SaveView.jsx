@@ -140,14 +140,14 @@ export const SaveView = ({ config, state, update }) => {
           ) : null}
           <div className="flex flex-row gap-2 mt-8">
             <button
-              className={`daisy-btn daisy-btn-primary lg:daisy-btn-lg daisy-btn-outline`}
+              className={`btn btn-primary lg:btn-lg btn-outline`}
               onClick={update.viewBack}
               title="Cancel"
             >
               <span>Cancel</span>
             </button>
             <button
-              className={`flex flex-row items-center justify-between daisy-btn daisy-btn-primary lg:daisy-btn-lg grow`}
+              className={`flex flex-row items-center justify-between btn btn-primary lg:btn-lg grow`}
               onClick={saveAsNewPattern}
               title="Save as new pattern"
             >

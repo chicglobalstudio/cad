@@ -128,7 +128,7 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
             <th className="flex flex-row flex-wrap items-center justify-between">
               <span>Coordinates</span>
               <button
-                className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
+                className="btn btn-primary btn-sm btn-outline"
                 onClick={() => setRounded(!rounded)}
               >
                 {rounded ? 'Show raw' : 'Show rounded'}
@@ -179,7 +179,7 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
             <th className="flex flex-row flex-wrap items-center justify-between">
               <span>Coordinates</span>
               <button
-                className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
+                className="btn btn-primary btn-sm btn-outline"
                 onClick={() => setRounded(!rounded)}
               >
                 {rounded ? 'Show raw' : 'Show rounded'}

@@ -153,7 +153,7 @@ const AccountNavbarItem = ({ Link }) => {
 
 const SimpleNavbarItem = ({ label, Icon, href, Link }) => (
   <Link
-    className="daisy-btn daisy-btn-ghost hover:no-underline hover:text-base-content custom-navbar-item no-hover-decoration"
+    className="btn btn-ghost hover:no-underline hover:text-base-content custom-navbar-item no-hover-decoration"
     href={href}
   >
     <div className="flex flex-row gap-2 items-center">

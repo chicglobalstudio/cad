@@ -56,7 +56,7 @@ export const Control = ({ welcome = false }) => {
           {welcomeSteps[control].length > 1 ? (
             <>
               <progress
-                className="daisy-progress daisy-progress-primary w-full mt-12"
+                className="progress progress-primary w-full mt-12"
                 value={100 / welcomeSteps[control].length}
                 max="100"
               ></progress>

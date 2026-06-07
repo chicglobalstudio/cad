@@ -84,7 +84,7 @@ export const MeasurementsView = ({
       <div className="flex flex-row items-center justify-between w-full flex-wrap gap-2">
         <span>Measurements loaded</span>
         <button
-          className="daisy-btn daisy-btn-success daisy-btn-outline border-white"
+          className="btn btn-success btn-outline border-white"
           onClick={() => update.view('draft')}
         >
           <span className="text-white">Load Draft View</span>
@@ -202,13 +202,10 @@ export const MeasurementsView = ({
           <Popout type="tip" dense>
             <H5>We have all required measurements to draft this pattern</H5>
             <div className="flex flex-row flex-wrap gap-2 mt-2">
-              <button className="daisy-btn daisy-btn-primary" onClick={() => update.view('draft')}>
+              <button className="btn btn-primary" onClick={() => update.view('draft')}>
                 Draft Pattern
               </button>
-              <button
-                className="daisy-btn daisy-btn-primary daisy-btn-outline"
-                onClick={() => update.view('picker')}
-              >
+              <button className="btn btn-primary btn-outline" onClick={() => update.view('picker')}>
                 Choose a different view
               </button>
             </div>
@@ -235,7 +232,7 @@ const LoadMeasurementsSetById = ({ loadMeasurements, update }) => {
           valid={(val) => Number(val) == val}
         />
         <button
-          className="daisy-btn daisy-btn-primary"
+          className="btn btn-primary"
           onClick={() => loadPublicMeasurementsSet(id, backend, loadMeasurements, update)}
         >
           Load set
@@ -258,7 +255,7 @@ async function loadPublicMeasurementsSet(id, backend, loadMeasurements, update) 
       <div className="flex flex-row items-center justify-between w-full flex-wrap gap-2">
         <span>Measurements set loaded</span>
         <button
-          className="daisy-btn daisy-btn-success daisy-btn-outline border-white"
+          className="btn btn-success btn-outline border-white"
           onClick={() => update.view('draft')}
         >
           <span className="text-white">Load Draft View</span>

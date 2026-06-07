@@ -21,7 +21,7 @@ const ContactSupport = ({ Link = false }) => {
 
   return (
     <div className="flex flex-row items-center justify-center gap-4 mt-8">
-      <Link href="/support" className="daisy-btn daisy-btn-success w-full">
+      <Link href="/support" className="btn btn-success w-full">
         Contact Support
       </Link>
     </div>
@@ -37,14 +37,11 @@ const AuthRequired = ({ Link, banner }) => {
       <H3>Authentication Required</H3>
       <p>This functionality requires a FreeSewing account</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
-        <Link href="/signup" className={`${horFlexClasses} daisy-btn daisy-btn-secondary w-full`}>
+        <Link href="/signup" className={`${horFlexClasses} btn btn-secondary w-full`}>
           <PlusIcon />
           Sign Up
         </Link>
-        <Link
-          href="/signin"
-          className={`${horFlexClasses} daisy-btn daisy-btn-secondary daisy-btn-outline w-full`}
-        >
+        <Link href="/signin" className={`${horFlexClasses} btn btn-secondary btn-outline w-full`}>
           <LockIcon />
           Sign In
         </Link>
@@ -63,7 +60,7 @@ const AccountInactive = ({ Link, banner }) => {
       <p>You must activate your account via the signup link we sent you.</p>
       <p>If you cannot find the link, you can receive a new one by signing up again.</p>
       <div className="flex flex-row items-center justify-center gap-4 mt-8">
-        <Link href="/signup" className="daisy-btn daisy-btn-primary w-full">
+        <Link href="/signup" className="btn btn-primary w-full">
           Sign Up
         </Link>
       </div>
@@ -230,7 +227,7 @@ export const RoleBlock = ({ children, role = 'admin', Link = false }) => {
       <span className="text-base-100 text-left">
         Hi <b>{impersonating.admin}</b>, you are currently impersonating <b>{impersonating.user}</b>
       </span>
-      <button className="daisy-btn daisy-btn-neutral" onClick={stopImpersonating}>
+      <button className="btn btn-neutral" onClick={stopImpersonating}>
         Stop Impersonating
       </button>
     </div>

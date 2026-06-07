@@ -80,22 +80,22 @@ export const Fieldset = ({
   help = false,
 }) => (
   <fieldset
-    className={`daisy-fieldset w-full mt-2 ${box ? 'bg-base-200 border-base-300 rounded-box border p-4' : ''}`}
+    className={`fieldset w-full mt-2 ${box ? 'bg-base-200 border-base-300 rounded-box border p-4' : ''}`}
   >
     {legend ? (
-      <legend className="daisy-fieldset-legend px-2 pb-1">
+      <legend className="fieldset-legend px-2 pb-1">
         {legend}
         <HelpLink {...{ help, Link }} />
       </legend>
     ) : null}
     <div className="flex flex-row justify-between px-2">
       {label ? (
-        <label className="daisy-label" htmlFor={forId}>
+        <label className="label" htmlFor={forId}>
           {label}
         </label>
       ) : null}
       {labelTR ? (
-        <label className="daisy-label" htmlFor={forId}>
+        <label className="label" htmlFor={forId}>
           {labelTR}
         </label>
       ) : null}
@@ -103,12 +103,12 @@ export const Fieldset = ({
     {children}
     <div className="flex flex-row justify-between px-2">
       {labelBL ? (
-        <label className="daisy-label" htmlFor={forId}>
+        <label className="label" htmlFor={forId}>
           {labelBL}
         </label>
       ) : null}
       {labelBR ? (
-        <label className="daisy-label" htmlFor={forId}>
+        <label className="label" htmlFor={forId}>
           {labelBR}
         </label>
       ) : null}
@@ -131,8 +131,8 @@ export const Fieldset = ({
 export const ButtonFrame = ({ active, children, dense, noBg, onClick }) => (
   <button
     className={`
-    daisy-btn daisy-btn-ghost h-fit
-    w-full ${dense ? 'mt-1 daisy-btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
+    btn btn-ghost h-fit
+    w-full ${dense ? 'mt-1 btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
     border-2 border-secondary text-left bg-secondary/20
     ${noBg ? 'hover:bg-transparent' : 'hover:bg-secondary/10'}
     hover:border-secondary hover:border-solid hover:border-2
@@ -196,12 +196,8 @@ export const NumberInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`daisy-input w-full daisy-input-bordered ${
-        current === original
-          ? 'daisy-input-secondary'
-          : valid(current)
-            ? 'daisy-input-success'
-            : 'daisy-input-error'
+      className={`input w-full input-bordered ${
+        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
       }`}
       {...{ max, min, step }}
     />
@@ -250,12 +246,8 @@ export const StringInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`daisy-input w-full daisy-input-bordered text-current ${
-        current === original
-          ? 'daisy-input-secondary'
-          : valid(current)
-            ? 'daisy-input-success'
-            : 'daisy-input-error'
+      className={`input w-full input-bordered text-current ${
+        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
       }`}
     />
   </Fieldset>
@@ -325,9 +317,9 @@ export const OtpInput = ({ length = 4, onComplete, label = 'Confirmation Code', 
             onKeyDown={(e) => handleKeyDown(e, i)}
             onPaste={handlePaste}
             onFocus={(e) => e.target.select()}
-            className={`daisy-input daisy-input-bordered w-14 h-16 text-center text-2xl font-medium
-            ${valid === true ? 'daisy-input-success' : ''}
-            ${valid === false ? 'daisy-input-error' : ''}
+            className={`input input-bordered w-14 h-16 text-center text-2xl font-medium
+            ${valid === true ? 'input-success' : ''}
+            ${valid === false ? 'input-error' : ''}
             `}
           />
         ))}
@@ -457,7 +449,7 @@ export const PasswordInput = ({
         placeholder={placeholder}
         value={current}
         onChange={(evt) => update(evt.target.value)}
-        className={`daisy-input w-full daisy-input-bordered ${
+        className={`input w-full input-bordered ${
           valid(current) ? 'input-success' : 'input-error'
         }`}
         {...extraProps}
@@ -508,12 +500,8 @@ export const EmailInput = ({
       placeholder={placeholder}
       value={current}
       onChange={(evt) => update(evt.target.value)}
-      className={`daisy-input w-full daisy-input-bordered ${
-        current === original
-          ? 'daisy-input-secondary'
-          : valid(current)
-            ? 'daisy-input-success'
-            : 'daisy-input-error'
+      className={`input w-full input-bordered ${
+        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
       }`}
     />
   </Fieldset>
@@ -558,7 +546,7 @@ export const DesignInput = ({
           <button
             key={design}
             onClick={() => update(design)}
-            className="daisy-btn daisy-btn-secondary daisy-btn-outline daisy-btn-xs p-1"
+            className="btn btn-secondary btn-outline btn-xs p-1"
           >
             {capitalize(design)}
           </button>
@@ -567,7 +555,7 @@ export const DesignInput = ({
     ) : (
       <select
         id={id}
-        className="daisy-select w-full"
+        className="select w-full"
         onChange={(evt) => update(evt.target.value)}
         value={current}
       >
@@ -676,7 +664,7 @@ export const ImageInput = ({
           }}
         >
           <button
-            className="daisy-btn daisy-btn-neutral daisy-btn-circle opacity-50 hover:opacity-100"
+            className="btn btn-neutral btn-circle opacity-50 hover:opacity-100"
             onClick={() => update(original)}
           >
             <ResetIcon />
@@ -697,7 +685,7 @@ export const ImageInput = ({
         <input {...getInputProps()} />
         <p className="hidden lg:block p-0 m-0">Drag and drop and image here</p>
         <p className="hidden lg:block p-0 my-2">or</p>
-        <button className={`daisy-btn daisy-btn-secondary daisy-btn-outline mt-4 px-8`}>
+        <button className={`btn btn-secondary btn-outline mt-4 px-8`}>
           Select an image to use
         </button>
       </div>
@@ -838,7 +826,7 @@ export const MarkdownInput = ({
           <textarea
             id={id}
             rows="5"
-            className="daisy-textarea daisy-textarea-bordered daisy-textarea-lg w-full"
+            className="textarea textarea-bordered textarea-lg w-full"
             value={current}
             placeholder={placeholder}
             onChange={(evt) => update(evt.target.value)}
@@ -920,14 +908,14 @@ export const MeasurementInput = ({
   if (!m) return null
 
   // Various visual indicators for validating the input
-  let inputClasses = 'daisy-input-secondary'
+  let inputClasses = 'input-secondary'
   let bottomLeftLabel = null
   if (valid === true) {
-    inputClasses = 'daisy-input-success outline-success'
+    inputClasses = 'input-success outline-success'
     const val = `${validatedVal}${isDegree ? '°' : imperial ? '"' : 'cm'}`
     bottomLeftLabel = <span className="font-medium text-base text-success -mt-2 block">{val}</span>
   } else if (valid === false) {
-    inputClasses = 'daisy-input-error'
+    inputClasses = 'input-error'
     bottomLeftLabel = (
       <span className="font-medium text-error text-base -mt-2 block">¯\_(ツ)_/¯</span>
     )
@@ -948,7 +936,7 @@ export const MeasurementInput = ({
       labelBL={bottomLeftLabel}
     >
       <label
-        className={`daisy-input flex items-center gap-2 border ${inputClasses} mb-1 outline outline-base-300 bg-transparent outline-2 outline-offset-2 w-full`}
+        className={`input flex items-center gap-2 border ${inputClasses} mb-1 outline outline-base-300 bg-transparent outline-2 outline-offset-2 w-full`}
       >
         <input
           id={id}
@@ -1029,7 +1017,7 @@ export const FileInput = ({
       <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
         <div className="bg-base-100 w-full h-36 mb-2 mx-auto flex flex-col items-center text-center justify-center">
           <button
-            className="daisy-btn daisy-btn-neutral daisy-btn-circle opacity-50 hover:opacity-100"
+            className="btn btn-neutral btn-circle opacity-50 hover:opacity-100"
             onClick={() => update(original)}
           >
             <ResetIcon />
@@ -1052,9 +1040,7 @@ export const FileInput = ({
       >
         <input {...getInputProps()} />
         <p className="hidden lg:block p-0 m-0">Drag and drop your file here</p>
-        <button className={`daisy-btn daisy-btn-secondary daisy-btn-outline mt-4 px-8`}>
-          Browse...
-        </button>
+        <button className={`btn btn-secondary btn-outline mt-4 px-8`}>Browse...</button>
       </div>
     </Fieldset>
   )
@@ -1098,14 +1084,14 @@ export const ToggleInput = ({
   on = true,
 }) => (
   <Fieldset {...{ box, help, labelTR, labelBL, labelBR, legend }} forId={id}>
-    <label className="daisy-label">
+    <label className="label">
       <input
         id={id}
         disabled={disabled}
         type="checkbox"
         value={current}
         onChange={() => update(list.indexOf(current) === 0 ? list[1] : list[0])}
-        className="daisy-toggle my-3 daisy-toggle-primary"
+        className="toggle my-3 toggle-primary"
         checked={list.indexOf(current) === 0 ? true : false}
       />
       {label
@@ -1240,12 +1226,12 @@ export const UserInput = ({
             placeholder={placeholder}
             value={current}
             onChange={handleUpdate}
-            className={`daisy-input w-full daisy-input-bordered text-current ${
+            className={`input w-full input-bordered text-current ${
               current === original
-                ? 'daisy-input-secondary'
+                ? 'input-secondary'
                 : valid(current)
-                  ? 'daisy-input-success'
-                  : 'daisy-input-error'
+                  ? 'input-success'
+                  : 'input-error'
             }`}
           />
         </Fieldset>

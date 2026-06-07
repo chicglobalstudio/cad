@@ -63,7 +63,7 @@ const itemIcons = {
   website: <LinkIcon />,
 }
 
-const btnClasses = 'daisy-btn capitalize flex flex-row justify-between'
+const btnClasses = 'btn capitalize flex flex-row justify-between'
 const itemClasses = 'flex flex-row items-center justify-between p-2 px-4 rounded mb-1'
 const linkClasses = `hover:bg-secondary/10 max-w-md hover:no-underline text-base-content no-hover-decoration`
 
@@ -333,21 +333,18 @@ export const Links = ({ Link = false }) => {
 
       <div className="flex flex-row flex-wrap gap-2 md:gap-4 justify-end">
         {account.role === 'admin' && (
-          <Link
-            className={`${btnClasses} daisy-btn-accent md:w-64 text-accent-content`}
-            href="/admin"
-          >
+          <Link className={`${btnClasses} btn-accent md:w-64 text-accent-content`} href="/admin">
             <WrenchIcon className="w-6 h-6 text-accent-content" />
             <span className="text-accent-content">Administration</span>
           </Link>
         )}
         {control > 1 && (
-          <Link className={`${btnClasses} daisy-btn-secondary md:w-64`} href="/profile">
+          <Link className={`${btnClasses} btn-secondary md:w-64`} href="/profile">
             <UserIcon className="w-6 h-6 text-accent-content" />
             <span className="text-accent-content">Your Profile</span>
           </Link>
         )}
-        <button className={`${btnClasses} daisy-btn-neutral md:w-64`} onClick={() => signOut()}>
+        <button className={`${btnClasses} btn-neutral md:w-64`} onClick={() => signOut()}>
           <SignoutIcon />
           Sign Out
         </button>

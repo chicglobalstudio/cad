@@ -143,7 +143,7 @@ export const Pattern = ({ uuid, Link }) => {
             </p>
             <p className="text-right">
               <Link
-                className={`daisy-btn daisy-btn-secondary hover:text-secondary-content hover:no-underline`}
+                className={`btn btn-secondary hover:text-secondary-content hover:no-underline`}
                 href={`/pattern?uuid=${pattern.uuid}`}
               >
                 <PatternIcon />
@@ -232,14 +232,11 @@ export const Pattern = ({ uuid, Link }) => {
         <MarkdownInput id="pattern-notes" label="Notes" update={setNotes} current={notes} />
       ) : null}
       <div className="flex flex-row items-center align-end gap-2 mt-8">
-        <button
-          onClick={() => setEdit(false)}
-          className={`daisy-btn daisy-btn-primary daisy-btn-outline`}
-        >
+        <button onClick={() => setEdit(false)} className={`btn btn-primary btn-outline`}>
           <ResetIcon />
           Cancel
         </button>
-        <button onClick={save} className="daisy-btn daisy-btn-primary grow">
+        <button onClick={save} className="btn btn-primary grow">
           <UploadIcon />
           Save Pattern
         </button>
@@ -324,7 +321,7 @@ export const PatternCard = ({
 export const BadgeLink = ({ label, href }) => (
   <a
     href={href}
-    className="daisy-badge daisy-badge-secondary font-bold daisy-badge-lg hover:text-secondary-content hover:cursor-pointer"
+    className="badge badge-secondary font-bold badge-lg hover:text-secondary-content hover:cursor-pointer"
   >
     <span className="text-secondary-content hover:decoration-0">{label}</span>
   </a>
@@ -363,7 +360,7 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
               </ModalWrapper>
             )
           }
-          className={`daisy-btn daisy-btn-secondary daisy-btn-outline ${horFlexClasses}`}
+          className={`btn btn-secondary btn-outline ${horFlexClasses}`}
         >
           <ShowcaseIcon />
           Show Image
@@ -371,7 +368,7 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
         {account.control > 3 ? (
           <button
             onClick={() => togglePublic()}
-            className={`daisy-btn daisy-btn-${pattern.public ? 'error' : 'success'} daisy-btn-outline ${horFlexClasses} hover:text-${pattern.public ? 'error' : 'success'}-content`}
+            className={`btn btn-${pattern.public ? 'error' : 'success'} btn-outline ${horFlexClasses} hover:text-${pattern.public ? 'error' : 'success'}-content`}
           >
             {pattern.public ? <BoolNoIcon /> : <BoolYesIcon />}
             Make pattern {pattern.public ? 'private' : 'public'}
@@ -381,20 +378,14 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
           <>
             <Link
               href={patternUrlFromState(pattern, true)}
-              className={`daisy-btn daisy-btn-primary daisy-btn-outline ${horFlexClasses}`}
+              className={`btn btn-primary btn-outline ${horFlexClasses}`}
             >
               <FreeSewingIcon /> Update Pattern
             </Link>
-            <button
-              className={`daisy-btn daisy-btn-primary daisy-btn-outline ${horFlexClasses}`}
-              onClick={clone}
-            >
+            <button className={`btn btn-primary btn-outline ${horFlexClasses}`} onClick={clone}>
               <CloneIcon /> Clone Pattern
             </button>
-            <button
-              onClick={() => setEdit(true)}
-              className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
-            >
+            <button onClick={() => setEdit(true)} className={`btn btn-primary ${horFlexClasses}`}>
               <EditIcon /> Edit Pattern Metadata
             </button>
           </>

@@ -84,7 +84,7 @@ export const Restrict = ({ Link = false }) => {
                 <IconButton
                   onClick={clearModal}
                   color="primary"
-                  className="mx-auto daisy-btn-outline mt-4"
+                  className="mx-auto btn-outline mt-4"
                 >
                   <BackIcon />
                   Back to safety

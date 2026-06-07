@@ -71,7 +71,7 @@ export const Email = ({ Link = false }) => {
           />
           <p className="text-right">
             <button
-              className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-8"
+              className="btn btn-primary w-full lg:w-auto mt-8"
               onClick={save}
               disabled={!valid || email.toLowerCase() === account.email}
             >

@@ -50,7 +50,7 @@ export const Password = ({ Link = false }) => {
         placeholder="Tip: use a password manager"
       />
       <button
-        className={`flex flex-row gap-2 items-center daisy-btn justify-between daisy-btn-primary w-full md:w-auto w-full`}
+        className={`flex flex-row gap-2 items-center btn justify-between btn-primary w-full md:w-auto w-full`}
         onClick={save}
         disabled={password.length < 4}
       >
@@ -64,7 +64,7 @@ export const Password = ({ Link = false }) => {
             Authentication to keep your FreeSewing account safe.
           </p>
           <p className="text-right m-0 pt-0">
-            <Link className="daisy-btn daisy-btn-accent" href="/account/security/mfa">
+            <Link className="btn btn-accent" href="/account/security/mfa">
               Two-Factor Authentication <RightIcon className="h-6 w-6 ml-2" />
             </Link>
           </p>

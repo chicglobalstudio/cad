@@ -84,7 +84,7 @@ export const Username = ({ welcome = false, Link = false }) => {
       <p className="text-right">
         <button
           disabled={!available}
-          className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-8"
+          className="btn btn-primary w-full lg:w-auto mt-8"
           onClick={save}
         >
           <SaveIcon /> Save Username
@@ -99,7 +99,7 @@ export const Username = ({ welcome = false, Link = false }) => {
           {welcomeSteps[account.control].length > 0 ? (
             <>
               <progress
-                className="daisy-progress daisy-progress-primary w-full mt-12"
+                className="progress progress-primary w-full mt-12"
                 value={500 / welcomeSteps[account.control].length}
                 max="100"
               ></progress>

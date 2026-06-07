@@ -160,11 +160,11 @@ export const Stats = ({ Link = false }) => {
 }
 
 const Stat = ({ title, value, desc = 'Total Number Stored' }) => (
-  <div className="daisy-stats shadow">
-    <div className="daisy-stat">
-      <div className="daisy-stat-title">{title}</div>
-      <div className="daisy-stat-value">{formatNumber(value)}</div>
-      <div className="daisy-stat-desc">{desc}</div>
+  <div className="stats shadow">
+    <div className="stat">
+      <div className="stat-title">{title}</div>
+      <div className="stat-value">{formatNumber(value)}</div>
+      <div className="stat-desc">{desc}</div>
     </div>
   </div>
 )

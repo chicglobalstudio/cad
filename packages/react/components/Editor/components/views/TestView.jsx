@@ -85,7 +85,7 @@ export const TestView = ({ Design, state, update, config }) => {
     'ASC'
   )
   const btnClasses =
-    'my-0.5 block daisy-btn daisy-btn-primary daisy-btn-outline daisy-btn-xs flex flex-row items-center justify-between w-full max-w-64'
+    'my-0.5 block btn btn-primary btn-outline btn-xs flex flex-row items-center justify-between w-full max-w-64'
 
   return (
     <>
@@ -160,7 +160,7 @@ const SampleOptionsMenu = ({ Design, state, update }) => {
 const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
   const output = []
   const btnClasses =
-    'my-0.5 block daisy-btn daisy-btn-primary daisy-btn-outline daisy-btn-xs flex flex-row items-center justify-between w-full max-w-64'
+    'my-0.5 block btn btn-primary btn-outline btn-xs flex flex-row items-center justify-between w-full max-w-64'
   /*
    * Show entries alphabetic, but force groups last, and advanced last among them
    */

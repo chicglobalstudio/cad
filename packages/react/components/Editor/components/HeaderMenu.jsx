@@ -153,22 +153,18 @@ export const HeaderMenuDropdown = (props) => {
       data-component="Editor/HeaderMenuDropdown"
       tabIndex={0}
       role="button"
-      className={`daisy-btn daisy-btn-ghost hover:bg-secondary/20 hover:border-solid hover:border-2 hover:border-secondary border border-secondary border-2 border-dotted daisy-btn-sm px-2 z-20 relative`}
+      className={`btn btn-ghost hover:bg-secondary/20 hover:border-solid hover:border-2 hover:border-secondary border border-secondary border-2 border-dotted btn-sm px-2 z-20 relative`}
     >
       {toggle}
     </button>
   ) : (
     <>
-      <details
-        className="daisy-dropdown"
-        open={localOpen}
-        data-component="Editor/HeaderMenuDropdown"
-      >
-        <summary className="daisy-btn m-1" onClick={() => setOpen(id)}>
+      <details className="dropdown" open={localOpen} data-component="Editor/HeaderMenuDropdown">
+        <summary className="btn m-1" onClick={() => setOpen(id)}>
           {toggle}
         </summary>
         <ul
-          className="daisy-menu daisy-dropdown-content flex-nowrap bg-base-200 rounded-box z-1 w-screen md:max-w-md overflow-y-scroll m-0 p-0 pl-0"
+          className="menu dropdown-content flex-nowrap bg-base-200 rounded-box z-1 w-screen md:max-w-md overflow-y-scroll m-0 p-0 pl-0"
           style={{ padding: 0, maxHeight: 'calc(100vh - 8rem)' }}
         >
           {props.children}
@@ -530,7 +526,7 @@ export const HeaderMenuButton = ({
 }) => (
   <Tooltip tip={tooltip}>
     <button
-      className={`${lgOnly ? 'hidden lg:inline' : ''} daisy-btn daisy-btn-ghost my-1 px-1 disabled:bg-transparent`}
+      className={`${lgOnly ? 'hidden lg:inline' : ''} btn btn-ghost my-1 px-1 disabled:bg-transparent`}
       onClick={updateHandler}
       disabled={disabled}
     >
@@ -669,7 +665,7 @@ export const HeaderMenuLayoutViewIcons = (props) => {
       </Tooltip>
       <Tooltip tip="Generate a PDF that you can print">
         <button
-          className="daisy-btn daisy-btn-ghost daisy-btn-sm px-1 disabled:bg-transparent text-secondary"
+          className="btn btn-ghost btn-sm px-1 disabled:bg-transparent text-secondary"
           onClick={() => update.view('export')}
         >
           <PrintIcon />
@@ -677,7 +673,7 @@ export const HeaderMenuLayoutViewIcons = (props) => {
       </Tooltip>
       <Tooltip tip="Reset the custom layout">
         <button
-          className="daisy-btn daisy-btn-ghost daisy-btn-sm px-1 disabled:bg-transparent text-secondary"
+          className="btn btn-ghost btn-sm px-1 disabled:bg-transparent text-secondary"
           onClick={resetLayout}
         >
           <ResetIcon />

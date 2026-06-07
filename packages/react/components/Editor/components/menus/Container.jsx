@@ -22,7 +22,7 @@ import {
 import { Fieldset } from '@freesewing/react/components/Input'
 import { MiniTip } from '@freesewing/react/components/Mini'
 
-const iconButtonClass = 'daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-accent'
+const iconButtonClass = 'btn btn-xs btn-ghost px-0 text-accent'
 
 /**
  * A generic component for handling a menu item.
@@ -89,7 +89,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
+        className="btn btn-xs btn-ghost px-0 text-success"
         onClick={() => modalDesignOptionHelp(Design.designConfig.data.id, name, setModal)}
         title="Show help for this design option"
       >
@@ -100,7 +100,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
+        className="btn btn-xs btn-ghost px-0 text-success"
         onClick={() => modalCoreSettingHelp(name, setModal)}
         title="Show help for this core setting"
       >
@@ -111,7 +111,7 @@ export const MenuItem = ({
     buttons.push(
       <button
         key="help"
-        className="daisy-btn daisy-btn-xs daisy-btn-ghost px-0 text-success"
+        className="btn btn-xs btn-ghost px-0 text-success"
         onClick={() => modalUiPreferenceHelp(name, setModal)}
         title="Show help for this UI preference"
       >

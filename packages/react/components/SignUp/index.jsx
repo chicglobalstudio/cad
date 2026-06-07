@@ -99,7 +99,7 @@ export const SignUp = ({ embed = false }) => {
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="daisy-btn-outline">
+              <IconButton href="/support" className="btn-outline">
                 <HelpIcon />
                 Contact support
               </IconButton>
@@ -137,7 +137,7 @@ export const SignUp = ({ embed = false }) => {
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="daisy-btn-outline">
+              <IconButton href="/support" className="btn-outline">
                 <HelpIcon />
                 Contact support
               </IconButton>
@@ -153,10 +153,10 @@ export const SignUp = ({ embed = false }) => {
               Feel free to try again, or reach out to support so we can assist you.
             </p>
             <div className="flex flex-row gap-4 items-center justify-center p-8">
-              <button className="daisy-btn daisy-btn-ghost" onClick={() => setResult(false)}>
+              <button className="btn btn-ghost" onClick={() => setResult(false)}>
                 Back
               </button>
-              <Link href="/support" className="daisy-btn daisy-btn-ghost">
+              <Link href="/support" className="btn btn-ghost">
                 Contact support
               </Link>
             </div>
@@ -164,8 +164,8 @@ export const SignUp = ({ embed = false }) => {
         )
       ) : (
         <>
-          <fieldset className="daisy-fieldset border-base-300 border rounded-box p-4 mb-4">
-            <legend className="daisy-fieldset-legend">Join FreeSewing</legend>
+          <fieldset className="fieldset border-base-300 border rounded-box p-4 mb-4">
+            <legend className="fieldset-legend">Join FreeSewing</legend>
             <form onSubmit={signupHandler}>
               <EmailInput
                 id="signup-email"
@@ -186,7 +186,7 @@ export const SignUp = ({ embed = false }) => {
               </IconButton>
             </form>
           </fieldset>
-          <IconButton color="neutral" href="/signin" className="daisy-btn-lg mt-4">
+          <IconButton color="neutral" href="/signin" className="btn-lg mt-4">
             <span className="hidden md:block text-neutral-content">
               <KeyIcon className="h-8 w-8" />
             </span>

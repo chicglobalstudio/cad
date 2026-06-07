@@ -143,8 +143,8 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
     }
   }
 
-  const btnClasses = `daisy-btn capitalize w-full mt-4 ${
-    signInFailed ? 'daisy-btn-warning' : 'daisy-btn-primary'
+  const btnClasses = `btn capitalize w-full mt-4 ${
+    signInFailed ? 'btn-warning' : 'btn-primary'
   } transition-colors ease-in-out duration-300 ${horFlexClassesNoSm}`
   const noBueno = (
     <>
@@ -159,16 +159,10 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
       <WrapForm>
         <EmailHelp type="signin" />
         <div className="flex flex-row gap-4 items-center justify-center p-8">
-          <button
-            className="daisy-btn daisy-btn-outline daisy-btn-sm"
-            onClick={() => setMagicLinkSent(false)}
-          >
+          <button className="btn btn-outline btn-sm" onClick={() => setMagicLinkSent(false)}>
             Back
           </button>
-          <Link
-            href="/support"
-            className="daisy-btn daisy-btn-outline daisy-btn-sm hover:no-underline"
-          >
+          <Link href="/support" className="btn btn-outline btn-sm hover:no-underline">
             Contact support
           </Link>
         </div>
@@ -182,10 +176,10 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         onSubmit={signinHandler}
         post={
           <div className="flex flex-row gap-4 items-center justify-center p-8">
-            <button className="daisy-btn daisy-btn-ghost" onClick={() => setMfa(false)}>
+            <button className="btn btn-ghost" onClick={() => setMfa(false)}>
               Back
             </button>
-            <Link href="/support" className="daisy-btn daisy-btn-ghost">
+            <Link href="/support" className="btn btn-ghost">
               Contact support
             </Link>
           </div>
@@ -196,8 +190,8 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
   return (
     <WrapForm>
       <H1>{seenBefore ? `Welcome back ${seenUser}` : 'Welcome'}</H1>
-      <fieldset className="daisy-fieldset border-base-300 border rounded-box p-4 mb-4">
-        <legend className="daisy-fieldset-legend">Sign in to FreeSewing</legend>
+      <fieldset className="fieldset border-base-300 border rounded-box p-4 mb-4">
+        <legend className="fieldset-legend">Sign in to FreeSewing</legend>
         {!seenBefore && (
           <StringInput
             label="Your Email address or Username"
@@ -209,7 +203,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         )}
         {magicLink ? (
           <button
-            className={`${btnClasses} daisy-btn-lg`}
+            className={`${btnClasses} btn-lg`}
             tabIndex="-1"
             role="button"
             onClick={signinHandler}
@@ -255,7 +249,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
           </>
         )}
         <button
-          className={`block md:flex md:flex-row md:justify-between md:items-center daisy-btn daisy-btn-primary daisy-btn-outline w-full mt-1`}
+          className={`block md:flex md:flex-row md:justify-between md:items-center btn btn-primary btn-outline w-full mt-1`}
           onClick={() => setMagicLink(!magicLink)}
         >
           <span className="hidden lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>
@@ -265,7 +259,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
       </fieldset>
       {seenBefore ? (
         <button
-          className={`${horFlexClasses} daisy-btn daisy-btn-neutral daisy-btn-outline mt-2 w-full`}
+          className={`${horFlexClasses} btn btn-neutral btn-outline mt-2 w-full`}
           onClick={() => setSeenUser(false)}
         >
           <UserIcon />
@@ -273,7 +267,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
         </button>
       ) : (
         <Link
-          className={`${horFlexClasses} daisy-btn daisy-btn-lg daisy-btn-neutral mt-2 hover:text-neutral-content hover:no-underline`}
+          className={`${horFlexClasses} btn btn-lg btn-neutral mt-2 hover:text-neutral-content hover:no-underline`}
           href="/signup"
         >
           <span className="text-neutral-content">
@@ -300,7 +294,7 @@ const MfaForm = ({ mfaCode, setMfaCode, onSubmit, post = [] }) => (
       value={mfaCode}
     />
     <button
-      className={`daisy-btn capitalize w-full mt-4 daisy-btn-primary ${horFlexClassesNoSm}`}
+      className={`btn capitalize w-full mt-4 btn-primary ${horFlexClassesNoSm}`}
       tabIndex="-1"
       role="button"
       onClick={onSubmit}

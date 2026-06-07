@@ -31,8 +31,8 @@ export const MenuConstantInput = ({
     <input
       type={type}
       className={`
-      daisy-input daisy-input-bordered w-full text-base-content
-      ${changed ? 'daisy-input-secondary' : 'daisy-input-accent'}
+      input input-bordered w-full text-base-content
+      ${changed ? 'input-secondary' : 'input-accent'}
     `}
       value={changed ? current : config.dflt}
       onChange={(evt) => updateHandler([name], evt.target.value)}
@@ -134,7 +134,7 @@ export const MenuListToggle = ({ config, changed, updateHandler, name }) => {
   return (
     <input
       type="checkbox"
-      className={`daisy-toggle ${changed ? 'daisy-toggle-accent' : 'daisy-toggle-secondary'}`}
+      className={`toggle ${changed ? 'toggle-accent' : 'toggle-secondary'}`}
       checked={checked}
       onChange={doToggle}
       onClick={(evt) => evt.stopPropagation()}
@@ -311,8 +311,8 @@ export const MenuSliderInput = ({
         {...{ min, max, value: val, step: config.step || 0.1 }}
         onChange={(evt) => handleChange(evt.target.value)}
         className={`
-          daisy-range daisy-range-sm mt-1 w-full
-          ${changed ? 'daisy-range-accent' : 'daisy-range-secondary'}
+          range range-sm mt-1 w-full
+          ${changed ? 'range-accent' : 'range-secondary'}
         `}
       />
       {children}
@@ -366,29 +366,26 @@ export const MenuEditOption = (props) => {
     return <p>This design option type does not have a component to handle manual input.</p>
 
   return (
-    <div className="daisy-form-control mb-2 w-full">
-      <div className="daisy-label font-medium text-accent">
-        <label className="daisy-label-text">
+    <div className="form-control mb-2 w-full">
+      <div className="label font-medium text-accent">
+        <label className="label-text">
           <em>Enter a custom value</em>
         </label>
       </div>
-      <label className="daisy-input-group daisy-input-group-sm flex flex-row items-center gap-2 -mt-4">
+      <label className="input-group input-group-sm flex flex-row items-center gap-2 -mt-4">
         <NumberInput value={manualEdit} update={setManualEdit} />
         {type === 'pct' && typeof config.fromAbs === 'function' ? (
           <button
-            className="daisy-btn daisy-btn-square mt-2 flex items-center justify-center"
+            className="btn btn-square mt-2 flex items-center justify-center"
             onClick={toggleInputUnits}
           >
-            <label className={'daisy-swap ' + (units === '%' ? '' : 'daisy-swap-active')}>
-              <span className="daisy-swap-off">%</span>
-              <span className="daisy-swap-on">{settings.units === 'imperial' ? 'inch' : 'cm'}</span>
+            <label className={'swap ' + (units === '%' ? '' : 'swap-active')}>
+              <span className="swap-off">%</span>
+              <span className="swap-on">{settings.units === 'imperial' ? 'inch' : 'cm'}</span>
             </label>
           </button>
         ) : null}
-        <button
-          className="daisy-btn daisy-btn-secondary mt-2"
-          onClick={() => onUpdate(manualEdit, units)}
-        >
+        <button className="btn btn-secondary mt-2" onClick={() => onUpdate(manualEdit, units)}>
           <ApplyIcon />
         </button>
       </label>

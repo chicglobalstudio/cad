@@ -62,11 +62,11 @@ export const SubscriberAdministration = () => {
               autoFocus
               value={q}
               onChange={(evt) => setQ(evt.target.value)}
-              className="daisy-input w-full daisy-input-bordered flex flex-row"
+              className="input w-full input-bordered flex flex-row"
               type="text"
               placeholder="Username, ID, or E-mail address"
             />
-            <button onClick={search} className="daisy-btn daisy-btn-primary">
+            <button onClick={search} className="btn btn-primary">
               <SearchIcon />
             </button>
           </div>
@@ -86,10 +86,7 @@ export const SubscriberAdministration = () => {
                   </td>
                   <td className="w-12">{hit.lang.toUpperCase()}</td>
                   <td className="w-full">
-                    <button
-                      className="daisy-btn daisy-btn-link"
-                      onClick={() => unsubscribe(hit.ehash)}
-                    >
+                    <button className="btn btn-link" onClick={() => unsubscribe(hit.ehash)}>
                       Unsubscribe
                     </button>
                   </td>
@@ -99,7 +96,7 @@ export const SubscriberAdministration = () => {
           </table>
         </>
       ) : (
-        <button className="daisy-btn daisy-btn-primary daisy-btn-lg" onClick={loadSubscribers}>
+        <button className="btn btn-primary btn-lg" onClick={loadSubscribers}>
           Load Subscribers
         </button>
       )}
@@ -144,15 +141,11 @@ export const UserAdministration = ({ Link = false }) => {
               autoFocus
               value={q}
               onChange={(evt) => setQ(evt.target.value)}
-              className="daisy-input w-full daisy-input-bordered flex flex-row"
+              className="input w-full input-bordered flex flex-row"
               type="text"
               placeholder="Username, ID, or E-mail address"
             />
-            <button
-              onClick={search}
-              className="daisy-btn daisy-btn-primary"
-              disabled={q.length < 3}
-            >
+            <button onClick={search} className="btn btn-primary" disabled={q.length < 3}>
               <SearchIcon />
             </button>
           </div>
@@ -257,7 +250,7 @@ const User = ({ user, Link }) => {
         </div>
         <div className="w-full flex flex-row flex-wrap gap-1">
           <button
-            className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
+            className="btn btn-primary btn-sm btn-outline"
             onClick={() =>
               setModal(
                 <ModalWrapper>
@@ -270,19 +263,19 @@ const User = ({ user, Link }) => {
           </button>
           <ImpersonateButton userId={user.uuid} />
           {user.mfaEnabled ? (
-            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={disableMfa}>
+            <button className="btn btn-warning btn-sm" onClick={disableMfa}>
               Disable MFA
             </button>
           ) : null}
 
           {user.consent < 1 ? (
-            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={setConsent}>
+            <button className="btn btn-warning btn-sm" onClick={setConsent}>
               Grant Consent
             </button>
           ) : null}
 
           {user.status === -1 ? (
-            <button className="daisy-btn daisy-btn-warning daisy-btn-sm" onClick={unfreezeAccount}>
+            <button className="btn btn-warning btn-sm" onClick={unfreezeAccount}>
               Unfreeze Account
             </button>
           ) : null}
@@ -309,10 +302,7 @@ const ImpersonateButton = ({ userId }) => {
   }
 
   return (
-    <button
-      className="daisy-btn daisy-btn-primary daisy-btn-sm daisy-btn-outline"
-      onClick={impersonateUser}
-    >
+    <button className="btn btn-primary btn-sm btn-outline" onClick={impersonateUser}>
       Impersonate
     </button>
   )

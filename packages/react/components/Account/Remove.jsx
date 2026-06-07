@@ -65,7 +65,7 @@ export const Remove = () => {
                 <IconButton
                   onClick={clearModal}
                   color="primary"
-                  className="mx-auto daisy-btn-outline mt-4"
+                  className="mx-auto btn-outline mt-4"
                 >
                   <ExitIcon />
                   Back to safety

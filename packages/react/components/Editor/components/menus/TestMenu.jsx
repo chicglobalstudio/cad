@@ -82,8 +82,7 @@ export const TestMeasurementsMenu = ({ Design, state, update }) => {
 const SampleOptionButton = ({ name, i18n, update }) => (
   <button
     className={
-      'daisy-btn daisy-btn-outline daisy-btn-sm mx-2 ' +
-      'daisy-btn-secondary flex flex-row items-center justify-between'
+      'btn btn-outline btn-sm mx-2 ' + 'btn-secondary flex flex-row items-center justify-between'
     }
     onClick={() => update.settings('sample', { type: 'option', option: name })}
   >
@@ -95,8 +94,7 @@ const SampleOptionButton = ({ name, i18n, update }) => (
 const SampleMeasurementButton = ({ name, update }) => (
   <button
     className={
-      'daisy-btn daisy-btn-outline daisy-btn-sm mx-2 ' +
-      'daisy-btn-secondary flex flex-row items-center justify-between'
+      'btn btn-outline btn-sm mx-2 ' + 'btn-secondary flex flex-row items-center justify-between'
     }
     onClick={() => update.settings('sample', { type: 'measurement', measurement: name })}
   >

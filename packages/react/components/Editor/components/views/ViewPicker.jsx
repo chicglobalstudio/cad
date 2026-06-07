@@ -59,7 +59,7 @@ export const ViewPicker = ({ Design, update, state }) => {
         </div>
       ) : null}
       {state.ui.ux < 4 ? (
-        <button className="daisy-btn daisy-btn-ghost mt-2" onClick={() => setShowDev(!showDev)}>
+        <button className="btn btn-ghost mt-2" onClick={() => setShowDev(!showDev)}>
           {showDev ? 'Hide' : 'Show'} Advanced Views
         </button>
       ) : null}

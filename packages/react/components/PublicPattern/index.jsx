@@ -125,22 +125,19 @@ const PatternHeader = ({ pattern, Link, account, setModal, clone, backend }) => 
               </ModalWrapper>
             )
           }
-          className={`daisy-btn daisy-btn-secondary daisy-btn-outline ${horFlexClasses}`}
+          className={`btn btn-secondary btn-outline ${horFlexClasses}`}
         >
           <ShowcaseIcon />
           Show Image
         </button>
         <button
           onClick={() => (window.location = patternUrlFromState(pattern, true))}
-          className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
+          className={`btn btn-primary ${horFlexClasses}`}
         >
           <FreeSewingIcon /> View Pattern
         </button>
         {account.control > 3 && account.username ? (
-          <button
-            className={`daisy-btn daisy-btn-primary daisy-btn-outline ${horFlexClasses}`}
-            onClick={clone}
-          >
+          <button className={`btn btn-primary btn-outline ${horFlexClasses}`} onClick={clone}>
             <CloneIcon /> Clone Pattern
           </button>
         ) : null}

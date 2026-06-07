@@ -114,20 +114,20 @@ export const PrimedSettingsEditor = (props) => {
           <p>Your settings have been edited, and are now different from the editor settings.</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 w-full">
             <button
-              className="daisy-btn daisy-btn-primary daisy-btn-outline"
+              className="btn btn-primary btn-outline"
               onClick={() => setShowDelta(!showDelta)}
             >
               {showDelta ? 'Hide' : 'Show'} Changes
             </button>
             <button
-              className="daisy-btn daisy-btn-primary flex flex-row items-center justify-between"
+              className="btn btn-primary flex flex-row items-center justify-between"
               onClick={save}
             >
               <OkIcon stroke={3} />
               Save Settings
             </button>
             <button
-              className="daisy-btn daisy-btn-error daisy-btn-outline flex flex-row items-center justify-between"
+              className="btn btn-error btn-outline flex flex-row items-center justify-between"
               onClick={revert}
             >
               <ResetIcon />

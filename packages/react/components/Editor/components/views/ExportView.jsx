@@ -60,7 +60,7 @@ export const ExportView = (props) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mt-2 ">
           <CopyToClipboardButton
             content={urls.a}
-            btnClasses="daisy-btn tw-daisy-btn-neutral daisy-btn-outline"
+            btnClasses="btn tw-btn-neutral btn-outline"
             label="Pattern and Measurements URL"
             onCopy={() => {
               console.log('handler called')
@@ -71,7 +71,7 @@ export const ExportView = (props) => {
           </CopyToClipboardButton>
           <CopyToClipboardButton
             content={urls.b}
-            btnClasses="daisy-btn tw-daisy-btn-neutral daisy-btn-outline"
+            btnClasses="btn tw-btn-neutral btn-outline"
             label="Pattern URL"
             onCopy={() => {
               console.log('handler called')
@@ -119,7 +119,7 @@ export const ExportView = (props) => {
             {['a4', 'a3', 'a2', 'a1', 'a0'].map((format) => (
               <button
                 key={format}
-                className={`${horFlexClasses} daisy-btn daisy-btn-primary uppercase`}
+                className={`${horFlexClasses} btn btn-primary uppercase`}
                 onClick={() => exportPattern({ ...exportProps, format })}
               >
                 <PrintIcon />
@@ -132,7 +132,7 @@ export const ExportView = (props) => {
             {['letter', 'legal', 'tabloid', 'arch d', 'arch e'].map((format) => (
               <button
                 key={format}
-                className={`${horFlexClasses} daisy-btn daisy-btn-primary uppercase`}
+                className={`${horFlexClasses} btn btn-primary uppercase`}
                 onClick={() => exportPattern({ ...exportProps, format })}
               >
                 <PrintIcon />
@@ -149,7 +149,7 @@ export const ExportView = (props) => {
           {['svg', 'pdf'].map((format) => (
             <button
               key={format}
-              className={`${horFlexClasses} daisy-btn daisy-btn-primary uppercase`}
+              className={`${horFlexClasses} btn btn-primary uppercase`}
               onClick={() => exportPattern({ ...exportProps, format })}
             >
               <EditIcon />
@@ -163,7 +163,7 @@ export const ExportView = (props) => {
           {['json', 'yaml'].map((format) => (
             <button
               key={format}
-              className={`${horFlexClasses} daisy-btn daisy-btn-primary uppercase`}
+              className={`${horFlexClasses} btn btn-primary uppercase`}
               onClick={() => exportPattern({ ...exportProps, format })}
             >
               <CodeIcon />

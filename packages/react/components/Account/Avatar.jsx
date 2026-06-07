@@ -99,7 +99,7 @@ export const Avatar = ({ welcome = false, Link = false }) => {
       ) : (
         <>
           <p className="text-right">
-            <button className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-4" onClick={save}>
+            <button className="btn btn-primary w-full lg:w-auto mt-4" onClick={save}>
               <SaveIcon /> Save Avatar
             </button>
           </p>

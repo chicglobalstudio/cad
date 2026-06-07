@@ -39,7 +39,7 @@ export const DocsView = ({ state, config, update }) => {
               </div>
             </Popout>
             <button
-              className="daisy-btn daisy-btn-secondary daisy-btn-outline mt-4"
+              className="btn btn-secondary btn-outline mt-4"
               onClick={() => modalDocsHelp(`docs/designs/${state.design}`, setModal)}
             >
               Open without leaving the Editor
@@ -56,7 +56,7 @@ export const DocsView = ({ state, config, update }) => {
           </div>
         </Popout>
         <button
-          className="daisy-btn daisy-btn-secondary daisy-btn-outline mt-4"
+          className="btn btn-secondary btn-outline mt-4"
           onClick={() => modalDocsHelp(`docs/editor`, setModal)}
         >
           Open without leaving the Editor

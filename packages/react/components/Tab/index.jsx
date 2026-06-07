@@ -37,10 +37,10 @@ export const Tabs = ({ tabs = '', active = 0, children, withModal = false }) => 
 
   return (
     <div className="border border-base-300 rounded-lg pt-2">
-      <div className="daisy-tabs daisy-tabs-border" role="tablist">
+      <div className="tabs tabs-border" role="tablist">
         {tablist.map((title, tabId) => {
-          const btnClasses = `text-lg font-bold capitalize daisy-tab h-auto grow py-1 ${
-            activeTab === tabId ? 'daisy-tab-active' : ''
+          const btnClasses = `text-lg font-bold capitalize tab h-auto grow py-1 ${
+            activeTab === tabId ? 'tab-active' : ''
           } border-b-2 border-solid border-x-0 border-t-0 bg-transparent`
 
           return withModal && activeTab === tabId ? (

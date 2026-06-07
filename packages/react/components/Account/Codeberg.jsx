@@ -57,7 +57,7 @@ export const Codeberg = () => {
         placeholder={'scritchies'}
       />
       <p className="text-right">
-        <button className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-8" onClick={save}>
+        <button className="btn btn-primary w-full lg:w-auto mt-8" onClick={save}>
           <SaveIcon /> Save
         </button>
       </p>

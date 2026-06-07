@@ -117,26 +117,26 @@ export const Subscribe = ({
   return (
     <div className="w-full">
       <div className="flex flex-row gap-2">
-        <div className="daisy-form-control w-full">
-          <label className="daisy-label">
-            <span className="daisy-label-text-alt text-inherit">Your Contribution</span>
+        <div className="form-control w-full">
+          <label className="label">
+            <span className="label-text-alt text-inherit">Your Contribution</span>
           </label>
           <input
             type="text"
             inputMode="decimal"
             placeholder="Enter amount here"
             pattern="[0-9]+([.][0-9]+)?"
-            className="daisy-input daisy-input-bordered w-full text-base-content"
+            className="input input-bordered w-full text-base-content"
             value={amount}
             onChange={(evt) => setAmount(evt.target.value)}
           />
         </div>
         <div className="form-control w-24">
-          <label className="daisy-label">
-            <span className="daisy-label-text-alt text-inherit">Currency</span>
+          <label className="label">
+            <span className="label-text-alt text-inherit">Currency</span>
           </label>
           <select
-            className="daisy-select daisy-select-bordered text-base-content"
+            className="select select-bordered text-base-content"
             defaultValue={currency}
             onChange={(evt) => setCurrency(evt.target.value)}
           >
@@ -149,8 +149,8 @@ export const Subscribe = ({
         </div>
       </div>
       <div>
-        <label className="daisy-label">
-          <div className="daisy-label-text-alt text-inherit flex flex-row flex-wrap gap-1">
+        <label className="label">
+          <div className="label-text-alt text-inherit flex flex-row flex-wrap gap-1">
             <span className="hidden lg:inline">Presets:</span>
             {amounts.map((val) => (
               <button
@@ -167,22 +167,22 @@ export const Subscribe = ({
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2">
         {periods.map((val) => (
           <div
-            className={`daisy-form-control border border-solid border-inherit rounded px-1 flex flex-col justify-center ${
+            className={`form-control border border-solid border-inherit rounded px-1 flex flex-col justify-center ${
               period === val ? 'bg-base-100 text-base-content' : ''
             }`}
             key={val}
           >
-            <label className="daisy-label cursor-pointer py-1.5 flex flex-row gap-2 items-center overflow-clip justify-start">
+            <label className="label cursor-pointer py-1.5 flex flex-row gap-2 items-center overflow-clip justify-start">
               <input
                 type="radio"
                 name="period"
-                className={`daisy-radio checked:bg-${color} border-${color} daisy-radio-xs lg:daisy-radio-sm bg-secondary/20`}
+                className={`radio checked:bg-${color} border-${color} radio-xs lg:radio-sm bg-secondary/20`}
                 value={val}
                 onChange={() => setPeriod(val)}
                 checked={val === period ? 1 : 0}
               />
               <span
-                className={`daisy-label-text text-inherit text-xs lg:text-sm ${
+                className={`label-text text-inherit text-xs lg:text-sm ${
                   val === period ? 'font-bold' : ''
                 }`}
               >
@@ -201,7 +201,7 @@ export const Subscribe = ({
       >
         <PaypalFormBody {...{ currency, amount, period }} />
         <button
-          className={`daisy-btn daisy-btn-${color} w-full mt-4`}
+          className={`btn btn-${color} w-full mt-4`}
           disabled={!(Number(amount) > 0)}
           type="submit"
         >

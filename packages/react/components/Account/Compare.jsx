@@ -96,7 +96,7 @@ export const Compare = ({ welcome = false }) => {
           {welcomeSteps[account?.control].length > 0 ? (
             <>
               <progress
-                className="daisy-progress daisy-progress-primary w-full mt-12"
+                className="progress progress-primary w-full mt-12"
                 value={400 / welcomeSteps[account?.control].length}
                 max="100"
               ></progress>

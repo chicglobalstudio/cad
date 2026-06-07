@@ -91,7 +91,7 @@ const PatternAsideWrapper = ({ children }) => (
 
 export const SideMenuUl = ({ children }) => (
   <ul
-    className="daisy-menu daisy-dropdown-content flex-nowrap bg-base-200 rounded-box z-50 w-full p-0 pl-0"
+    className="menu dropdown-content flex-nowrap bg-base-200 rounded-box z-50 w-full p-0 pl-0"
     style={{ padding: 0 }}
   >
     {children}

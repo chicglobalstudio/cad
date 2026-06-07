@@ -57,7 +57,7 @@ export const Bio = ({ welcome = false, Link = false }) => {
       <h6>Tell people a little bit about yourself.</h6>
       <MarkdownInput id="account-bio" label="Bio" update={setBio} current={bio} placeholder="Bio" />
       <p className="text-right">
-        <button className="daisy-btn daisy-btn-primary w-full lg:w-auto mt-8" onClick={save}>
+        <button className="btn btn-primary w-full lg:w-auto mt-8" onClick={save}>
           <SaveIcon /> Save Bio
         </button>
       </p>
@@ -70,7 +70,7 @@ export const Bio = ({ welcome = false, Link = false }) => {
           {welcomeSteps[account.control].length > 0 ? (
             <>
               <progress
-                className="daisy-progress daisy-progress-primary w-full mt-12"
+                className="progress progress-primary w-full mt-12"
                 value={600 / welcomeSteps[account.control].length}
                 max="100"
               ></progress>

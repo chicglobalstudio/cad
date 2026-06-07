@@ -32,7 +32,7 @@ export const UndosView = ({ Design, update, state, config }) => {
             <p>When you make changes to your pattern, they will show up here.</p>
             <p>For example, you can click the button below to change the pattern rotation:</p>
             <button
-              className="daisy-btn daisy-btn-primary capitalize"
+              className="btn btn-primary capitalize"
               onClick={() => update.settings('ui.rotate', settings.ui?.rotate ? 0 : 1)}
             >
               Example: Rotate pattern

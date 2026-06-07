@@ -123,11 +123,11 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
               {tags.map((tag) => (
                 <button
                   key={tag}
-                  className={`daisy-badge font-medium hover:shadow hover:cursor-pointer
+                  className={`badge font-medium hover:shadow hover:cursor-pointer
                   ${
                     filter?.tag && Array.isArray(filter.tag) && filter.tag.includes(tag)
-                      ? 'daisy-badge-success hover:daisy-badge-error'
-                      : 'daisy-badge-primary hover:daisy-badge-success'
+                      ? 'badge-success hover:badge-error'
+                      : 'badge-primary hover:badge-success'
                   }`}
                   onClick={() => toggle('tag', tag)}
                 >
@@ -140,11 +140,11 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
               {techniques.sort().map((tech) => (
                 <button
                   key={tech}
-                  className={`daisy-badge font-medium hover:shadow
+                  className={`badge font-medium hover:shadow
                  ${
                    filter?.tech && Array.isArray(filter.tech) && filter.tech.includes(tech)
-                     ? 'daisy-badge daisy-badge-success hover:daisy-badge-error'
-                     : 'daisy-badge daisy-badge-accent hover:daisy-badge-success'
+                     ? 'badge badge-success hover:badge-error'
+                     : 'badge badge-accent hover:badge-success'
                  }`}
                   onClick={() => toggle('tech', tech)}
                 >
@@ -158,10 +158,8 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <button
                   onClick={() => updateFilter('difficulty', score)}
                   key={score}
-                  className={`daisy-btn daisy-btn-sm ${
-                    filter.difficulty === score
-                      ? 'daisy-btn-secondary daisy-btn-outline'
-                      : 'daisy-btn-ghost'
+                  className={`btn btn-sm ${
+                    filter.difficulty === score ? 'btn-secondary btn-outline' : 'btn-ghost'
                   }`}
                 >
                   <Difficulty score={score} />
@@ -170,21 +168,21 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
             </div>
             <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
               <button
-                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
+                className="btn btn-secondary btn-outline"
                 onClick={() => updateFilter('ld', !filter.ld)}
               >
                 {filter.ld ? <CisFemaleIcon /> : <ShowcaseIcon />}
                 {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
               </button>
               <button
-                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
+                className="btn btn-secondary btn-outline"
                 onClick={() => setFilter({ ld: filter.ld })}
               >
                 <ResetIcon />
                 Clear Filters
               </button>
               <button
-                className="daisy-btn daisy-btn-secondary daisy-btn-outline"
+                className="btn btn-secondary btn-outline"
                 onClick={() => setShowFilters(false)}
               >
                 <FilterIcon />
@@ -195,16 +193,13 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
         ) : (
           <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
             <button
-              className="daisy-btn daisy-btn-secondary daisy-btn-outline"
+              className="btn btn-secondary btn-outline"
               onClick={() => updateFilter('ld', !filter.ld)}
             >
               {filter.ld ? <ShowcaseIcon /> : <CisFemaleIcon />}
               {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
             </button>
-            <button
-              className="daisy-btn daisy-btn-secondary daisy-btn-outline"
-              onClick={() => setShowFilters(true)}
-            >
+            <button className="btn btn-secondary btn-outline" onClick={() => setShowFilters(true)}>
               <FilterIcon />
               Show Filters
             </button>

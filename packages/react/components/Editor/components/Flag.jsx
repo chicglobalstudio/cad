@@ -85,7 +85,7 @@ export const Flag = ({ data, handleUpdate, strings }) => {
     data.suggest?.text && data.suggest?.update ? (
       btnIcon ? (
         <button
-          className="daisy-btn daisy-btn-secondary daisy-btn-outline flex flex-row items-center gap-6"
+          className="btn btn-secondary btn-outline flex flex-row items-center gap-6"
           onClick={() => handleUpdate(data.suggest.update)}
         >
           {btnIcon}
@@ -93,7 +93,7 @@ export const Flag = ({ data, handleUpdate, strings }) => {
         </button>
       ) : (
         <button
-          className="daisy-btn daisy-btn-secondary daisy-btn-outline flex flex-row items-center"
+          className="btn btn-secondary btn-outline flex flex-row items-center"
           onClick={() => handleUpdate(data.suggest.update)}
         >
           {btnIcon}

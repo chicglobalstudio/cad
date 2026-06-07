@@ -103,14 +103,14 @@ export const Mfa = ({ title = true }) => {
           <input
             value={code}
             onChange={(evt) => setCode(evt.target.value)}
-            className="daisy-input w-64 m-auto text-4xl daisy-input-bordered daisy-input-lg flex flex-row text-center mb-8 tracking-widest"
+            className="input w-64 m-auto text-4xl input-bordered input-lg flex flex-row text-center mb-8 tracking-widest"
             type="text"
             inputMode="numeric"
             pattern="[0-9]{6}"
             placeholder="000000"
           />
           <button
-            className={`${horFlexClasses} daisy-btn daisy-btn-success daisy-btn-lg block w-full md:w-auto mx-auto`}
+            className={`${horFlexClasses} btn btn-success btn-lg block w-full md:w-auto mx-auto`}
             onClick={confirmMfa}
           >
             <LockIcon />
@@ -140,7 +140,7 @@ export const Mfa = ({ title = true }) => {
             />
           </Bullet>
           <button
-            className={`${horFlexClasses} daisy-btn daisy-btn-error daisy-btn-lg`}
+            className={`${horFlexClasses} btn btn-error btn-lg`}
             onClick={disableMfa}
             disabled={code.length < 4 || password.length < 3}
           >
@@ -179,7 +179,7 @@ export const Mfa = ({ title = true }) => {
           {account.mfaEnabled ? (
             disable ? null : (
               <button
-                className={`${horFlexClasses} daisy-btn daisy-btn-primary w-full md:w-auto daisy-btn-outline`}
+                className={`${horFlexClasses} btn btn-primary w-full md:w-auto btn-outline`}
                 onClick={() => setDisable(true)}
               >
                 <NoIcon stroke={3} />
@@ -189,7 +189,7 @@ export const Mfa = ({ title = true }) => {
           ) : enable ? null : (
             <div>
               <button
-                className={`${horFlexClasses} daisy-btn daisy-btn-primary w-full md:w-auto daisy-btn-lg`}
+                className={`${horFlexClasses} btn btn-primary w-full md:w-auto btn-lg`}
                 onClick={enableMfa}
               >
                 <LockIcon />

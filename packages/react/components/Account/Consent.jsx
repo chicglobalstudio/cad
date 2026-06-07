@@ -76,7 +76,7 @@ export const Consent = ({ signUp = false, Link = false, title = false, check = f
         <Checkbox value={consent1} setter={setConsent1} label="Yes, I do" />
       ) : (
         <button
-          className="daisy-btn daisy-btn-primary daisy-btn-lg w-full mt-4"
+          className="btn btn-primary btn-lg w-full mt-4"
           onClick={() => setConsent1(!consent1)}
         >
           Click here to give your consent
@@ -95,14 +95,11 @@ export const Consent = ({ signUp = false, Link = false, title = false, check = f
       ) : null}
       {!consent1 && <Popout warning>This consent is required for a FreeSewing account.</Popout>}
       {consent1 ? (
-        <button className="daisy-btn daisy-btn-primary w-full mt-4" onClick={update}>
+        <button className="btn btn-primary w-full mt-4" onClick={update}>
           {signUp ? 'Create Account' : 'Save'}
         </button>
       ) : signUp ? null : (
-        <button
-          className="daisy-btn mt-4 capitalize w-full daisy-btn-error"
-          onClick={removeAccount}
-        >
+        <button className="btn mt-4 capitalize w-full btn-error" onClick={removeAccount}>
           Remove your account
         </button>
       )}
@@ -125,7 +122,7 @@ const Checkbox = ({ value, setter, label, children = null }) => (
     <div className="form-control flex flex-row items-center gap-2">
       <input
         type="checkbox"
-        className="daisy-checkbox"
+        className="checkbox"
         checked={value ? 'checked' : ''}
         onChange={() => setter(value ? false : true)}
       />

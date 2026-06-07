@@ -35,11 +35,11 @@ export const DraftErrorHandler = ({ failure, errors }) => {
       </p>
 
       <div className={'mt-4'}>
-        <button className={`daisy-btn daisy-btn-primary`} onClick={() => setExpanded(!expanded)}>
+        <button className={`btn btn-primary`} onClick={() => setExpanded(!expanded)}>
           <ExpandIcon />
           Show error details
         </button>
-        <button className={`daisy-btn ml-4`} onClick={() => setHidden(true)}>
+        <button className={`btn ml-4`} onClick={() => setHidden(true)}>
           <CloseIcon />
           Hide
         </button>

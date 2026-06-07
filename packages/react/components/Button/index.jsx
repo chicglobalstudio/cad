@@ -22,7 +22,7 @@ const handleCopied = (content, setCopied, setLoadingStatus, label, handler = fal
  * @component
  * @param {object} props - All component props
  * @param {JSX.element} props.children - The component children
- * @param {string} [props.btnClasses = 'daisy-btn daisy-btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none'] - The content that should be copied to the clipboard
+ * @param {string} [props.btnClasses = 'btn btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none'] - The content that should be copied to the clipboard
  * @param {string} props.content - The content that should be copied to the clipboard
  * @param {string} props.label - The label to show when the content is copied
  * @param {function} [props.onCopy=false] - An optional handler to call after copying to the clipboard, receives content, label as parameters
@@ -34,7 +34,7 @@ export const CopyToClipboardButton = ({
   content,
   label = false,
   sup = false,
-  btnClasses = 'daisy-btn daisy-btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none',
+  btnClasses = 'btn btn-ghost hover:border-transparent w:hover:border-transparent hover:shadow-none',
   onCopy = false,
 }) => {
   const [copied, setCopied] = useState(false)
@@ -109,4 +109,4 @@ export const IconButton = ({
 
 const staticLinkClasses =
   'flex flex-row gap-2 lg:gap-6 items-center grow ' +
-  'justify-between w-full md:w-auto daisy-btn hover:no-underline capitalize'
+  'justify-between w-full md:w-auto btn hover:no-underline capitalize'

@@ -56,7 +56,7 @@ export const UserSetPicker = ({
           {config.hrefNewSet ? (
             <a
               href={config.hrefNewSet}
-              className="daisy-btn daisy-btn-accent capitalize"
+              className="btn btn-accent capitalize"
               target="_BLANK"
               rel="noreferrer"
             >

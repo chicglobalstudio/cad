@@ -105,7 +105,7 @@ export const NewsletterSignup = ({ Link = false, noP = false, noTitle = false, n
             valid={validateEmail}
           />
           <button
-            className="daisy-btn daisy-btn-primary w-full"
+            className="btn btn-primary w-full"
             disabled={!validateEmail(email)}
             onClick={subscribe}
           >
@@ -171,10 +171,7 @@ export const NewsletterUnsubscribe = ({ Link = false }) => {
       <p>
         To confirm you want to unsubscribe from the FreeSewing newsletter, click the button below:
       </p>
-      <button
-        onClick={unsubscribe}
-        className="daisy-btn daisy-btn-primary daisy-btn-large w-full my-4"
-      >
+      <button onClick={unsubscribe} className="btn btn-primary btn-large w-full my-4">
         Unsubscribe
       </button>
       <MiniTip>

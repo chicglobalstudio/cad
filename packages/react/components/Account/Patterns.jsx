@@ -91,15 +91,11 @@ export const Patterns = ({ Link = false }) => {
   return (
     <>
       <div className="flex flex-row flex-wrap gap-2 items-center justify-between mb-4">
-        <button
-          className="daisy-btn daisy-btn-error"
-          onClick={removeSelectedPatterns}
-          disabled={count < 1}
-        >
+        <button className="btn btn-error" onClick={removeSelectedPatterns} disabled={count < 1}>
           <TrashIcon /> {count} Patterns
         </button>
         <Link
-          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:text-primary-content"
+          className="btn btn-primary capitalize w-full md:w-auto hover:text-primary-content"
           href="/editor/"
         >
           <span className="text-primary-content">
@@ -115,7 +111,7 @@ export const Patterns = ({ Link = false }) => {
               <th className="">
                 <input
                   type="checkbox"
-                  className="daisy-checkbox daisy-checkbox-secondary"
+                  className="checkbox checkbox-secondary"
                   onClick={toggleAll}
                   checked={patterns.length === count}
                 />
@@ -123,7 +119,7 @@ export const Patterns = ({ Link = false }) => {
               {Object.keys(fields).map((field) => (
                 <th key={field}>
                   <button
-                    className="daisy-btn daisy-btn-link capitalize px-0 underline hover:decoration-4 decoration-2 text-secondary"
+                    className="btn btn-link capitalize px-0 underline hover:decoration-4 decoration-2 text-secondary"
                     onClick={() => (order === field ? setDesc(!desc) : setOrder(field))}
                   >
                     {fields[field]}{' '}
@@ -143,7 +139,7 @@ export const Patterns = ({ Link = false }) => {
                   <input
                     type="checkbox"
                     checked={selection[pattern.uuid] ? true : false}
-                    className="daisy-checkbox daisy-checkbox-secondary"
+                    className="checkbox checkbox-secondary"
                     onClick={() => toggle(pattern.uuid)}
                   />
                 </td>

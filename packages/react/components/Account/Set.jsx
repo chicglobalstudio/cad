@@ -211,13 +211,13 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           {account.control > 2 && mset.public && mset.userUuid !== account.uuid ? (
             <div className="flex flex-row gap-2 items-center">
               <a
-                className="daisy-badge daisy-badge-secondary font-bold daisy-badge-lg"
+                className="badge badge-secondary font-bold badge-lg"
                 href={`${backend.url}/sets/${mset.uuid}.json`}
               >
                 <span className="text-secondary-content">JSON</span>
               </a>
               <a
-                className="daisy-badge daisy-badge-success font-bold daisy-badge-lg"
+                className="badge badge-success font-bold badge-lg"
                 href={`${backend.url}/sets/${mset.uuid}.yaml`}
               >
                 <span className="text-success-content">YAML</span>
@@ -229,7 +229,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           {account.control > 3 && mset.userUuid === account.uuid ? (
             <div className="flex flex-row gap-2 items-center">
               <button
-                className="daisy-badge daisy-badge-secondary font-bold daisy-badge-lg"
+                className="badge badge-secondary font-bold badge-lg"
                 onClick={() =>
                   setModal(
                     <ModalWrapper keepOpenOnClick>
@@ -241,7 +241,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                 JSON
               </button>
               <button
-                className="daisy-badge daisy-badge-success font-bold daisy-badge-lg text-neutral-content"
+                className="badge badge-success font-bold badge-lg text-neutral-content"
                 onClick={() =>
                   setModal(
                     <ModalWrapper keepOpenOnClick>
@@ -257,11 +257,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             <span></span>
           )}
           {account.uuid && account.control > 2 && mset.public && mset.userUuid !== account.uuid ? (
-            <button
-              className="daisy-btn daisy-btn-primary"
-              title="Import measurements set"
-              onClick={importSet}
-            >
+            <button className="btn btn-primary" title="Import measurements set" onClick={importSet}>
               <div className="flex flex-row gap-4 justify-between items-center w-full">
                 <UploadIcon />
                 Import measurements set
@@ -284,7 +280,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                 </ModalWrapper>
               )
             }
-            className={`daisy-btn daisy-btn-secondary btn-outline ${horFlexClasses}`}
+            className={`btn btn-secondary btn-outline ${horFlexClasses}`}
           >
             <ShowcaseIcon />
             Show Image
@@ -297,9 +293,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                     setSuggest(!suggest)
                     setEdit(false)
                   }}
-                  className={`daisy-btn ${
-                    suggest ? 'daisy-btn-neutral' : 'daisy-btn-primary'
-                  } daisy-btn-outline ${horFlexClasses}`}
+                  className={`btn ${
+                    suggest ? 'btn-neutral' : 'btn-primary'
+                  } btn-outline ${horFlexClasses}`}
                 >
                   {suggest ? <ResetIcon /> : <CuratedMeasurementsSetIcon />}
                   {suggest ? 'Cancel' : 'Suggest for curation'}
@@ -312,15 +308,12 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                       setEdit(false)
                       setSuggest(false)
                     }}
-                    className={`daisy-btn daisy-btn-neutral daisy-btn-outline ${horFlexClasses}`}
+                    className={`btn btn-neutral btn-outline ${horFlexClasses}`}
                   >
                     <ResetIcon />
                     Cancel
                   </button>
-                  <button
-                    onClick={save}
-                    className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
-                  >
+                  <button onClick={save} className={`btn btn-primary ${horFlexClasses}`}>
                     <UploadIcon />
                     Save measurements set
                   </button>
@@ -331,7 +324,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                     setEdit(true)
                     setSuggest(false)
                   }}
-                  className={`daisy-btn daisy-btn-primary ${horFlexClasses}`}
+                  className={`btn btn-primary ${horFlexClasses}`}
                 >
                   <EditIcon /> Edit measurements set
                 </button>
@@ -340,7 +333,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           )}
           {account.control > 1 && account?.compare ? (
             <button
-              className="daisy-btn daisy-btn-secondary btn-outline"
+              className="btn btn-secondary btn-outline"
               title="Validate measurements"
               onClick={() => {
                 setRender(!render)
@@ -354,11 +347,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             </button>
           ) : null}
           {account.control > 2 && mset.userUuid === account.uuid ? (
-            <button
-              className="daisy-btn daisy-btn-neutral"
-              title="Clone measurements set"
-              onClick={importSet}
-            >
+            <button className="btn btn-neutral" title="Clone measurements set" onClick={importSet}>
               <div className="flex flex-row gap-4 justify-between items-center w-full">
                 <CloneIcon />
                 Clone measurements set
@@ -410,10 +399,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                   ) : (
                     <NoIcon className="w-6 h-6 text-error" stroke={3} />
                   )}
-                  <button
-                    className="daisy-btn daisy-btn-secondary daisy-btn-sm"
-                    onClick={togglePublic}
-                  >
+                  <button className="btn btn-secondary btn-sm" onClick={togglePublic}>
                     Make {mset.public ? 'Private' : 'Public'}
                   </button>
                 </div>
@@ -609,7 +595,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
       ) : null}
       <button
         onClick={save}
-        className="daisy-btn daisy-btn-primary daisy-btn-lg flex flex-row items-center gap-4 mx-auto mt-8"
+        className="btn btn-primary btn-lg flex flex-row items-center gap-4 mx-auto mt-8"
       >
         <UploadIcon />
         Save Measurements Set
@@ -752,7 +738,7 @@ const SuggestCset = ({ mset, Link }) => {
       </Popout>
       <MarkdownInput label="Notes" current={notes} update={setNotes} valid={() => true} />
       <button
-        className="daisy-btn daisy-btn-primary w-full mt-4"
+        className="btn btn-primary w-full mt-4"
         disabled={!(missing.length === 0 && height.length > 1 && img.length > 0)}
         onClick={suggestSet}
       >
@@ -864,10 +850,7 @@ const RenderedCset = ({ mset, imperial }) => {
               also need adjustment, to get a perfect fit.
             </li>
           </ul>
-          <button
-            className={`daisy-btn daisy-btn-primary mt-4`}
-            onClick={() => setPreviewVisible(true)}
-          >
+          <button className={`btn btn-primary mt-4`} onClick={() => setPreviewVisible(true)}>
             <CompareIcon />I understand, render body preview
           </button>
         </>
@@ -924,7 +907,7 @@ export const NewSet = () => {
       />
       <div className="flex flex-row gap-2 items-center w-full mt-8 mb-2">
         <button
-          className="daisy-btn daisy-btn-primary grow capitalize"
+          className="btn btn-primary grow capitalize"
           disabled={name.length < 1}
           onClick={createSet}
         >

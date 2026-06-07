@@ -95,7 +95,7 @@ export const Bookmarks = () => {
     <div className="w-full">
       <p className="text-center md:text-right">
         <button
-          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:text-primary-content hover:no-underline"
+          className="btn btn-primary capitalize w-full md:w-auto hover:text-primary-content hover:no-underline"
           onClick={() =>
             setModal(
               <ModalWrapper
@@ -117,11 +117,7 @@ export const Bookmarks = () => {
         </button>
       </p>
       {bookmarks.length > 0 ? (
-        <button
-          className="daisy-btn daisy-btn-error"
-          onClick={removeSelectedBookmarks}
-          disabled={selCount < 1}
-        >
+        <button className="btn btn-error" onClick={removeSelectedBookmarks} disabled={selCount < 1}>
           <TrashIcon /> {selCount} Bookmarks
         </button>
       ) : null}
@@ -135,7 +131,7 @@ export const Bookmarks = () => {
                   <th className="text-base-300 text-base text-left w-8">
                     <input
                       type="checkbox"
-                      className="daisy-checkbox daisy-checkbox-secondary"
+                      className="checkbox checkbox-secondary"
                       onClick={toggleSelectAll}
                       checked={bookmarks.length === selCount}
                     />
@@ -153,7 +149,7 @@ export const Bookmarks = () => {
                         <input
                           type="checkbox"
                           checked={selected[bookmark.uuid] ? true : false}
-                          className="daisy-checkbox daisy-checkbox-secondary"
+                          className="checkbox checkbox-secondary"
                           onClick={() => toggleSelect(bookmark.uuid)}
                         />
                       </td>
@@ -235,7 +231,7 @@ const NewBookmark = ({ onCreated = false }) => {
       />
       <div className="flex flex-row gap-2 items-center w-full my-8">
         <button
-          className="daisy-btn daisy-btn-primary grow capitalize"
+          className="btn btn-primary grow capitalize"
           disabled={!(title.length > 0 && url.length > 0)}
           onClick={createBookmark}
         >
@@ -262,7 +258,7 @@ export const BookmarkButton = ({ slug, type, title }) => {
 
   return (
     <button
-      className={`daisy-btn daisy-btn-secondary daisy-btn-outline ${horFlexClasses}`}
+      className={`btn btn-secondary btn-outline ${horFlexClasses}`}
       onClick={() =>
         setModal(
           <ModalWrapper
@@ -321,7 +317,7 @@ const CreateBookmark = ({ type, title, slug }) => {
     <div className="mt-12">
       <h2>New bookmark</h2>
       <StringInput label="Title" current={name} update={setName} valid={notEmpty} labelBL={url} />
-      <button className="daisy-btn daisy-btn-primary w-full mt-4" onClick={bookmark}>
+      <button className="btn btn-primary w-full mt-4" onClick={bookmark}>
         Create bookmark
       </button>
     </div>

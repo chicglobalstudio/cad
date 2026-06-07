@@ -89,7 +89,7 @@ export const Sets = ({ Link = false }) => {
     <div className="max-w-7xl xl:pl-4">
       <p className="text-center md:text-right">
         <Link
-          className="daisy-btn daisy-btn-secondary capitalize w-full md:w-auto mr-2 hover:no-underline hover:text-primary-content no-hover-decoration"
+          className="btn btn-secondary capitalize w-full md:w-auto mr-2 hover:no-underline hover:text-primary-content no-hover-decoration"
           bottom
           primary
           href="/account/actions/import"
@@ -98,7 +98,7 @@ export const Sets = ({ Link = false }) => {
           <span className="text-secondary-content">Import Measurements Sets</span>
         </Link>
         <button
-          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:no-underline hover:text-primary-content"
+          className="btn btn-primary capitalize w-full md:w-auto hover:no-underline hover:text-primary-content"
           onClick={() =>
             setModal(
               <ModalWrapper keepOpenOnClick>
@@ -114,15 +114,11 @@ export const Sets = ({ Link = false }) => {
       <div className="flex flex-row gap-2 border-b-2 mb-4 pb-4 mt-8 h-14 items-center">
         <input
           type="checkbox"
-          className="daisy-checkbox daisy-checkbox-secondary"
+          className="checkbox checkbox-secondary"
           onClick={toggleSelectAll}
           checked={sets.length === selCount}
         />
-        <button
-          className="daisy-btn daisy-btn-error"
-          onClick={removeSelectedSets}
-          disabled={selCount < 1}
-        >
+        <button className="btn btn-error" onClick={removeSelectedSets} disabled={selCount < 1}>
           <TrashIcon /> {selCount} Measurements Sets
         </button>
       </div>
@@ -139,7 +135,7 @@ export const Sets = ({ Link = false }) => {
               <input
                 type="checkbox"
                 checked={selected[set.uuid] ? true : false}
-                className="daisy-checkbox daisy-checkbox-secondary"
+                className="checkbox checkbox-secondary"
                 onClick={() => toggleSelect(set.uuid)}
               />
             </label>

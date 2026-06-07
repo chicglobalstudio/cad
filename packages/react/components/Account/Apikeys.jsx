@@ -90,15 +90,11 @@ export const Apikeys = ({ Link = false }) => {
   return (
     <>
       <div className="flex flex-row flex-wrap gap-2 items-center justify-between mb-4">
-        <button
-          className="daisy-btn daisy-btn-error"
-          onClick={removeSelectedApikeys}
-          disabled={count < 1}
-        >
+        <button className="btn btn-error" onClick={removeSelectedApikeys} disabled={count < 1}>
           <TrashIcon /> {count} API Keys
         </button>
         <button
-          className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto hover:text-primary-content"
+          className="btn btn-primary capitalize w-full md:w-auto hover:text-primary-content"
           onClick={() =>
             setModal(
               <ModalWrapper keepOpenOnClick>
@@ -118,7 +114,7 @@ export const Apikeys = ({ Link = false }) => {
               <th className="">
                 <input
                   type="checkbox"
-                  className="daisy-checkbox daisy-checkbox-secondary"
+                  className="checkbox checkbox-secondary"
                   onClick={toggleAll}
                   checked={apikeys.length === count}
                 />
@@ -126,7 +122,7 @@ export const Apikeys = ({ Link = false }) => {
               {Object.keys(fields).map((field) => (
                 <th key={field}>
                   <button
-                    className="daisy-btn daisy-btn-link capitalize px-0 underline hover:decoration-4 decoration-2 text-secondary"
+                    className="btn btn-link capitalize px-0 underline hover:decoration-4 decoration-2 text-secondary"
                     onClick={() => (order === field ? setDesc(!desc) : setOrder(field))}
                   >
                     {fields[field]}{' '}
@@ -146,7 +142,7 @@ export const Apikeys = ({ Link = false }) => {
                   <input
                     type="checkbox"
                     checked={selection[apikey.id] ? true : false}
-                    className="daisy-checkbox daisy-checkbox-secondary"
+                    className="checkbox checkbox-secondary"
                     onClick={() => toggle(apikey.id)}
                   />
                 </td>
@@ -158,7 +154,7 @@ export const Apikeys = ({ Link = false }) => {
                   .map((field) => (
                     <td key={field} className="text-base font-medium">
                       <button
-                        className="daisy-btn daisy-btn-link text-secondary hover:decoration-4"
+                        className="btn btn-link text-secondary hover:decoration-4"
                         onClick={() =>
                           setModal(
                             <ModalWrapper>
@@ -260,7 +256,7 @@ const NewApikey = ({ onCreate = false }) => {
           />
           <div className="flex flex-row gap-2 items-center w-full my-8">
             <button
-              className="daisy-btn daisy-btn-primary capitalize w-full md:w-auto"
+              className="btn btn-primary capitalize w-full md:w-auto"
               disabled={name.length < 1}
               onClick={createKey}
             >
@@ -321,7 +317,7 @@ const ExpiryPicker = ({ expires, setExpires }) => {
           min="1"
           max={731}
           value={days}
-          className="daisy-range daisy-range-secondary w-full"
+          className="range range-secondary w-full"
           onChange={update}
         />
       </Fieldset>

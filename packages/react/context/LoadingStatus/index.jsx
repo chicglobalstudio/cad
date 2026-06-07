@@ -66,7 +66,7 @@ const LoadingStatus = ({ loadingStatus }) => {
 const LoadingProgress = ({ val = 0, max = 1, msg }) => (
   <div className="flex flex-col gap-2 w-full grow-0">
     {msg}
-    <progress className="daisy-progress text-info-content" value={val} max={max}></progress>
+    <progress className="progress text-info-content" value={val} max={max}></progress>
   </div>
 )
 

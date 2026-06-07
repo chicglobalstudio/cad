@@ -66,7 +66,7 @@ export const KeyVal = ({
 
   return onClick === false ? (
     <button
-      className="daisy-btn-ghost p-0 hover:cursor-pointer"
+      className="btn-ghost p-0 hover:cursor-pointer"
       onClick={() => {
         copyToClipboard(copyVal ? copyVal : val)
         handleCopied(setCopied, setLoadingStatus, copyKey ? copyKey : k)
@@ -75,10 +75,7 @@ export const KeyVal = ({
       {inner}
     </button>
   ) : (
-    <button
-      className="daisy-btn-ghost p-0"
-      onClick={typeof onClick === 'function' ? onClick : null}
-    >
+    <button className="btn-ghost p-0" onClick={typeof onClick === 'function' ? onClick : null}>
       {inner}
     </button>
   )
@@ -108,7 +105,7 @@ const LinkKeyVal = ({
     </>
   )
   const linkProps = {
-    className: 'daisy-btn-ghost p-0 hover:no-underline hover:bg-transparent',
+    className: 'btn-ghost p-0 hover:no-underline hover:bg-transparent',
     href: href,
   }
 
