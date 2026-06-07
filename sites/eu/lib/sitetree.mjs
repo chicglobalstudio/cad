@@ -15,6 +15,7 @@ const siteStructure = {
   '/showcase': 'Showcase',
   '/blog': 'Blog',
   '/editor': 'Editor',
+  '/newsletter': 'Newsletter',
   ...designTree,
   ...blogTree,
   ...showcaseTree,
@@ -43,7 +44,7 @@ function buildTree(structure) {
       if (!node.children[part]) {
         node.children[part] = {
           section: parts[0],
-          title: structure[currentPath] || 'FIXME: No title',
+          title: structure[currentPath] || 'FIXME: No title for ' + currentPath,
           path,
           children: {},
         }

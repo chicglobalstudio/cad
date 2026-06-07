@@ -67,11 +67,17 @@ export const NewsletterSignup = ({ Link = false, noP = false, noTitle = false, n
         </>
       ) : (
         <>
-          {noTitle ? null : <h4>Subcribe to the FreeSewing newsletter</h4>}
+          {noTitle ? null : (
+            <h4>{unsubscribe ? 'Unsubscribe from' : 'Subscribe to'} the FreeSewing newsletter</h4>
+          )}
           {noP ? null : (
             <p>
-              Subscribe to our newsletter and once every 3 months you will receive an email from us
-              with honest wholesome content. No tracking, no ads, no nonsense.
+              {unsubscribe
+                ? 'Enter your email below and we will no longer send you the FreeSewing newsletter.'
+                : [
+                    'Subscribe to our newsletter and once every 3 months you will receive an email from',
+                    'us with honest wholesome content. No tracking, no ads, no nonsense.',
+                  ].join(' ')}
             </p>
           )}
           <EmailInput
@@ -105,7 +111,7 @@ export const NewsletterSignup = ({ Link = false, noP = false, noTitle = false, n
             valid={validateEmail}
           />
           <button
-            className="btn btn-primary w-full"
+            className="btn btn-primary w-full mt-4"
             disabled={!validateEmail(email)}
             onClick={subscribe}
           >

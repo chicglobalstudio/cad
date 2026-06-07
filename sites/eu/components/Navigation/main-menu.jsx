@@ -10,6 +10,7 @@ import {
   OptionsIcon,
   RssIcon,
   ShowcaseIcon,
+  NewsletterIcon,
 } from '@freesewing/react/components/Icon'
 
 // Base classes for navigation links
@@ -21,11 +22,20 @@ const navClasses = [
 /**
  * This is the MainMenu component that renders the main navigation menu
  *
+ * Note that we only allow a top-level entry for the following pages:
+ *   - /designs
+ *   - /docs
+ *   - /showcase
+ *   - /blog
+ *   - /editor
+ *
  * @component
  * @returns {JSX.Element}
  */
 export const MainMenu = () =>
-  Object.entries(siteTree).map(([path, page]) => <MainMenuTopLevelItem page={page} key={path} />)
+  Object.entries(siteTree)
+    .filter(([path, page]) => ['designs', 'docs', 'showcase', 'blog', 'editor'].includes(path))
+    .map(([path, page]) => <MainMenuTopLevelItem page={page} key={path} />)
 
 /**
  * This renders the top-level links in the main menu
@@ -160,6 +170,7 @@ export const AutoPageIcon = ({ path, ...props }) => {
   if (path.startsWith('/showcase')) return <ShowcaseIcon {...props} />
   if (path.startsWith('/blog')) return <RssIcon {...props} />
   if (path.startsWith('/editor')) return <OptionsIcon {...props} />
+  if (path.startsWith('/newsletter')) return <NewsletterIcon {...props} />
 
   return <FreeSewingIcon {...props} />
 }

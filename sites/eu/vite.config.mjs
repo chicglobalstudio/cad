@@ -126,15 +126,6 @@ const config = {
       prebuild: resolve('./prebuild'),
       showcase: resolve('./showcase'),
       site: resolve('./'),
-      //MDX components shims
-      //'@theme/MDXComponents/Code': resolve(__dirname, 'src/components/mdx/code.jsx'),
-      //'@theme/MDXComponents/A': resolve(__dirname, 'src/components/mdx/a.jsx'),
-      //'@theme/MDXComponents/Pre': resolve(__dirname, 'src/components/mdx/pre.jsx'),
-      //'@theme/MDXComponents/Details': resolve(__dirname, 'src/components/mdx/details.jsx'),
-      //'@theme/MDXComponents/Heading': resolve(__dirname, 'src/components/mdx/heading.jsx'),
-      //'@theme/MDXComponents/Ul': resolve(__dirname, 'src/components/mdx/ul.jsx'),
-      //'@theme/MDXComponents/Li': resolve(__dirname, 'src/components/mdx/li.jsx'),
-      //'@theme/MDXComponents/Img': resolve(__dirname, 'src/components/mdx/img.jsx'),
     },
     // Follow symlinks
     preserveSymlinks: false,
@@ -150,6 +141,7 @@ const config = {
         '.mjs': 'jsx',
         '.js': 'jsx',
       },
+      //include: ['react', 'react-dom', 'react-router'],
     },
   },
   server: {
@@ -161,6 +153,62 @@ const config = {
   },
   build: {
     outDir: 'build',
+    // Warn at 1.5 MB as the bundle is sizable
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        // We control chunking here for the best results
+        manualChunks(id) {
+          // Split larger libraries into their own chunks
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/'))
+            return 'react'
+          if (id.includes('node_modules/react-router/')) return 'router'
+          if (id.includes('node_modules/echarts')) return 'echarts'
+          if (id.includes('node_modules/@tanstack/react-query/')) return 'query'
+
+          // Keep component groups together in their own chunks
+          for (const entry of components) {
+            if (id.includes(`components/${entry}`)) return entry.toLowerCase()
+          }
+
+          // Keep hook groups together in their own chunks
+          for (const entry of hooks) {
+            if (id.includes(`hooks/${entry}`)) return entry.toLowerCase()
+          }
+
+          // Split i18n translations - these are pure data, large, and cacheable
+          if (id.includes('@freesewing/i18n') || id.includes('/packages/i18n/')) return 'fs-i18n'
+
+          // Split @freesewing/react library internals
+          if (id.includes('@freesewing/react') || id.includes('/packages/react/')) {
+            // API client / backend hook - large, standalone
+            if (id.includes('hooks/useBackend') || id.includes('lib/RestClient'))
+              return 'fs-backend'
+
+            // Context providers
+            if (id.includes('/context/')) return 'fs-context'
+
+            // Remaining hooks
+            if (id.includes('/hooks/')) return 'fs-hooks'
+
+            // Heavy/optional components that are rarely needed together
+            if (id.includes('components/Editor')) return 'fs-editor'
+            if (id.includes('components/Admin')) return 'fs-admin'
+            if (id.includes('components/DiffViewer')) return 'fs-diff'
+            // probably already split via echarts node_module
+            if (id.includes('components/Echart')) return 'fs-echart'
+
+            // Split components further
+            if (id.includes('/packages/react/components/')) {
+              return `fs-` + id.split('/packages/react/components/').pop().split('/')[0]
+            }
+
+            // Everything else from the package goes to a shared base chunk
+            return 'fs-react'
+          }
+        },
+      },
+    },
   },
 }
 

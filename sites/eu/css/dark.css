@@ -3,7 +3,7 @@
   default: false;
   prefersdark: true;
   color-scheme: dark;
-  fontfamily: 'system-ui, sans-serif';
+  font-family: 'system-ui, sans-serif';
 
   --color-base-100: #1c0000;
   --color-base-200: #271616;
