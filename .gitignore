@@ -71,6 +71,9 @@ sites/org/src/lib/designinfo.mjs
 sites/eu/src/lib/*
 sites/eu/design-examples.mjs
 sites/eu/src/routes.jsx
+sites/eu/mdx/docs/designs/*/options/index.mdx
+sites/eu/mdx/designs/*.mdx
+!sites/eu/mdx/designs/index.mdx
 
 # Org prebuild artifacts
 sites/org/src/lib/designs.mjs

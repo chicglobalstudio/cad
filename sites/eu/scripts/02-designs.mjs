@@ -111,8 +111,7 @@ import { PageWrapper } from 'components/Layout'
 import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
 import { DesignExamples } from 'components/Examples'
-{/* prettier-ignore */}
-import Notes from 'docs/designs/${design}/_notes.mdx'
+import Notes from 'docs/designs/${design}/notes.mdx'
 
 <PageWrapper title="${i18n[design].en.t}" wide>
 
