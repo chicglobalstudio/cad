@@ -33,6 +33,7 @@ const components = [
   'Examples',
   'Layout',
   'Link',
+  'Mdx',
   'Navigation',
   'Newsletter',
   'Post',
@@ -96,6 +97,7 @@ const config = {
         remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkSmartypants],
         //rehypePlugins: [],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
+        providerInputSource: '@mdx-js/react',
       }),
     },
     // React plugin handles .jsx/.tsx natively

@@ -150,3 +150,12 @@ export const PostWrapper = ({ children, ...props }) => {
     </div>
   )
 }
+
+export const MdxWrapper = ({ children, ...props }) => {
+  return (
+    <div>
+      <pre>{JSON.stringify(props, null, 2)}</pre>
+      {props.children}
+    </div>
+  )
+}

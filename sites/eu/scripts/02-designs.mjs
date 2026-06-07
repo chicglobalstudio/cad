@@ -217,7 +217,8 @@ async function generateDesignsDocs() {
         fs.writeFileSync(`${dir}/index.mdx`, content.join('\n'))
       }
       fs.writeFileSync(`./mdx/designs/${name}.mdx`, designPageTemplate(name))
-      fs.writeFileSync(`./prebuild/design-routes.json`, JSON.stringify(routing, null, 2))
+      // Handled by the MDX script
+      //fs.writeFileSync(`./prebuild/design-routes.json`, JSON.stringify(routing, null, 2))
     }
   }
 }

@@ -1,5 +1,7 @@
-import React from 'react'
-export default function Heading({ as: Tag = 'h2', id, children, ...props }) {
+/**
+ * Heading with anchor link
+ */
+export const Heading = ({ as: Tag = 'h2', id, children, ...props }) => {
   if (!id) return <Tag {...props}>{children}</Tag>
   return (
     <Tag id={id} {...props}>

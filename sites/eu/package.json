@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm run prebuild && vite",
     "build": "vite build",
-    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/prebuild-step4.mjs && node scripts/05*",
+    "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/04* && node scripts/05*",
     "lint": "npx eslint 'src/**.jsx'",
     "prettier": "npx prettier --write .",
     "preview": "vite preview"
@@ -23,7 +23,7 @@
     "@freesewing/plugin-ringsector": "file:../../plugins/plugin-ringsector",
     "@freesewing/react": "file:../../packages/react",
     "@freesewing/utils": "file:../../packages/utils",
-    "@mdx-js/react": "^3.0.0",
+    "@mdx-js/react": "^3.1.1",
     "@n8tb1t/use-scroll-position": "^4.0.0",
     "clsx": "^2.0.0",
     "js-yaml": "^4.1.0",

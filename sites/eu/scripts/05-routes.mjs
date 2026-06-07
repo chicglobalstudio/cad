@@ -1,8 +1,8 @@
 import fs from 'fs'
-import designRoutes from '../prebuild/design-routes.json' with { type: 'json' }
 import blogRoutes from '../prebuild/blog-routes.json' with { type: 'json' }
 import showcaseRoutes from '../prebuild/showcase-routes.json' with { type: 'json' }
 import newsletterRoutes from '../prebuild/newsletter-routes.json' with { type: 'json' }
+import mdxRoutes from '../prebuild/mdx-routes.json' with { type: 'json' }
 import { tags as showcaseTags } from '../prebuild/showcase-tags.mjs'
 
 // Non-dynamic pages/routes
@@ -62,6 +62,7 @@ import { PageWrapper } from 'components/Layout'
 import { BlogPost } from 'components/Blog'
 import { ShowcasePost } from 'components/Showcase'
 import { NewsletterPost } from 'components/Newsletter'
+import { MdxWrapper } from 'components/Mdx'
 import { DesignIcon } from '@freesewing/react/components/Icon'
 
 /*
@@ -106,20 +107,22 @@ function generateRoutes() {
 
   // Cycle through pages to generate import code
   for (const [Name, path] of Object.entries({
-    ...designRoutes.pages,
+    //...designRoutes.pages,
     ...blogRoutes.pages,
     ...showcaseRoutes.pages,
     ...newsletterRoutes.pages,
+    ...mdxRoutes.pages,
   })) {
     all.pages.push(`const ${Name} = page(() => import("${path}"))`)
   }
 
   // Cycle through elements to generate routing entries
   for (const route of Object.values({
-    ...designRoutes.routes,
+    //...designRoutes.routes,
     ...blogRoutes.routes,
     ...showcaseRoutes.routes,
     ...newsletterRoutes.routes,
+    ...mdxRoutes.routes,
   }))
     all.routes.push(route)
 

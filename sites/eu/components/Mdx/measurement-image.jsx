@@ -1,10 +1,8 @@
-import React from 'react'
 import { useLocation } from 'react-router'
 import { measurements } from '@freesewing/i18n'
-import Tabs from '../tabs.jsx'
-import TabItem from '../tab-item.jsx'
-import { images as sarahImages } from '@site/src/theme/MDXComponents/sarah/index.mjs'
-import { images as timImages } from '@site/src/theme/MDXComponents/tim/index.mjs'
+import { Tab, Tabs } from '@freesewing/react/components/Tab'
+import { images as sarahImages } from 'lib/sarah/index.mjs'
+import { images as timImages } from 'lib/tim/index.mjs'
 
 const seated = ['crotchdepth']
 
