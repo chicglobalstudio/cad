@@ -51,12 +51,13 @@ const mdxComponents = {
   MeasurementImage,
   Popout,
   YouTube,
+  // For JS links
+  Link,
 }
 
-// The Mdx wrapper
-const MdxWrapper = ({ children }) => (
-  <MdxProvider components={mdxComponents}>{children}</MdxProvider>
+// Export the Mdx wrapper
+export const MdxWrapper = ({ children }) => (
+  <MDXProvider components={mdxComponents}>
+    <div className="prose">{children}</div>
+  </MDXProvider>
 )
-
-// Named exports
-export { MdxWrapper, mdxComponents, Example, Legend, MeasurementImage, Term, YouTube }

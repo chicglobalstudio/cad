@@ -97,7 +97,7 @@ const config = {
         remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkSmartypants],
         //rehypePlugins: [],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
-        providerInputSource: '@mdx-js/react',
+        providerImportSource: '@mdx-js/react',
       }),
     },
     // React plugin handles .jsx/.tsx natively

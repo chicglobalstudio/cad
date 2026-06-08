@@ -25,7 +25,7 @@ export const MeasurementImage = (props) => {
 
   const mappedMeasurement = measurements[caseMap[m]]
   if (!m || !mappedMeasurement) {
-    return <p className="tw:text-error tw:text-sm">Unable to match "{m}" to a measurement</p>
+    return <p className="text-error text-sm">Unable to match "{m}" to a measurement</p>
   }
 
   const pose = seated.includes(m) ? 'seated' : 'standing'
@@ -34,29 +34,35 @@ export const MeasurementImage = (props) => {
   const timImg = timImages[m]
 
   if (!sarahImg || !timImg) {
-    return <p className="tw:text-warning tw:text-sm">No measurement image available for "{m}"</p>
+    return <p className="text-warning text-sm">No measurement image available for "{m}"</p>
   }
 
   return (
-    <Tabs>
-      <TabItem value="sarah" label="Sarah">
+    <Tabs tabs="sara, tim">
+      <Tab>
         <img
           height={sarahImg.height}
           width={sarahImg.width}
           src={sarahImg.src || sarahImg}
           alt={mappedMeasurement}
-          style={{ ...style, backgroundImage: `url(/img/sarah-${pose}.jpg)` }}
+          style={{
+            ...style,
+            backgroundImage: `url(https://cdn.freesewing.eu/ui/sarah-${pose}.webp)`,
+          }}
         />
-      </TabItem>
-      <TabItem value="tim" label="Tim">
+      </Tab>
+      <Tab>
         <img
           height={timImg.height}
           width={timImg.width}
           src={timImg.src || timImg}
           alt={mappedMeasurement}
-          style={{ ...style, backgroundImage: `url(/img/tim-${pose}.jpg)` }}
+          style={{
+            ...style,
+            backgroundImage: `url(https://cdn.freesewing.eu/ui/tim-${pose}.webp)`,
+          }}
         />
-      </TabItem>
+      </Tab>
     </Tabs>
   )
 }

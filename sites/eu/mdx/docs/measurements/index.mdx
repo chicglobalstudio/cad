@@ -4,19 +4,13 @@ title: Measurements we use
 
 import { measurements } from '@freesewing/config'
 import { measurements as translations } from '@freesewing/i18n'
-import { Link } from '@components/Link'
 
 Documentation for all measurements used by FreeSewing designs:
 
-<ul className="tw:list-disc">
+<ul>
   {measurements.map((m) => (
-    <li key={m} className="tw:list-disc">
-      <Link
-        href={`/docs/measurements/${m.toLowerCase()}`}
-        className="tw:capitalize tw:font-medium tw:underline tw:decoration-2 tw:hover:decoration-4"
-      >
-        {translations[m]}
-      </Link>
+    <li key={m}>
+      <Link href={`/docs/measurements/${m.toLowerCase()}`}>{translations[m]}</Link>
     </li>
   ))}
 </ul>
