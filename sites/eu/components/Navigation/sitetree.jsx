@@ -1,0 +1,112 @@
+// Dependencies
+import { linkClasses } from '@freesewing/utils'
+import { siteTree } from 'lib/sitetree.mjs'
+import { orderBy } from '@freesewing/utils'
+// Components
+import { Link } from 'components/Link'
+import { CircleIcon, RightIcon } from '@freesewing/react/components/Icon'
+
+/**
+ * This SiteTree component shows a nested list of the page's sitetree object (site structure)
+ *
+ * @component
+ * @param {object} props - All React props
+ * @param {string} [props.from = ''] - Set this to a page path to not start at the top of the tree (subpages of a given page)
+ * @param {number} [props.depth = 0] - This is a guardrail to protect against endless loops when siteTree in incorrectly pruned
+ * @returns {JSX.Element}
+ */
+export const SiteTree = ({ from = '', depth = 0 }) => {
+  const tree = from ? pruneSiteTree(from) : siteTree
+
+  // Guard against endless loops
+  if (depth > 5) return <p>Navigation depth exceeded</p>
+
+  // Order entries alphabetically by title
+  const ordered = orderBy(tree, 'title')
+
+  return (
+    <ul className="list list-disc ml-4">
+      {ordered.map((data) => (
+        <li key={data.id}>
+          {Object.keys(data.children).length > 0 ? (
+            <>
+              <Link href={`${from}/${data.id}`}>{data.title}</Link>
+              <SiteTree tree={data.children} from={`${from}/${data.id}`} depth={depth + 1} />
+            </>
+          ) : (
+            <Link href={`${from}/${data.id}`}>{data.title}</Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * This SiteTree component shows a collapsible list of the page's sitetree object (site structure)
+ *
+ * @component
+ * @param {object} props - All React props
+ * @param {string} [props.from = ''] - Set this to a page path to not start at the top of the tree (subpages of a given page)
+ * @param {number} [props.depth = 0] - This is a guardrail to protect against endless loops when siteTree in incorrectly pruned
+ * @returns {JSX.Element}
+ */
+export const SiteTreeNav = ({ from = '', depth = 0 }) => {
+  const tree = from ? pruneSiteTree(from) : siteTree
+
+  if (depth > 5) return <p>depth exceeded</p>
+
+  // Order entries alphabetically by title
+  const ordered = orderBy(tree, 'title')
+
+  return (
+    <ul className={depth === 0 ? 'list-none' : 'list-none ml-4'}>
+      {ordered.map((data) => {
+        const href = `${from}/${data.id}`
+        const hasChildren = Object.keys(data.children).length > 0
+
+        return (
+          <li key={data.id}>
+            {hasChildren ? (
+              <details className="[&[open]>summary_.icon]:rotate-90 [&>summary:hover_.icon]:rotate-15">
+                <summary className="flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary rounded px-1 -ml-1 hover:bg-secondary/10">
+                  <RightIcon className="w-5 h-5 shrink-0 transition-transform duration-200" />
+                  {/* We stop propagation here so clicking the link does not toggle the details tag */}
+                  <Link
+                    href={href}
+                    onClick={(e) => e.stopPropagation()}
+                    className={`${linkClasses} font-medium`}
+                  >
+                    {data.title}
+                  </Link>
+                </summary>
+                <SiteTreeNav from={href} depth={depth + 1} />
+              </details>
+            ) : (
+              <div className="flex items-center gap-1 p-0 -ml-2">
+                <span className="w-4 h-4 shrink-0" />
+                <span className="-ml-1 font-black">&middot;</span>
+                <Link
+                  href={href}
+                  className={`${linkClasses} hover:bg-secondary/10 block w-full py-0.5 px-2 rounded font-medium`}
+                >
+                  {data.title}
+                </Link>
+              </div>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+// Helper method to prune the siteTree object
+const pruneSiteTree = (from) => {
+  const hops = from.split('/').filter(Boolean)
+  let tree = siteTree
+  console.log(hops)
+  for (const hop of hops) tree = tree[hop]?.children || {}
+
+  return tree
+}

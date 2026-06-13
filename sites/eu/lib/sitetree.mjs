@@ -51,6 +51,7 @@ function buildTree(structure) {
           section: parts[0],
           title: structure[currentPath] || 'FIXME: No title for ' + currentPath,
           path,
+          id: part,
           children: {},
         }
       }

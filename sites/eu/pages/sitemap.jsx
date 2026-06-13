@@ -1,10 +1,10 @@
 // Dependencies
-import { siteTree, pageCount } from 'lib/sitetree.mjs'
+import { pageCount } from 'lib/sitetree.mjs'
 // Components
-import { Link } from 'components/Link'
 import { PageWrapper } from 'components/Layout'
 import { BookmarkIcon } from '@freesewing/react/components/Icon'
 import { Popout } from '@freesewing/react/components/Popout'
+import { SiteTreeNav } from 'components/Navigation'
 
 export default function SitemapPage() {
   return (
@@ -12,24 +12,7 @@ export default function SitemapPage() {
       <Popout title="Can't find your way?">
         <p>The list below includes all {pageCount} pages that make up the FreeSewing.eu website.</p>
       </Popout>
-      <ShowBranch tree={siteTree} />
+      <SiteTreeNav />
     </PageWrapper>
   )
 }
-
-const ShowBranch = ({ tree, prefix = '' }) => (
-  <ul className="list list-disc ml-4">
-    {Object.entries(tree).map(([id, data]) => (
-      <li key={id}>
-        {Object.keys(data.children).length > 0 ? (
-          <>
-            <Link href={`${prefix}/${id}`}>{data.title}</Link>
-            <ShowBranch tree={data.children} prefix={`${prefix}/${id}`} />
-          </>
-        ) : (
-          <Link href={`${prefix}/${id}`}>{data.title}</Link>
-        )}
-      </li>
-    ))}
-  </ul>
-)
