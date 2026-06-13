@@ -69,19 +69,45 @@ function writeMdxFrontmatter(frontmatter) {
  */
 const ensureKeywordImports = async (type, entries) => {
   const data = []
+  const imports = []
+  const lut = []
   for (const [file, entry] of Object.entries(entries)) {
     const key = entry.urlPath.split('/').pop()
+    const ikey = key.split('-').join('_')
     data.push(
       `  "${key.split('-').join(' ').toLowerCase()}": { ` +
         `title: "${entry.frontmatter.title}", ` +
         `aliases: ${entry.frontmatter.aliases ? JSON.stringify(entry.frontmatter.aliases) : '[]'}, ` +
-        `url: "${entry.urlPath}" }`
+        `url: "${entry.urlPath}", ` +
+        `key: "${ikey}" }`
     )
+    imports.push(`import ${ikey} from "${file}"`)
+    lut.push(`  "${ikey}": ${ikey},`)
   }
 
   fs.writeFileSync(
     `./prebuild/${type}.mjs`,
     header + '\n' + `export const ${type} = {` + '\n' + data.join(',\n') + '\n}\n'
+  )
+  fs.writeFileSync(
+    `./prebuild/${capitalize(type)}.jsx`,
+    header +
+      '\n' +
+      imports.join('\n') +
+      `
+
+const jargonLut = {
+${lut.join('\n')}
+}
+
+const Null = () => null
+
+export const Jargon = ({ term }) => {
+  const Component = jargonLut[term.toLowerCase()] || Null
+
+  return <Component />
+}
+`
   )
 }
 

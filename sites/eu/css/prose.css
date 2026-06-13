@@ -43,3 +43,19 @@
   font-weight: 900;
   text-transform: uppercase;
 }
+
+/* Anchor links for titles */
+a.anchor {
+  text-decoration: none;
+  color: currentColor;
+}
+a.anchor:hover {
+  color: var(--color-secondary);
+}
+
+/* Back to top markers */
+/* Hide them unless it's a heading directly in the .props block */
+.prose > div a.totop,
+.in-modal .prose a.totop {
+  display: none;
+}

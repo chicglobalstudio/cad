@@ -18,6 +18,7 @@ import remarkFrontmatter from 'remark-frontmatter'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkSmartypants from 'remark-smartypants'
+import { remarkHeadingId } from 'remark-custom-heading-id'
 
 // Recma plugins
 import recmaIsMDXComponent from 'recma-mdx-is-mdx-component'
@@ -45,7 +46,7 @@ const context = []
 // The vite config object
 const config = {
   plugins: [
-    // We pre-process MDX files to handle Docusaurus-specific syntax
+    // We pre-process MDX files to handle legacy Docusaurus-specific syntax
     {
       name: 'docusaurus-mdx-compat',
       enforce: 'pre',
@@ -53,39 +54,8 @@ const config = {
         if (!id.endsWith('.mdx') && !id.endsWith('.md')) return null
         let processed = code
 
-        // 1. Extract frontmatter using gray-matter (more lenient than strict yaml)
-        //    and inject it as an ESM export so components can access it
-        let frontmatterData = {}
-        try {
-          const parsed = matter(processed)
-          frontmatterData = parsed.data || {}
-        } catch (err) {
-          // ignore frontmatter parse errors but log them
-          console.warn('Frontmatter parse error:', id, err)
-        }
-        const frontmatterExport = `export const frontmatter = ${JSON.stringify(frontmatterData)}\nexport const frontMatter = frontmatter\n\n`
-
-        // 2. Remove HTML comments (not valid in MDX; use {/* */} style)
-        processed = processed.replace(/<!--[\s\S]*?-->/g, '')
-
-        // 3. Strip Docusaurus-style heading IDs: {#some-id} or {#id) (typo)
-        processed = processed.replace(/\{#[\w-]+[}\)]/g, '')
-
-        // 4. Convert Docusaurus :::type ::: blocks to <Popout> JSX
+        // Convert Docusaurus :::type ::: blocks to <Popout> JSX
         processed = convertPopouts(processed)
-
-        // 5. Prepend the frontmatter export (after the YAML block so remark-frontmatter strips it)
-        //    We insert it after the closing --- of the frontmatter
-        const frontmatterEnd = processed.indexOf('\n---\n', 3)
-        if (frontmatterEnd !== -1) {
-          processed =
-            processed.slice(0, frontmatterEnd + 5) +
-            //frontmatterExport +
-            processed.slice(frontmatterEnd + 5)
-        } else {
-          // FIXME: Results in double frontmatter export
-          //processed = frontmatterExport + processed
-        }
 
         return { code: processed, map: null }
       },
@@ -94,28 +64,24 @@ const config = {
     {
       enforce: 'pre',
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm, remarkSmartypants],
+        remarkPlugins: [
+          remarkFrontmatter,
+          remarkMdxFrontmatter,
+          remarkGfm,
+          remarkSmartypants,
+          remarkHeadingId,
+        ],
         //rehypePlugins: [],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
         providerImportSource: '@mdx-js/react',
       }),
-    },
-    // React plugin handles .jsx/.tsx natively
-    //react(),
-    // Transform JSX in .js and .mjs files (org components use JSX with non-jsx extension)
-    {
-      name: 'jsx-in-js',
-      async transform(code, id) {
-        if (!/\.(js|mjs)$/.test(id) || id.includes('vite.config')) return null
-        if (!code.includes('<') || !/[A-Z<]/.test(code)) return null
-        return transformWithEsbuild(code, id, { loader: 'jsx' })
-      },
     },
     // React for various extentions
     react({ include: /\.(jsx|js|mjs|mdx|md|tsx|ts)$/ }),
     tailwindcss(),
   ],
   resolve: {
+    dedupe: ['@mdx-js/react', 'react', 'react-dom'],
     // Import aliases
     alias: {
       blog: resolve('./blog'),

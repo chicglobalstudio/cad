@@ -3,18 +3,19 @@ import { ModalContext } from '@freesewing/react/context/Modal'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { linkClasses } from '@freesewing/utils'
 import { jargon } from 'prebuild/jargon.mjs'
+import { terminology } from 'prebuild/terminology.mjs'
+import { Jargon } from 'prebuild/Jargon.jsx'
+const findJargon = (text) => findTerm(text, jargon)
+const findTerminology = (text) => findTerm(text, terminology)
+import { MdxWrapper } from './wrapper.jsx'
 
-function findTerm(jargon, terminology, text) {
-  if (typeof text !== 'string') return false
+function findTerm(text, data) {
+  if (typeof text !== 'string') text = `${text}`
   const lower = text.toLowerCase()
 
-  if (jargon[lower]) return jargon[lower]
-  if (terminology[lower]) return terminology[lower]
+  if (data[lower]) return data[lower]
 
-  for (const val of Object.values(jargon)) {
-    if (val.aliases?.includes(lower)) return val
-  }
-  for (const val of Object.values(terminology)) {
+  for (const val of Object.values(data)) {
     if (val.aliases?.includes(lower)) return val
   }
 
@@ -22,12 +23,13 @@ function findTerm(jargon, terminology, text) {
 }
 
 const JargonModal = ({ term }) => {
-  const Content = term.content
   return (
     <ModalWrapper wide keepOpenOnClick>
-      <div>
-        <h2>{term.title}</h2>
-        {Content && <Content />}
+      <div className="in-modal">
+        <h1>{term.title}</h1>
+        <MdxWrapper>
+          <Jargon term={term.key} />
+        </MdxWrapper>
       </div>
     </ModalWrapper>
   )
@@ -35,27 +37,27 @@ const JargonModal = ({ term }) => {
 
 export const Term = ({ children }) => {
   const { setModal } = useContext(ModalContext)
-  const [term, setTerm] = useState(undefined) // undefined = not loaded yet
 
-  // Not loaded yet or not a term — render as regular em
-  if (!term) return <em>{children}</em>
-
-  const className = `${linkClasses} tw:underline tw:decoration-dashed tw:hover:decoration-3 tw:hover:decoration-solid tw:cursor-help`
-
-  if (term.content) {
+  const className = `${linkClasses} underline decoration-dashed hover:decoration-3 hover:decoration-solid cursor-help`
+  // Is it a jargon term?
+  let term = findJargon(children)
+  if (term)
     return (
       <button onClick={() => setModal(<JargonModal term={term} />)} className={className}>
-        {children}{' '}
-        <span className="tw:inline-block tw:-translate-y-2 tw:-translate-x-0.5 tw:font-bold tw:text-sm">
-          ?
-        </span>
+        <em>{children}</em>{' '}
+        <span className="inline-block -translate-y-2 -translate-x-0.5 font-bold text-sm">?</span>
       </button>
     )
-  }
 
-  return (
-    <a href={term.url} title={term.title} className={className}>
-      {term.title}
-    </a>
-  )
+  // Is it terminology?
+  term = findTerminology(children)
+  if (term)
+    return (
+      <a href={term.url} title={term.title}>
+        {children}
+      </a>
+    )
+
+  // It's just an em tag
+  return <em>{children}</em>
 }
