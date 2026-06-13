@@ -319,9 +319,10 @@ const noExample =
  * @param {object} props - All component props
  * @param {React.Component} props.Link - A framework specific Link component for client-side routing
  * @param {string} props.design - The name/id of the design
+ * @param {boolean} props.isLocal - True when this is rendered on the design documentation page,making anchor links local
  * @returns {JSX.Element}
  */
-export const DesignInfo = ({ Link = false, design = false }) => {
+export const DesignInfo = ({ Link = false, design = false, isLocal = false }) => {
   if (!Link) Link = WebLink
 
   // State
@@ -375,23 +376,29 @@ export const DesignInfo = ({ Link = false, design = false }) => {
           <h5 className="-mb-6">Documentation</h5>
           <ul className="font-medium text-lg">
             <li>
-              <Link href={`/docs/designs/${design}`}>{meta.name || design} documentation</Link>
+              {isLocal ? (
+                <a href="#top">{meta.name || design} documentation</a>
+              ) : (
+                <Link href={`/docs/designs/${design}`}>{meta.name || design} documentation</Link>
+              )}
             </li>
             <li>
               <Link href={`/showcase/tags/${design}`}>Examples</Link>
             </li>
-            <li>
-              <Link href={`/docs/designs/${design}/#notes`}>Designer Notes</Link>
-            </li>
-            <li>
-              <Link href={`/docs/designs/${design}/#needs`}>What You Need</Link>
-            </li>
-            <li>
-              <Link href={`/docs/designs/${design}/#fabric`}>Fabric Options</Link>
-            </li>
-            <li>
-              <Link href={`/docs/designs/${design}/#cutting`}>Cutting Instructions</Link>
-            </li>
+            {Object.entries({
+              notes: 'Designer Notes',
+              needs: 'What You Need',
+              fabric: 'Fabric Options',
+              cutting: 'Cutting Instructions',
+            }).map(([anchor, title]) => (
+              <li key={anchor}>
+                {isLocal ? (
+                  <a href={`#${anchor}`}>{title}</a>
+                ) : (
+                  <Link href={`/docs/designs/${design}/#${anchor}`}>{title}</Link>
+                )}
+              </li>
+            ))}
             <li>
               <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>
             </li>

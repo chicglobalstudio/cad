@@ -1,16 +1,14 @@
 ---
 title: "Aaron: FreeSewing's Aaron A-Shirt"
-sidebar_label: Aaron A-Shirt
+menuTitle: Aaron A-Shirt
 ---
 
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
 import { DesignInfo } from '@freesewing/react/components/Collection'
 import { MiniTip } from '@freesewing/react/components/Mini'
-import Notes from '@docs/designs/aaron/_notes.mdx'
+import { Link } from 'components/Link'
+import Notes from './notes.mdx'
 
-<DocusaurusDoc>
-  <DesignInfo design="aaron" noDocsLink />
-</DocusaurusDoc>
+<DesignInfo design="aaron" isLocal Link={Link} />
 
 ## Designer Notes {#notes}
 
