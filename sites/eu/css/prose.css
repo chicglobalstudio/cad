@@ -23,8 +23,16 @@
 .prose ol {
   list-style-type: decimal;
 }
-.prose ul > li > ul {
+.prose ul li ul {
   margin: 0 1rem;
+}
+.prose > ul.sitetreenav {
+  list-style: none;
+  margin-left: 0;
+}
+.prose ul.sitetreenav li ul {
+  list-style: none;
+  margin-left: 0.5rem;
 }
 
 /* Visual effect for the first letter of a post body */

@@ -2,9 +2,11 @@
 import { linkClasses } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
 import { orderBy } from '@freesewing/utils'
+// Hooks
+import { usePath } from 'hooks/usePath'
 // Components
 import { Link } from 'components/Link'
-import { CircleIcon, RightIcon } from '@freesewing/react/components/Icon'
+import { RightIcon } from '@freesewing/react/components/Icon'
 
 /**
  * This SiteTree component shows a nested list of the page's sitetree object (site structure)
@@ -13,10 +15,11 @@ import { CircleIcon, RightIcon } from '@freesewing/react/components/Icon'
  * @param {object} props - All React props
  * @param {string} [props.from = ''] - Set this to a page path to not start at the top of the tree (subpages of a given page)
  * @param {number} [props.depth = 0] - This is a guardrail to protect against endless loops when siteTree in incorrectly pruned
+ * @param {object} [props.altTree = 0] - Render an alternative tree rather than the siteTree
  * @returns {JSX.Element}
  */
-export const SiteTree = ({ from = '', depth = 0 }) => {
-  const tree = from ? pruneSiteTree(from) : siteTree
+export const SiteTree = ({ from = '', depth = 0, altTree = false }) => {
+  const tree = altTree ? altTree : from ? pruneSiteTree(from) : siteTree
 
   // Guard against endless loops
   if (depth > 5) return <p>Navigation depth exceeded</p>
@@ -49,9 +52,11 @@ export const SiteTree = ({ from = '', depth = 0 }) => {
  * @param {object} props - All React props
  * @param {string} [props.from = ''] - Set this to a page path to not start at the top of the tree (subpages of a given page)
  * @param {number} [props.depth = 0] - This is a guardrail to protect against endless loops when siteTree in incorrectly pruned
+ * @param {boolean} [props.mainMenu = false] - Set this to true to style this for inclusion in the main menu
  * @returns {JSX.Element}
  */
-export const SiteTreeNav = ({ from = '', depth = 0 }) => {
+export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false }) => {
+  const { path } = usePath()
   const tree = from ? pruneSiteTree(from) : siteTree
 
   if (depth > 5) return <p>depth exceeded</p>
@@ -60,39 +65,46 @@ export const SiteTreeNav = ({ from = '', depth = 0 }) => {
   const ordered = orderBy(tree, 'title')
 
   return (
-    <ul className={depth === 0 ? 'list-none' : 'list-none ml-4'}>
+    <ul className={depth === 0 ? 'list-none sitetreenav' : 'list-none ml-4'}>
       {ordered.map((data) => {
-        const href = `${from}/${data.id}`
         const hasChildren = Object.keys(data.children).length > 0
 
         return (
           <li key={data.id}>
             {hasChildren ? (
-              <details className="[&[open]>summary_.icon]:rotate-90 [&>summary:hover_.icon]:rotate-15">
-                <summary className="flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary rounded px-1 -ml-1 hover:bg-secondary/10">
-                  <RightIcon className="w-5 h-5 shrink-0 transition-transform duration-200" />
+              <details
+                className="[&[open]>summary_.icon]:rotate-90 [&>summary:hover_.icon]:rotate-15"
+                open={isActive(path, data.path)}
+              >
+                <summary
+                  className={`flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary px-0 -ml-1 border-l-4 border-base-200 hover:border-secondary
+                  ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
+                `}
+                >
+                  <RightIcon className="w-4 h-4 shrink-0 transition-transform duration-200" />
                   {/* We stop propagation here so clicking the link does not toggle the details tag */}
                   <Link
-                    href={href}
+                    href={data.path}
                     onClick={(e) => e.stopPropagation()}
-                    className={`${linkClasses} font-medium`}
+                    className={`${mainMenu ? '' : linkClasses} font-medium`}
                   >
                     {data.title}
                   </Link>
                 </summary>
-                <SiteTreeNav from={href} depth={depth + 1} />
+                <SiteTreeNav from={data.path} depth={depth + 1} mainMenu={mainMenu} />
               </details>
             ) : (
-              <div className="flex items-center gap-1 p-0 -ml-2">
-                <span className="w-4 h-4 shrink-0" />
-                <span className="-ml-1 font-black">&middot;</span>
-                <Link
-                  href={href}
-                  className={`${linkClasses} hover:bg-secondary/10 block w-full py-0.5 px-2 rounded font-medium`}
-                >
-                  {data.title}
-                </Link>
-              </div>
+              <Link
+                className={`flex items-center gap-1 p-0 -ml-1
+                  border-base-200 hover:border-secondary
+                    ${mainMenu ? 'hover:text-secondary hover:underline' : linkClasses}
+                    ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
+                    block w-full py-0.5 font-medium border-l-4`}
+                href={data.path}
+              >
+                <RightIcon className="w-4 h-4 shrink-0 opacity-0" />
+                {data.title}
+              </Link>
             )}
           </li>
         )
@@ -105,8 +117,10 @@ export const SiteTreeNav = ({ from = '', depth = 0 }) => {
 const pruneSiteTree = (from) => {
   const hops = from.split('/').filter(Boolean)
   let tree = siteTree
-  console.log(hops)
   for (const hop of hops) tree = tree[hop]?.children || {}
 
   return tree
 }
+
+// Helper method to determine whether a path is active (parent of the current page)
+const isActive = (current, path) => current.slice(0, path.length) === path

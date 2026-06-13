@@ -4,7 +4,7 @@ import { pageCount } from 'lib/sitetree.mjs'
 import { PageWrapper } from 'components/Layout'
 import { BookmarkIcon } from '@freesewing/react/components/Icon'
 import { Popout } from '@freesewing/react/components/Popout'
-import { SiteTreeNav } from 'components/Navigation'
+import { SiteTree } from 'components/Navigation'
 
 export default function SitemapPage() {
   return (
@@ -12,7 +12,7 @@ export default function SitemapPage() {
       <Popout title="Can't find your way?">
         <p>The list below includes all {pageCount} pages that make up the FreeSewing.eu website.</p>
       </Popout>
-      <SiteTreeNav />
+      <SiteTree />
     </PageWrapper>
   )
 }

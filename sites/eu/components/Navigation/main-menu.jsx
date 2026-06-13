@@ -1,3 +1,5 @@
+// Dependencies
+import { orderBy } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
 // Hooks
 import { usePath } from 'hooks/usePath'
@@ -12,6 +14,7 @@ import {
   ShowcaseIcon,
   NewsletterIcon,
 } from '@freesewing/react/components/Icon'
+import { SiteTreeNav } from './sitetree.jsx'
 
 // Base classes for navigation links
 const navClasses = [
@@ -78,11 +81,11 @@ const MainMenuTopLevelItem = ({ page }) => {
         <TitleSpan {...{ page, active, current }} />
         <IconDiv {...{ page, active, current }} />
       </Link>
-      {page.children && !isPostPage && Object.keys(page.children).length > 0 && active
-        ? Object.entries(page.children).map(([subPath, subPage]) => (
-            <MainMenuSubLevelItem page={subPage} key={subPath} {...{ path, current, active }} />
-          ))
-        : null}
+      {page.children && !isPostPage && Object.keys(page.children).length > 0 && active ? (
+        <div className="text-sm w-full pl-2">
+          <SiteTreeNav from={page.path} mainMenu />
+        </div>
+      ) : null}
     </>
   )
 }
@@ -94,26 +97,34 @@ const MainMenuTopLevelItem = ({ page }) => {
  * @param {object} props - All component props
  * @param {object} props.page - A page object from the site structure tree
  * @param {string} props.path - The result of withoutTrailingSlash(props.pathname)
+ * @param {string} props.section - The section (top-level) we are in
  * @returns {JSX.Element}
  */
-const MainMenuSubLevelItem = ({ page, path, active = false }) => {
+const MainMenuSubLevelItem = ({ page, path, active = false, section = '' }) => {
   // Base style for our link
   const css = [...navClasses, 'italic text-base-content']
   // We're in the current section, but is it this actual page?
   let current = false
   if (path === page.path) {
     current = true
-    css.push('bg-primary bg-opacity-30 font-bold')
+    css.push('bg-primary/30 font-bold')
   } else {
     css.push('font-thin text-sm italic')
   }
 
   // Now return
   return (
-    <Link href={page.path} title={page.title} className={css.join(' ')}>
-      <TitleSpan {...{ active, current, page }} sub />
-      <IconDiv {...{ active, current, page }} stroke={1.25} sub />
-    </Link>
+    <>
+      <Link href={page.path} title={page.title} className={css.join(' ')}>
+        <TitleSpan {...{ active, current, page }} sub />
+        <IconDiv {...{ active, current, page }} stroke={1.25} sub />
+      </Link>
+      {current && section === 'docs' ? (
+        <div className="text-xs w-full pl-8 py-2">
+          <SiteTreeNav from={page.path} mainMenu />
+        </div>
+      ) : null}
+    </>
   )
 }
 
@@ -128,12 +139,14 @@ const MainMenuSubLevelItem = ({ page, path, active = false }) => {
  * @param {number} props.stroke - The stroke value to use for the icon
  * @returns {JSX.Element}
  */
-const IconDiv = ({ page, sub = false, current = false, stroke = 2 }) => (
+const IconDiv = ({ page, sub = false, current = false, active = false, stroke = 2 }) => (
   <div className="-mr-4 w-12 text-center flex items-center justify-center">
     <AutoPageIcon
       path={page.path}
       stroke={stroke}
-      className={`${sub ? 'w-4 h-4 mr-4' : 'w-6 h-6'} shrink-0 grow-0 ${current ? 'text-primary-content' : ''}`}
+      className={`${sub ? 'w-4 h-4 mr-4' : 'w-6 h-6'} shrink-0 grow-0
+        ${current ? 'text-primary-content' : ''}
+        ${active && !current ? 'text-secondary' : ''}`}
     />
   </div>
 )
@@ -148,9 +161,9 @@ const IconDiv = ({ page, sub = false, current = false, stroke = 2 }) => (
  * @param {boolean} props.current - Whether this represents the current page
  * @returns {JSX.Element}
  */
-const TitleSpan = ({ page, sub = false, current = false }) => (
+const TitleSpan = ({ page, sub = false, current = false, active = false }) => (
   <span
-    className={`block grow text-left ${sub ? 'pl-4 font-medium' : 'pl-0'} ${current ? 'text-primary-content' : ''}`}
+    className={`block grow text-left ${sub ? 'pl-4 font-medium' : 'pl-0'} ${current ? 'text-primary-content' : ''} ${active ? 'italic' : ''}`}
   >
     {page.title}
   </span>

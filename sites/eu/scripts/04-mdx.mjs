@@ -57,7 +57,7 @@ const parseMdxOnDisk = async () => {
 function writeMdxFrontmatter(frontmatter) {
   const tree = {}
   for (const [path, data] of Object.entries(frontmatter)) {
-    tree[path] = data.title
+    tree[path] = data.menuTitle || data.title
   }
   const content = [header, `export const mdxTree = ${JSON.stringify(tree)}`, '']
   fs.promises.writeFile(`./prebuild/sitetree-mdx.mjs`, content.join('\n'))
