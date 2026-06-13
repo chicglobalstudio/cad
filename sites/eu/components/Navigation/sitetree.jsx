@@ -34,7 +34,7 @@ export const SiteTree = ({ from = '', depth = 0 }) => {
               <SiteTree tree={data.children} from={`${from}/${data.id}`} depth={depth + 1} />
             </>
           ) : (
-            <Link href={`${from}/${data.id}`}>{data.title}</Link>
+            <Link href={data.path}>{data.title}</Link>
           )}
         </li>
       ))}
