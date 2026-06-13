@@ -16,7 +16,6 @@ import { Heading } from './heading.jsx'
 import { Code } from './code.jsx'
 import { Pre } from './pre.jsx'
 import { Details } from './details.jsx'
-import { Ol, Ul, Li } from './list.jsx'
 
 /**
  * The MDX components map — passed to MDXProvider
@@ -29,9 +28,6 @@ const mdxComponents = {
   pre: Pre,
   details: Details,
   Details: Details,
-  ul: Ul,
-  ol: Ol,
-  li: Li,
   h1: (props) => <Heading as="h1" {...props} />,
   h2: (props) => <Heading as="h2" {...props} />,
   h3: (props) => <Heading as="h3" {...props} />,

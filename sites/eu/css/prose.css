@@ -23,6 +23,9 @@
 .prose ol {
   list-style-type: decimal;
 }
+.prose ul > li > ul {
+  margin: 0 1rem;
+}
 
 /* Visual effect for the first letter of a post body */
 #post-content > p:first-child:first-letter {

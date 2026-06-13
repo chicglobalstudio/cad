@@ -2,10 +2,6 @@
 title: Sewing Terminology
 ---
 
-import { allDocPaths, getTitle } from '@site/src/mdx.mjs'
+import { SiteTree } from 'components/Navigation'
 
-<ul>
-  {allDocPaths
-    .filter((path) => path.includes('/mdx/docs/sewing/'))
-    .map((path) => `<li>${path}</li>`)}
-</ul>
+<SiteTree from="docs/sewing" />
