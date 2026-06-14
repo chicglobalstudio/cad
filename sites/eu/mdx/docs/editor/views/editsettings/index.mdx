@@ -1,5 +1,6 @@
 ---
-title: Edit settings by hand (editSettings view)
+title: Edit settings by hand (editSettings)
+menuTitle: Edit settings by hand
 ---
 
 import { OkIcon, ResetIcon, FilterIcon, ShowcaseIcon } from '@freesewing/react/components/Icon'
@@ -33,21 +34,21 @@ If not, there's plenty of information online about how it works.
   <TabItem value="desktop" label="On Desktop">
     ![A screenshot of the FreeSewing Editor in docs view, on a
     desktop](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/9fc57e07-ea5b-4f41-ad35-add527304700/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot of the FreeSewing editor in docs view, on a desktop._
     </div>
   </TabItem>
   <TabItem value="tablet" label="On Tablet">
     ![A screenshot of the FreeSewing Editor in docs view, on a
     tablet](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/cd026ef0-535c-4b15-bba3-69fc9cda5800/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot of the FreeSewing editor in docs view, on a tablet._
     </div>
   </TabItem>
   <TabItem value="mobile" label="On Mobile">
     ![A screenshot of the FreeSewing Editor in docs view on
     mobile](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/ca22a664-e882-4cc4-47b9-3b99364a0c00/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot of the FreeSewing editor in docs view, on mobile._
     </div>
   </TabItem>
@@ -58,8 +59,8 @@ If not, there's plenty of information online about how it works.
 Changes you make here are not immediate. Instead, once you introduce a change,
 and number of extra buttons will appear below the YAML editor:
 
-| Button                                                                                                                                       | Description                                                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| <button className="tw:flex tw:flex-row tw:gap-2 tw:daisy-btn tw:daisy-btn-primary tw:daisy-btn-outline">Show Changes</button>                | Shows the unsaved changes you have made<br /><small>This button won't show until you make a change</small>                             |
-| <button className="tw:flex tw:flex-row tw:gap-2 tw:daisy-btn tw:daisy-btn-primary"><OkIcon /> Save Settings</button>                         | Applies the changes you have made (this does not save your pattern)<br /><small>This button won't show until you make a change</small> |
-| <button className="tw:flex tw:flex-row tw:gap-2 tw:daisy-btn tw:daisy-btn-error tw:daisy-btn-outline"><ResetIcon /> Revert Settings</button> | Discard any changes you have made<br /><small>This button won't show until you make a change</small>                                   |
+| Button                                                                                                                     | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| <button className="flex flex-row gap-2 daisy-btn daisy-btn-primary daisy-btn-outline">Show Changes</button>                | Shows the unsaved changes you have made<br /><small>This button won't show until you make a change</small>                             |
+| <button className="flex flex-row gap-2 daisy-btn daisy-btn-primary"><OkIcon /> Save Settings</button>                      | Applies the changes you have made (this does not save your pattern)<br /><small>This button won't show until you make a change</small> |
+| <button className="flex flex-row gap-2 daisy-btn daisy-btn-error daisy-btn-outline"><ResetIcon /> Revert Settings</button> | Discard any changes you have made<br /><small>This button won't show until you make a change</small>                                   |

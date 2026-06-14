@@ -18,28 +18,28 @@ import {
   UiIcon,
   BackIcon,
 } from '@freesewing/react/components/Icon'
-import DraftView from '@site/docs/docs/editor/views/draft/readme.mdx'
-import DesignsView from '@site/docs/docs/editor/views/designs/readme.mdx'
-import SaveView from '@site/docs/docs/editor/views/save/readme.mdx'
-import ExportView from '@site/docs/docs/editor/views/export/readme.mdx'
-import MeasurementsView from '@site/docs/docs/editor/views/measurements/readme.mdx'
-import UndosView from '@site/docs/docs/editor/views/undos/readme.mdx'
-import LayoutView from '@site/docs/docs/editor/views/layout/readme.mdx'
-import DocsView from '@site/docs/docs/editor/views/docs/readme.mdx'
-import EditSettingsView from '@site/docs/docs/editor/views/editsettings/readme.mdx'
-import InspectView from '@site/docs/docs/editor/views/inspect/readme.mdx'
-import LogsView from '@site/docs/docs/editor/views/logs/readme.mdx'
-import TestView from '@site/docs/docs/editor/views/test/readme.mdx'
-import TimingView from '@site/docs/docs/editor/views/timing/readme.mdx'
-import PickerView from '@site/docs/docs/editor/views/picker/readme.mdx'
+import DraftView from 'mdx/docs/editor/views/draft/index.mdx'
+import DesignsView from 'mdx/docs/editor/views/designs/index.mdx'
+import SaveView from 'mdx/docs/editor/views/save/index.mdx'
+import ExportView from 'mdx/docs/editor/views/export/index.mdx'
+import MeasurementsView from 'mdx/docs/editor/views/measurements/index.mdx'
+import UndosView from 'mdx/docs/editor/views/undos/index.mdx'
+import LayoutView from 'mdx/docs/editor/views/layout/index.mdx'
+import DocsView from 'mdx/docs/editor/views/docs/index.mdx'
+import EditSettingsView from 'mdx/docs/editor/views/editsettings/index.mdx'
+import InspectView from 'mdx/docs/editor/views/inspect/index.mdx'
+import LogsView from 'mdx/docs/editor/views/logs/index.mdx'
+import TestView from 'mdx/docs/editor/views/test/index.mdx'
+import TimingView from 'mdx/docs/editor/views/timing/index.mdx'
+import PickerView from 'mdx/docs/editor/views/picker/index.mdx'
 
-import PreferencesMenu from '@site/docs/docs/editor/menus/preferences/readme.mdx'
-import OptionsMenu from '@site/docs/docs/editor/menus/options/readme.mdx'
-import SettingsMenu from '@site/docs/docs/editor/menus/settings/readme.mdx'
-import ViewMenu from '@site/docs/docs/editor/menus/view/readme.mdx'
-import FlagsMenu from '@site/docs/docs/editor/menus/flags/readme.mdx'
-import TestMenu from '@site/docs/docs/editor/menus/test/readme.mdx'
-import LayoutMenu from '@site/docs/docs/editor/menus/layout/readme.mdx'
+import PreferencesMenu from 'mdx/docs/editor/menus/preferences/index.mdx'
+import OptionsMenu from 'mdx/docs/editor/menus/options/index.mdx'
+import SettingsMenu from 'mdx/docs/editor/menus/settings/index.mdx'
+import ViewMenu from 'mdx/docs/editor/menus/view/index.mdx'
+import FlagsMenu from 'mdx/docs/editor/menus/flags/index.mdx'
+import TestMenu from 'mdx/docs/editor/menus/test/index.mdx'
+import LayoutMenu from 'mdx/docs/editor/menus/layout/index.mdx'
 
 Generating custom sewing patterns based on your measurements is the flagship
 feature of our website. As a user, the way to tap into that feature is by
@@ -109,7 +109,7 @@ The Editor has different areas, which are colorized in the screenshots below:
   some views, like [the draft view](#draft) shown in the screenshot below, this
   area is further divided:
   - Marked in **blue** is the **pattern area** where you can see your pattern.<br />
-    <small className="tw:pl-4">
+    <small className="pl-4">
       Note that this area has different pan & scroll behaviour. To scroll the entire page, make sure
       to do so outside this area.
     </small>
@@ -120,21 +120,21 @@ The Editor has different areas, which are colorized in the screenshots below:
   <TabItem value="desktop" label="On Desktop">
     ![A screenshot showing colorized FreeSewing Editor areas (in draft view, on a
     desktop)](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/2bc030be-d1af-4737-fd92-504d1419f900/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot showing colorized FreeSewing Editor areas (in draft view, on a desktop)._
     </div>
   </TabItem>
   <TabItem value="tablet" label="On Tablet">
     ![A screenshot showing colorized FreeSewing Editor areas (in draft view, on a
     desktop)](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/fcc32713-8213-48fb-9768-eef6dc171100/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot showing colorized FreeSewing Editor areas (in draft view, on a tablet)._
     </div>
   </TabItem>
   <TabItem value="mobile" label="On Mobile">
     ![A screenshot showing colorized FreeSewing Editor areas (in draft view, on a
     desktop)](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/8ae0fd81-e561-4771-d64f-19787dcbfc00/public)
-    <div className="tw:text-center">
+    <div className="text-center">
       _A screenshot showing colorized FreeSewing Editor areas (in draft view, on mobile)._
     </div>
   </TabItem>
@@ -145,158 +145,158 @@ The Editor has different areas, which are colorized in the screenshots below:
 The editor supports different **views** where each view serves a different purpose.
 The following views are available:
 
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#draft">
-  <OptionsIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Draft Pattern</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#draft">
+  <OptionsIcon className="w-5 h-5" />
+  <span className="pl-2">Draft Pattern</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>draft</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#designs">
-  <DesignIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Choose a different design</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#designs">
+  <DesignIcon className="w-5 h-5" />
+  <span className="pl-2">Choose a different design</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>designs</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#save">
-  <SaveIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Save pattern as...</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#save">
+  <SaveIcon className="w-5 h-5" />
+  <span className="pl-2">Save pattern as...</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>save</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#export">
-  <ExportIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Export Pattern</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#export">
+  <ExportIcon className="w-5 h-5" />
+  <span className="pl-2">Export Pattern</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>export</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#measurements">
-  <MeasurementsIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Pattern Measurements</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#measurements">
+  <MeasurementsIcon className="w-5 h-5" />
+  <span className="pl-2">Pattern Measurements</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>measurements</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#undos">
-  <BackIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Undo History</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#undos">
+  <BackIcon className="w-5 h-5" />
+  <span className="pl-2">Undo History</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>undos</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#layout">
-  <PrintIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Pattern Layout</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#layout">
+  <PrintIcon className="w-5 h-5" />
+  <span className="pl-2">Pattern Layout</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>layout</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#docs">
-  <DocsIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Documentation</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#docs">
+  <DocsIcon className="w-5 h-5" />
+  <span className="pl-2">Documentation</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>docs</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#editsettings">
-  <EditIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Edit settings by hand</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#editsettings">
+  <EditIcon className="w-5 h-5" />
+  <span className="pl-2">Edit settings by hand</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>editSettings</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#inspect">
-  <XrayIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Pattern inspector</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#inspect">
+  <XrayIcon className="w-5 h-5" />
+  <span className="pl-2">Pattern inspector</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>inspect</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#logs">
-  <ListIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Pattern Logs</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#logs">
+  <ListIcon className="w-5 h-5" />
+  <span className="pl-2">Pattern Logs</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>logs</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#test">
-  <BeakerIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Test Design</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#test">
+  <BeakerIcon className="w-5 h-5" />
+  <span className="pl-2">Test Design</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>test</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#timing">
-  <GaugeIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Time Design</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#timing">
+  <GaugeIcon className="w-5 h-5" />
+  <span className="pl-2">Time Design</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>timing</b> view
   </span>
 </a>
-<a className="tw:flex tw:flex-row tw:pl-4 tw:items-center" href="#picker">
-  <UiIcon className="tw:w-5 tw:h-5" />
-  <span className="tw:pl-2">Choose a different view</span>
-  <span className="tw:pl-4 tw:text-sm tw:text-base-content">
+<a className="flex flex-row pl-4 items-center" href="#picker">
+  <UiIcon className="w-5 h-5" />
+  <span className="pl-2">Choose a different view</span>
+  <span className="pl-4 text-sm text-base-content">
     aka <b>picker</b> view
   </span>
 </a>
 
-### Draft Pattern <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>draft</b> view</span> {#draft}
+### Draft Pattern <span className="pl-4 text-sm text-base-content">aka <b>draft</b> view</span> {#draft}
 
 <DraftView />
 
-### Choose a different design <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>designs</b> view</span> {#designs}
+### Choose a different design <span className="pl-4 text-sm text-base-content">aka <b>designs</b> view</span> {#designs}
 
 <DesignsView />
 
-### Save pattern as... <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>save</b> view</span> {#save}
+### Save pattern as... <span className="pl-4 text-sm text-base-content">aka <b>save</b> view</span> {#save}
 
 <SaveView />
 
-### Export Pattern <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>export</b> view</span> {#export}
+### Export Pattern <span className="pl-4 text-sm text-base-content">aka <b>export</b> view</span> {#export}
 
 <ExportView />
 
-### Measurements <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>measurements</b> view</span> {#measurements}
+### Measurements <span className="pl-4 text-sm text-base-content">aka <b>measurements</b> view</span> {#measurements}
 
 <MeasurementsView />
 
-### Undo History <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>undos</b> view</span> {#undos}
+### Undo History <span className="pl-4 text-sm text-base-content">aka <b>undos</b> view</span> {#undos}
 
 <UndosView />
 
-### Pattern Layout <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>layout</b> view</span> {#layout}
+### Pattern Layout <span className="pl-4 text-sm text-base-content">aka <b>layout</b> view</span> {#layout}
 
 <LayoutView />
 
-### Documentation <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>docs</b> view</span> {#docs}
+### Documentation <span className="pl-4 text-sm text-base-content">aka <b>docs</b> view</span> {#docs}
 
 <DocsView />
 
-### Edit settings by hand <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>editSettings</b> view</span> {#editsettings}
+### Edit settings by hand <span className="pl-4 text-sm text-base-content">aka <b>editSettings</b> view</span> {#editsettings}
 
 <EditSettingsView />
 
-### Pattern inspector <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>inspect</b> view</span> {#inspect}
+### Pattern inspector <span className="pl-4 text-sm text-base-content">aka <b>inspect</b> view</span> {#inspect}
 
 <InspectView />
 
-### Pattern Logs <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>logs</b> view</span> {#logs}
+### Pattern Logs <span className="pl-4 text-sm text-base-content">aka <b>logs</b> view</span> {#logs}
 
 <LogsView />
 
-### Test Design <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>test</b> view</span> {#test}
+### Test Design <span className="pl-4 text-sm text-base-content">aka <b>test</b> view</span> {#test}
 
 <TestView />
 
-### Time Design <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>timing</b> view</span> {#timing)
+### Time Design <span className="pl-4 text-sm text-base-content">aka <b>timing</b> view</span> {#timing}
 
 <TimingView />
 
-### Choose a different view <span className="tw:pl-4 tw:text-sm tw:text-base-content">aka <b>picker</b> view</span> {#picker}
+### Choose a different view <span className="pl-4 text-sm text-base-content">aka <b>picker</b> view</span> {#picker}
 
 <PickerView />
 
