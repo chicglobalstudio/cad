@@ -152,7 +152,7 @@ async function generateDesignsDocs() {
         .sort()
         .map(
           (opt) =>
-            `import ${capitalize(opt.toLowerCase())} from '@docs/designs/${
+            `import ${capitalize(opt.toLowerCase())} from 'mdx/docs/designs/${
               [
                 ...new Set([
                   name,
@@ -167,23 +167,25 @@ async function generateDesignsDocs() {
               ) || name
             }/options/${opt.toLowerCase()}/index.mdx'`
         )
-      const content = [
+      const start = [
         `---`,
         `title: "${designTranslations[name].t}: Design Options"`,
-        `sidebar_label: Design Options`,
-        `sidebar_position: 10`,
-        `toc_max_heading_level: 5`,
+        `menuTitle: Design Options`,
         `---`,
         '',
         ...imports,
         '',
       ]
+      const toc = []
+      const content = []
       const structure = optionsMenuStructure(designs[name].patternConfig.options, {}, true)
       for (const [key, val] of Object.entries(structure)) {
+        toc.push(`- [__${optiongroupTranslations[key] || key}__](#${key})`)
         content.push(`## ${optiongroupTranslations[key] || key} {#${key}}`)
         if (val.isGroup) {
           for (const [skey, sval] of Object.entries(val)) {
             if (!sval.isGroup && optionType(sval) !== 'constant') {
+              toc.push(`  - [${i18n[name].en.o[skey]?.t}](#${skey.toLowerCase()})`)
               content.push(
                 `### ${i18n[name].en.o[skey]?.t} {#${skey.toLowerCase()}}`,
                 '',
@@ -215,7 +217,7 @@ async function generateDesignsDocs() {
         }
         const dir = `./mdx/docs/designs/${name}/options`
         await ensuredir(dir)
-        fs.writeFileSync(`${dir}/index.mdx`, content.join('\n'))
+        fs.writeFileSync(`${dir}/index.mdx`, [...start, '', ...toc, '', ...content].join('\n'))
       }
       fs.writeFileSync(`./mdx/designs/${name}.mdx`, designPageTemplate(name))
       // Handled by the MDX script

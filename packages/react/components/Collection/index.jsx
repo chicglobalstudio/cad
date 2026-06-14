@@ -1,13 +1,5 @@
 // Dependencies
-import {
-  about,
-  collection,
-  tags,
-  techniques,
-  examples,
-  requiredMeasurements,
-  optionalMeasurements,
-} from '@freesewing/collection'
+import { about, collection, tags, techniques, examples } from '@freesewing/collection'
 import { capitalize, linkClasses, mutateObject } from '@freesewing/utils'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Hooks
@@ -20,6 +12,7 @@ import {
   CisFemaleIcon,
   DocsIcon,
   FilterIcon,
+  FlipIcon,
   NewPatternIcon,
   ResetIcon,
   ShowcaseIcon,
@@ -366,22 +359,17 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
               className="btn btn-primary btn-lg"
               href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`}
             >
-              <FreeSewingIcon className="w-6 h-6" />
-              <span className="px-2" />
               Create a bespoke {capitalize(design)} pattern
             </Link>
           </div>
 
           {/* documentation */}
-          <h5 className="-mb-6">Documentation</h5>
           <ul className="font-medium text-lg">
-            <li>
-              {isLocal ? (
-                <a href="#top">{meta.name || design} documentation</a>
-              ) : (
+            {isLocal ? null : (
+              <li>
                 <Link href={`/docs/designs/${design}`}>{meta.name || design} documentation</Link>
-              )}
-            </li>
+              </li>
+            )}
             <li>
               <Link href={`/showcase/tags/${design}`}>Examples</Link>
             </li>
@@ -400,118 +388,78 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
               </li>
             ))}
             <li>
-              <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>
-            </li>
-            <li>
               <Link href={`/docs/designs/${design}/instructions/`}>Sewing Instructions</Link>
             </li>
+            <li>
+              <Link href={`/docs/designs/${design}/options/`}>Design Options</Link>
+            </li>
           </ul>
-
-          {/* difficulty */}
-          <b className="flex flex-row flex-wrap gap-2">
-            Difficulty:
-            <Difficulty score={meta.difficulty} />
-          </b>
-
-          {/* tags */}
-          {tags.length > 0 ? (
-            <div className="flex flex-row flex-wrap gap-1 items-center">
-              <b>Tags:</b>
-              {tags.map((tag) => (
-                <Link
-                  key={tag}
-                  className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
-                  href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
-                >
-                  {tag}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
-          {/* techniques */}
-          {techniques.length > 0 ? (
-            <div className="flex flex-row flex-wrap gap-1 items-center">
-              <b>Techniques:</b>
-              {techniques.map((tech) => (
-                <Link
-                  key={tech}
-                  className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
-                  href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
-                >
-                  {tech}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
-          {/* required measurements */}
-          {(requiredMeasurements[design] || []).length > 0 ? (
-            <div className="flex flex-row flex-wrap">
-              <b className="pr-2">Required Measurements:</b>
-              {requiredMeasurements[design].map((m, i) => (
-                <Fragment key={m}>
-                  <Link
-                    href={`/docs/measurements/${m.toLowerCase()}`}
-                    key={m}
-                    className={linkClasses}
-                  >
-                    {measurementsTranslations[m]}
-                  </Link>
-                  {i < requiredMeasurements[design].length - 1 ? (
-                    <span className="pr-1">,</span>
-                  ) : null}
-                </Fragment>
-              ))}
-            </div>
-          ) : null}
-
-          {/* optional measurements */}
-          {(optionalMeasurements[design] || []).length > 0 ? (
-            <div className="flex flex-row flex-wrap">
-              <b className="pr-2">Optional Measurements:</b>
-              {optionalMeasurements[design].map((m, i) => (
-                <Fragment key={m}>
-                  <Link
-                    href={`/docs/measurements/${m.toLowerCase()}`}
-                    key={m}
-                    className={linkClasses}
-                  >
-                    {measurementsTranslations[m]}
-                  </Link>
-                  {i < optionalMeasurements[design].length - 1 ? (
-                    <span className="pr-1">,</span>
-                  ) : null}
-                </Fragment>
-              ))}
-            </div>
-          ) : null}
-
-          {/* authors */}
-          <div className="flex flex-row flex-wrap gap-1 items-center">
-            <b className="pr-2">Authors:</b>
-            {codeBy.map((code) => (
-              <KeyVal key={code} k="code" val={code} color="secondary" />
-            ))}
-            {designBy.map((code) => (
-              <KeyVal key={code} k="design" val={code} color="secondary" />
-            ))}
-          </div>
         </div>
 
         {/* linedrawing */}
         <div className="relative">
-          <div className="top-0 left-0 max-w-sm">
+          <div className="top-0 left-0 max-w-md">
             {back ? <LineDrawingBack /> : <LineDrawing />}
           </div>
           {LineDrawingBack ? (
             <button
-              className="absolute top-2 left-2 start-auto btn btn-secondary btn-outline btn-xs"
+              className="absolute top-2 left-2 start-auto btn btn-secondary btn-circle btn-sm btn-outline"
               onClick={() => setBack(!back)}
             >
-              {back ? 'Front' : 'Back'} view
+              <FlipIcon />
             </button>
           ) : null}
+        </div>
+      </div>
+
+      <div className="flex flex-row flex-wrap items-start gap-1">
+        {/* difficulty */}
+        <b className="flex flex-row flex-wrap gap-2 pr-4">
+          Difficulty:
+          <Difficulty score={meta.difficulty} />
+        </b>
+
+        {/* tags */}
+        {tags.length > 0 ? (
+          <div className="flex flex-row flex-wrap gap-1 items-center pr-4">
+            <b>Tags:</b>
+            {tags.map((tag) => (
+              <Link
+                key={tag}
+                className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
+              >
+                {tag}
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+        {/* techniques */}
+        {techniques.length > 0 ? (
+          <div className="flex flex-row flex-wrap gap-1 items-center pr-4">
+            <b>Techniques:</b>
+            {techniques.map((tech) => (
+              <Link
+                key={tech}
+                className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
+              >
+                {tech}
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+        {/* authors */}
+        <div className="flex flex-row flex-wrap gap-1 items-center">
+          <b className="pr-2">Authors:</b>
+          {codeBy.map((code) => (
+            <KeyVal key={code} k="code" val={code} color="secondary" />
+          ))}
+          {designBy.map((code) => (
+            <KeyVal key={code} k="design" val={code} color="secondary" />
+          ))}
         </div>
       </div>
 
