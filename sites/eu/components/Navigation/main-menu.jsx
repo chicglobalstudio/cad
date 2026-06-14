@@ -1,8 +1,14 @@
 // Dependencies
 import { orderBy } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
+import { themes } from 'lib/themes.mjs'
+// Context
+import { ModalContext } from '@freesewing/react/context/Modal'
 // Hooks
+import { useContext } from 'react'
 import { usePath } from 'hooks/usePath'
+import { useTheme } from '@freesewing/react/hooks/useTheme'
+import { useAccount } from '@freesewing/react/hooks/useAccount'
 // Components
 import { Link } from 'components/Link'
 import {
@@ -13,6 +19,10 @@ import {
   RssIcon,
   ShowcaseIcon,
   NewsletterIcon,
+  ThemeIcon,
+  HelpIcon,
+  CodebergIcon,
+  ChatIcon,
 } from '@freesewing/react/components/Icon'
 import { SiteTreeNav } from './sitetree.jsx'
 
@@ -21,6 +31,48 @@ const navClasses = [
   'w-full flex flex-row items-center px-4 py-2 rounded-r-lg',
   'lg:hover:bg-primary lg:hover:text-primary-content',
 ]
+
+/**
+ * A dropdown to pick the theme, wrapped in a button
+ *
+ * @component
+ * @param {object} props - All component props are passed through
+ * @param {JSX.Element} props.children - The component children, will be rendered inside the page
+ * @param {string} href - The href attribute for the linkt
+ * @param {string} label - The link title
+ * @param {function} [onClick=false] - A function for the onClick handler, will render a button if set
+ * @param {string} [extraClasses=''] - Optional extra CSS classes to apply
+ * @returns {JSX.Element}
+ */
+export const ThemePicker = () => {
+  const { theme, setTheme } = useTheme()
+  const { setModal } = useContext(ModalContext)
+
+  return (
+    <>
+      <div className="hover:cursor-pointer dropdown dropdown-end btn-sm">
+        <button tabIndex={0} role="button">
+          <ThemeIcon />
+        </button>
+        <ul
+          tabIndex="-1"
+          className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl flex flex-col gap-1"
+        >
+          {themes.map((theme) => (
+            <li key={theme}>
+              <button
+                className="theme-controller btn btn-sm btn-primary w-full"
+                onClick={() => setTheme(theme)}
+              >
+                {theme}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
 
 /**
  * This is the MainMenu component that renders the main navigation menu
@@ -35,10 +87,62 @@ const navClasses = [
  * @component
  * @returns {JSX.Element}
  */
-export const MainMenu = () =>
+export const MainDesktopMenu = () =>
   Object.entries(siteTree)
     .filter(([path, page]) => ['designs', 'docs', 'showcase', 'blog', 'editor'].includes(path))
     .map(([path, page]) => <MainMenuTopLevelItem page={page} key={path} />)
+
+export const MainMobileMenu = () => {
+  const { account } = useAccount()
+  const { clearModal } = useContext(ModalContext)
+  // Create pruned tree for navigation
+  const tree = {
+    designs: siteTree.designs,
+    docs: siteTree.docs,
+    showcase: { ...siteTree.showcase, children: {} },
+    blog: { ...siteTree.blog, children: {} },
+    editor: siteTree.editor,
+  }
+
+  // When we click a link to navigate to a new page, close the modal
+  const handleClick = (e) => {
+    const link = e.target.closest('a')
+    if (link) clearModal()
+  }
+
+  return (
+    <div className="min-h-screen" onClickCapture={handleClick}>
+      <div className="flex flex-row items-center justify-between w-full">
+        <Link
+          href="/"
+          label="Home"
+          title="Home"
+          className="text-current hover:text-secondary mb-4 block"
+        >
+          <span className="font-black text-xl tracking-tighter">FreeSewing</span>
+        </Link>
+        <ThemePicker themes={themes} />
+      </div>
+      <SiteTreeNav mainMenu altTree={tree} />
+      <div className="flex flex-col items-start p-0 mt-4 gap-1 mb-8">
+        <Link className="btn btn-primary w-full" href={account.username ? '/account' : '/signin'}>
+          {account.username ? 'Your Account' : 'Sign In'}
+        </Link>
+        <div className="grid grid-cols-3 gap-1 w-full">
+          <Link className="btn btn-secondary w-full">
+            <ChatIcon />
+          </Link>
+          <a href="https://codeberg.org/freesewing/freesewing" className="btn btn-secondary w-full">
+            <HelpIcon />
+          </a>
+          <Link href="/support" className="btn btn-secondary w-full">
+            <CodebergIcon />
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /**
  * This renders the top-level links in the main menu

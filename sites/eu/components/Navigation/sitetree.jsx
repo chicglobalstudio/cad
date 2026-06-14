@@ -55,14 +55,14 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false }) => {
  * @param {boolean} [props.mainMenu = false] - Set this to true to style this for inclusion in the main menu
  * @returns {JSX.Element}
  */
-export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false }) => {
+export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = false }) => {
   const { path } = usePath()
-  const tree = from ? pruneSiteTree(from) : siteTree
+  const tree = altTree ? altTree : from ? pruneSiteTree(from) : siteTree
 
   if (depth > 5) return <p>depth exceeded</p>
 
   // Order entries alphabetically by title
-  const ordered = orderBy(tree, 'title')
+  const ordered = depth === 0 ? Object.values(tree) : orderBy(tree, 'title')
 
   return (
     <ul className={depth === 0 ? 'list-none sitetreenav' : 'list-none ml-4'}>

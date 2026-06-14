@@ -2,21 +2,17 @@ import { themes } from 'lib/themes.mjs'
 // Hooks
 import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useLocation } from 'react-router'
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import { useTheme } from '@freesewing/react/hooks/useTheme'
+// Context
+import { ModalContext } from '@freesewing/react/context/Modal'
 // Components
+import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { Link } from 'components/Link'
-import {
-  ThemeIcon,
-  WrenchIcon,
-  FreeSewingIcon,
-  TipIcon,
-  HelpIcon,
-  LightThemeIcon,
-  DarkThemeIcon,
-} from '@freesewing/react/components/Icon'
+import { ThemeIcon, FreeSewingIcon, HelpIcon, MenuIcon } from '@freesewing/react/components/Icon'
 import { CodebergIcon } from '@freesewing/react/components/Icon'
 import { Markdown } from '@freesewing/react/components/Markdown'
+import { MainMobileMenu } from 'components/Navigation'
 
 /**
  * A dropdown to pick the theme, wrapped in a NavbarButton
@@ -30,7 +26,7 @@ import { Markdown } from '@freesewing/react/components/Markdown'
  * @param {string} [extraClasses=''] - Optional extra CSS classes to apply
  * @returns {JSX.Element}
  */
-export const ThemePicker = ({ themes = ['light', 'dark'] }) => {
+export const ThemePicker = () => {
   const { theme, setTheme } = useTheme()
 
   const className = `border-0 p-0 text-base text-center font-bold
@@ -39,26 +35,28 @@ export const ThemePicker = ({ themes = ['light', 'dark'] }) => {
     text-secondary hover:bg-accent hover:text-accent-content dropdown dropdown-end`
 
   return (
-    <div className={className}>
-      <div tabIndex={0} role="button" className="px-1 lg:px-3 xl:px-4 py-2 md:py-4">
-        <ThemeIcon />
+    <>
+      <div className={className}>
+        <div tabIndex={0} role="button" className="px-1 lg:px-3 xl:px-4 py-2 md:py-4">
+          <ThemeIcon />
+        </div>
+        <ul
+          tabIndex="-1"
+          className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl flex flex-col gap-1"
+        >
+          {themes.map((theme) => (
+            <li key={theme}>
+              <button
+                className="theme-controller btn btn-sm btn-primary w-full"
+                onClick={() => setTheme(theme)}
+              >
+                {theme}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul
-        tabIndex="-1"
-        className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl flex flex-col gap-1"
-      >
-        {themes.map((theme) => (
-          <li key={theme}>
-            <button
-              className="theme-controller btn btn-sm btn-primary w-full"
-              onClick={() => setTheme(theme)}
-            >
-              {theme}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </>
   )
 }
 
@@ -111,6 +109,10 @@ const NavbarButton = ({
 /**
  * The Morio page header, including navigation
  *
+ * Note that we use a single breakpoint: XL
+ *  - Below that: Mobile view
+ *  - Above that: Desktop view
+ *
  * @component
  * @param {object} props - All component props are passed through
  * @param {string} props.theme - The name of the current theme (light or dark)
@@ -122,10 +124,12 @@ const NavbarButton = ({
 export const Header = () => {
   const { theme, toggleTheme } = useTheme()
   const { account } = useAccount()
+  const { setModal } = useContext(ModalContext)
 
   return (
-    <header className="{bg-base-100 w-full z-20" id="top">
-      <div className="m-auto p-2 py-0 md:px-8">
+    <header className="w-full" id="top">
+      {/* Mobile Header */}
+      <div className="m-auto pb-2 p-4 lg:px-8 xl:hidden">
         <div className="p-0 flex flex-row gap-0 justify-between items-center">
           <Link
             href="/"
@@ -133,10 +137,34 @@ export const Header = () => {
             title="Home"
             className="text-current hover:text-secondary flex flex-row gap-2 items-center"
           >
-            <FreeSewingIcon className="h-6" shadow />
             <span className="font-black text-xl tracking-tighter">FreeSewing</span>
           </Link>
-          <div className="flex lg:px-2 flex-row items-start justify-between w-full max-w-6xl mx-auto">
+          <button
+            onClick={() =>
+              setModal(
+                <ModalWrapper keepOpenOnClick fullWidth>
+                  <MainMobileMenu />
+                </ModalWrapper>
+              )
+            }
+          >
+            <MenuIcon />
+          </button>
+        </div>
+      </div>
+      {/* Desktop Header */}
+      <div className="m-auto p-2 py-0 lg:px-8 hidden xl:block">
+        <div className="p-0 flex flex-row gap-0 justify-between items-center">
+          <Link
+            href="/"
+            label="Home"
+            title="Home"
+            className="text-current hover:text-secondary flex flex-row gap-2 items-center"
+          >
+            <FreeSewingIcon className="h-6 hidden 2xl:block" shadow />
+            <span className="font-black text-xl tracking-tighter">FreeSewing</span>
+          </Link>
+          <div className="lg:px-2 flex flex-row items-start justify-between w-full max-w-6xl mx-auto">
             <div className="grow pl-4 justify-start flex flex-row">
               <NavbarButton href="/designs" label="Designs">
                 Designs
@@ -165,7 +193,6 @@ export const Header = () => {
                 href="https://forum.freesewing.eu/"
                 label="FreeSewing Forum"
                 target="_BLANK"
-                extraClasses="hidden lg:flex"
               >
                 Forum
               </NavbarButton>

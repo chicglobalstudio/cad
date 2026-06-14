@@ -356,7 +356,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
           {/* create pattern button */}
           <div className="flex flex-row justify-start my-4">
             <Link
-              className="btn btn-primary btn-lg"
+              className="btn btn-primary xl:btn-lg"
               href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`}
             >
               Create a bespoke {capitalize(design)} pattern

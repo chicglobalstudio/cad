@@ -2,14 +2,14 @@
 import { useState } from 'react'
 // Components
 import { RightIcon, LeftIcon } from '@freesewing/react/components/Icon'
-import { MainMenu } from 'components/Navigation'
+import { MainDesktopMenu } from 'components/Navigation'
 
 export const Sidebar = ({ page, role }) => {
   const [dense, setDense] = useState(false)
 
   return (
     <div
-      className={`2xl:w-96 lg:w-64 min-h-screen pt-4
+      className={`hidden xl:block 2xl:w-96 xl:w-64 min-h-screen pt-4
       shrink-0 grow-0 self-stretch
       transition-all
       ${dense ? 'lg:-ml-[13rem] 2xl:-ml-[21rem]' : 'ml-0'}`}
@@ -26,7 +26,7 @@ export const Sidebar = ({ page, role }) => {
               {dense ? <RightIcon stroke={4} /> : <LeftIcon stroke={4} />}
             </div>
           </button>
-          <MainMenu current={page} dense={dense} role={role} />
+          <MainDesktopMenu current={page} dense={dense} role={role} />
         </div>
       </aside>
     </div>

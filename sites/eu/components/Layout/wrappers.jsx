@@ -21,11 +21,11 @@ export const ContentWrapper = ({ title, Icon, wide = false, children = null, ...
   const wClass = showWide ? 'max-w-screen' : 'max-w-4xl'
 
   return (
-    <div className="p-8 w-full">
+    <div className="px-4 pb-4 xl:p-8 w-full">
       <div className={`flex flex-row items-start justify-between ${wClass}`}>
         <Breadcrumbs title={title} {...extraProps} />
         <button
-          className="btn btn-ghost btn-sm"
+          className="btn btn-ghost btn-sm hidden xl:block"
           onClick={() => setShowWide(!showWide)}
           title="Toggle between narrow and wide views"
         >
@@ -114,7 +114,7 @@ export const PageWrapper = ({
       <LoadingStatus />
       <div className="flex flex-col justify-between bg-base-100 w-full">
         {header && <Header {...{ theme, toggleTheme }} />}
-        <main className={`bg-base-100 grow ${header ? 'mt-12' : ''}`}>
+        <main className={`bg-base-100 grow ${header ? 'xl:mt-12' : ''}`}>
           {Layout ? (
             <Layout {...props} role={account?.role}>
               {content}
@@ -128,7 +128,7 @@ export const PageWrapper = ({
       {typeof modalContent === 'function' ? modalContent() : modalContent}
       {scrolled ? (
         <button
-          className="btn btn-accent btn-lg -mt-3 btn-base-100 fixed top-0 right-8 drop-shadow rounded-lg pt-3 hover:bg-accent"
+          className="btn btn-accent btn-sm xl:btn-lg -mt-2 lg:-mt-3 btn-base-100 fixed top-0 right-8 drop-shadow rounded-lg pt-1 xl:pt-3 hover:bg-accent"
           title="Scroll to top"
           onClick={() => {
             console.log('scroll')

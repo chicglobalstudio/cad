@@ -27,6 +27,7 @@ import {
 } from '@freesewing/react/components/LineDrawing'
 import { CardLink } from '@freesewing/react/components/Link'
 import { PleaseSubscribe } from '@freesewing/react/components/Patrons'
+import { SplashLayout } from 'components/Layout'
 
 const Card = ({ title, children, icon }) => (
   <div className="px-8 bg-primary/5 py-10 rounded-lg block shadow-lg grow">
@@ -196,25 +197,12 @@ const BlogPostTeaser = ({ post }) => (
 )
 
 export default function HomePage() {
-  const { setModal } = useContext(ModalContext)
-
   return (
-    <PageWrapper wide>
+    <PageWrapper wide layout={SplashLayout} withoutContentWrapper>
       <div className="max-w-7xl mx-auto my-12 px-4">
         <div className="text-center">
           <FreeSewingIcon className="w-48 h-48 mx-auto pr-3" />
           <h1 className="font-black text-5xl lg:text-7xl tracking-tighter mb-0 pb-0">FreeSewing</h1>
-          <button
-            onClick={() =>
-              setModal(
-                <ModalWrapper>
-                  <p>Hello</p>
-                </ModalWrapper>
-              )
-            }
-          >
-            modal
-          </button>
           <h2 className="text-xl lg:text-3xl font-medium tracking-tighter mt-0 pt-0">
             Free Bespoke Sewing Patterns
           </h2>
