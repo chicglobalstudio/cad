@@ -5,11 +5,12 @@ sidebar_label: Hi the shark
 
 import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
 import { DesignInfo } from '@freesewing/react/components/Collection'
+import { Link } from 'components/Link'
 import { MiniTip } from '@freesewing/react/components/Mini'
 import Notes from './notes.mdx'
 
 <DocusaurusDoc>
-  <DesignInfo design="hi" noDocsLink />
+  <DesignInfo isLocal Link={Link} design="hi" />
 </DocusaurusDoc>
 
 ## Designer Notes {#notes}

@@ -5,11 +5,12 @@ sidebar_label: "Jane 1790's Shift"
 
 import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
 import { DesignInfo } from '@freesewing/react/components/Collection'
+import { Link } from 'components/Link'
 import { MiniTip } from '@freesewing/react/components/Mini'
 import Notes from './notes.mdx'
 
 <DocusaurusDoc>
-  <DesignInfo design="jane" noDocsLink />
+  <DesignInfo isLocal Link={Link} design="jane" />
 </DocusaurusDoc>
 
 ## Designer Notes {#notes}
