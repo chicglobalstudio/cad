@@ -43,7 +43,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
 
   // State
   const [filter, setFilter] = useFilter()
-  const [showFilters, setShowFilters] = useState(false)
+  const [showFilters, setShowFilters] = useState(true)
 
   /*
    * Apply filter
