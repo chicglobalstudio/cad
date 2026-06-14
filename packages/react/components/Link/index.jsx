@@ -90,9 +90,11 @@ export const CardLink = ({
 }) => {
   if (!Link) Link = BaseLink
 
+  // We pass both href and to because react-router expects to
   return (
     <Link
       href={href}
+      to={href}
       className={`px-8 py-10 rounded-lg block ${className}
       hover:bg-secondary/5 shadow-lg bg-base-200
       transition-color duration-300 grow hover:no-underline no-hover-decoration`}

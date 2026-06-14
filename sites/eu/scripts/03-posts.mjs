@@ -64,6 +64,8 @@ const parsePostsOnDisk = async () => {
           title: data.data.title,
           slug: file.split('/')[1],
           date: new Date(data.data.date).getTime(),
+          intro: data.data.intro,
+          authors: data.data.authors,
         })
       }
     }

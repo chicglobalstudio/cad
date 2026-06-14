@@ -1,9 +1,13 @@
 import React, { useState, useEffect, useContext } from 'react'
+import { linkClasses } from '@freesewing/utils'
+import { imageStaticUrl } from '@freesewing/utils'
 import { Link } from 'react-router'
+import { randomReasonToJoin } from 'lib/random-reasons-to-join.mjs'
 import { PageWrapper } from 'components/Layout'
 import { recentBlogPosts } from 'prebuild/recent-blog-posts.mjs'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { ModalContext } from '@freesewing/react/context/Modal'
+import { PostByline } from 'components/Post'
 import {
   ChatIcon,
   DesignIcon,
@@ -40,13 +44,13 @@ const Card = ({ title, children, icon }) => (
 )
 
 const lineDrawings = [
-  <AaronFront key={1} className="h-72 md:h-96" />,
-  <HiFront key={2} className="h-72 md:h-96" />,
-  <TeaganFront key={3} className="h-72 md:h-96" />,
-  <AlbertFront key={4} className="h-72 md:h-96" />,
-  <BruceFront key={5} className="h-72 md:h-96" />,
-  <SimonFront key={6} className="h-72 md:h-96" />,
-  <HortensiaFront key={7} className="h-72 md:h-96" />,
+  <AaronFront key={1} className="h-72 xl:h-96" />,
+  <HiFront key={2} className="h-72 xl:h-96" />,
+  <TeaganFront key={3} className="h-72 xl:h-96" />,
+  <AlbertFront key={4} className="h-72 xl:h-96" />,
+  <BruceFront key={5} className="h-72 xl:h-96" />,
+  <SimonFront key={6} className="h-72 xl:h-96" />,
+  <HortensiaFront key={7} className="h-72 xl:h-96" />,
 ]
 
 const patternTweaks = [
@@ -90,7 +94,7 @@ const PatternSvg = ({ i }) => (
     stroke="currentColor"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="fill-primary h-72 md:h-96"
+    className="fill-primary h-72 xl:h-96"
     strokeWidth="4"
     fillOpacity="0.25"
   >
@@ -125,15 +129,15 @@ const HowDoesItWorkAnimation = () => {
   }, [step])
 
   return (
-    <div className="flex flex-col md:grid md:grid-cols-3 my-12 bg-transparent">
+    <div className="flex flex-col xl:grid xl:grid-cols-3 my-12 bg-transparent">
       <div className="relative w-full">
-        <div className="relative h-72 md:h-96 overflow-hidden">
+        <div className="relative h-72 xl:h-96 overflow-hidden">
           {slides.map((i) => (
             <div
               key={i}
               className={`duration-700 ease-in-out transition-all ${step === i ? 'opacity-100' : 'opacity-0'} absolute top-0 text-center w-full`}
             >
-              <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
+              <div className="w-full flex flex-row items-center h-72 xl:h-96 justify-center">
                 {lineDrawings[i]}
               </div>
             </div>
@@ -143,14 +147,14 @@ const HowDoesItWorkAnimation = () => {
         <Title txt="Pick Any Design" />
       </div>
       <div className="relative w-full">
-        <div className="relative h-72 md:h-96 overflow-hidden">
+        <div className="relative h-72 xl:h-96 overflow-hidden">
           {slides.map((i) => (
             <div
               key={i}
               className={`duration-700 ease-in-out transition-all ${Math.floor(halfStep) === i ? 'opacity-100' : 'opacity-0'} absolute top-0 text-center w-full`}
             >
-              <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
-                <img src={`/img/models/model-${i}.png`} className="h-72 md:h-96 shrink-0 px-8" />
+              <div className="w-full flex flex-row items-center h-72 xl:h-96 justify-center">
+                <img src={`/img/models/model-${i}.png`} className="h-72 xl:h-96 shrink-0 px-8" />
               </div>
             </div>
           ))}
@@ -160,7 +164,7 @@ const HowDoesItWorkAnimation = () => {
       </div>
       <div className="relative w-full">
         <div className="relative h-96 overflow-hidden">
-          <div className="w-full flex flex-row items-center h-72 md:h-96 justify-center">
+          <div className="w-full flex flex-row items-center h-72 xl:h-96 justify-center">
             <PatternSvg key={step} i={step} />
           </div>
           <Nr nr={3} />
@@ -183,20 +187,18 @@ const BlogPostTeaser = ({ post }) => (
     to={post.permalink}
     className="block p-4 rounded-lg bg-base-200 hover:bg-base-300 no-underline text-base-content"
   >
+    <div className="text-sm italic px-2 text-right">
+      <PostByline post={post} />
+    </div>
+    <img src={post.img} />
     <h3 className="text-lg font-semibold m-0">{post.title}</h3>
-    {post.date && (
-      <p className="text-sm opacity-60 mt-1">
-        {new Date(post.date).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
-      </p>
-    )}
+    <div>{post.intro}</div>
   </Link>
 )
 
 export default function HomePage() {
+  const [rrtj, setRrtj] = useState(randomReasonToJoin())
+
   return (
     <PageWrapper wide layout={SplashLayout} withoutContentWrapper>
       <div className="max-w-7xl mx-auto my-12 px-4">
@@ -208,7 +210,7 @@ export default function HomePage() {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-8 md:grid md:grid-cols-2 md:gap-4 mt-12 md:mt-20 md:px-4">
+        <div className="flex flex-col gap-8 xl:grid xl:grid-cols-2 xl:gap-4 mt-12 xl:mt-20 xl:px-4">
           <Card
             title="What is FreeSewing?"
             icon={<OkIcon className="w-12 h-12 text-success" stroke={4} />}
@@ -241,34 +243,66 @@ export default function HomePage() {
           <HowDoesItWorkAnimation />
         </div>
 
-        <div className="p-1 -mx-4 bg-primary/5 mt-12 rounded-none md:rounded-lg lg:rounded-xl md:shadow-lg md:mx-4 p-8 lg:px-12 md:py-0">
-          <div className="flex flex-col md:gap-8 lg:gap-12 md:flex md:flex-row m-auto">
-            <div className="-mx-4 md:mx-0 md:pt-8 pb-8 lg:py-12 grow m-auto max-w-prose">
+        <div className="p-1 -mx-4 bg-primary/5 mt-12 rounded-none xl:rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0">
+          <div className="flex flex-col xl:gap-12 xl:flex-row">
+            <div className="-mx-4 xl:mx-0 xl:pt-8 pb-8 lg:py-12 grow m-auto max-w-md">
               <SignUp embed />
             </div>
-            <div className="-mx-4 md:mx-0 md:mt-0 pt-0 md:pt-8 pb-8 lg:py-12 max-w-prose m-auto">
-              <h2 className="text-inherit mb-4 hidden md:block">Reasons to join</h2>
+            <div className="-mx-4 xl:mx-0 xl:mt-0 pt-0 xl:pt-8 pb-8 lg:py-12 max-w-prose m-auto">
+              <h2 className="text-inherit mb-4 hidden xl:block">Reasons to join</h2>
               <ul>
                 {reasonsToJoin.map((reason, i) => (
                   <li className="flex flex-row gap-2 my-2" key={i}>
-                    <OkIcon stroke={4} /> {reason}
+                    <OkIcon stroke={4} className="text-success w-6 h-6" />{' '}
+                    <span className="font-medium">{reason}</span>
                   </li>
                 ))}
+                <li className="pl-8">
+                  <small>
+                    How about this reason provided by <b>{rrtj[1]}</b>:
+                  </small>
+                </li>
+                <li className="flex flex-row gap-2 my-2">
+                  <OkIcon stroke={4} className="text-accent w-6 h-6" />
+                  <span className="font-medium">{rrtj[0]}</span>
+                </li>
+                <li className="pl-8">
+                  <small>
+                    <button
+                      className={linkClasses}
+                      onClick={() => setRrtj(randomReasonToJoin(rrtj[2]))}
+                    >
+                      Show another reason
+                    </button>
+                    <span className="px-4">|</span>
+                    <a
+                      className={linkClasses}
+                      href="https://forum.freesewing.eu/t/why-did-you-join-freesewing/1124"
+                    >
+                      Share your own reason
+                    </a>
+                  </small>
+                </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 max-w-7xl my-16">
+        <h2 className="mt-16">Recent Blog Posts</h2>
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 max-w-7xl mb-16">
           {recentBlogPosts.map((post) => (
             <BlogPostTeaser
               key={post.slug}
-              post={{ permalink: `/blog/${post.slug}`, title: post.title, date: post.date }}
+              post={{
+                permalink: `/blog/${post.slug}`,
+                img: imageStaticUrl({ type: 'blog', id: post.slug }),
+                ...post,
+              }}
             />
           ))}
         </div>
 
-        <div className="flex flex-col md:grid md:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+        <div className="flex flex-col xl:grid xl:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
           <CardLink
             Link={Link}
             href="/designs"
@@ -315,11 +349,11 @@ export default function HomePage() {
           </CardLink>
         </div>
 
-        <div className="lg:px-4 max-w-7xl mx-auto">
+        <div className="-ml-4 -mr-4 xl:ml-0 xl:mr-0 max-w-7xl mx-auto">
           <PleaseSubscribe />
         </div>
 
-        <div className="flex flex-col md:grid md:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+        <div className="flex flex-col xl:grid xl:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
           <CardLink
             href="/newsletter"
             title="FreeSewing Newsletter"

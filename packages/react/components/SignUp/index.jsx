@@ -115,7 +115,7 @@ export const SignUp = ({ embed = false }) => {
     : ({ children }) => <h1 className="text-inherit">{children}</h1>
 
   return (
-    <div className="w-full my-16">
+    <div className="w-full">
       <Heading className="text-inherit">
         {result ? (
           result === 'success' ? (
@@ -186,7 +186,7 @@ export const SignUp = ({ embed = false }) => {
               </IconButton>
             </form>
           </fieldset>
-          <IconButton color="neutral" href="/signin" className="btn-lg mt-4">
+          <IconButton color="neutral" href="/signin" className="btn-lg mt-4 w-full">
             <span className="hidden md:block text-neutral-content">
               <KeyIcon className="h-8 w-8" />
             </span>

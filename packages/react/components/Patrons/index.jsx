@@ -18,7 +18,7 @@ import { relPath } from '@freesewing/config'
  */
 export const PleaseSubscribe = (props = {}) => (
   <div className={`max-w-7xl m-auto px-0 -mt-12 mb-24 ${props.dense ? '' : 'md:my-24'}`}>
-    <div className="p-1 bg-linear-to-tr from-neutral to-primary mt-12 rounded-none md:rounded-lg lg:rounded-xl md:shadow text-neutral-content p-8 lg:px-12 md:py-0">
+    <div className="p-1 bg-neutral mt-12 rounded-none md:rounded-lg lg:rounded-xl md:shadow text-neutral-content p-8 lg:px-12 md:py-0">
       <div className="flex flex-col md:gap-2 lg:gap-12 md:grid md:grid-cols-2">
         <Plea />
         <div className="-mt-8 md:mt-0 pt-0 md:pt-8 pb-8 lg:py-12 max-w-prose m-auto w-full m-auto">
@@ -95,14 +95,14 @@ const PaypalFormBody = ({ amount, period, currency }) => (
  * @param {object} props - All component props
  * @param {string} [props.color = secondary] - One of the DaisyUI colors
  * @param {boolean} [props.subscribeOnly = undefined] - Set this to true to remove the option to make a one-time donation
- * @param {number} [props.amountPreset = 25] - The amount to preset
+ * @param {number} [props.amountPreset = 5] - The amount to preset
  * @param {number} [props.periodPreset = m] - The period to preset
  * @returns {JSX.Element}
  */
 export const Subscribe = ({
   color = 'secondary',
   subscribeOnly,
-  amountPreset = '25',
+  amountPreset = '5',
   periodPreset = 'm',
 }) => {
   const [amount, setAmount] = useState(amountPreset)
