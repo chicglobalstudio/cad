@@ -102,19 +102,16 @@ function mmOption(option) {
 }
 
 const designPageTemplate = (design) => `---
-title: ${i18n[design].en.t}
+title: ${about[design].name}
 description: ${i18n[design].en.d}
 terminology: true
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
-import { PageWrapper } from 'components/Layout'
 import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
 import { DesignExamples } from 'components/Examples'
 import Notes from 'docs/designs/${design}/notes.mdx'
-
-<PageWrapper title="${i18n[design].en.t}" wide>
 
 <DesignInfo design="${design}" Link={Link} />
 
@@ -125,8 +122,6 @@ import Notes from 'docs/designs/${design}/notes.mdx'
 ## Examples
 
 <DesignExamples design="${design}" Link={Link} />
-
-</PageWrapper>
 `
 
 /*
