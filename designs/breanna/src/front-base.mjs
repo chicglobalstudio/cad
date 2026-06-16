@@ -63,6 +63,15 @@ function draftBreannaFrontBase({
   points.waist = utils.beamIntersectsY(points.armhole, points.bustSide, points.cfWaist.y)
   points.waist = points.armhole.shiftTowards(points.waist, store.get('backSideSeamLength'))
 
+  // Recalculate armholeCp2 relative to the front armhole and waist points.
+  // base.mjs computes armholeCp2 perpendicular to the back side seam; after shifting
+  // armhole (bustDelta) and recalculating waist for the front, armholeCp2 must follow.
+  points.armholeCp2 = utils.beamIntersectsX(
+    points.armhole,
+    points.armhole.shift(points.armhole.angle(points.waist) - 90, 10),
+    points.armholePitch.x
+  )
+
   // Remove waistDart from back
   for (let p of ['Center', 'Tip', 'Target', 'Left']) delete points['waistDart' + p]
 
