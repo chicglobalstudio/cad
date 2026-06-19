@@ -43,6 +43,14 @@ function writeDesignSitetree() {
 }
 
 /*
+ * Write design list
+ */
+function writeDesignList() {
+  const content = [header, `export const designs = ${JSON.stringify(Object.keys(designInfo))}`, '']
+  fs.promises.writeFile(`./prebuild/design-list.mjs`, content.join('\n'))
+}
+
+/*
  * Simple and stupid YAML loader
  *
  * @arg {String} file - (relative) path to the file to load
@@ -104,6 +112,7 @@ function prebuild() {
   writeTranslations()
   writeDesignInfo()
   writeDesignSitetree()
+  writeDesignList()
 }
 
 prebuild()

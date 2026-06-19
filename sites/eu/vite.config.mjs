@@ -12,6 +12,7 @@ import tailwindcss from '@tailwindcss/vite'
 import matter from 'gray-matter'
 import { capitalize } from './lib/utils.mjs'
 import { convertPopouts } from './lib/mdx.mjs'
+import { designs } from './prebuild/design-list.mjs'
 
 // Remark plugins
 import remarkFrontmatter from 'remark-frontmatter'
@@ -134,14 +135,20 @@ const config = {
           if (id.includes('node_modules/echarts')) return 'echarts'
           if (id.includes('node_modules/@tanstack/react-query/')) return 'query'
 
+          // Keep each design in its own chunk
+          if (id.includes('git/freesewing/')) console.log(id)
+          for (const design of designs) {
+            if (id.includes(`freesewing/designs/${design}`)) return `fs-design-${design}`
+          }
+
           // Keep component groups together in their own chunks
           for (const entry of components) {
-            if (id.includes(`components/${entry}`)) return entry.toLowerCase()
+            if (id.includes(`components/${entry}`)) return `fs-euc-${entry}`
           }
 
           // Keep hook groups together in their own chunks
           for (const entry of hooks) {
-            if (id.includes(`hooks/${entry}`)) return entry.toLowerCase()
+            if (id.includes(`hooks/${entry}`)) return `fs-euh-${entry}`
           }
 
           // Split i18n translations - these are pure data, large, and cacheable
@@ -151,7 +158,7 @@ const config = {
           if (id.includes('@freesewing/react') || id.includes('/packages/react/')) {
             // API client / backend hook - large, standalone
             if (id.includes('hooks/useBackend') || id.includes('lib/RestClient'))
-              return 'fs-backend'
+              return 'fs-usebackend'
 
             // Context providers
             if (id.includes('/context/')) return 'fs-context'
