@@ -1,61 +1,67 @@
-import { Aaron, AaronFront, AaronBack } from './aaron.jsx'
-import { Albert, AlbertFront } from './albert.jsx'
-import { Ashley, AshleyFront, AshleyBack } from './ashley.jsx'
-import { Bee, BeeFront } from './bee.jsx'
-import { Bella, BellaFront, BellaBack } from './bella.jsx'
-import { Benjamin, BenjaminFront } from './benjamin.jsx'
-import { Bent, BentFront, BentBack } from './bent.jsx'
-import { Bibi, BibiFront, BibiBack } from './bibi.jsx'
-import { Bob, BobFront, BobBack } from './bob.jsx'
-import { Breanna, BreannaFront, BreannaBack } from './breanna.jsx'
-import { Brian, BrianFront, BrianBack } from './brian.jsx'
-import { Bruce, BruceFront, BruceBack } from './bruce.jsx'
-import { Carlita, CarlitaFront, CarlitaBack } from './carlita.jsx'
-import { Carlton, CarltonFront, CarltonBack } from './carlton.jsx'
-import { Cathrin, CathrinFront, CathrinBack } from './cathrin.jsx'
-import { Charlie, CharlieFront, CharlieBack } from './charlie.jsx'
-import { Cornelius, CorneliusFront, CorneliusBack } from './cornelius.jsx'
-import { Crux, CruxFront /*, CruxBack*/ } from './crux.jsx'
-import { Devon, DevonFront /*, DevonBack*/ } from './devon.jsx'
-import { Diana, DianaFront, DianaBack } from './diana.jsx'
-import { Florence, FlorenceFront } from './florence.jsx'
-import { Florent, FlorentFront } from './florent.jsx'
-import { Gozer, GozerFront, GozerBack } from './gozer.jsx'
-import { Hi, HiFront } from './hi.jsx'
-import { Holmes, HolmesFront } from './holmes.jsx'
-import { Hortensia, HortensiaFront } from './hortensia.jsx'
-import { Huey, HueyFront, HueyBack } from './huey.jsx'
-import { Hugo, HugoFront, HugoBack } from './hugo.jsx'
-import { Jane, JaneFront, JaneBack } from './jane.jsx'
-import { Jett, JettFront, JettBack } from './jett.jsx'
-import { Lucy, LucyFront } from './lucy.jsx'
-import { Lumina, LuminaFront, LuminaBack } from './lumina.jsx'
-import { Lumira, LumiraFront, LumiraBack } from './lumira.jsx'
-import { Lunetius, LunetiusFront } from './lunetius.jsx'
-import { Noble, NobleFront, NobleBack } from './noble.jsx'
-import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.jsx'
-import { Otis, OtisFront /*, OtisBack*/ } from './otis.jsx'
-import { Onyx, OnyxFront } from './onyx.jsx'
-import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.jsx'
-import { Percy, PercyFront } from './percy.jsx'
-import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.jsx'
-import { Sandy, SandyFront } from './sandy.jsx'
-import { Sarah, SarahFront, SarahBack } from './sarah.jsx'
-import { Shelly, ShellyFront } from './shelly.jsx'
-import { Simon, SimonFront, SimonBack } from './simon.jsx'
-import { Shin, ShinFront } from './shin.jsx'
-import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.jsx'
-import { Sophie, SophieFront, SophieBack } from './sophie.jsx'
-import { Sven, SvenFront } from './sven.jsx'
-import { Teagan, TeaganFront, TeaganBack } from './teagan.jsx'
-import { Titan, TitanFront } from './titan.jsx'
-import { Trayvon, TrayvonFront } from './trayvon.jsx'
-import { Tristan, TristanFront, TristanBack } from './tristan.jsx'
-import { Uma, UmaFront, UmaBack } from './uma.jsx'
-import { Umbra, UmbraFront, UmbraBack } from './umbra.jsx'
-import { Wahid, WahidFront, WahidBack } from './wahid.jsx'
-import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.jsx'
-import { Yuri, YuriFront, YuriBack } from './yuri.jsx'
+import { Aaron, AaronFront, AaronBack } from './aaron.mjs'
+import { Albert, AlbertFront } from './albert.mjs'
+import { Ashley, AshleyFront, AshleyBack } from './ashley.mjs'
+import { Bee, BeeFront } from './bee.mjs'
+import { Bella, BellaFront, BellaBack } from './bella.mjs'
+import { Benjamin, BenjaminFront } from './benjamin.mjs'
+import { Bent, BentFront, BentBack } from './bent.mjs'
+import { Bibi, BibiFront, BibiBack } from './bibi.mjs'
+import { Bob, BobFront, BobBack } from './bob.mjs'
+import { Breanna, BreannaFront, BreannaBack } from './breanna.mjs'
+import { Brian, BrianFront, BrianBack } from './brian.mjs'
+import { Bruce, BruceFront, BruceBack } from './bruce.mjs'
+import { Carlita, CarlitaFront, CarlitaBack } from './carlita.mjs'
+import { Carlton, CarltonFront, CarltonBack } from './carlton.mjs'
+import { Cathrin, CathrinFront, CathrinBack } from './cathrin.mjs'
+import { Charlie, CharlieFront, CharlieBack } from './charlie.mjs'
+import { Cornelius, CorneliusFront, CorneliusBack } from './cornelius.mjs'
+import { Crux, CruxFront /*, CruxBack*/ } from './crux.mjs'
+import { Devon, DevonFront /*, DevonBack*/ } from './devon.mjs'
+import { Diana, DianaFront, DianaBack } from './diana.mjs'
+import { Florence, FlorenceFront } from './florence.mjs'
+import { Florent, FlorentFront } from './florent.mjs'
+import { Gozer, GozerFront, GozerBack } from './gozer.mjs'
+import { Hi, HiFront } from './hi.mjs'
+import { Holmes, HolmesFront } from './holmes.mjs'
+import { Hortensia, HortensiaFront } from './hortensia.mjs'
+import { Hannah, HannahFront, HannahBack } from './hannah.mjs'
+import { Huey, HueyFront, HueyBack } from './huey.mjs'
+import { Hugo, HugoFront, HugoBack } from './hugo.mjs'
+import { Jane, JaneFront, JaneBack } from './jane.mjs'
+import { Jett, JettFront, JettBack } from './jett.mjs'
+import { Lucy, LucyFront } from './lucy.mjs'
+import { Lumina, LuminaFront, LuminaBack } from './lumina.mjs'
+import { Lumira, LumiraFront, LumiraBack } from './lumira.mjs'
+import { Lunetius, LunetiusFront } from './lunetius.mjs'
+import { Percy, PercyFront } from './percy.mjs'
+import { Polly, PollyFront } from './polly.mjs'
+import { Noble, NobleFront, NobleBack } from './noble.mjs'
+import { Octoplushy, OctoplushyFront /*, OctoplushyBack*/ } from './octoplushy.mjs'
+import { Otis, OtisFront /*, OtisBack*/ } from './otis.mjs'
+import { Onyx, OnyxFront } from './onyx.mjs'
+import { Penelope, PenelopeFront /*, PenelopeBack*/ } from './penelope.mjs'
+import { Sabrina, SabrinaFront, SabrinaBack } from './sabrina.mjs'
+import { Sandy, SandyFront } from './sandy.mjs'
+import { Sarah, SarahFront, SarahBack } from './sarah.mjs'
+import { Shelly, ShellyFront } from './shelly.mjs'
+import { Simon, SimonFront, SimonBack } from './simon.mjs'
+import { Simone, SimoneFront } from './simone.mjs'
+import { Shale, ShaleFront, ShaleBack } from './shale.mjs'
+import { Shin, ShinFront } from './shin.mjs'
+import { Skully, SkullyFront /*, SkullyBack*/ } from './skully.mjs'
+import { Sophie, SophieFront, SophieBack } from './sophie.mjs'
+import { Sven, SvenFront } from './sven.mjs'
+import { Teagan, TeaganFront, TeaganBack } from './teagan.mjs'
+import { Tina, TinaFront, TinaBack } from './tina.mjs'
+import { Titan, TitanFront } from './titan.mjs'
+import { Toni, ToniFront, ToniBack } from './toni.mjs'
+import { Trayvon, TrayvonFront } from './trayvon.mjs'
+import { Tristan, TristanFront, TristanBack } from './tristan.mjs'
+import { Uma, UmaFront, UmaBack } from './uma.mjs'
+import { Umbra, UmbraFront, UmbraBack } from './umbra.mjs'
+import { Wahid, WahidFront, WahidBack } from './wahid.mjs'
+import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.mjs'
+import { Yuri, YuriFront, YuriBack } from './yuri.mjs'
 
 /**
  * An object where the key is the design name and the value the front LineDrawing component
@@ -87,6 +93,7 @@ export const lineDrawingsFront = {
   florence: FlorenceFront,
   florent: FlorentFront,
   gozer: GozerFront,
+  hannah: HannahFront,
   hi: HiFront,
   holmes: HolmesFront,
   hortensia: HortensiaFront,
@@ -98,23 +105,28 @@ export const lineDrawingsFront = {
   lumina: LuminaFront,
   lumira: LumiraFront,
   lunetius: LunetiusFront,
+  percy: PercyFront,
+  polly: PollyFront,
   noble: NobleFront,
   octoplushy: OctoplushyFront,
   onyx: OnyxFront,
   otis: OtisFront,
   penelope: PenelopeFront,
-  percy: PercyFront,
   sabrina: SabrinaFront,
   sandy: SandyFront,
   sarah: SarahFront,
+  shale: ShaleFront,
   shelly: ShellyFront,
   shin: ShinFront,
   simon: SimonFront,
+  simone: SimoneFront,
   skully: SkullyFront,
   sven: SvenFront,
   sophie: SophieFront,
   teagan: TeaganFront,
+  tina: TinaFront,
   titan: TitanFront,
+  toni: ToniFront,
   trayvon: TrayvonFront,
   tristan: TristanFront,
   uma: UmaFront,
@@ -149,6 +161,7 @@ export const lineDrawingsBack = {
   /*devon: DevonBack,*/
   diana: DianaBack,
   gozer: GozerBack,
+  hannah: HannahBack,
   huey: HueyBack,
   hugo: HugoBack,
   jane: JaneBack,
@@ -161,10 +174,14 @@ export const lineDrawingsBack = {
   /*penelope: PenelopeBack,*/
   sabrina: SabrinaBack,
   sarah: SarahBack,
+  shale: ShaleBack,
   simon: SimonBack,
+  simone: SimonBack,
   /* skully: SkullyBack, */
   sophie: SophieBack,
   teagan: TeaganBack,
+  tina: TinaBack,
+  toni: ToniBack,
   tristan: TristanBack,
   uma: UmaBack,
   umbra: UmbraBack,
@@ -203,6 +220,7 @@ export const lineDrawings = {
   florence: Florence,
   florent: Florent,
   gozer: Gozer,
+  hannah: Hannah,
   hi: Hi,
   holmes: Holmes,
   hortensia: Hortensia,
@@ -215,6 +233,7 @@ export const lineDrawings = {
   lumira: Lumira,
   lunetius: Lunetius,
   percy: Percy,
+  polly: Polly,
   noble: Noble,
   octoplushy: Octoplushy,
   onyx: Onyx,
@@ -224,13 +243,17 @@ export const lineDrawings = {
   shin: Shin,
   sabrina: Sabrina,
   sandy: Sandy,
+  shale: Shale,
   shelly: Shelly,
   skully: Skully,
   simon: Simon,
+  simone: Simone,
   sophie: Sophie,
   sven: Sven,
   teagan: Teagan,
+  tina: Tina,
   titan: Titan,
+  toni: Toni,
   trayvon: Trayvon,
   tristan: Tristan,
   uma: Uma,
@@ -330,6 +353,10 @@ export {
   Gozer,
   GozerFront,
   GozerBack,
+  // Hannah
+  Hannah,
+  HannahFront,
+  HannahBack,
   // Hi
   Hi,
   HiFront,
@@ -372,6 +399,9 @@ export {
   // Percy
   Percy,
   PercyFront,
+  // Polly
+  Polly,
+  PollyFront,
   // Noble
   Noble,
   NobleFront,
@@ -398,6 +428,10 @@ export {
   Sarah,
   SarahFront,
   SarahBack,
+  //Shale
+  Shale,
+  ShaleFront,
+  ShaleBack,
   //Shelly
   Shelly,
   ShellyFront,
@@ -408,6 +442,9 @@ export {
   Simon,
   SimonFront,
   SimonBack,
+  // Simone
+  Simone,
+  SimoneFront,
   // Sophie
   Sophie,
   SophieFront,
@@ -423,9 +460,17 @@ export {
   Teagan,
   TeaganFront,
   TeaganBack,
+  // Tina
+  Tina,
+  TinaFront,
+  TinaBack,
   //Titan
   Titan,
   TitanFront,
+  // Toni,
+  Toni,
+  ToniFront,
+  ToniBack,
   //Trayvon
   Trayvon,
   TrayvonFront,
