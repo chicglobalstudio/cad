@@ -40,7 +40,6 @@ import {
 } from '@freesewing/react/components/Icon'
 import { BookmarkButton, MsetCard } from '@freesewing/react/components/Account'
 import {
-  DesignInput,
   ListInput,
   MarkdownInput,
   MeasurementInput,
@@ -48,6 +47,7 @@ import {
   StringInput,
   ToggleInput,
 } from '@freesewing/react/components/Input'
+import { DesignInput } from '@freesewing/react/components/Collection'
 import { Pattern } from '../Pattern/index.jsx'
 import { DisplayRow } from './shared.jsx'
 import Markdown from 'react-markdown'

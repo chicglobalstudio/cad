@@ -8,7 +8,7 @@ import {
   distanceAsMm,
   validateEmail,
 } from '@freesewing/utils'
-import { collection } from '@freesewing/collection'
+//import { collection } from '@freesewing/collection'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Context
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
@@ -524,7 +524,6 @@ export const EmailInput = ({
  * @param {string} [props.legend = false] - The fieldset legend
  * @param {function} props.update - The onChange handler
  * @returns {JSX.Element}
- */
 export const DesignInput = ({
   box = false,
   current,
@@ -575,6 +574,7 @@ export const DesignInput = ({
     )}
   </Fieldset>
 )
+ */
 
 /**
  * A component to handle input of an image

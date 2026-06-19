@@ -26,6 +26,7 @@ import { IconButton } from '@freesewing/react/components/Button'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
 import { MissingLinedrawing } from '../LineDrawing/missing.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
+import { Fieldset } from '@freesewing/react/components/Input'
 
 /**
  * A component to show the FreeSewing collection and pick a design.
@@ -477,3 +478,72 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
     </Popout>
   )
 }
+
+/**
+ * A component to handle input of a design name (a select)
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {boolean} [props.box = false] - Set this to true to render a boxed fieldset
+ * @param {number} props.current - The current value, to manage the state of this input
+ * @param {object} [props.firstOption = false] - An optional first option to add to the select
+ * @param {string|function} [props.help = false] - An optional URL/method to link/show help or docs
+ * @param {string} [props.id = 'design'] - Id of the HTML element to link the fieldset labels
+ * @param {string} [props.label = false] - The (top-left) label
+ * @param {string} [props.labelBL = false] - The bottom-left) label
+ * @param {string} [props.labelBR = false] - The bottom-right) label
+ * @param {string} [props.labelTR = false] - The top-right label
+ * @param {string} [props.legend = false] - The fieldset legend
+ * @param {function} props.update - The onChange handler
+ * @returns {JSX.Element}
+ */
+export const DesignInput = ({
+  box = false,
+  current,
+  firstOption = false,
+  help = false,
+  id = 'design',
+  label = false,
+  labelBL = false,
+  labelBR = false,
+  labelTR = false,
+  legend = false,
+  buttons = false,
+  update,
+}) => (
+  <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
+    {buttons ? (
+      <div className="flex flex-row flex-wrap items-center gap-0.5">
+        {collection.map((design) => (
+          <button
+            key={design}
+            onClick={() => update(design)}
+            className="btn btn-secondary btn-outline btn-xs p-1"
+          >
+            {capitalize(design)}
+          </button>
+        ))}
+      </div>
+    ) : (
+      <select
+        id={id}
+        className="select w-full"
+        onChange={(evt) => update(evt.target.value)}
+        value={current}
+      >
+        {firstOption ? (
+          typeof firstOption === 'string' ? (
+            <option disabled={true}>{firstOption}</option>
+          ) : (
+            firstOption
+          )
+        ) : null}
+        {collection.map((design) => (
+          <option key={design} value={design}>
+            {capitalize(design)}
+          </option>
+        ))}
+      </select>
+    )}
+  </Fieldset>
+)
