@@ -1,8 +1,8 @@
+import useLocalStorageState from 'use-local-storage-state'
 import { useContext, useMemo } from 'react'
 import { BackendContext } from '@freesewing/react/context/Backend'
 import { urls } from '@freesewing/config'
 import { RestClient } from '@freesewing/react/lib/RestClient'
-import { useAccount } from '@freesewing/react/hooks/useAccount'
 
 /*
  * Get backend URL from config
@@ -21,10 +21,13 @@ export function useBackend() {
    * Grab the URL from the context
    */
   const { url } = useContext(BackendContext)
+
   /*
-   * Load the token via the useAccount hook
+   * Load the token from local storage
+   * We could grab this from the useAccount hook
+   * but that leads to circular dependencies.
    */
-  const { token } = useAccount()
+  const token = localStorage.getItem('fs-token')
 
   /*
    * Memoize this call for efficiency
