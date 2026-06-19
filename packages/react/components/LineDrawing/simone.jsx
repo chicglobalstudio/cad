@@ -1,5 +1,5 @@
 import React from 'react'
-import { LineDrawingWrapper, thin, dashed } from './shared.mjs'
+import { LineDrawingWrapper, thin, dashed } from './shared.jsx'
 /*
  * This strokeScale factor is used to normalize the stroke across
  * designs so we have a consistent look when showing our collection

@@ -1,5 +1,5 @@
 import React from 'react'
-import { LineDrawingWrapper, thin, dashed } from './shared.mjs'
+import { LineDrawingWrapper, thin, dashed } from './shared.jsx'
 
 const strokeScale = 0.5
 
