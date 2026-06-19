@@ -9,7 +9,6 @@ import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 import { ModalContext } from '@freesewing/react/context/Modal'
 // Components
 import { Spinner } from '@freesewing/react/components/Spinner'
-//import { Hits } from 'shared/components/admin.mjs'
 import { Link as WebLink } from '@freesewing/react/components/Link'
 import { SearchIcon } from '@freesewing/react/components/Icon'
 import { KeyVal } from '@freesewing/react/components/KeyVal'

@@ -244,8 +244,8 @@ export default function HomePage() {
         </div>
 
         <div className="p-1 -mx-4 bg-primary/5 mt-12 rounded-none xl:rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0">
-          <div className="flex flex-col xl:gap-12 xl:flex-row">
-            <div className="-mx-4 xl:mx-0 xl:pt-8 pb-8 lg:py-12 grow m-auto max-w-md">
+          <div className="flex flex-col xl:gap-12 xl:grid xl:grid-cols-2">
+            <div className="-mx-4 xl:mx-0 xl:pt-8 pb-8 lg:py-12 grow m-auto">
               <SignUp embed />
             </div>
             <div className="-mx-4 xl:mx-0 xl:mt-0 pt-0 xl:pt-8 pb-8 lg:py-12 max-w-prose m-auto">
@@ -263,7 +263,7 @@ export default function HomePage() {
                   </small>
                 </li>
                 <li className="flex flex-row gap-2 my-2">
-                  <OkIcon stroke={4} className="text-accent w-6 h-6" />
+                  <OkIcon stroke={4} className="text-accent w-6 h-6 shrink-0" />
                   <span className="font-medium">{rrtj[0]}</span>
                 </li>
                 <li className="pl-8">
