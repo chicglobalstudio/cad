@@ -136,7 +136,6 @@ const config = {
           if (id.includes('node_modules/@tanstack/react-query/')) return 'query'
 
           // Keep each design in its own chunk
-          if (id.includes('git/freesewing/')) console.log(id)
           for (const design of designs) {
             if (id.includes(`freesewing/designs/${design}`)) return `fs-design-${design}`
           }
