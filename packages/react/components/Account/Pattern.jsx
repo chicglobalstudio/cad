@@ -9,13 +9,8 @@ import React, { useState, useEffect, useContext } from 'react'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useBackend } from '@freesewing/react/hooks/useBackend'
 // Components
-import Markdown from 'react-markdown'
-import {
-  StringInput,
-  MarkdownInput,
-  PassiveImageInput,
-  ListInput,
-} from '@freesewing/react/components/Input'
+import { Markdown, MarkdownInput } from '@freesewing/react/components/Markdown'
+import { StringInput, PassiveImageInput, ListInput } from '@freesewing/react/components/Input'
 import { Link as WebLink } from '@freesewing/react/components/Link'
 import {
   BoolNoIcon,

@@ -12,7 +12,7 @@ import { useBackend } from '@freesewing/react/hooks/useBackend'
 // Components
 import { Link as WebLink } from '@freesewing/react/components/Link'
 import { SaveIcon, RightIcon } from '@freesewing/react/components/Icon'
-import { MarkdownInput } from '@freesewing/react/components/Input'
+import { MarkdownInput } from '@freesewing/react/components/Markdown'
 import { IconButton } from '@freesewing/react/components/Button'
 import { WelcomeIcons } from './shared.jsx'
 

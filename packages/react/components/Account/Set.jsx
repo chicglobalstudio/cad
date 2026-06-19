@@ -41,16 +41,15 @@ import {
 import { BookmarkButton, MsetCard } from '@freesewing/react/components/Account'
 import {
   ListInput,
-  MarkdownInput,
   MeasurementInput,
   PassiveImageInput,
   StringInput,
   ToggleInput,
 } from '@freesewing/react/components/Input'
+import { Markdown, MarkdownInput } from '@freesewing/react/components/Markdown'
 import { DesignInput } from '@freesewing/react/components/Collection'
 import { Pattern } from '../Pattern/index.jsx'
 import { DisplayRow } from './shared.jsx'
-import Markdown from 'react-markdown'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { Json } from '@freesewing/react/components/Json'
 import { Yaml } from '@freesewing/react/components/Yaml'
