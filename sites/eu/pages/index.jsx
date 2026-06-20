@@ -32,6 +32,16 @@ import {
 import { CardLink } from '@freesewing/react/components/Link'
 import { PleaseSubscribe } from '@freesewing/react/components/Patrons'
 import { SplashLayout } from 'components/Layout'
+import model0 from 'site/static/img/models/model-0.png'
+import model1 from 'site/static/img/models/model-1.png'
+import model2 from 'site/static/img/models/model-2.png'
+import model3 from 'site/static/img/models/model-3.png'
+import model4 from 'site/static/img/models/model-4.png'
+import model5 from 'site/static/img/models/model-5.png'
+import model6 from 'site/static/img/models/model-6.png'
+import model7 from 'site/static/img/models/model-7.png'
+
+const models = [model0, model1, model2, model3, model4, model5, model6, model7]
 
 const Card = ({ title, children, icon }) => (
   <div className="px-8 bg-primary/5 py-10 rounded-lg block shadow-lg grow">
@@ -112,7 +122,15 @@ const Nr = ({ nr }) => (
 
 const Title = ({ txt }) => (
   <div className="absolute top-28 left-0 w-full">
-    <h3 className="text-2xl -rotate-12 w-48 text-center m-auto">{txt}</h3>
+    <h3
+      className="text-2xl -rotate-12 w-48 text-center m-auto"
+      style={{
+        textShadow:
+          '1px 1px var(--color-base-100), -1px -1px var(--color-base-100), -1px 1px var(--color-base-100), 1px -1px var(--color-base-100)',
+      }}
+    >
+      {txt}
+    </h3>
   </div>
 )
 
@@ -154,7 +172,7 @@ const HowDoesItWorkAnimation = () => {
               className={`duration-700 ease-in-out transition-all ${Math.floor(halfStep) === i ? 'opacity-100' : 'opacity-0'} absolute top-0 text-center w-full`}
             >
               <div className="w-full flex flex-row items-center h-72 xl:h-96 justify-center">
-                <img src={`/img/models/model-${i}.png`} className="h-72 xl:h-96 shrink-0 px-8" />
+                <img src={models[i]} className="h-72 xl:h-96 shrink-0 px-8" />
               </div>
             </div>
           ))}
