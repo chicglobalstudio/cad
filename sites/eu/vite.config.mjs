@@ -21,6 +21,9 @@ import remarkGfm from 'remark-gfm'
 import remarkSmartypants from 'remark-smartypants'
 import { remarkHeadingId } from 'remark-custom-heading-id'
 
+// Rehyp plugins
+import rehypeMdxImportMedia from 'rehype-mdx-import-media'
+
 // Recma plugins
 import recmaIsMDXComponent from 'recma-mdx-is-mdx-component'
 import recmaFilePath from 'recma-export-filepath'
@@ -72,7 +75,7 @@ const config = {
           remarkSmartypants,
           remarkHeadingId,
         ],
-        //rehypePlugins: [],
+        rehypePlugins: [rehypeMdxImportMedia],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
         providerImportSource: '@mdx-js/react',
       }),
