@@ -1,3 +1,12 @@
+/*
+ * This used to be LogView.jsx which is the more logical name.
+ * However, for reasons I cannot wrap my head around, it causes a dynamic import error
+ * yet somehow, renaming this file to TheLogView.jsx resolves the matter.
+ *
+ * If this happens again, we'll need to dig a little deeper. But as I am writing this
+ * mid-air on a plane without internet access, I don't want to waste more time on it.
+ * So I am giving it this new name and moving on.
+ */
 // Dependencies
 import { draft } from '../../lib/index.jsx'
 // Hooks

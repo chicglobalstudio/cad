@@ -9,6 +9,7 @@ import { tags as showcaseTags } from '../prebuild/showcase-tags.mjs'
 const pages = [
   `// Home & misc pages`,
   `const HomePage = page(() => import('pages/index.jsx'))`,
+  `const EditorPage = page(() => import('pages/editor.jsx'))`,
   `const ThemePage = page(() => import('pages/theme.jsx'))`,
   `const SitemapPage = page(() => import('pages/sitemap.jsx'))`,
   `// Login, Signin, and oauth flow pages`,
@@ -25,6 +26,7 @@ const pages = [
 const routes = [
   `{/* Home & misc */}`,
   `<Route path="/" element={<HomePage />} />`,
+  `<Route path="/editor" element={<EditorPage />} />`,
   `<Route path="/theme" element={<ThemePage />} />`,
   `<Route path="/sitemap" element={<SitemapPage />} />`,
   `{/* Login, Signin, and oauth flow pages */}`,

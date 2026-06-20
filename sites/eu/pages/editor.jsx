@@ -1,5 +1,7 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Editor } from '@freesewing/react/components/Editor'
+import { PageWrapper } from 'components/Layout'
+import { SplashLayout } from 'components/Layout'
 
 export default function EditorPage() {
   const [title, setTitle] = useState('Pattern Editor')
@@ -11,11 +13,11 @@ export default function EditorPage() {
   }
 
   return (
-    <div className="tw:w-full tw:h-[calc(100vh-4rem)]">
+    <PageWrapper wide layout={SplashLayout} withoutContentWrapper>
       <Editor
         setTitle={handleSetTitle}
         measurementHelpProvider={(m) => `/docs/measurements/${m.toLowerCase()}`}
       />
-    </div>
+    </PageWrapper>
   )
 }
