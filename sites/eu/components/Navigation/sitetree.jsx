@@ -61,8 +61,12 @@ export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = 
 
   if (depth > 5) return <p>depth exceeded</p>
 
-  // Order entries alphabetically by title
-  const ordered = depth === 0 ? Object.values(tree) : orderBy(tree, 'title')
+  /*
+   * Order entries alphabetically by title
+   * We do not enforce alphabetical order when it's the top-level nagivation
+   * because it is ordered by relative importance instead (designs before blog and so on)
+   */
+  const ordered = depth === 0 && !from ? Object.values(tree) : orderBy(tree, 'title')
 
   return (
     <ul className={depth === 0 ? 'list-none sitetreenav' : 'list-none ml-4'}>
