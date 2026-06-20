@@ -1,5 +1,10 @@
 import React from 'react'
 
+/*
+ * For visual consistency, classnames here should be kept in-sync with the CSS
+ * of the FreeSewing.eu website.
+ */
+
 /**
  * A component to renderd a styled H1 tag.
  *
@@ -15,7 +20,9 @@ import React from 'react'
  * @returns {JSX.Element}
  */
 export const H1 = ({ children }) => (
-  <h1 className="text-5xl pt-5 pb-4 font-thin tracking-tighter lg:text-6xl">{children}</h1>
+  <h1 className="text-4xl pt-2 pb-2 xl:pt-5 xl:pb-4 font-black tracking-tight lg:text-6xl">
+    {children}
+  </h1>
 )
 
 /**
@@ -33,7 +40,7 @@ export const H1 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H2 = ({ children }) => (
-  <h2 className="text-3xl pt-4 pb-3 font-black tracking-tighter m-0 lg:text-4xl">{children}</h2>
+  <h2 className="text-3xl pt-4 pb-3 font-black m-0 tracking-tight lg:text-4xl">{children}</h2>
 )
 
 /**
@@ -51,7 +58,7 @@ export const H2 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H3 = ({ children }) => (
-  <h3 className="text-2xl pt-3 pb-2 font-extrabold m-0 tracking-tighter lg:text-3xl">{children}</h3>
+  <h3 className="text-2xl pt-3 pb-2 font-extrabold tracking-tight m-0 lg:text-3xl">{children}</h3>
 )
 
 /**
@@ -69,7 +76,7 @@ export const H3 = ({ children }) => (
  * @returns {JSX.Element}
  */
 export const H4 = ({ children }) => (
-  <h4 className="text-xl pt-2 pb-1 font-bold m-0 tracking-tighter lg:text-2xl">{children}</h4>
+  <h4 className="text-xl pt-2 pb-1 font-bold m-0 tracking-tight lg:text-2xl">{children}</h4>
 )
 
 /**
