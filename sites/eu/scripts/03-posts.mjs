@@ -91,12 +91,13 @@ const loadAuthorData = async () => {
     result = await fetch(`https://backend.freesewing.eu/info/authors`)
     if (result) result = await result.json()
   } catch (err) {
-    console.warn(`Failed to load user with id ${id}`, err)
+    console.warn(`Failed to load author data. Are we online?`, err)
   }
 
   // Make it easy to look up an author by ID
   const authors = {}
-  for (const entry of result) authors[entry.id] = { username: entry.username, uuid: entry.uuid }
+  for (const entry of result || [])
+    authors[entry.id] = { username: entry.username, uuid: entry.uuid }
 
   return authors
 }
