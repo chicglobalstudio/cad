@@ -140,6 +140,7 @@ export const Header = () => {
             <span className="font-black text-xl tracking-tighter">FreeSewing</span>
           </Link>
           <button
+            className="hover:cursor-pointer hover:text-secondary"
             onClick={() =>
               setModal(
                 <ModalWrapper keepOpenOnClick fullWidth>

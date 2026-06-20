@@ -129,14 +129,23 @@ export const MainMobileMenu = () => {
           {account.username ? 'Your Account' : 'Sign In'}
         </Link>
         <div className="grid grid-cols-3 gap-1 w-full">
-          <Link className="btn btn-secondary w-full">
-            <ChatIcon />
-          </Link>
-          <a href="https://codeberg.org/freesewing/freesewing" className="btn btn-secondary w-full">
-            <HelpIcon />
+          <a
+            className="btn btn-secondary w-full flex flex-row items-center justify-between"
+            href="https://forum.freesewing.eu/"
+          >
+            <ChatIcon /> Forum
           </a>
-          <Link href="/support" className="btn btn-secondary w-full">
-            <CodebergIcon />
+          <a
+            href="https://codeberg.org/freesewing/freesewing"
+            className="btn btn-secondary w-full flex flex-row items-center justify-between"
+          >
+            <HelpIcon /> Support
+          </a>
+          <Link
+            href="/support"
+            className="btn btn-secondary w-full flex flex-row items-center justify-between"
+          >
+            <CodebergIcon /> Code
           </Link>
         </div>
       </div>
