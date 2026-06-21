@@ -1,8 +1,8 @@
 // Dependencies
 import React from 'react'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.jsx'
-import { defaultPrintSettings } from '../../lib/export/index.jsx'
-import { tilerPlugin } from '../../lib/export/plugin-tiler.jsx'
+import { defaultPrintSettings } from '../../lib/export/index.mjs'
+import { tilerPlugin } from '../../lib/export/plugin-tiler.mjs'
 import { get } from '@freesewing/utils'
 import { draft } from '../../lib/index.jsx'
 // Components

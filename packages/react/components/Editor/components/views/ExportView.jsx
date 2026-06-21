@@ -1,7 +1,7 @@
 // Dependencies
 import { linkClasses, horFlexClasses, patternUrlFromState } from '@freesewing/utils'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.jsx'
-import { handleExport } from '../../lib/export/index.jsx'
+import { handleExport } from '../../lib/export/index.mjs'
 import { translateStrings } from '../../../Pattern/index.jsx'
 // Hooks
 import React, { useState } from 'react'

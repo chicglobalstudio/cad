@@ -1,4 +1,4 @@
-import { Pdf, mmToPoints } from './pdf.jsx'
+import { Pdf, mmToPoints } from './pdf.mjs'
 import SVGtoPDF from 'svg-to-pdfkit'
 import { logoPath } from '@freesewing/config'
 

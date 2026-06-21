@@ -2,7 +2,7 @@ import Worker from 'web-worker'
 import fileSaver from 'file-saver'
 import { themePlugin } from '@freesewing/plugin-theme'
 import { pluginI18n } from '@freesewing/plugin-i18n'
-import { tilerPlugin } from './plugin-tiler.jsx'
+import { tilerPlugin } from './plugin-tiler.mjs'
 import { capitalize, escapeSvgText, get } from '@freesewing/utils'
 import mustache from 'mustache'
 import he from 'he'
@@ -78,7 +78,7 @@ export const handleExport = async ({
   if (typeof startLoading === 'function') startLoading()
 
   // get a worker going
-  const worker = new Worker(new URL('./export-worker.js', import.meta.url), { type: 'module' })
+  const worker = new Worker(new URL('./export-worker.mjs', import.meta.url), { type: 'module' })
 
   /*
    * Guard against settings being false, which happens for
