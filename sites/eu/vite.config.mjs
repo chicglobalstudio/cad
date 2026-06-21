@@ -33,19 +33,21 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const resolve = (...parts) => pathResolve(__dirname, ...parts)
 
 // Local components/hooks/context we'll create aliases for
-const components = [
-  'Blog',
-  'Examples',
-  'Layout',
-  'Link',
-  'Mdx',
-  'Navigation',
-  'Newsletter',
-  'Post',
-  'Showcase',
-]
-const hooks = ['usePath']
-const context = []
+const site = {
+  components: [
+    'Blog',
+    'Examples',
+    'Layout',
+    'Link',
+    'Mdx',
+    'Navigation',
+    'Newsletter',
+    'Post',
+    'Showcase',
+  ],
+  hooks: ['usePath'],
+  context: [],
+}
 
 // The vite config object
 const config = {
@@ -138,50 +140,33 @@ const config = {
           if (id.includes('node_modules/echarts')) return 'echarts'
           if (id.includes('node_modules/@tanstack/react-query/')) return 'query'
 
+          // Split i18n translations - these are pure data, large, and cacheable
+          if (id.includes('@freesewing/i18n') || id.includes('/packages/i18n/')) return 'fs-i18n'
+
           // Keep each design in its own chunk
           for (const design of designs) {
             if (id.includes(`freesewing/designs/${design}`)) return `fs-design-${design}`
           }
 
-          // Keep component groups together in their own chunks
-          for (const entry of components) {
-            if (id.includes(`components/${entry}`)) return `fs-euc-${entry}`
-          }
-
-          // Keep hook groups together in their own chunks
-          for (const entry of hooks) {
-            if (id.includes(`hooks/${entry}`)) return `fs-euh-${entry}`
-          }
-
-          // Split i18n translations - these are pure data, large, and cacheable
-          if (id.includes('@freesewing/i18n') || id.includes('/packages/i18n/')) return 'fs-i18n'
-
           // Split @freesewing/react library internals
           if (id.includes('@freesewing/react') || id.includes('/packages/react/')) {
-            // API client / backend hook - large, standalone
-            if (id.includes('hooks/useBackend') || id.includes('lib/RestClient'))
-              return 'fs-usebackend'
-
-            // Context providers
-            if (id.includes('/context/')) return 'fs-context'
-
-            // Remaining hooks
-            if (id.includes('/hooks/')) return 'fs-hooks'
-
-            // Heavy/optional components that are rarely needed together
-            if (id.includes('components/Editor')) return 'fs-editor'
-            if (id.includes('components/Admin')) return 'fs-admin'
-            if (id.includes('components/DiffViewer')) return 'fs-diff'
-            // probably already split via echarts node_module
-            if (id.includes('components/Echart')) return 'fs-echart'
-
-            // Split components further
-            if (id.includes('/packages/react/components/')) {
-              return `fs-` + id.split('/packages/react/components/').pop().split('/')[0]
+            for (const type of ['components', 'context', 'hooks', 'lib']) {
+              // Split per family
+              if (id.includes(`/packages/react/${type}/`)) {
+                return (
+                  `fs-react-${type}-` +
+                  id.split(`/packages/react/${type}/`).pop().split('/').shift()
+                )
+              }
             }
+            console.log(`Unmatched react chunk: ${id}`)
+          }
 
-            // Everything else from the package goes to a shared base chunk
-            return 'fs-react'
+          // Split site components/hooks into their own chunks
+          for (const type of Object.keys(site)) {
+            for (const entry of site[type]) {
+              if (id.includes(`components/${entry}`)) return `fs-site-${type}-${entry}`
+            }
           }
         },
       },
@@ -190,7 +175,7 @@ const config = {
 }
 
 // Add import aliases for local components/hooks/context:
-for (const [type, list] of Object.entries({ components, hooks, context })) {
+for (const [type, list] of Object.entries(site)) {
   for (const alias of list)
     config.resolve.alias[`${type}/${alias}`] = resolve(`./${type}/${alias}/index.jsx`)
 }

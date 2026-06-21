@@ -10,7 +10,7 @@ import { LockIcon, PlusIcon } from '@freesewing/react/components/Icon'
 import { Spinner } from '@freesewing/react/components/Spinner'
 import { Popout } from '@freesewing/react/components/Popout'
 import { H3 } from '@freesewing/react/components/Heading'
-import { Consent } from '@freesewing/react/components/Account'
+import { Consent } from '@freesewing/react/components/Consent'
 
 const Wrap = ({ children }) => (
   <div className="m-auto max-w-xl text-center mt-8 p-8">{children}</div>

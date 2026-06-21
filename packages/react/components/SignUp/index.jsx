@@ -17,7 +17,7 @@ import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { EmailInput, OtpInput } from '@freesewing/react/components/Input'
 import { IconButton } from '@freesewing/react/components/Button'
 import { Spinner } from '@freesewing/react/components/Spinner'
-import { Consent } from '@freesewing/react/components/Account'
+import { Consent } from '@freesewing/react/components/Consent'
 import { Popout } from '@freesewing/react/components/Popout'
 import { EmailHelp } from '@freesewing/react/components/Help'
 

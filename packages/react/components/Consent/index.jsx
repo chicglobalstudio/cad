@@ -13,6 +13,9 @@ import { Popout } from '@freesewing/react/components/Popout'
 /**
  * A component to manage the user's consent setting
  *
+ * This used to be under account, but it's in its own group to avoid circular
+ * dependencies, as the Role group also depends on this.
+ *
  * @component
  * @param {object} props - All component props
  * @param {bool} [props.signUp = false] - Set to true to use this component on the initial signUp

@@ -5,7 +5,6 @@ import { Bio } from './Bio.jsx'
 import { BookmarkButton, Bookmarks } from './Bookmarks.jsx'
 import { Codeberg } from './Codeberg.jsx'
 import { Compare } from './Compare.jsx'
-import { Consent } from './Consent.jsx'
 import { Control } from './Control.jsx'
 import { Email, EmailChangeConfirmation } from './Email.jsx'
 import { Export } from './Export.jsx'
@@ -37,7 +36,6 @@ export {
   Bookmarks,
   Codeberg,
   Compare,
-  Consent,
   Control,
   Email,
   EmailChangeConfirmation,

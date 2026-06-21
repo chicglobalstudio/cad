@@ -57,6 +57,7 @@ import { Popout } from '@freesewing/react/components/Popout'
 import { draft, flattenFlags } from '../Editor/lib/index.jsx'
 import { Bonny, i18n as bonnyi18n } from '@freesewing/bonny'
 import { MiniNote, MiniTip } from '../Mini/index.jsx'
+import { SetCard } from '@freesewing/react/components/Set'
 
 /**
  * Component to show an individual measurements set
@@ -204,7 +205,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
     <>
       <div className="flex flex-wrap md:flex-nowrap flex-row gap-2 w-full">
         <div className="w-full md:w-96 shrink-0">
-          <MsetCard set={mset} control={control} Link={Link} />
+          <SetCard set={mset} control={control} Link={Link} />
         </div>
         <div className="flex flex-col justify-end gap-2 mb-2 grow">
           {account.control > 2 && mset.public && mset.userUuid !== account.uuid ? (

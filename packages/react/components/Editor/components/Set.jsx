@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react'
 import { useBackend } from '@freesewing/react/hooks/useBackend'
 // Components
 import { Popout } from '@freesewing/react/components/Popout'
-import { MsetCard } from '@freesewing/react/components/Account'
+import { SetCard } from '@freesewing/react/components/Set'
 
 export const UserSetPicker = ({
   Design,
@@ -75,7 +75,7 @@ export const UserSetPicker = ({
       {okSets.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 mt-4">
           {okSets.map((set) => (
-            <MsetCard
+            <SetCard
               href={false}
               design={Design.designConfig.data.id}
               {...{ set, Design, config }}
@@ -95,7 +95,7 @@ export const UserSetPicker = ({
           </Popout>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
             {lackingSets.map((set) => (
-              <MsetCard
+              <SetCard
                 {...{ set, Design }}
                 design={Design.designConfig.data.id}
                 onClick={missingClickHandler}
@@ -161,7 +161,7 @@ export const BookmarkedSetPicker = ({
       {okSets.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
           {okSets.map((set) => (
-            <MsetCard
+            <SetCard
               href={false}
               {...{ set, Design, config }}
               design={Design.designConfig.data.id}
@@ -182,7 +182,7 @@ export const BookmarkedSetPicker = ({
           </Popout>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
             {lackingSets.map((set) => (
-              <MsetCard
+              <SetCard
                 href={false}
                 {...{ set, Design }}
                 design={Design.designConfig.data.id}
