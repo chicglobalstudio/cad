@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run prebuild && vite",
-    "build": "npm run prebuild && vite build",
+    "build": "npm run prebuild && vite build && cp ./prebuild/_redirects ./build",
     "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/04* && node scripts/05*",
     "lint": "npx eslint 'src/**.jsx'",
     "prettier": "npx prettier --write .",
