@@ -143,6 +143,9 @@ function generateRoutes() {
       all.routes.map((r) => `        ${r}`).join('\n') +
       routesEnd
   )
+
+  // Write redirect file to disk
+  fs.writeFileSync(`./build/_redirects`, '/*    /index.html    200\b')
 }
 
 generateRoutes()
