@@ -7,18 +7,19 @@ import { PageWrapper } from 'components/Layout'
 import { PostByline } from 'components/Post'
 import { RssIcon } from '@freesewing/react/components/Icon'
 import { ImageCard, CardGrid } from '@freesewing/react/components/Card'
-import { TimeAgo } from '@freesewing/react/components/Time'
 
-export default function BlogListPage() {
-  const feature = 12 // Amount of recent posts to feature
+export default function BlogListPage({ page = 1 }) {
+  const perPage = 20 // Amount of posts per page
   const allPosts = orderBy(Object.values(blogTimeline), 'date', 'desc')
-  const recentPosts = allPosts.slice(0, feature)
-  const otherPosts = allPosts.slice(feature)
+  const pagePosts = allPosts.slice((page - 1) * perPage, page * perPage)
+
+  const pages = []
+  for (let i = 1; i <= Math.ceil(allPosts.length / perPage); i++) pages.push(i)
 
   return (
     <PageWrapper title="FreeSewing Blog" Icon={RssIcon} wide>
       <CardGrid>
-        {recentPosts.map((post) => (
+        {pagePosts.map((post) => (
           <ImageCard
             key={post.path}
             title={post.title}
@@ -29,19 +30,24 @@ export default function BlogListPage() {
           />
         ))}
       </CardGrid>
-      <h2>Older posts</h2>
-      <ul className="list list-inside list-disc ml-4">
-        {otherPosts.map((post) => (
-          <li key={post.path} className="mb-1">
-            <Link href={post.path} title={post.title}>
-              <b>{post.title}</b>
+
+      <div className="flex flex-row flex-wrap gap-2 items-center mt-4 justify-center mx-8">
+        {pages.map((i) =>
+          i === page ? (
+            <Link
+              key={i}
+              href={`/blog/page/${i}`}
+              className="btn btn-sm btn-secondary btn-disabled"
+            >
+              {i}
             </Link>
-            <span className="opacity-70 px-2 italic">
-              (<TimeAgo iso={new Date(post.date).toISOString()} />)
-            </span>
-          </li>
-        ))}
-      </ul>
+          ) : (
+            <Link key={i} href={`/blog/page/${i}`} className="btn btn-sm btn-secondary btn-outline">
+              {i}
+            </Link>
+          )
+        )}
+      </div>
     </PageWrapper>
   )
 }

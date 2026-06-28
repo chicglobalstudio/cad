@@ -4,6 +4,14 @@ import showcaseRoutes from '../prebuild/showcase-routes.json' with { type: 'json
 import newsletterRoutes from '../prebuild/newsletter-routes.json' with { type: 'json' }
 import mdxRoutes from '../prebuild/mdx-routes.json' with { type: 'json' }
 import { tags as showcaseTags } from '../prebuild/showcase-tags.mjs'
+import showcaseFrontmatter from '../prebuild/frontmatter-showcase.json' with { type: 'json' }
+import blogFrontmatter from '../prebuild/frontmatter-blog.json' with { type: 'json' }
+
+// Figure out how many pages of 20 posts we need
+const pageCount = {
+  showcase: Math.ceil(Object.keys(showcaseFrontmatter).length / 20),
+  blog: Math.ceil(Object.keys(blogFrontmatter).length / 20),
+}
 
 // Non-dynamic pages/routes
 const pages = [
@@ -39,12 +47,16 @@ const routes = [
   `<Route path="/newsletter" element={<NewsletterPage />} />`,
   `{/* Paging for showcase posts */}`,
 ]
-// 20 pages * 20 posts is enough for now. But one day we might need to adapt this.
-for (let i = 1; i < 21; i++)
+// Showcase pages according to pageCount
+for (let i = 1; i <= pageCount.showcase; i++)
   routes.push(`<Route path="/showcase/page/${i}" element={<ShowcasePage page={${i}}/>} />`)
 routes.push(`{/* Tags pages for showcase posts */}`)
 for (const tag of showcaseTags)
   routes.push(`<Route path="/showcase/tags/${tag}" element={<ShowcaseTagPage tag="${tag}"/>} />`)
+// Blog pages according to pageCount
+for (let i = 1; i <= pageCount.blog; i++)
+  routes.push(`<Route path="/blog/page/${i}" element={<BlogPage page={${i}}/>} />`)
+// Designs
 routes.push(
   `{/* designs */}`,
   `<Route path="/designs" element={<PageWrapper title="Designs" Icon={DesignIcon} wide><DesignsPage /></PageWrapper>} />`
