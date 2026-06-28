@@ -6,6 +6,7 @@ import mdxRoutes from '../prebuild/mdx-routes.json' with { type: 'json' }
 import { tags as showcaseTags } from '../prebuild/showcase-tags.mjs'
 import showcaseFrontmatter from '../prebuild/frontmatter-showcase.json' with { type: 'json' }
 import blogFrontmatter from '../prebuild/frontmatter-blog.json' with { type: 'json' }
+import { ensuredir } from './02-designs.mjs'
 
 // Figure out how many pages of 20 posts we need
 const pageCount = {
@@ -157,7 +158,9 @@ function generateRoutes() {
   )
 
   // Write redirect file to disk
-  fs.writeFileSync(`./build/_redirects`, '/*    /index.html    200\b')
+  ensuredir('./build').then(() =>
+    fs.writeFileSync(`./build/_redirects`, '/*    /index.html    200\b')
+  )
 }
 
 generateRoutes()

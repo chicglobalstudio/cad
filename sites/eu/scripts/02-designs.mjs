@@ -25,7 +25,7 @@ const skip = []
 /*
  * mkdir helper
  */
-async function ensuredir(dir) {
+export async function ensuredir(dir) {
   try {
     await mkdir(path.resolve(dir), { recursive: true })
   } catch (err) {
