@@ -57,7 +57,7 @@ export const CuratedSetLineup = ({ href = false, clickHandler = false, Link = fa
         sets.length > 1 ? 'justify-start px-8' : 'justify-center'
       } overflow-x-scroll`}
       style={{
-        backgroundImage: `url(/img/lineup-backdrop.svg)`,
+        backgroundImage: `url(https://cdn.freesewing.eu/ui/lineup-backdrop.svg)`,
         width: 'auto',
         backgroundSize: 'auto 100%',
         backgroundRepeat: 'repeat-x',
