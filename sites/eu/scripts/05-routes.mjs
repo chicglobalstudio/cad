@@ -27,7 +27,7 @@ const pages = [
 const routes = [
   `{/* Home & misc */}`,
   `<Route path="/" element={<HomePage />} />`,
-  `<Route path="/editor" element={<EditorPage />} />`,
+  `<Route path="/editor/:design?/:view?" element={<EditorPage />} />`,
   `<Route path="/theme" element={<ThemePage />} />`,
   `<Route path="/sitemap" element={<SitemapPage />} />`,
   `<Route path="/404" element={<NotFoundPage />} />`,
