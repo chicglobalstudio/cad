@@ -26,7 +26,7 @@ export const plugin = {
       for (const pathId of paths) {
         // Make sure the path exists
         if (this.paths[pathId]) {
-          const path = clone ? this.paths[pathId].clone() : this.paths[pathId]
+          let path = clone ? this.paths[pathId].clone() : this.paths[pathId]
 
           const newId = clone
             ? typeof prefix == 'function'
@@ -36,10 +36,10 @@ export const plugin = {
 
           switch (transform) {
             case 'rotate':
-              this.paths[newId] = path.rotate(angle, c)
+              path = path.rotate(angle, c)
               break
             case 'translate':
-              this.paths[newId] = path.translate(x, y)
+              path = path.translate(x, y)
               break
             case 'scale':
               for (const op of path.ops) {
@@ -60,7 +60,7 @@ export const plugin = {
       for (const pointId of points) {
         // Make sure the point exists
         if (this.points[pointId]) {
-          const point = clone ? this.points[pointId].clone() : this.points[pointId]
+          let point = clone ? this.points[pointId].clone() : this.points[pointId]
 
           const newId = clone
             ? typeof prefix == 'function'
@@ -70,15 +70,16 @@ export const plugin = {
 
           switch (transform) {
             case 'rotate':
-              this.points[newId] = point.rotate(angle, c)
+              point = point.rotate(angle, c)
               break
             case 'translate':
-              this.points[newId] = point.translate(x, y)
+              point = point.translate(x, y)
               break
             case 'scale':
-              this.points[newId] = scalePoint(point, x, y, c)
+              point = scalePoint(point, x, y, c)
               break
           }
+          this.points[newId] = point
         }
       }
     },
