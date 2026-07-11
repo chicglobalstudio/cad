@@ -185,10 +185,10 @@ export const Header = () => {
             </div>
             <div className="flex flex-row">
               <NavbarButton
-                href={account.username ? '/account' : '/signin'}
-                label={account.username ? 'Your Account' : 'Sign In'}
+                href={account?.username ? '/account' : '/signin'}
+                label={account?.username ? 'Your Account' : 'Sign In'}
               >
-                {account.username ? 'Your Account' : 'Sign In'}
+                {account?.username ? 'Your Account' : 'Sign In'}
               </NavbarButton>
               <NavbarButton
                 href="https://forum.freesewing.eu/"
