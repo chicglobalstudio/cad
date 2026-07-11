@@ -5,47 +5,12 @@
 }
 
 /* Make links look like links */
-.prose a {
+.prose a:not(.btn) {
   color: var(--color-secondary);
 }
-.prose a:hover {
+.prose a:not(.btn):hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
-}
-/* But not when they are a button */
-.prose a.btn-primary {
-  color: var(--color-primary-content);
-}
-.prose a.btn-secondary {
-  color: var(--color-secondary-content);
-}
-.prose a.btn-neutral {
-  color: var(--color-neutral-content);
-}
-.prose a.btn-accent {
-  color: var(--color-accent-content);
-}
-.prose a.btn-success {
-  color: var(--color-success-content);
-}
-.prose a.btn-warning {
-  color: var(--color-warning-content);
-}
-.prose a.btn-error {
-  color: var(--color-error-content);
-}
-.prose a.btn-info {
-  color: var(--color-info-content);
-}
-.prose a.btn-primary:hover,
-.prose a.btn-secondary:hover,
-.prose a.btn-neutral:hover,
-.prose a.btn-accent:hover,
-.prose a.btn-success:hover,
-.prose a.btn-warning:hover,
-.prose a.btn-info:hover,
-.prose a.btn-primary:hover {
-  text-decoration: none;
 }
 /* Style lists */
 .prose ul,
