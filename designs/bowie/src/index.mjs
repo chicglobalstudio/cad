@@ -2,16 +2,33 @@ import { Design, mergeI18n } from '@freesewing/core'
 import { i18n as sarahI18n } from '@freesewing/sarah'
 import { i18n as galeI18n } from '@freesewing/gale'
 import { i18n as bowieI18n } from '../i18n/index.mjs'
+import { godet } from '@freesewing/library'
 import { front } from './front.mjs'
-import { frontGodet } from './frontgodet.mjs'
+import { base } from './base.mjs'
 import { back } from './back.mjs'
-import { backGodet } from './backgodet.mjs'
 import { sideFront } from './sidefront.mjs'
 import { sideBack } from './sideback.mjs'
-import { sideGodet } from './sidegodet.mjs'
 import { backWaistband } from './backwaistband.mjs'
 import { frontWaistband } from './frontwaistband.mjs'
 import about from '../about.json' with { type: 'json' }
+
+export const backGodet = {
+  ...godet,
+  after: [base],
+  name: 'bowie.backGodet',
+}
+
+export const frontGodet = {
+  ...godet,
+  after: [base],
+  name: 'bowie.frontGodet',
+}
+
+export const sideGodet = {
+  ...godet,
+  after: [base],
+  name: 'bowie.sideGodet',
+}
 
 // Setup our new design
 const Bowie = new Design({

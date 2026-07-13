@@ -8,7 +8,7 @@ export const back = {
   after: [base],
   draft: ({ options, part, store, points, snippets, Snippet }) => {
     if (options.centerBackSeam) {
-      const godetRadius = store.get('gale.godetRadius')
+      const godetRadius = store.get('library.godet.radius')
 
       points.godetNotch = points.cbBottom.shift(90, godetRadius)
       snippets.godetNotch = new Snippet('notch', points.godetNotch)

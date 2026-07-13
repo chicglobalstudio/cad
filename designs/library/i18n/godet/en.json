@@ -1,0 +1,38 @@
+{
+  "t": "Library/Godet",
+  "d": "A godet from the library of FreeSewing design parts",
+  "p": {
+    "godet": "Godet"
+  },
+  "s": { },
+  "o": {
+    "godetExtraLength": {
+      "t": "Godet Extra Length",
+      "d": "Length of bottom half of godet kite"
+    },
+    "godetShape": {
+      "t": "Godet Shape",
+      "d": "Shape of godet at bottom"
+    },
+    "godetShape.kite": {
+      "t": "Kite",
+      "d": "Triangular bottom"
+    },
+    "godetShape.squared": {
+      "t": "Squared",
+      "d": "Right angle bottom"
+    },
+    "godetShape.triangle": {
+      "t": "Triangle",
+      "d": "Straight bottom"
+    },
+    "godetShape.arc": {
+      "t": "Arc",
+      "d": "Circle segment/rounded bottom"
+    },
+    "godetSweep": {
+      "t": "Godet Sweep",
+      "d": "Angle between godet sides"
+    }
+  }
+}

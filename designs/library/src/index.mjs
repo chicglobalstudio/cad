@@ -1,12 +1,14 @@
 import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
 import { i18n } from '../i18n/index.mjs'
+import { i18n as godetI18n } from '../i18n/godet/index.mjs'
 import { i18n as rectangleI18n } from '../i18n/rectangle/index.mjs'
 import { i18n as sleeveI18n } from '../i18n/sleeve/index.mjs'
 import { i18n as twoPartSleeveI18n } from '../i18n/two-part-sleeve/index.mjs'
 import { i18n as threePartHoodI18n } from '../i18n/three-part-hood/index.mjs'
 
 // Parts
+import { godet } from './godet/index.mjs'
 import { rectangle } from './rectangle/index.mjs'
 import { sleeve } from './sleeve/index.mjs'
 import { topsleeve, undersleeve, twoPartSleeve } from './two-part-sleeve/index.mjs'
@@ -16,6 +18,7 @@ import { threePartHood, hoodCenter, hoodSide } from './three-part-hood/index.mjs
 const Library = new Design({
   data: about,
   parts: [
+    godet,
     rectangle,
     sleeve,
     topsleeve,
@@ -29,6 +32,7 @@ const Library = new Design({
 
 // Named exports
 export {
+  godet,
   rectangle,
   sleeve,
   topsleeve,

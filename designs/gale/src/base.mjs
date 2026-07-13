@@ -4,33 +4,9 @@ export const base = {
   name: 'gale.base',
   from: sarahBase,
   options: {
-    godetShape: {
-      dflt: 'arc',
-      list: ['arc', 'squared', 'triangle', 'kite'],
-      menu: 'style',
-    },
-    godetRadius: {
-      pct: 50,
-      min: 0,
-      max: 100,
-      toAbs: (val, { measurements }, mergeOptions) => {
-        return val * (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat)
-      },
-      fromAbs: (val, { measurements }, mergeOptions) => {
-        return (
-          Math.round(
-            (10000 * val) /
-              (mergeOptions.length * measurements.waistToFloor - measurements.waistToSeat)
-          ) / 10000
-        )
-      },
-      menu: 'style',
-    },
-    godetSweep: {
-      deg: 45,
-      min: 0,
-      max: 180,
-      menu: 'style',
+    length: {
+      ...sarahBase.options.length,
+      pct: 90,
     },
     godetExtraLength: {
       pct: 50,
@@ -54,15 +30,39 @@ export const base = {
       },
       menu: (settings, mergedOptions) => (mergedOptions.godetShape === 'kite' ? 'style' : false),
     },
+    godetRadius: {
+      pct: 50,
+      min: 0,
+      max: 100,
+      toAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          val *
+          (mergeOptions.length *
+            (measurements.waistToFloor - mergeOptions.waistDrop * measurements.waistToHips))
+        )
+      },
+      fromAbs: (val, { measurements }, mergeOptions) => {
+        return (
+          Math.round(
+            (10000 * val) /
+              (mergeOptions.length *
+                (measurements.waistToFloor - mergeOptions.waistDrop * measurements.waistToHips))
+          ) / 10000
+        )
+      },
+      menu: 'style',
+    },
     centerBackSeam: {
       bool: true,
       menu: 'style',
     },
   },
-  draft: ({ part, store, options }) => {
-    const length = store.get('sarah.length')
-    const godetRadius = options.godetRadius * length
-    store.set('gale.godetRadius', godetRadius)
+  draft: ({ absoluteOptions, part, store, options, points }) => {
+    console.log(absoluteOptions.godetRadius)
+    store.set('library.godet.from', points.cbBottom.shift(90, absoluteOptions.godetRadius))
+    store.set('library.godet.radius', absoluteOptions.godetRadius)
+    store.set('library.godet.hem', store.get('sarah.hem'))
+    store.set('library.godet.title', { nr: 3, scale: 0.8 })
     return part
   },
 }

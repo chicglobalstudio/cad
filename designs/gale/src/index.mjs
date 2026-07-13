@@ -4,7 +4,7 @@ import { i18n as galeI18n } from '../i18n/index.mjs'
 import { front } from './front.mjs'
 import { back } from './back.mjs'
 import { base } from './base.mjs'
-import { godet } from './godet.mjs'
+import { godet } from '@freesewing/library'
 import about from '../about.json' with { type: 'json' }
 
 // Setup our new design

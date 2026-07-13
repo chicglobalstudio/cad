@@ -1,6 +1,7 @@
-import { base as galeBase } from '@freesewing/gale'
+import { base as sarahBase } from '@freesewing/sarah'
 import { pctWaistline, pctWaistlineToSeat, pctWaistlineToFloor } from '@freesewing/sarah'
 import { pctBasedOn, cbqc } from '@freesewing/core'
+import { godet } from '@freesewing/library'
 
 const insideDartRotations = ['backInsideDartRight', 'bidRCp', 'bodLCp', 'backOutsideDartLeft']
 
@@ -16,7 +17,7 @@ const outsideDartRotations = [
 const fRotations = ['sfTop', 'sftCp', 'sfwbCp', 'sfwBottom', 'frontDartLeft', 'fdlCp']
 
 export const base = {
-  from: galeBase,
+  from: sarahBase,
   name: 'bowie.base',
   hide: { from: true },
   options: {
@@ -62,6 +63,7 @@ export const base = {
       bool: true,
       menu: 'fit',
     },
+    ...godet.options,
     showGodetDimensions: {
       bool: false,
       menu: (settings) => (settings?.complete ? 'advanced' : null),
@@ -91,6 +93,20 @@ export const base = {
       msg: `bowie:waistbandElasticLength`,
       replace: { length: units(store.get('sarah.waistlineEased')) },
     })
+    const glist = ['backGodet', 'frontGodet', 'sideGodet']
+    const ghem = store.get('sarah.hem')
+    for (const g of glist) {
+      store.set(`bowie.${g}.hem`, ghem)
+      store.set(`bowie.${g}.cutlist`, [
+        { cut: 2, onFold: !expand, from: 'contrast' },
+        ...(options.lined ? [{ cut: 2, onFold: !expand, from: 'lining' }] : []),
+      ])
+      console.log(store.get(`bowie.${g}.cutlist`))
+    }
+
+    store.set('bowie.backGodet.title', { title: 'backGodet', nr: 8 })
+    store.set('bowie.frontGodet.title', { title: 'frontGodet', nr: 4 })
+    store.set('bowie.sideGodet.title', { title: 'sideGodet', nr: 6 })
 
     store.set('bowie.topSA', sa * options.topSeamAllowance)
     const waistToSeat = store.get('sarah.waistToSeat')
@@ -137,7 +153,7 @@ export const base = {
       .curve(points.bidLCp, points.cbTopCp, points.cbTop)
       .hide()
 
-    store.set('bowie.backRadius', points.bsTop.dist(points.sbBottom) * options.godetRadius)
+    store.set('bowie.backGodet.radius', points.bsTop.dist(points.sbBottom) * options.godetRadius)
 
     if (paths.backTop.intersects(paths.backWaistbandBottom).length > 1)
       log.error('bottom of back waistband above bottom of both darts')
@@ -185,7 +201,8 @@ export const base = {
 
     points.sfBottom = points.cfBottom.shiftFractionTowards(points.sideBottom, 1 / 3)
     points.fsTop = paths.frontWaistbandBottom.intersectsX(points.sfBottom.x)[0]
-    store.set('bowie.frontRadius', points.fsTop.dist(points.sfBottom) * options.godetRadius)
+
+    store.set('bowie.frontGodet.radius', points.fsTop.dist(points.sfBottom) * options.godetRadius)
     const [frontFrontWaistband, frontSideWaistband] = paths.frontWaistbandBottom.split(points.fsTop)
     paths.frontFrontWaistband = frontFrontWaistband.hide()
     paths.frontSideWaistband = frontSideWaistband.hide()
@@ -196,6 +213,7 @@ export const base = {
 
     const [sideBack, sideBackWaistband] = paths.sideBack.split(points.sbwBottom)
     store.set('bowie.sideRadius', sideBack.length() * options.godetRadius)
+    store.set('bowie.sideGodet.radius', sideBack.length() * options.godetRadius)
     paths.sideBack = sideBack.hide()
     paths.sideBackWaistband = sideBackWaistband.hide()
 
