@@ -1,4 +1,5 @@
 import useLocalStorageState from 'use-local-storage-state'
+import { scalarSerializer } from '../lib.mjs'
 
 /*
  * Respect the user's choice indicating whether or not the prefer dark mode
@@ -18,7 +19,10 @@ const preferredTheme = () => {
  * It takes no arguments and returns the theme (name) and theme setter
  */
 export const useTheme = () => {
-  const [theme, setTheme] = useLocalStorageState('morio-theme', preferredTheme())
+  const [theme, setTheme] = useLocalStorageState('morio-theme', {
+    default: preferredTheme(),
+    serializer: scalarSerializer,
+  })
 
   /*
    * Helper method to change the theme without having to check what is the current theme

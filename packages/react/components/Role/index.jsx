@@ -203,10 +203,7 @@ export const RoleBlock = ({ children, role = 'admin', Link = false }) => {
             bestBefore: Date.now() + 3600000,
           })
         } else if (status === 451) setError('consentLacking')
-        else {
-          if (data?.error?.error) setError(data.error.error)
-          else signOut()
-        }
+        else if (data?.error?.error) setError(data.error.error)
         setReady(true)
       }
     }

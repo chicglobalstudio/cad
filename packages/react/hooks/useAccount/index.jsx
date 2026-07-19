@@ -1,5 +1,6 @@
 import useLocalStorageState from 'use-local-storage-state'
 import { control as controlConfig } from '@freesewing/config'
+import { scalarSerializer } from '../lib.mjs'
 
 /*
  * When there is no account, we use this making it easy to check for username
@@ -28,12 +29,18 @@ export function useAccount() {
   /*
    * This holds the JSON Web Token (JWT) returned from the backend after authentication
    */
-  const [token, setToken] = useLocalStorageState('fs-token', { defaultValue: null })
+  const [token, setToken] = useLocalStorageState('fs-token', {
+    defaultValue: null,
+    serializer: scalarSerializer,
+  })
 
   /*
    * We use this to allow 'welcome back' style UI, asking for password, not username
    */
-  const [seenUser, setSeenUser] = useLocalStorageState('fs-seen-user', { defaultValue: false })
+  const [seenUser, setSeenUser] = useLocalStorageState('fs-seen-user', {
+    defaultValue: false,
+    serializer: scalarSerializer,
+  })
 
   /*
    *  Clear user data when signing out

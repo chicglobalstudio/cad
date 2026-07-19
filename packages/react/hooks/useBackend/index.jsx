@@ -1,4 +1,3 @@
-import useLocalStorageState from 'use-local-storage-state'
 import { useContext, useMemo } from 'react'
 import { BackendContext } from '@freesewing/react/context/Backend'
 import { urls } from '@freesewing/config'
