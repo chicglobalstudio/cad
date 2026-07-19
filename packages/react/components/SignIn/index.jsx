@@ -260,7 +260,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
       {seenBefore ? (
         <button
           className={`${horFlexClasses} btn btn-neutral btn-outline mt-2 w-full`}
-          onClick={() => setSeenUser(false)}
+          onClick={() => setSeenUser('')}
         >
           <UserIcon />
           Sign in as a different user
