@@ -109,6 +109,7 @@ export const PageWrapper = ({
     <div
       data-theme={currentTheme} // This facilitates CSS selectors
       key={currentTheme} // This forces the data-theme update
+      className="bg-base-100 min-h-screen"
     >
       <Helmet>
         <title>{props.title || 'FreeSewing'}</title>
