@@ -6,6 +6,13 @@ import { capitalize, orderBy } from '../../../packages/utils/src/index.mjs'
 import { header } from './01-designs.mjs'
 //import { i18n } from '@freesewing/collection'
 
+function mdxProsePage(urlPath) {
+  if (urlPath.slice(0, 5) === '/docs') return true
+  if (urlPath.slice(0, 8) === '/designs') return true
+
+  return false
+}
+
 /*
  * Ensure key can be used in an import statement
  */
@@ -37,7 +44,7 @@ const parseMdxOnDisk = async () => {
     all.pages[Component] = file
     all.routes[urlPath] = `<Route path="${urlPath}" element={(
       <PageWrapper title={\`${data.data.title}\`}>
-        <MdxWrapper>
+        <MdxWrapper prose={${mdxProsePage(urlPath) ? 'true' : 'false'}}>
           <${Component} />
         </MdxWrapper>
       </PageWrapper>

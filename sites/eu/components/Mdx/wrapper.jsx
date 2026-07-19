@@ -50,8 +50,8 @@ const mdxComponents = {
 }
 
 // Export the Mdx wrapper
-export const MdxWrapper = ({ children }) => (
+export const MdxWrapper = ({ children, prose = true }) => (
   <MDXProvider components={mdxComponents}>
-    <div className="prose">{children}</div>
+    <div className={prose ? 'prose' : ''}>{children}</div>
   </MDXProvider>
 )
