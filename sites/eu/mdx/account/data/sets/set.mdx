@@ -4,17 +4,14 @@ sidebar_label: ' '
 ---
 
 import { getSearchParam } from '@freesewing/utils'
-import { DocusaurusDoc } from '@freesewing/react/components/Docusaurus'
 import { RoleBlock } from '@freesewing/react/components/Role'
 import { Set } from '@freesewing/react/components/Account'
 import { Link } from 'components/Link'
 
-<DocusaurusDoc>
-  <RoleBlock role="user">
-    <Set
-      Link={Link}
-      uuid={getSearchParam('uuid')}
-      measurementHelpProvider={(m) => `/docs/measurements/${m.toLowerCase()}`}
-    />
-  </RoleBlock>
-</DocusaurusDoc>
+<RoleBlock role="user">
+  <Set
+    Link={Link}
+    uuid={getSearchParam('uuid')}
+    measurementHelpProvider={(m) => `/docs/measurements/${m.toLowerCase()}`}
+  />
+</RoleBlock>

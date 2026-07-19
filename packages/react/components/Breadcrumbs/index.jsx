@@ -16,7 +16,7 @@ export const Breadcrumbs = ({ crumbs = [], title, Link = false }) => {
   if (Link === false) Link = RegularLink
 
   return (
-    <div className="tailwind-container p-0">
+    <div className="p-0">
       <ul className="flex flex-row flex-wrap items-top m-0 py-4" style={{ paddingLeft: 0 }}>
         <li className="inline">
           <Link href="/">

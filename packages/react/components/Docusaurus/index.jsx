@@ -106,11 +106,11 @@ const InnerDocusaurusPage = ({
    * Return inner page wrapper
    */
   return (
-    <div className="tailwind-container">
+    <>
       <LoadingStatus />
       {Layout ? <Layout {...{ title, description, crumbs }}>{children}</Layout> : children}
       {typeof modalContent === 'function' ? modalContent() : modalContent}
-    </div>
+    </>
   )
 }
 
