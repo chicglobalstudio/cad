@@ -60,13 +60,13 @@
    */
   --pattern-bg: oklch(0.985 0 0);
   --pattern-fabric: oklch(0.985 0 0);
-  --pattern-lining: oklch(0.696 0.17 162.48);
+  --pattern-lining: oklch(0.845 0.143 164.978);
   --pattern-interfacing: oklch(0.708 0 0);
-  --pattern-canvas: oklch(0.666 0.179 58.318);
-  --pattern-various: oklch(0.637 0.237 25.331);
-  --pattern-mark: oklch(0.623 0.214 259.815);
+  --pattern-canvas: oklch(0.828 0.189 84.429);
+  --pattern-various: oklch(0.808 0.114 19.571);
+  --pattern-mark: oklch(0.746 0.16 232.661);
   --pattern-contrast: oklch(0.656 0.241 354.308);
-  --pattern-note: oklch(0.606 0.25 292.717);
+  --pattern-note: oklch(0.811 0.111 293.571);
 
   --pattern-color-0: oklch(0.637 0.237 25.331);
   --pattern-color-1: oklch(0.723 0.219 149.579);
