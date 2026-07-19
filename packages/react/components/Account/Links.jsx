@@ -65,7 +65,7 @@ const itemIcons = {
 
 const btnClasses = 'btn capitalize flex flex-row justify-between'
 const itemClasses = 'flex flex-row items-center justify-between p-2 px-4 rounded mb-1'
-const linkClasses = `hover:bg-secondary/10 max-w-md hover:no-underline text-base-content no-hover-decoration`
+const linkClasses = `hover:bg-secondary/40 max-w-md`
 
 const titles = {
   apikeys: 'API Keys',
@@ -205,7 +205,7 @@ export const Links = ({ Link = false }) => {
                 <FingerprintIcon />
                 <span>ID</span>
               </div>
-              <div>{account.id}</div>
+              <div>{account.uuid}</div>
             </div>
           </div>
         )}
@@ -313,7 +313,7 @@ export const Links = ({ Link = false }) => {
                 title="Restrict processing of your data"
                 href="/account/actions/restrict/"
               >
-                <CloseIcon className="w-6 h-6 text-warning" stroke={3} />
+                <CloseIcon className="w-6 h-6 text-error" stroke={3} />
                 <span className="font-medium text-base-content">
                   Restrict processing of your data
                 </span>
@@ -324,7 +324,7 @@ export const Links = ({ Link = false }) => {
               title="Remove your account"
               href="/account/actions/remove/"
             >
-              <TrashIcon className="w-6 h-6 text-warning" />
+              <TrashIcon className="w-6 h-6 text-error" />
               <span className="font-medium text-base-content">Remove your account</span>
             </Link>
           </div>
