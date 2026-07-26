@@ -116,7 +116,6 @@ Backend.prototype.adminLoadSubscribers = async function () {
  * Verify an admin account while impersonating another user
  */
 Backend.prototype.adminPing = async function (token) {
-  console.log('admin ping called', token)
   return await this.get(`/whoami/jwt`, { Authorization: `Bearer: ${token}` })
 }
 /*
@@ -518,7 +517,6 @@ Backend.prototype.newsletterStartUnsubscribe = async function (email) {
  * @return {array} result - The REST response, a [status, data] array
  */
 Backend.prototype.ping = async function () {
-  console.log('ping called')
   return await this.get(`/whoami/jwt`)
 }
 
@@ -528,7 +526,6 @@ Backend.prototype.ping = async function () {
  * @return {array} result - The REST response, a [status, data] array
  */
 Backend.prototype.reloadAccount = async function () {
-  console.log('reloadAccount called')
   return await this.get(`/whoami/jwt`)
 }
 
@@ -740,4 +737,11 @@ Backend.prototype.isSlugAvailable = async function ({ slug, type }) {
 
   // 404 means slug is available, which is success in this case
   return result[0] === 404
+}
+
+/*
+ * Check whether a slug is available
+ */
+Backend.prototype.mintJitsiToken = async function (guest = false) {
+  return await this.get(`/token/jitsi/${guest ? 'guest' : 'jwt'}`)
 }

@@ -203,6 +203,7 @@ export const RoleBlock = ({ children, role = 'admin', Link = false }) => {
             bestBefore: Date.now() + 3600000,
           })
         } else if (status === 451) setError('consentLacking')
+        else if (status === 401) signOut()
         else if (data?.error?.error) setError(data.error.error)
         setReady(true)
       }
@@ -261,7 +262,7 @@ export const RoleBlock = ({ children, role = 'admin', Link = false }) => {
  * @returns {JSX.Element}
  */
 export const UserVisitorContent = ({ userContent = null, visitorContent = null }) => {
-  const { account, setAccount, token } = useAccount()
+  const { account, setAccount, token, signOut } = useAccount()
   const backend = useBackend()
 
   const [ready, setReady] = useState(false)
@@ -280,7 +281,8 @@ export const UserVisitorContent = ({ userContent = null, visitorContent = null }
           ...data.account,
           bestBefore: Date.now() + 3600000,
         })
-      } else {
+      } else if (status === 401) signOut()
+      else {
         if (data?.error?.error) setError(data.error.error)
       }
       setReady(true)
