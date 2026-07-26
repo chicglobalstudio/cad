@@ -33,7 +33,6 @@ const HangoutPage = () => {
 
   return (
     <PageWrapper title="Join the FreeSewing hangout" Icon={ChatIcon}>
-      {token ? <pre>{token}</pre> : null}
       <div className="grid grid-cols-2 gap-4 align-end">
         <div>
           <RoleBlock role="user">
