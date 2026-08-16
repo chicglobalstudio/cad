@@ -224,14 +224,19 @@ export class PdfMaker {
     const startMargin = this.margin
     for (var h = 0; h < this.rows; h++) {
       for (var w = 0; w < this.columns; w++) {
-        // skip empty pages
-        if (!this.pagesWithContent[h][w]) continue
+        // skip empty pages, except in inverted mode where projector software
+        // needs the full page grid to keep pages aligned with their position
+        if (!this.pageSettings.inverted && !this.pagesWithContent[h][w]) continue
 
         // position it
         let x = -w * this.pageWidth + startMargin
         let y = -h * this.pageHeight + startMargin
 
         this.nextPage()
+
+        // in inverted mode, paint the entire page (margins included) black
+        if (this.pageSettings.inverted)
+          this.pdf.rect(0, 0, this.pdf.page.width, this.pdf.page.height).fill('#000000')
 
         // add the pdf to the page, offset by the page distances
         await SVGtoPDF(this.pdf, this.svg, x, y, options)

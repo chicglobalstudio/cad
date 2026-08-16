@@ -4,6 +4,7 @@ import { themePlugin } from '@freesewing/plugin-theme'
 import { pluginI18n } from '@freesewing/plugin-i18n'
 import { tilerPlugin } from './plugin-tiler.mjs'
 import { capitalize, escapeSvgText, get } from '@freesewing/utils'
+import { invertedSvg } from '../inverted.mjs'
 import mustache from 'mustache'
 import he from 'he'
 import yaml from 'js-yaml'
@@ -122,6 +123,19 @@ export const handleExport = async ({
   // that means if it's not a data export there's more work to do before we can hand off to the worker
   if (exportTypes.exportAsData.indexOf(format) === -1) {
     settings.embed = false
+    /*
+     * High contrast mode: black background, white lines.
+     * Intended for use with projectors.
+     */
+    const inverted = settings.inverted ? true : false
+
+    /*
+     * High contrast patterns are projected, not printed, so a page margin
+     * only forces the user to overlap pages when lining them up. Tile the
+     * pages edge-to-edge instead.
+     */
+    if (inverted) pageSettings.margin = 0
+
     // make a pattern instance for export rendering
     const layout = settings.layout || ui.layouts?.print || true
     let pattern = themedPattern(Design, settings, { layout }, format, t)
@@ -136,7 +150,9 @@ export const handleExport = async ({
           tilerPlugin({
             ...pageSettings,
             printStyle: true,
-            renderBlanks: false,
+            // in inverted mode, render blank pages too so projector software
+            // gets the full page grid, with row/column markers on every page
+            renderBlanks: inverted,
             setPatternSize: true,
           })
         )
@@ -163,6 +179,12 @@ export const handleExport = async ({
       // draft and render the pattern
       pattern.draft()
       workerArgs.svg = pattern.render()
+
+      // invert the colors of the rendered pattern in high contrast mode
+      if (inverted) {
+        workerArgs.svg = invertedSvg(workerArgs.svg)
+        pageSettings.inverted = true
+      }
 
       // Get coversheet info: setName, settings YAML, version, flags
       const store = pattern.setStores[pattern.activeSet]

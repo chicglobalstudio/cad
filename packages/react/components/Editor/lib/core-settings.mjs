@@ -14,6 +14,7 @@ import {
   IncludeIcon,
   MarginIcon,
   PaperlessIcon,
+  ProjectorIcon,
   SaIcon,
   ScaleIcon,
   UnitsIcon,
@@ -134,6 +135,29 @@ export function menuCoreSettingsStructure({
       },
       dflt: 0,
       icon: PaperlessIcon,
+    },
+    inverted: {
+      dense: true,
+      title: 'High contrast mode',
+      about: (
+        <>
+          Renders the pattern with white lines on a black background. This high contrast mode is
+          intended for use with projectors, and tiles exported pages edge-to-edge so they line up
+          without overlapping.
+        </>
+      ),
+      ux: config.uxLevels.core.inverted,
+      list: [0, 1],
+      choiceTitles: {
+        0: 'Generate a regular pattern',
+        1: 'Generate a high contrast pattern (intended for projectors)',
+      },
+      valueTitles: {
+        0: 'No',
+        1: 'Yes',
+      },
+      dflt: 0,
+      icon: ProjectorIcon,
     },
     complete: {
       dense: true,

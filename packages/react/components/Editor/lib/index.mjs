@@ -52,6 +52,7 @@ import {
   parseDistanceInput,
 } from './formatting.mjs'
 import { designMeasurements, missingMeasurements } from './measurements.mjs'
+import { invertedStyle, invertedSvg } from './inverted.mjs'
 import { menuUiPreferencesStructure } from './ui-preferences.mjs'
 
 /*
@@ -112,6 +113,9 @@ export {
   // measurements.mjs
   designMeasurements,
   missingMeasurements,
+  // inverted.mjs
+  invertedStyle,
+  invertedSvg,
   // ui-preferences.mjs
   menuUiPreferencesStructure,
 }

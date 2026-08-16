@@ -65,6 +65,7 @@ export const defaultConfig = {
     core: {
       sa: 1,
       paperless: 2,
+      inverted: 2,
       units: 1,
       complete: 3,
       expand: 4,

@@ -1,5 +1,11 @@
 Unreleased:
   Added:
+    react:
+      - Added a high contrast mode core setting (white lines on a black background, intended for projectors) to the pattern editor, applied in the editor views and SVG/PDF exports, with edge-to-edge page tiling
+
+  Fixed:
+    plugin-theme:
+      - Fixed a typo in the dark mode interfacing color that produced invalid CSS
 
 4.10.1:
   date: 2026-08-16

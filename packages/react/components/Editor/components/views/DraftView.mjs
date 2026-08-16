@@ -1,7 +1,7 @@
 // Dependencies
 import React, { useContext } from 'react'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.mjs'
-import { draft, missingMeasurements } from '../../lib/index.mjs'
+import { draft, missingMeasurements, invertedStyle, invertedSvg } from '../../lib/index.mjs'
 import { colors, darkColors } from '@freesewing/plugin-theme'
 // Context
 import { ModalContext } from '@freesewing/react/context/Modal'
@@ -52,6 +52,12 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
   if (missingMeasurements(state)) return <Null />
 
   /*
+   * High contrast mode: black background, white lines.
+   * Intended for use with projectors.
+   */
+  const inverted = state.settings?.inverted ? true : false
+
+  /*
    * First, attempt to draft
    */
   const { pattern, failure, errors } = draft(Design, state.settings, plugins, (pattern) => {
@@ -75,7 +81,8 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
   if (state.ui?.renderer === 'svg') {
     try {
       let __html = pattern.render()
-      if (colorMode === 'dark') {
+      if (inverted) __html = invertedSvg(__html)
+      else if (colorMode === 'dark') {
         for (const color of Object.keys(colors))
           __html = __html.replaceAll(`: ${colors[color]};`, `: ${darkColors[color]};`)
       }
@@ -86,6 +93,7 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
           <ZoomablePattern update={update}>
             <div
               className="tw:w-full tw:h-full tw:text-base-content"
+              style={inverted ? invertedStyle : undefined}
               dangerouslySetInnerHTML={{ __html }}
             />
           </ZoomablePattern>
@@ -100,13 +108,18 @@ export const DraftView = ({ Design, state, update, config, plugins = [], PluginO
       <>
         <DraftErrorHandler {...{ failure, errors }} />
         <PluginOutput {...{ pattern, Design, state, update, config, strings }} />
-        <ZoomablePattern
-          renderProps={renderProps}
-          patternLocale={state.locale || 'en'}
-          strings={strings}
-          rotate={state.ui.rotate}
-          update={update}
-        />
+        <div
+          className={inverted ? 'tw:w-full tw:h-full' : ''}
+          style={inverted ? invertedStyle : undefined}
+        >
+          <ZoomablePattern
+            renderProps={renderProps}
+            patternLocale={state.locale || 'en'}
+            strings={strings}
+            rotate={state.ui.rotate}
+            update={update}
+          />
+        </div>
         {modalContent}
       </>
     )

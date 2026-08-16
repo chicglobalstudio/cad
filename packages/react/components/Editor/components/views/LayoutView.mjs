@@ -4,7 +4,7 @@ import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/ind
 import { defaultPrintSettings } from '../../lib/export/index.mjs'
 import { tilerPlugin } from '../../lib/export/plugin-tiler.mjs'
 import { get } from '@freesewing/utils'
-import { draft } from '../../lib/index.mjs'
+import { draft, invertedStyle } from '../../lib/index.mjs'
 // Components
 import { PatternLayout } from '../PatternLayout.mjs'
 import { MovablePattern } from '../MovablePattern.mjs'
@@ -15,11 +15,19 @@ export const LayoutView = (props) => {
   const { settings } = state
   const defaultSettings = defaultPrintSettings(settings?.units)
 
+  /*
+   * High contrast mode: black background, white lines.
+   * Intended for use with projectors.
+   */
+  const inverted = settings?.inverted ? true : false
+
   // Settings for the tiler plugin
   const pageSettings = {
     ...defaultSettings,
     ...get(state.ui, 'layout', {}),
   }
+  // High contrast patterns are projected, not printed, so tile pages edge-to-edge
+  if (inverted) pageSettings.margin = 0
 
   /*
    * Now draft the pattern
@@ -34,15 +42,20 @@ export const LayoutView = (props) => {
   const output = (
     <>
       <DraftErrorHandler {...{ failure, errors }} />
-      <MovablePattern
-        {...{
-          update,
-          renderProps: pattern.getRenderProps(),
-          immovable: ['pages'],
-          strings: strings,
-          state,
-        }}
-      />
+      <div
+        className={inverted ? 'tw:w-full tw:h-full' : ''}
+        style={inverted ? invertedStyle : undefined}
+      >
+        <MovablePattern
+          {...{
+            update,
+            renderProps: pattern.getRenderProps(),
+            immovable: ['pages'],
+            strings: strings,
+            state,
+          }}
+        />
+      </div>
     </>
   )
 

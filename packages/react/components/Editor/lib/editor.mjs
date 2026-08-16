@@ -235,6 +235,7 @@ export function getUndoStepData(props) {
       'only',
       'complete',
       'paperless',
+      'inverted',
       'sabool',
       'units',
       'expand',

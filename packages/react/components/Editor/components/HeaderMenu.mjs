@@ -20,6 +20,7 @@ import {
   MeasurementsIcon,
   OptionsIcon,
   PaperlessIcon,
+  ProjectorIcon,
   PrintIcon,
   ResetAllIcon,
   ResetIcon,
@@ -332,6 +333,15 @@ export const HeaderMenuDraftViewIcons = (props) => {
           tooltip="Turns Paperless on or off (see Core Settings)"
         >
           <PaperlessIcon className={`${size} ${settings.paperless ? style.custom : style.dflt}`} />
+        </Button>
+      ) : null}
+      {ux >= levels.inverted ? (
+        <Button
+          lgOnly
+          updateHandler={() => update.settings('inverted', settings.inverted ? 0 : 1)}
+          tooltip="Turns High contrast mode on or off (see Core Settings)"
+        >
+          <ProjectorIcon className={`${size} ${settings.inverted ? style.custom : style.dflt}`} />
         </Button>
       ) : null}
       {ux >= levels.complete ? (
