@@ -56,7 +56,7 @@ export const darkColors = {
   base: '#fff',
   fabric: '#fafafa',
   lining: '#46ecd5',
-  interfacing: '##d97706a3a3a3',
+  interfacing: '#a3a3a3',
   canvas: '#d97706',
   various: '#ff6467',
   note: '#a684ff',
