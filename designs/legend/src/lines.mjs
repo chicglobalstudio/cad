@@ -76,6 +76,24 @@ function legendOtherLines({ points, Point, paths, Path, part }) {
   return box(part, 120, 65)
 }
 
+function legendTestLines({ part }) {
+  const { points, Point, paths, Path } = part
+
+  points.from = new Point(10, 10)
+  points.to = new Point(110, 15)
+
+  for (let i = 0; i < 10; i++) {
+    points[`cp1_${i}`] = new Point(-40, 10 + 8.5 * i)
+    points[`cp2_${i}`] = new Point(10 + 12 * i, 75)
+    paths[`curve_${i}`] = new Path()
+      .move(points.from)
+      .curve(points[`cp1_${i}`], points[`cp2_${i}`], points.to)
+      .addClass(`pattern-color-${i} no-fill stroke-sm`)
+  }
+
+  return part
+}
+
 export const fabricLines = {
   name: 'legend.fabricLines',
   draft: legendFabricLines,
@@ -95,4 +113,9 @@ export const saLines = {
 export const otherLines = {
   name: 'legend.otherLines',
   draft: legendOtherLines,
+}
+
+export const testLines = {
+  name: 'legend.testLines',
+  draft: legendTestLines,
 }

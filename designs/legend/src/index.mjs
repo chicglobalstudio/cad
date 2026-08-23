@@ -1,7 +1,7 @@
 import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
 import { i18n } from '../i18n/index.mjs'
-import { fabricLines, saLines, otherLines, lineWidths, lineStrokes } from './lines.mjs'
+import { fabricLines, saLines, otherLines, testLines, lineWidths, lineStrokes } from './lines.mjs'
 import { notches } from './notches.mjs'
 import { buttons } from './buttons.mjs'
 import { snaps } from './snaps.mjs'
@@ -22,6 +22,7 @@ const Legend = new Design({
     fabricLines,
     saLines,
     otherLines,
+    testLines,
     lineWidths,
     lineStrokes,
     notches,
@@ -44,6 +45,7 @@ export {
   fabricLines,
   saLines,
   otherLines,
+  testLines,
   lineWidths,
   lineStrokes,
   notches,
