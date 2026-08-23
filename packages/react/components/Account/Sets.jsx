@@ -142,7 +142,7 @@ export const Sets = ({ Link = false }) => {
             <div className="w-full">
               <MsetCard
                 control={control}
-                href={`/account/data/sets/set?uuid=${set.uuid}`}
+                href={`/account/data/sets/${set.uuid}`}
                 set={set}
                 size="md"
               />

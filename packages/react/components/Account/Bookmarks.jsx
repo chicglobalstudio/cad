@@ -124,7 +124,7 @@ export const Bookmarks = () => {
       {Object.entries(types).map(([type, title]) =>
         perType[type].length > 0 ? (
           <Fragment key={type}>
-            <h2>{title}</h2>
+            <h3>Bookmarked {title}</h3>
             <table className="table w-full">
               <thead className="border border-base-300 border-b-2 border-t-0 border-x-0">
                 <tr>

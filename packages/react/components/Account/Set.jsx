@@ -12,6 +12,7 @@ import {
   formatMm,
   horFlexClasses,
   linkClasses,
+  measurementsSetUrl,
   shortDate,
   timeAgo,
 } from '@freesewing/utils'
@@ -197,7 +198,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
     const [status, body] = await backend.createSet(data)
     if (status === 201 && body.result === 'created') {
       setLoadingStatus([true, 'Loading newly created set', true, true])
-      window.location = `/account/data/sets/set?uuid=${body.set.uuid}`
+      window.location = `/account/data/sets/${body.set.uuid}`
     } else setLoadingStatus([true, 'We failed to create this measurements set', true, false])
   }
 
@@ -265,12 +266,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             </button>
           ) : null}
           {account.control > 2 ? (
-            <BookmarkButton
-              slug={`set?uuid=${mset.uuid}`}
-              title={mset.name}
-              type="set"
-              thing="set"
-            />
+            <BookmarkButton slug={`set/${mset.uuid}`} title={mset.name} type="set" thing="set" />
           ) : null}
           <button
             onClick={() =>
@@ -407,10 +403,9 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
             )}
             {mset.public && (
               <DisplayRow title="Permalink">
-                <Link
-                  href={`/set?uuid=${mset.uuid}`}
-                  className={linkClasses}
-                >{`/set?uuid=${mset.uuid}`}</Link>
+                <Link href={measurementsSetUrl(mset.uuid, true)} className={linkClasses}>
+                  {measurementsSetUrl(mset.uuid, false)}
+                </Link>
               </DisplayRow>
             )}
           </>
@@ -784,7 +779,7 @@ const RenderedCset = ({ mset, imperial }) => {
 
   const { pattern } = draft(Bonny, { measurements: mset.measies })
   const flags = pattern.setStores?.[0]?.plugins?.['plugin-annotations']?.flags
-  console.log('flags', pattern, flags, strings)
+
   return (
     <>
       <h4 className="flex flex-row items-center gap-2">Measurement analysis</h4>
@@ -883,7 +878,7 @@ export const NewSet = () => {
     const [status, body] = await backend.createSet({ name, imperial })
     if (status === 201 && body.result === 'created') {
       setLoadingStatus([true, 'Nailed it', true, true])
-      window.location = `/account/data/sets/set?uuid=${body.set.uuid}`
+      window.location = `/account/data/sets/${body.set.uuid}`
     } else
       setLoadingStatus([
         true,

@@ -139,7 +139,7 @@ export const Pattern = ({ uuid, Link }) => {
             <p className="text-right">
               <Link
                 className={`btn btn-secondary hover:text-secondary-content hover:no-underline`}
-                href={`/pattern?uuid=${pattern.uuid}`}
+                href={`/patterns/${pattern.uuid}`}
               >
                 <PatternIcon />
                 Public View

@@ -4,23 +4,14 @@ sidebar_position: 1
 ---
 
 import { RoleBlock } from '@freesewing/react/components/Role'
-import { Bookmarks, Patterns, Sets } from '@freesewing/react/components/Account'
-import { Link } from 'components/Link'
 
 <RoleBlock role="user">
+<div className="prose">
 
-This is the main data stored in your FreeSewing account:
+- [Your Bookmarks](/account/data/bookmarks)
+- [Your Measurements Sets](/account/data/sets)
+- [Your Patterns](/account/data/patterns)
 
-## Your Bookmarks
-
-<Bookmarks Link={Link} />
-
-## Your Measurements Sets
-
-<Sets Link={Link} />
-
-## Your Patterns
-
-<Patterns Link={Link} />
+</div>
 
 </RoleBlock>

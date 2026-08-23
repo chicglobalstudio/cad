@@ -35,6 +35,9 @@ const pages = [
   `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
   `// Dynamic URL pages`,
   `const UserProfilePage = page(() => import('pages/users/__uuid.jsx'))`,
+  `const AccountMsetPage = page(() => import('pages/account/data/sets/__uuid.jsx'))`,
+  `const AccountPatternPage = page(() => import('pages/account/data/patterns/__uuid.jsx'))`,
+  `const PublicPatternPage = page(() => import('pages/patterns/__uuid.jsx'))`,
 ]
 const routes = [
   `{/* Home & misc */}`,
@@ -49,6 +52,9 @@ const routes = [
   `<Route path="/signup" element={<SignupPage />} />`,
   `{/* Dyamic URL pages */}`,
   `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
+  `<Route path="/account/data/sets/:uuid" element={<AccountMsetPage />} />`,
+  `<Route path="/account/data/patterns/:uuid" element={<AccountPatternPage />} />`,
+  `<Route path="/patterns/:uuid" element={<PublicPatternPage />} />`,
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
   `<Route path="/showcase" element={<ShowcasePage page={1}/>} />`,

@@ -148,7 +148,7 @@ export const Patterns = ({ Link = false }) => {
                 </td>
                 <td className="text-base font-medium">
                   <PatternCard
-                    href={`/account/data/patterns/pattern?uuid=${pattern.uuid}`}
+                    href={`/account/data/patterns/${pattern.uuid}`}
                     pattern={pattern}
                     size="xs"
                     Link={Link}
@@ -156,7 +156,7 @@ export const Patterns = ({ Link = false }) => {
                 </td>
                 <td className="text-base font-medium">
                   <Link
-                    href={`/account/data/patterns/pattern?uuid=${pattern.uuid}`}
+                    href={`/account/data/patterns/${pattern.uuid}`}
                     className="text-secondary underline decoration-2 hover:decoration-4"
                   >
                     {pattern.name}

@@ -189,6 +189,42 @@ export function imageStaticUrl({ type = 'user', id = false, subId = false, raw =
 }
 
 /**
+ * Returns the URL of a measurements set
+ *
+ * @param {params} object - All params
+ * @param {string} params.uuid - The set UUID
+ * @param {boolean} params.relative - Set to false to get the full URL
+ * @return {string} url - The relative or full URL to the measurements set on the website
+ */
+export function measurementsSetUrl(uuid = '', relative = true) {
+  return `${relative ? '' : urls.website}/sets/${uuid}`
+}
+
+/**
+ * Returns the URL of a pattern
+ *
+ * @param {params} object - All params
+ * @param {string} params.uuid - The pattern UUID
+ * @param {boolean} params.relative - Set to false to get the full URL
+ * @return {string} url - The relative or full URL to the pattern on the website
+ */
+export function patternUrl(uuid = '', relative = true) {
+  return `${relative ? '' : urls.website}/patterns/${uuid}`
+}
+
+/**
+ * Returns the URL of a user profile
+ *
+ * @param {params} object - All params
+ * @param {string} params.uuid - The user UUID
+ * @param {boolean} params.relative - Set to false to get the full URL
+ * @return {string} url - The relative or full URL to user profile on the website
+ */
+export function userProfileUrl(uuid = '', relative = true) {
+  return `${relative ? '' : urls.website}/users/${uuid}`
+}
+
+/**
  * Determines the design option type based on the option's config
  *
  * @param {object} option - The option config
