@@ -1,0 +1,57 @@
+@plugin "daisyui/theme" {
+  name: 'nord';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  /*
+   * These are variables to style FreeSewing SVG output (drafts, examples, and so on)
+   */
+  --pattern-bg: oklch(0.985 0 0);
+  --pattern-fabric: var(--color-slate-500);
+  --pattern-lining: var(--color-cyan-600);
+  --pattern-interfacing: var(--color-slate-600);
+  --pattern-canvas: var(--color-indigo-300);
+  --pattern-various: var(--color-violet-300);
+  --pattern-mark: var(--color-teal-500);
+  --pattern-contrast: var(--color-cyan-400);
+  --pattern-note: var(--color-cyan-700);
+
+  --pattern-color-0: oklch(0.637 0.237 25.331);
+  --pattern-color-1: oklch(0.723 0.219 149.579);
+  --pattern-color-2: oklch(0.623 0.214 259.815);
+  --pattern-color-3: oklch(0.795 0.184 86.047);
+  --pattern-color-4: oklch(0.656 0.241 354.308);
+  --pattern-color-5: oklch(0.606 0.25 292.717);
+  --pattern-color-6: oklch(0.704 0.14 182.503);
+  --pattern-color-7: oklch(0.769 0.188 70.08);
+  --pattern-color-8: oklch(0.667 0.295 322.15);
+  --pattern-color-9: oklch(0.715 0.143 215.221);
+
+  --pattern-text-xs: 0.2rem;
+  --pattern-text-sm: 0.3rem;
+  --pattern-text: 0.4rem;
+  --pattern-text-lg: 0.6rem;
+  --pattern-text-xl: 0.8rem;
+  --pattern-text-2xl: 1.5rem;
+  --pattern-text-3xl: 2rem;
+  --pattern-text-4xl: 3rem;
+
+  --pattern-scale: 1;
+  --pattern-stroke-xs: 0.2px;
+  --pattern-stroke-sm: 0.4px;
+  --pattern-stroke: 0.7px;
+  --pattern-stroke-lg: 1.3px;
+  --pattern-stroke-xl: 2px;
+  --pattern-stroke-2xl: 4px;
+  --pattern-stroke-3xl: 6px;
+  --pattern-stroke-4xl: 8px;
+  --pattern-stroke-5xl: 12px;
+  --pattern-stroke-6xl: 16px;
+  --pattern-stroke-7xl: 20px;
+
+  --pattern-sample-1: oklch(0.637 0.237 25.331);
+  --pattern-sample-2: oklch(0.705 0.213 47.604);
+  --pattern-sample-3: oklch(0.795 0.184 86.047);
+  --pattern-sample-4: oklch(0.768 0.233 130.85);
+}

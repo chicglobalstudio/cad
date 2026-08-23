@@ -8,7 +8,10 @@
     ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Oxygen Mono',
     'Ubuntu Monospace', 'Source Code Pro', 'Fira Mono', 'Droid Sans Mono', 'Courier New', monospace;
 
-  --color-base-100: #002808;
+  /* We need a darker lime variant for the background */
+  --color-lime-999: #002808;
+
+  --color-base-100: var(--color-lime-999);
   --color-base-200: oklch(0.405 0.101 131.063);
   --color-base-300: oklch(0.453 0.124 130.933);
   --color-base-content: oklch(0.841 0.238 128.85);
@@ -66,15 +69,15 @@
   --border-btn: 1px;
   --focus-ring: 2px;
   --focus-ring-offset: 2px;
-  --pattern-bg: oklch(0.405 0.101 131.063);
-  --pattern-fabric: oklch(0.87 0 0);
-  --pattern-lining: oklch(0.845 0.143 164.978);
-  --pattern-interfacing: oklch(0.708 0 0);
-  --pattern-canvas: oklch(0.879 0.169 91.605);
-  --pattern-various: oklch(0.808 0.114 19.571);
-  --pattern-mark: oklch(0.809 0.105 251.813);
-  --pattern-contrast: oklch(0.823 0.12 346.018);
-  --pattern-note: oklch(0.811 0.111 293.571);
+  --pattern-bg: var(--color-lime-999);
+  --pattern-fabric: var(--color-lime-400);
+  --pattern-interfacing: var(--color-lime-500);
+  --pattern-canvas: var(--color-lime-600);
+  --pattern-lining: var(--color-lime-700);
+  --pattern-various: var(--color-lime-800);
+  --pattern-mark: var(--color-lime-300);
+  --pattern-contrast: var(--color-lime-200);
+  --pattern-note: var(--color-lime-300);
   --pattern-dev-0: oklch(0.808 0.114 19.571);
   --pattern-dev-1: oklch(0.871 0.15 154.449);
   --pattern-dev-2: oklch(0.809 0.105 251.813);

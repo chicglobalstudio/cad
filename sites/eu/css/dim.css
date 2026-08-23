@@ -8,14 +8,14 @@
    * These are variables to style FreeSewing SVG output (drafts, examples, and so on)
    */
   --pattern-bg: oklch(0.985 0 0);
-  --pattern-fabric: oklch(0.985 0 0);
-  --pattern-lining: oklch(0.696 0.17 162.48);
-  --pattern-interfacing: oklch(0.708 0 0);
-  --pattern-canvas: oklch(0.666 0.179 58.318);
-  --pattern-various: oklch(0.637 0.237 25.331);
-  --pattern-mark: oklch(0.623 0.214 259.815);
-  --pattern-contrast: oklch(0.656 0.241 354.308);
-  --pattern-note: oklch(0.606 0.25 292.717);
+  --pattern-fabric: var(--color-slate-400);
+  --pattern-lining: var(--color-purple-300);
+  --pattern-interfacing: var(--color-sky-300);
+  --pattern-canvas: var(--color-yellow-200);
+  --pattern-various: var(--color-rose-300);
+  --pattern-mark: var(--color-sky-500);
+  --pattern-contrast: var(--color-green-300);
+  --pattern-note: var(--color-orange-500);
 
   --pattern-color-0: oklch(0.637 0.237 25.331);
   --pattern-color-1: oklch(0.723 0.219 149.579);
