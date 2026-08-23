@@ -19,7 +19,7 @@ const preferredTheme = () => {
  * It takes no arguments and returns the theme (name) and theme setter
  */
 export const useTheme = () => {
-  const [theme, setTheme] = useLocalStorageState('morio-theme', {
+  const [theme, setTheme] = useLocalStorageState('fs-theme', {
     default: preferredTheme(),
     serializer: scalarSerializer,
   })
