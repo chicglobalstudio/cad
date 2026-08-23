@@ -12,6 +12,7 @@ import { Link as WebLink } from '@freesewing/react/components/Link'
 import { MiniWarning } from '@freesewing/react/components/Mini'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
 import Markdown from 'react-markdown'
+import { LinkIcon } from '@freesewing/react/components/Icon'
 
 /**
  * A component for to display the current user's profile.
@@ -29,7 +30,7 @@ export const OwnProfile = (props) => {
 }
 
 /**
- * A component for to display a user profile. Either props.uid or props.fromUrl should be set.
+ * A component for to display a user profile. Either props.uuid or props.fromUrl should be set.
  *
  * @component
  * @param {object} props - All component props
@@ -61,6 +62,7 @@ export const UserProfile = ({ Link = false, setTitle = false, uuid = false, from
     if (uuid && uuid !== ruuid) setRuuid(uuid)
     if (fromUrl) {
       const urlId = getSearchParam(fromUrl)
+      console.log({ urlId, fromUrl })
       if (urlId && urlId !== ruuid) setRuuid(urlId)
     }
     if (ruuid) loadProfileData(ruuid, backend, setData, setTitle)
@@ -68,18 +70,22 @@ export const UserProfile = ({ Link = false, setTitle = false, uuid = false, from
 
   return (
     <>
-      <div className="w-full flex flex-row flex-wrap items-center gap-4">
+      <div className="w-full flex flex-row flex-wrap items-center gap-4 mb-4">
         <Avatar uuid={ruuid} />
         <div className="flex flex-col items-start gap-1">
-          <h2>{data.username}</h2>
-          <KeyVal k="role" val={data.role} />
+          <h2 className="flex flex-row gap-4 flex-wrap items-baseline">
+            {data.username}
+            <Link href={`/users/${ruuid}`}>
+              <LinkIcon />
+            </Link>
+          </h2>
+          <KeyVal k="Role" val={data.role} />
         </div>
       </div>
-      <div className="my-4 border-l-4 pl-2">
-        <b>Permalink: </b>
-        <Link href={`/users?id=${ruuid}`}>{`freesewing.eu/users?id=${ruuid}`}</Link>
+      <h2>Bio</h2>
+      <div className="shadow p-4 rounded-lg bg-base-200 prose">
+        <Markdown>{data.bio}</Markdown>
       </div>
-      <Markdown>{data.bio}</Markdown>
     </>
   )
 }
@@ -109,7 +115,7 @@ export const Avatar = ({ uuid }) => {
     >
       <img
         src={imageStaticUrl({ type: 'user', id: uuid })}
-        className="w-32 h-32 rounded-full shadow border-current border-4 object-cover"
+        className="w-32 h-32 rounded-full shadow border-current border-4 object-cover hover:cursor-pointer hover:shadow"
       />
     </button>
   )

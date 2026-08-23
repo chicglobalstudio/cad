@@ -17,7 +17,17 @@ function mdxProsePage(urlPath) {
  * Ensure key can be used in an import statement
  */
 const toImportKey = (key) =>
-  key.split('-').join('').split(' ').join('').split('(').join('').split(')').join('')
+  key
+    .split('-')
+    .join('')
+    .split(' ')
+    .join('')
+    .split('(')
+    .join('')
+    .split(')')
+    .join('')
+    .split(':')
+    .join('__')
 
 const parseMdxOnDisk = async () => {
   const mdx = await glob('./mdx/**/*.mdx')
@@ -43,12 +53,12 @@ const parseMdxOnDisk = async () => {
     all.frontmatter[urlPath] = data.data
     all.pages[Component] = file
     all.routes[urlPath] = `<Route path="${urlPath}" element={(
-      <PageWrapper title={\`${data.data.title}\`}>
-        <MdxWrapper prose={${mdxProsePage(urlPath) ? 'true' : 'false'}}>
-          <${Component} />
-        </MdxWrapper>
-      </PageWrapper>
-    )} />`
+          <PageWrapper title={\`${data.data.title}\`}>
+            <MdxWrapper prose={${mdxProsePage(urlPath) ? 'true' : 'false'}}>
+              <${Component} />
+            </MdxWrapper>
+          </PageWrapper>
+        )} />`
     // Check for jargon entries
     if (data.data.jargon) all.jargon[file] = { filePath, urlPath, frontmatter: data.data }
     // Check for terminology entries

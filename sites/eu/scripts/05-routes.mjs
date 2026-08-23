@@ -33,6 +33,8 @@ const pages = [
   '',
   `// Designs`,
   `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
+  `// Dynamic URL pages`,
+  `const UserProfilePage = page(() => import('pages/users/__uuid.jsx'))`,
 ]
 const routes = [
   `{/* Home & misc */}`,
@@ -45,6 +47,8 @@ const routes = [
   `{/* Login, Signin, and oauth flow pages */}`,
   `<Route path="/signin" element={<SigninPage />} />`,
   `<Route path="/signup" element={<SignupPage />} />`,
+  `{/* Dyamic URL pages */}`,
+  `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
   `<Route path="/showcase" element={<ShowcasePage page={1}/>} />`,
