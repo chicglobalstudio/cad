@@ -69,6 +69,7 @@
   --border-btn: 1px;
   --focus-ring: 2px;
   --focus-ring-offset: 2px;
+
   --pattern-bg: var(--color-lime-999);
   --pattern-fabric: var(--color-lime-400);
   --pattern-interfacing: var(--color-lime-500);
@@ -78,14 +79,30 @@
   --pattern-mark: var(--color-lime-300);
   --pattern-contrast: var(--color-lime-200);
   --pattern-note: var(--color-lime-300);
-  --pattern-dev-0: oklch(0.808 0.114 19.571);
-  --pattern-dev-1: oklch(0.871 0.15 154.449);
-  --pattern-dev-2: oklch(0.809 0.105 251.813);
-  --pattern-dev-3: oklch(0.905 0.182 98.111);
-  --pattern-dev-4: oklch(0.823 0.12 346.018);
-  --pattern-dev-5: oklch(0.811 0.111 293.571);
-  --pattern-dev-6: oklch(0.855 0.138 181.071);
-  --pattern-dev-7: oklch(0.87 0 0);
+
+  --pattern-color-0: var(--color-lime-300);
+  --pattern-color-0: var(--color-lime-400);
+  --pattern-color-1: var(--color-lime-500);
+  --pattern-color-2: var(--color-lime-600);
+  --pattern-color-3: var(--color-lime-700);
+  --pattern-color-4: var(--color-lime-800);
+  --pattern-color-5: var(--color-lime-700);
+  --pattern-color-6: var(--color-lime-600);
+  --pattern-color-7: var(--color-lime-500);
+  --pattern-color-8: var(--color-lime-400);
+  --pattern-color-9: var(--color-lime-300);
+
+  --pattern-sample-1: var(--pattern-color-0);
+  --pattern-sample-2: var(--pattern-color-1);
+  --pattern-sample-3: var(--pattern-color-2);
+  --pattern-sample-4: var(--pattern-color-3);
+  --pattern-sample-5: var(--pattern-color-4);
+  --pattern-sample-6: var(--pattern-color-5);
+  --pattern-sample-7: var(--pattern-color-6);
+  --pattern-sample-8: var(--pattern-color-7);
+  --pattern-sample-9: var(--pattern-color-8);
+  --pattern-sample-10: var(--pattern-color-9);
+
   --pattern-text-xs: 0.2rem;
   --pattern-text-sm: 0.3rem;
   --pattern-text: 0.4rem;

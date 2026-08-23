@@ -5,7 +5,7 @@
 }
 
 /* Make links look like links */
-.prose a:not(.btn) {
+.prose a:not(.btn, .anchor) {
   color: var(--color-secondary);
 }
 .prose a:not(.btn):hover {

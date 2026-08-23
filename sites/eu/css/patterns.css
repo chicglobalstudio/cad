@@ -488,6 +488,8 @@ figcaption.mdx {
 /*
  * Sample styles
  */
+svg.freesewing.pattern path.pattern-color-0,
+svg.freesewing.pattern path.pattern-sample-1,
 svg.freesewing.pattern g.sample-1 path.fabric,
 svg.freesewing.pattern g.sample-1 path.lining,
 svg.freesewing.pattern g.sample-1 path.interfacing {
@@ -495,6 +497,8 @@ svg.freesewing.pattern g.sample-1 path.interfacing {
   fill: var(--pattern-sample-1);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-1,
+svg.freesewing.pattern path.pattern-sample-2,
 svg.freesewing.pattern g.sample-2 path.fabric,
 svg.freesewing.pattern g.sample-2 path.lining,
 svg.freesewing.pattern g.sample-2 path.interfacing {
@@ -502,6 +506,8 @@ svg.freesewing.pattern g.sample-2 path.interfacing {
   fill: var(--pattern-sample-2);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-2,
+svg.freesewing.pattern path.pattern-sample-3,
 svg.freesewing.pattern g.sample-3 path.fabric,
 svg.freesewing.pattern g.sample-3 path.lining,
 svg.freesewing.pattern g.sample-3 path.interfacing {
@@ -509,6 +515,8 @@ svg.freesewing.pattern g.sample-3 path.interfacing {
   fill: var(--pattern-sample-3);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-3,
+svg.freesewing.pattern path.pattern-sample-4,
 svg.freesewing.pattern g.sample-4 path.fabric,
 svg.freesewing.pattern g.sample-4 path.lining,
 svg.freesewing.pattern g.sample-4 path.interfacing {
@@ -516,6 +524,8 @@ svg.freesewing.pattern g.sample-4 path.interfacing {
   fill: var(--pattern-sample-4);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-4,
+svg.freesewing.pattern path.pattern-sample-5,
 svg.freesewing.pattern g.sample-5 path.fabric,
 svg.freesewing.pattern g.sample-5 path.lining,
 svg.freesewing.pattern g.sample-5 path.interfacing {
@@ -523,6 +533,8 @@ svg.freesewing.pattern g.sample-5 path.interfacing {
   fill: var(--pattern-sample-5);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-5,
+svg.freesewing.pattern path.pattern-sample-6,
 svg.freesewing.pattern g.sample-6 path.fabric,
 svg.freesewing.pattern g.sample-6 path.lining,
 svg.freesewing.pattern g.sample-6 path.interfacing {
@@ -530,6 +542,8 @@ svg.freesewing.pattern g.sample-6 path.interfacing {
   fill: var(--pattern-sample-6);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-6,
+svg.freesewing.pattern path.pattern-sample-7,
 svg.freesewing.pattern g.sample-7 path.fabric,
 svg.freesewing.pattern g.sample-7 path.lining,
 svg.freesewing.pattern g.sample-7 path.interfacing {
@@ -537,6 +551,8 @@ svg.freesewing.pattern g.sample-7 path.interfacing {
   fill: var(--pattern-sample-7);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-7,
+svg.freesewing.pattern path.pattern-sample-8,
 svg.freesewing.pattern g.sample-8 path.fabric,
 svg.freesewing.pattern g.sample-8 path.lining,
 svg.freesewing.pattern g.sample-8 path.interfacing {
@@ -544,6 +560,8 @@ svg.freesewing.pattern g.sample-8 path.interfacing {
   fill: var(--pattern-sample-8);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-8,
+svg.freesewing.pattern path.pattern-sample-9,
 svg.freesewing.pattern g.sample-9 path.fabric,
 svg.freesewing.pattern g.sample-9 path.lining,
 svg.freesewing.pattern g.sample-9 path.interfacing {
@@ -551,6 +569,8 @@ svg.freesewing.pattern g.sample-9 path.interfacing {
   fill: var(--pattern-sample-9);
   fill-opacity: 0.01;
 }
+svg.freesewing.pattern path.pattern-color-9,
+svg.freesewing.pattern path.pattern-sample-10,
 svg.freesewing.pattern g.sample-10 path.fabric,
 svg.freesewing.pattern g.sample-10 path.lining,
 svg.freesewing.pattern g.sample-10 path.interfacing {

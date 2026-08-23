@@ -7,26 +7,38 @@
   /*
    * These are variables to style FreeSewing SVG output (drafts, examples, and so on)
    */
-  --pattern-bg: oklch(0.985 0 0);
-  --pattern-fabric: oklch(0.205 0 0);
-  --pattern-lining: oklch(0.696 0.17 162.48);
-  --pattern-interfacing: oklch(0.708 0 0);
-  --pattern-canvas: oklch(0.666 0.179 58.318);
-  --pattern-various: oklch(0.637 0.237 25.331);
-  --pattern-mark: oklch(0.623 0.214 259.815);
-  --pattern-contrast: oklch(0.656 0.241 354.308);
-  --pattern-note: oklch(0.606 0.25 292.717);
+  --pattern-bg: var(--color-base-100);
+  --pattern-fabric: var(--color-neutral-700);
+  --pattern-lining: var(--color-violet-300);
+  --pattern-interfacing: var(--color-neutral-500);
+  --pattern-canvas: var(--color-yellow-700);
+  --pattern-various: var(--color-teal-500);
+  --pattern-mark: var(--color-pink-400);
+  --pattern-contrast: var(--color-orange-400);
+  --pattern-note: var(--color-sky-600);
 
-  --pattern-color-0: oklch(0.637 0.237 25.331);
-  --pattern-color-1: oklch(0.723 0.219 149.579);
-  --pattern-color-2: oklch(0.623 0.214 259.815);
-  --pattern-color-3: oklch(0.795 0.184 86.047);
-  --pattern-color-4: oklch(0.656 0.241 354.308);
-  --pattern-color-5: oklch(0.606 0.25 292.717);
-  --pattern-color-6: oklch(0.704 0.14 182.503);
-  --pattern-color-7: oklch(0.769 0.188 70.08);
-  --pattern-color-8: oklch(0.667 0.295 322.15);
-  --pattern-color-9: oklch(0.715 0.143 215.221);
+  --pattern-color-0: var(--color-rose-500);
+  --pattern-color-0: var(--color-fuchsia-500);
+  --pattern-color-1: var(--color-purple-500);
+  --pattern-color-2: var(--color-violet-500);
+  --pattern-color-3: var(--color-blue-500);
+  --pattern-color-4: var(--color-sky-500);
+  --pattern-color-5: var(--color-teal-500);
+  --pattern-color-6: var(--color-lime-500);
+  --pattern-color-7: var(--color-yellow-400);
+  --pattern-color-8: var(--color-orange-400);
+  --pattern-color-9: var(--color-red-400);
+
+  --pattern-sample-1: var(--pattern-color-0);
+  --pattern-sample-2: var(--pattern-color-1);
+  --pattern-sample-3: var(--pattern-color-2);
+  --pattern-sample-4: var(--pattern-color-3);
+  --pattern-sample-5: var(--pattern-color-4);
+  --pattern-sample-6: var(--pattern-color-5);
+  --pattern-sample-7: var(--pattern-color-6);
+  --pattern-sample-8: var(--pattern-color-7);
+  --pattern-sample-9: var(--pattern-color-8);
+  --pattern-sample-10: var(--pattern-color-9);
 
   --pattern-text-xs: 0.2rem;
   --pattern-text-sm: 0.3rem;
@@ -49,9 +61,4 @@
   --pattern-stroke-5xl: 12px;
   --pattern-stroke-6xl: 16px;
   --pattern-stroke-7xl: 20px;
-
-  --pattern-sample-1: oklch(0.637 0.237 25.331);
-  --pattern-sample-2: oklch(0.705 0.213 47.604);
-  --pattern-sample-3: oklch(0.795 0.184 86.047);
-  --pattern-sample-4: oklch(0.768 0.233 130.85);
 }

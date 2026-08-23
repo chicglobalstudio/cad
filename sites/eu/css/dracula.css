@@ -50,8 +50,26 @@
   --pattern-stroke-6xl: 16px;
   --pattern-stroke-7xl: 20px;
 
-  --pattern-sample-1: oklch(0.637 0.237 25.331);
-  --pattern-sample-2: oklch(0.705 0.213 47.604);
-  --pattern-sample-3: oklch(0.795 0.184 86.047);
-  --pattern-sample-4: oklch(0.768 0.233 130.85);
+  --pattern-color-0: var(--color-rose-400);
+  --pattern-color-0: var(--color-fuchsia-400);
+  --pattern-color-1: var(--color-purple-400);
+  --pattern-color-2: var(--color-violet-400);
+  --pattern-color-3: var(--color-blue-400);
+  --pattern-color-4: var(--color-sky-400);
+  --pattern-color-5: var(--color-teal-400);
+  --pattern-color-6: var(--color-lime-400);
+  --pattern-color-7: var(--color-yellow-400);
+  --pattern-color-8: var(--color-orange-400);
+  --pattern-color-9: var(--color-red-400);
+
+  --pattern-sample-1: var(--pattern-color-0);
+  --pattern-sample-2: var(--pattern-color-1);
+  --pattern-sample-3: var(--pattern-color-2);
+  --pattern-sample-4: var(--pattern-color-3);
+  --pattern-sample-5: var(--pattern-color-4);
+  --pattern-sample-6: var(--pattern-color-5);
+  --pattern-sample-7: var(--pattern-color-6);
+  --pattern-sample-8: var(--pattern-color-7);
+  --pattern-sample-9: var(--pattern-color-8);
+  --pattern-sample-10: var(--pattern-color-9);
 }
