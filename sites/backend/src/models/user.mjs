@@ -1457,10 +1457,7 @@ UserModel.prototype.asProfile = function () {
    * Nothing to do here but construct the object to return
    */
   return {
-    id: this.record.id,
     bio: this.clear.bio,
-    ihash: this.record.ihash,
-    patron: this.record.patron,
     role: this.record.role,
     username: this.record.username,
   }
