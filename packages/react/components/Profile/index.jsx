@@ -109,7 +109,7 @@ export const Avatar = ({ uuid }) => {
     >
       <img
         src={imageStaticUrl({ type: 'user', id: uuid })}
-        className="w-32 h-32 rounded-full shadow border-current border-4"
+        className="w-32 h-32 rounded-full shadow border-current border-4 object-cover"
       />
     </button>
   )
