@@ -24,7 +24,7 @@ export const BaseAccordion = ({
             <summary className="flex flex-row w-full content-start p-2 hover:bg-base-300 rounded-lg hover:cursor-pointer">
               {item[0]}
             </summary>
-            <div className="p-2 pl-4">{item[1]}</div>
+            <div className="p-0 pl-4 -mt-2">{item[1]}</div>
           </details>
         )
       })}

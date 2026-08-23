@@ -129,9 +129,9 @@ export const ButtonFrame = ({ active, children, dense, noBg, onClick }) => (
   <button
     className={`
     btn btn-ghost h-fit
-    w-full ${dense ? 'mt-1 btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
-    border-2 border-secondary text-left bg-secondary/20
-    ${noBg ? 'hover:bg-transparent' : 'hover:bg-secondary/10'}
+    w-full ${dense ? 'm-0 py-1 btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
+    border-2 border-secondary text-left bg-secondary/10
+    ${noBg ? 'hover:bg-transparent' : 'hover:bg-secondary/20'}
     hover:border-secondary hover:border-solid hover:border-2
     ${active ? 'border-solid' : 'border-dotted'}
     ${active && !noBg ? 'bg-secondary' : 'bg-transparent'}
