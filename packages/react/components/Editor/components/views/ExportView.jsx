@@ -60,7 +60,7 @@ export const ExportView = (props) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mt-2 ">
           <CopyToClipboardButton
             content={urls.a}
-            btnClasses="btn tw-btn-neutral btn-outline"
+            btnClasses="btn tw-btn-neutral"
             label="Pattern and Measurements URL"
             onCopy={() => {
               console.log('handler called')
@@ -71,7 +71,7 @@ export const ExportView = (props) => {
           </CopyToClipboardButton>
           <CopyToClipboardButton
             content={urls.b}
-            btnClasses="btn tw-btn-neutral btn-outline"
+            btnClasses="btn tw-btn-neutral"
             label="Pattern URL"
             onCopy={() => {
               console.log('handler called')

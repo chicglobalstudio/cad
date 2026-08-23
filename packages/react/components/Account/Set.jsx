@@ -294,8 +294,8 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
                     setEdit(false)
                   }}
                   className={`btn ${
-                    suggest ? 'btn-neutral' : 'btn-primary'
-                  } btn-outline ${horFlexClasses}`}
+                    suggest ? 'btn-neutral' : 'btn-primary btn-outline'
+                  } ${horFlexClasses}`}
                 >
                   {suggest ? <ResetIcon /> : <CuratedMeasurementsSetIcon />}
                   {suggest ? 'Cancel' : 'Suggest for curation'}
