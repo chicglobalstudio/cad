@@ -78,6 +78,7 @@ export const DesignOptionsMenu = ({ Design, isFirst = true, state, i18n, update 
 
   return (
     <MenuItemGroup
+      name="designOptions"
       {...{
         structure,
         ux: state.ui.ux,

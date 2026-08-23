@@ -26,6 +26,7 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
 
   return (
     <MenuItemGroup
+      name="UiPrefs"
       {...{
         structure,
         ux: state.ui?.ux,

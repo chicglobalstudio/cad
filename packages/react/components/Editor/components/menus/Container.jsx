@@ -202,6 +202,7 @@ const getItemLabel = (i18n, name) => {
  * @param  {Function}  updateHandler          the function called by change handlers on inputs within menu items
  * @param  {Boolean}  topLevel             is this group the top level group? false for nested
  * @param  {Function}  t                   translation function
+ * @param  {string}  name                  The name to group the accordion items with
  */
 export const MenuItemGroup = ({
   collapsible = true,
@@ -219,6 +220,7 @@ export const MenuItemGroup = ({
   Design,
   state,
   i18n,
+  name = 'name-missing',
 }) => {
   if (!Item) Item = MenuItem
 
@@ -269,6 +271,7 @@ export const MenuItemGroup = ({
       </div>,
       item.isGroup ? (
         <MenuItemGroup
+          name={itemName}
           key={itemName}
           {...{
             collapsible: true,
@@ -311,7 +314,7 @@ export const MenuItemGroup = ({
     ]
   })
 
-  return <SubAccordion items={content.filter((item) => item !== null)} dense />
+  return <SubAccordion items={content.filter((item) => item !== null)} name={name} dense />
 }
 
 /**

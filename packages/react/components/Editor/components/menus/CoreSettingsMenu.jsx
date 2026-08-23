@@ -68,6 +68,7 @@ export const CoreSettingsMenu = ({ Design, state, i18n, update }) => {
 
   return (
     <MenuItemGroup
+      name="coreSettings"
       {...{
         structure,
         ux: state.ui.ux,

@@ -47,6 +47,7 @@ export const LayoutSettingsMenu = ({ update, state, Design }) => {
 
   return (
     <MenuItemGroup
+      name="layout"
       {...{
         structure,
         ux: state.ui?.ux,
