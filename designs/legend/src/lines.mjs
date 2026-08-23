@@ -1,6 +1,15 @@
 import { box, drawLine } from './shared.mjs'
 
-const allFabricTypes = ['fabric', 'lining', 'canvas', 'interfacing', 'various']
+const allFabricTypes = [
+  'fabric',
+  'lining',
+  'canvas',
+  'interfacing',
+  'various',
+  'mark',
+  'note',
+  'contrast',
+]
 const allLineTypes = ['note', 'mark', 'contrast', 'help']
 const allLineStrokes = ['dotted', 'dashed', 'lashed']
 const allLineWidths = ['stroke-xs', 'stroke-sm', 'default', 'stroke-lg', 'stroke-xl', 'stroke-xxl']
