@@ -40,16 +40,14 @@ export const OwnProfile = (props) => {
  * @param {number} [props.uid = false] - The user ID for which to show the profile
  * @returns {JSX.Element}
  */
-export const UserProfile = ({ Link = false, setTitle = false, uuid = false, fromUrl = false }) => {
-  if (!uuid && !fromUrl)
+export const UserProfile = ({ Link = false, setTitle = false, uuid = false }) => {
+  if (!uuid)
     return (
       <MiniWarning>
-        You must provide either a <code>uuid</code> or <code>fromUrl</code> prop
+        You must provide a <code>uuid</code> prop
       </MiniWarning>
     )
   if (!Link) Link = WebLink
-
-  const [ruuid, setRuuid] = useState()
 
   // Hooks
   const backend = useBackend()
@@ -59,23 +57,17 @@ export const UserProfile = ({ Link = false, setTitle = false, uuid = false, from
 
   // Effect
   useEffect(() => {
-    if (uuid && uuid !== ruuid) setRuuid(uuid)
-    if (fromUrl) {
-      const urlId = getSearchParam(fromUrl)
-      console.log({ urlId, fromUrl })
-      if (urlId && urlId !== ruuid) setRuuid(urlId)
-    }
-    if (ruuid) loadProfileData(ruuid, backend, setData, setTitle)
-  }, [uuid, fromUrl, ruuid])
+    if (uuid) loadProfileData(uuid, backend, setData, setTitle)
+  }, [uuid])
 
   return (
     <>
       <div className="w-full flex flex-row flex-wrap items-center gap-4 mb-4">
-        <Avatar uuid={ruuid} />
+        <Avatar uuid={uuid} />
         <div className="flex flex-col items-start gap-1">
           <h2 className="flex flex-row gap-4 flex-wrap items-baseline">
             {data.username}
-            <Link href={`/users/${ruuid}`}>
+            <Link href={`/users/${uuid}`}>
               <LinkIcon />
             </Link>
           </h2>

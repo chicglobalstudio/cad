@@ -56,6 +56,7 @@ const routes = [
   `<Route path="/confirm/signin" element={<SigninConfirmationPage />} />`,
   `<Route path="/confirm/signin/:uuid" element={<SigninConfirmationPage />} />`,
   `{/* Dyamic URL pages */}`,
+  `<Route path="/users" element={<UserProfilePage />} />`,
   `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
   `<Route path="/account/data/sets/:uuid" element={<AccountMsetPage />} />`,
   `<Route path="/account/data/patterns/:uuid" element={<AccountPatternPage />} />`,
