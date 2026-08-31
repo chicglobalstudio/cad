@@ -316,13 +316,13 @@ const MfaForm = ({ mfaCode, setMfaCode, onSubmit, post = [] }) => (
  *
  * @component
  * @param {object} props - All component props
+ * @param {string} id - The confirmation ID (a UUIDv4)
  * @param {function} [props.onSuccess = false] - A method to run when the sign in is successful
  * @returns {JSX.Element}
  */
-export const SignInConfirmation = ({ onSuccess = false }) => {
+export const SignInConfirmation = ({ onSuccess = false, id = false }) => {
   // State
   const [error, setError] = useState(false)
-  const [id, setId] = useState()
   const [check, setCheck] = useState()
   const [checkConfirmed, setCheckConfirmed] = useState()
   const [mfa, setMfa] = useState()
@@ -334,13 +334,6 @@ export const SignInConfirmation = ({ onSuccess = false }) => {
 
   // Context
   const { setLoadingStatus } = useContext(LoadingStatusContext)
-
-  // Effects
-  useEffect(() => {
-    const newId = getSearchParam('id')
-    if (!newId) setError('noId')
-    if (newId !== id) setId(newId)
-  }, [id])
 
   useEffect(() => {
     // Call async method
