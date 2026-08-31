@@ -1,3 +1,5 @@
+// Dependencies
+import { getSearchParam } from '@freesewing/utils'
 // Hooks
 import { useParams } from 'react-router'
 // Components
@@ -8,12 +10,15 @@ import { PatternIcon } from '@freesewing/react/components/Icon'
 import { Link } from 'components/Link'
 
 export default function AccountMeasurementssetPage() {
+  // Clean URL = uuid (/account/data/patterns/uuid)
   const { uuid } = useParams()
+  // Dirty URL = altId (/account/data/patterns/pattern?uuid=uuid)
+  const altId = getSearchParam('uuid')
 
   return (
     <PageWrapper title="Pattern" Icon={PatternIcon}>
       <RoleBlock role="user">
-        <Pattern Link={Link} uuid={uuid} />
+        <Pattern Link={Link} uuid={uuid ? uuid : altId} />
       </RoleBlock>
     </PageWrapper>
   )

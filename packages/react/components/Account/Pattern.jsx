@@ -330,8 +330,16 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
     <h2>{pattern.name}</h2>
     <div className="flex flex-row flex-wrap gap-2 text-sm items-center mb-2">
       <Uuid uuid={pattern.uuid} />
-      <KeyVal k="Created" val={<TimeAgo iso={pattern.createdAt} />} color="secondary" />
-      <KeyVal k="Updated" val={<TimeAgo iso={pattern.updatedAt} />} color="secondary" />
+      <KeyVal
+        k="Created"
+        val={<TimeAgo iso={new Date(pattern.createdAt).toISOString()} />}
+        color="secondary"
+      />
+      <KeyVal
+        k="Updated"
+        val={<TimeAgo iso={new Date(pattern.updatedAt).toISOString()} />}
+        color="secondary"
+      />
       <KeyVal k="Public" val={pattern.public ? 'yes' : 'no'} color="secondary" />
     </div>
     <div className="flex flex-wrap md:flex-nowrap flex-row gap-2 w-full">
