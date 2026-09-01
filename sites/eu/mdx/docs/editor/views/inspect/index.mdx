@@ -3,9 +3,11 @@ title: Pattern inspector (inspect)
 menuTitle: Pattern inspector
 ---
 
+import { Tab, Tabs } from '@freesewing/react/components/Tab'
+
 #### Purpose of the inspect view
 
-The _inspect_ view is a version of the [draft view](#draft) with extra features
+The _inspect_ view is a version of the [draft view](/docs/editor/views/draft) with extra features
 for pattern designers that allows them to _inspect_ the various points and
 paths that make up a pattern.
 
@@ -14,28 +16,28 @@ site and intended for designers and developers.
 
 #### Layout of the inspect view
 
-This view shares the same layout as the [draft view](#draft).
+This view shares the same layout as the [draft view](/docs/editor/views/draft).
 
-<Tabs>
-  <TabItem value="desktop" label="On Desktop">
+<Tabs tabs="On Desktop, On Tablet, On Mobile">
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view, on a
     desktop](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/91d45b1d-b43f-47bc-8251-eebf85e90b00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on a desktop._
     </div>
-  </TabItem>
-  <TabItem value="tablet" label="On Tablet">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view, on a
     tablet](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/7362d841-1546-4078-7bbd-2765c737ce00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on a tablet._
     </div>
-  </TabItem>
-  <TabItem value="mobile" label="On Mobile">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view on
     mobile](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/35456cf1-8e7f-4d78-d329-5c293b878b00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on mobile._
     </div>
-  </TabItem>
+  </Tab>
 </Tabs>

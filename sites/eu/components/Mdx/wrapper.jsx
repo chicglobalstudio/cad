@@ -5,16 +5,13 @@ import { Term } from './term.jsx'
 import { Example } from './example.jsx'
 import { Legend } from './legend.jsx'
 import { MeasurementImage } from './measurement-image.jsx'
-import Tabs from '../tabs.jsx'
-import TabItem from '../tab-item.jsx'
-import Mermaid from '../mermaid.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
-
 import { Img } from './img.jsx'
 import { Heading } from './heading.jsx'
 import { Code } from './code.jsx'
 import { Pre } from './pre.jsx'
 import { Details } from './details.jsx'
+import { SubPages } from './subpages.jsx'
 
 /**
  * The MDX components map — passed to MDXProvider
@@ -34,16 +31,14 @@ const mdxComponents = {
   h6: (props) => <Heading as="h6" {...props} />,
   // `em` wraps term definitions
   em: Term,
-  // Custom components available in MDX
-  mermaid: Mermaid,
-  Mermaid: Mermaid,
-  Tabs,
-  TabItem,
+  // Use client-side links
+  a: (props) => <Link {...props}>{props.children}</Link>,
   // FreeSewing custom MDX components
   Example,
   Legend,
   MeasurementImage,
   Popout,
+  SubPages,
   YouTube,
   // For JS links
   Link,

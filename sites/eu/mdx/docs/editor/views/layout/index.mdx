@@ -4,6 +4,7 @@ menuTitle: Pattern Layout
 ---
 
 import { PrintIcon, ResetIcon } from '@freesewing/react/components/Icon'
+import { Tab, Tabs } from '@freesewing/react/components/Tab'
 
 #### Purpose of the layout view
 
@@ -21,45 +22,45 @@ algorithm that prioritizes speed.<br />
 As a result, it is often trivial for a human to come up with a more optimized layout.
 This view lets you accomplish this without requiring any additional software.
 
-If you want more control over your pattern, you can also [export it as SVG](#export)
-and use [Inkscape](https://inkscape.org/) to edit it locally.
+If you want more control over your pattern, you can also [export it as
+SVG](/docs/editor/views/export) and use [Inkscape](https://inkscape.org/) to edit it locally.
 :::
 
 #### Layout of the layout view
 
-<Tabs>
-  <TabItem value="desktop" label="On Desktop">
+<Tabs tabs="On Desktop, On Tablet, On Mobile">
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view, on a
     desktop](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/c404cef0-c56f-48f0-52fa-1bcf0fc23800/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on a desktop._
     </div>
-  </TabItem>
-  <TabItem value="tablet" label="On Tablet">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view, on a
     tablet](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/f6786677-4da1-46d7-d644-067825179e00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on a tablet._
     </div>
-  </TabItem>
-  <TabItem value="mobile" label="On Mobile">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in inspect view on
     mobile](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/83492873-d65a-4e87-4a62-abeaeedfbe00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in inspect view, on mobile._
     </div>
-  </TabItem>
+  </Tab>
 </Tabs>
 
-- The layout view has the [ribbon area](#areas) at the top where we will find:
-  - [The **view** menu](#view-menu) (not view-specific, it is the one with the **Pattern Layout** label)
+- The layout view has the [ribbon area](/docs/editor#areas) at the top where we will find:
+  - [The **view** menu](/docs/editor/menus/view) (not view-specific, it is the one with the **Pattern Layout** label)
   - The view-specific menus, including:
-    - The [**layout** menu](#layout-menu) (highlighted in yellow)
-    - The [**layout** icons](#layout-menu) (highlighted in green)
-- In [the **main working area**](#areas), we have:
-  - [The pattern area](#areas) on the left (highlighted in yellow)
-  - [The **aside** area](#areas) on the right, holding:
-    - The [Layout menu](#layout-menu) (highlighted in yellow, same as in [the ribbon area](#areas))
+    - The [**layout** menu](/docs/editor/menus/layout) (highlighted in yellow)
+    - The **layout icons** (highlighted in green)
+- In [the **main working area**](/docs/editor#areas), we have:
+  - [The pattern area](/docs/editor#areas) on the left (highlighted in yellow)
+  - [The **aside** area](/docs/editor#areas) on the right, holding:
+    - The [Layout menu](/docs/editor/menus/layout) (highlighted in yellow, same as in [the ribbon area](/docs/editor#areas))
 
 #### Layout icons
 
@@ -67,5 +68,5 @@ The _layout icons_ in the ribbon area hold:
 
 - A **summary** about the number of pages required for the current layout
 - A **Apply Layout** button to apply the current layout
-- A <PrintIcon className="w-5 h-5 inline" /> icon that takes you to the [export view](#export)
+- A <PrintIcon className="w-5 h-5 inline" /> icon that takes you to the [export view](/docs/editor/views/export)
 - A <ResetIcon className="w-5 h-5 inline" /> icon the resets the layout changes

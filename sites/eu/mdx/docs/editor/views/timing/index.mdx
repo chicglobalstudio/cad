@@ -3,9 +3,11 @@ title: Time Design (timing)
 menuTitle: Time Design
 ---
 
+import { Tab, Tabs } from '@freesewing/react/components/Tab'
+
 #### Purpose of the timing view
 
-The _timing_ view is a version of the [draft view](#draft) with extra features
+The _timing_ view is a version of the [draft view](/docs/editor/views/draft) with extra features
 for pattern designers that allows them to _time_ the impact of the various
 design options and measurements on the the design.
 
@@ -14,30 +16,30 @@ site and intended for designers and developers.
 
 #### Layout of the timing view
 
-This view shares the same layout as the [draft view](#draft). However, it has
-an extra area that sits below the [ribbon area](#areas) that generates a
+This view shares the same layout as the [draft view](/docs/editor/views/draft). However, it has
+an extra area that sits below the [ribbon area](/docs/editor#areas) that generates a
 timeseries graph of the subsequent draft operations (marked in yellow).
 
-<Tabs>
-  <TabItem value="desktop" label="On Desktop">
+<Tabs tabs="On Desktop, On Tablet, On Mobile">
+  <Tab>
     ![A screenshot of the FreeSewing Editor in timing view, on a
     desktop](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/20627a5b-9fd8-469f-879e-edcb99e15c00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in timing view, on a desktop._
     </div>
-  </TabItem>
-  <TabItem value="tablet" label="On Tablet">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in timing view, on a
     tablet](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/ef340831-321b-4b07-fa47-0a13dda4fe00/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in timing view, on a tablet._
     </div>
-  </TabItem>
-  <TabItem value="mobile" label="On Mobile">
+  </Tab>
+  <Tab>
     ![A screenshot of the FreeSewing Editor in timing view on
     mobile](https://imagedelivery.net/ouSuR9yY1bHt-fuAokSA5Q/7b7f632b-0a70-458b-9697-941495a6e200/public)
     <div className="text-center">
       _A screenshot of the FreeSewing editor in timing view, on mobile._
     </div>
-  </TabItem>
+  </Tab>
 </Tabs>

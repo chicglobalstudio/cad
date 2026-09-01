@@ -16,7 +16,9 @@ export const Link = ({ href, to, styled = true, children, ...props }) => {
   const destination = href || to || '/'
 
   // Use a native a tag for external links
-  return destination.startsWith('http') || destination.startsWith('//') ? (
+  return destination.startsWith('http') ||
+    destination.startsWith('//') ||
+    destination.startsWith('#') ? (
     <a href={destination} className={styled ? linkClasses : ''} {...props}>
       {children}
     </a>

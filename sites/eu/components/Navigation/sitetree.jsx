@@ -18,9 +18,11 @@ import { RightIcon } from '@freesewing/react/components/Icon'
  * @param {object} [props.altTree = 0] - Render an alternative tree rather than the siteTree
  * @returns {JSX.Element}
  */
-export const SiteTree = ({ from = '', depth = 0, altTree = false }) => {
+export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }) => {
   const tree = altTree ? altTree : from ? pruneSiteTree(from) : siteTree
 
+  // Respect max depth
+  if (depth > maxDepth) return null
   // Guard against endless loops
   if (depth > 5) return <p>Navigation depth exceeded</p>
 
@@ -34,7 +36,12 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false }) => {
           {Object.keys(data.children).length > 0 ? (
             <>
               <Link href={`${from}/${data.id}`}>{data.title}</Link>
-              <SiteTree tree={data.children} from={`${from}/${data.id}`} depth={depth + 1} />
+              <SiteTree
+                tree={data.children}
+                from={`${from}/${data.id}`}
+                depth={depth + 1}
+                maxDepth={maxDepth}
+              />
             </>
           ) : (
             <Link href={data.path}>{data.title}</Link>
