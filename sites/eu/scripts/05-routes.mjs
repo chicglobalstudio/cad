@@ -36,10 +36,11 @@ const pages = [
   `// Designs`,
   `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
   `// Dynamic URL pages`,
-  `const UserProfilePage = page(() => import('pages/users/__uuid.jsx'))`,
   `const AccountMsetPage = page(() => import('pages/account/data/sets/__uuid.jsx'))`,
   `const AccountPatternPage = page(() => import('pages/account/data/patterns/__uuid.jsx'))`,
+  `const CuratedSetPage = page(() => import('pages/curated-sets/__uuid.jsx'))`,
   `const PublicPatternPage = page(() => import('pages/patterns/__uuid.jsx'))`,
+  `const UserProfilePage = page(() => import('pages/users/__uuid.jsx'))`,
 ]
 const routes = [
   `{/* Home & misc */}`,
@@ -58,15 +59,16 @@ const routes = [
   `<Route path="/account/data/sets/set" element={<AccountMsetPage />} />`,
   `<Route path="/account/data/patterns/pattern" element={<AccountPatternPage />} />`,
   `<Route path="/confirm/signin" element={<SigninConfirmationPage />} />`,
-  `<Route path="/users" element={<UserProfilePage />} />`,
   `<Route path="/pattern" element={<PublicPatternPage />} />`,
+  `<Route path="/users" element={<UserProfilePage />} />`,
 
   `{/* Dyamic URL pages | New clean URL versions*/}`,
   `<Route path="/account/data/sets/:uuid" element={<AccountMsetPage />} />`,
   `<Route path="/account/data/patterns/:uuid" element={<AccountPatternPage />} />`,
-  `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
   `<Route path="/confirm/signin/:uuid" element={<SigninConfirmationPage />} />`,
+  `<Route path="/curated-sets/:uuid" element={<CuratedSetPage />} />`,
   `<Route path="/patterns/:uuid" element={<PublicPatternPage />} />`,
+  `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
 
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
