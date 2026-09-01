@@ -39,7 +39,7 @@ export const pageCount = Object.keys(siteStructure).length
 function buildTree(structure) {
   const root = { children: {} }
 
-  for (const path of Object.keys(structure)) {
+  for (const path of Object.keys(structure).sort()) {
     const parts = path.split('/').filter(Boolean)
     let node = root
     let currentPath = ''
