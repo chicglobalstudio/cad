@@ -64,11 +64,10 @@ const itemIcons = {
 }
 
 const btnClasses = 'btn capitalize flex flex-row justify-between'
-const itemClasses = 'flex flex-row items-center justify-between p-2 px-4 rounded mb-1'
-const linkClasses = `hover:bg-secondary/40 max-w-md`
 
 const titles = {
   apikeys: 'API Keys',
+  bookmarks: 'Bookmarks',
   sets: 'Measurements Sets',
   patterns: 'Patterns',
   img: 'Avatar',
@@ -132,7 +131,7 @@ export const Links = ({ Link = false }) => {
     img: (
       <img
         src={imageStaticUrl({ type: 'user', id: account.uuid })}
-        className="w-8 h-8 aspect-square rounded-full shadow"
+        className="w-6 h-6 aspect-square rounded-full shadow"
       />
     ),
     units: account.imperial ? 'Imperial' : 'Metric',
@@ -158,18 +157,14 @@ export const Links = ({ Link = false }) => {
           <h4 className="my-2">Your Data</h4>
           {Object.keys(controlConfig.account.fields.data).map((item) =>
             controlConfig.flat[item] > control ? null : (
-              <Link
+              <ItemLink
                 key={item}
                 title={titles[item]}
                 href={`/account/data/${item}/`}
-                className={`${itemClasses} ${linkClasses}`}
-              >
-                <div className="flex flex-row items-center gap-3 font-medium text-base-content">
-                  {itemIcons[item]}
-                  {titles[item] ? titles[item] : capitalize(item)}
-                </div>
-                <div className="text-base-content">{itemPreviews[item]}</div>
-              </Link>
+                icon={itemIcons[item]}
+                preview={itemPreviews[item]}
+                Link={Link}
+              />
             )
           )}
         </div>
@@ -179,34 +174,32 @@ export const Links = ({ Link = false }) => {
             <h4 className="my-2">About You</h4>
             {Object.keys(controlConfig.account.fields.info).map((item) =>
               controlConfig.flat[item] > control ? null : (
-                <Link
+                <ItemLink
                   key={item}
                   title={titles[item] || capitalize(item)}
                   href={`/account/about/${item === 'img' ? 'avatar' : item}/`}
-                  className={`${itemClasses} ${linkClasses}`}
-                >
-                  <div className="flex flex-row items-center gap-3 font-medium text-base-content">
-                    {itemIcons[item]}
-                    {titles[item] ? titles[item] : capitalize(item)}
-                  </div>
-                  <div className="text-base-content">{itemPreviews[item]}</div>
-                </Link>
+                  icon={itemIcons[item]}
+                  preview={itemPreviews[item]}
+                  Link={Link}
+                />
               )
             )}
-            <div className={`${itemClasses} opacity-60 max-w-md`}>
-              <div className="flex flex-row items-center gap-3 font-medium">
-                <OkIcon stroke={3} />
-                <span>Role</span>
-              </div>
-              <div className="capitalize">{account.role}</div>
-            </div>
-            <div className={`${itemClasses} opacity-60 max-w-md`}>
-              <div className="flex flex-row items-center gap-3 font-medium">
-                <FingerprintIcon />
-                <span>ID</span>
-              </div>
-              <div>{account.uuid}</div>
-            </div>
+            <ItemLink
+              title="Role"
+              href="#"
+              icon={<OkIcon stroke={3} />}
+              preview={account.role}
+              Link={Link}
+              itemClasses="opacity-60 max-w-md"
+            />
+            <ItemLink
+              title="UUID"
+              href="#"
+              icon={<FingerprintIcon />}
+              preview={account.uuid}
+              Link={Link}
+              itemClasses="opacity-60 max-w-md"
+            />
           </div>
         )}
 
@@ -214,18 +207,14 @@ export const Links = ({ Link = false }) => {
           <h4 className="my-2">Preferences</h4>
           {Object.keys(controlConfig.account.fields.settings).map((item) =>
             controlConfig.flat[item] > control ? null : (
-              <Link
+              <ItemLink
                 key={item}
                 title={titles[item] || capitalize(item)}
                 href={`/account/preferences/${item}/`}
-                className={`${itemClasses} ${linkClasses}`}
-              >
-                <div className="flex flex-row items-center gap-3 font-medium text-base-content">
-                  {itemIcons[item]}
-                  {titles[item] ? titles[item] : capitalize(item)}
-                </div>
-                <div className="text-base-content">{itemPreviews[item]}</div>
-              </Link>
+                icon={itemIcons[item]}
+                preview={itemPreviews[item]}
+                Link={Link}
+              />
             )
           )}
         </div>
@@ -235,18 +224,14 @@ export const Links = ({ Link = false }) => {
             <h4 className="my-2">Linked Identities</h4>
             {Object.keys(controlConfig.account.fields.identities).map((item) =>
               controlConfig.flat[item] > control ? null : (
-                <Link
+                <ItemLink
                   key={item}
                   title={titles[item] || capitalize(item)}
                   href={`/account/social/${item}/`}
-                  className={`${itemClasses} ${linkClasses}`}
-                >
-                  <div className="flex flex-row items-center gap-3 font-medium text-base-content">
-                    {itemIcons[item]}
-                    {titles[item] ? titles[item] : capitalize(item)}
-                  </div>
-                  <div className="text-base-content">{itemPreviews[item]}</div>
-                </Link>
+                  icon={itemIcons[item]}
+                  preview={itemPreviews[item]}
+                  Link={Link}
+                />
               )
             )}
           </div>
@@ -257,18 +242,14 @@ export const Links = ({ Link = false }) => {
             <h4 className="my-2">Security</h4>
             {Object.keys(controlConfig.account.fields.security).map((item) =>
               controlConfig.flat[item] > control ? null : (
-                <Link
+                <ItemLink
                   key={item}
                   title={titles[item] || capitalize(item)}
                   href={`/account/security/${item}/`}
-                  className={`${itemClasses} ${linkClasses}`}
-                >
-                  <div className="flex flex-row items-center gap-3 font-medium text-base-content">
-                    {itemIcons[item]}
-                    {titles[item] ? titles[item] : capitalize(item)}
-                  </div>
-                  <div className="text-base-content">{itemPreviews[item]}</div>
-                </Link>
+                  icon={itemIcons[item]}
+                  preview={itemPreviews[item]}
+                  Link={Link}
+                />
               )
             )}
           </div>
@@ -278,73 +259,68 @@ export const Links = ({ Link = false }) => {
           <div>
             <h4 className="my-2">Actions</h4>
             {control > 2 && (
-              <Link
-                className={`${itemClasses} ${linkClasses}`}
-                title="Import data"
-                href="/account/actions/import/"
-              >
-                <UploadIcon className="w-6 h-6 text-base-content" />
-                <span className="font-medium text-base-content">Import data</span>
-              </Link>
+              <ItemLink
+                title=""
+                href="/account/actions/import"
+                icon={<UploadIcon />}
+                preview={<span className="font-medium">Import data</span>}
+                Link={Link}
+              />
             )}
             {control > 2 && (
-              <Link
-                className={`${itemClasses} ${linkClasses}`}
-                title="Export your data"
-                href="/account/actions/export/"
-              >
-                <DownloadIcon className="w-6 h-6 text-base-content" />
-                <span className="font-medium text-base-content">Export your data</span>
-              </Link>
+              <ItemLink
+                title=""
+                href="/account/actions/import"
+                icon={<DownloadIcon />}
+                preview={<span className="font-medium">Export your data</span>}
+                Link={Link}
+              />
             )}
             {control > 2 && (
-              <Link
-                className={`${itemClasses} ${linkClasses}`}
-                title="Reload account data"
-                href="/account/actions/reload/"
-              >
-                <ReloadIcon className="w-6 h-6 text-base-content" />
-                <span className="font-medium text-base-content">Reload account data</span>
-              </Link>
+              <ItemLink
+                title=""
+                href="/account/actions/reload"
+                icon={<ReloadIcon />}
+                preview={<span className="font-medium">Reload account data</span>}
+                Link={Link}
+              />
             )}
             {control > 3 && (
-              <Link
-                className={`${itemClasses} ${linkClasses}`}
-                title="Restrict processing of your data"
-                href="/account/actions/restrict/"
-              >
-                <CloseIcon className="w-6 h-6 text-error" stroke={3} />
-                <span className="font-medium text-base-content">
-                  Restrict processing of your data
-                </span>
-              </Link>
+              <ItemLink
+                title=""
+                href="/account/actions/restrict"
+                icon={<CloseIcon stroke={3} />}
+                preview={<span className="font-medium">Restrict processing of your data</span>}
+                Link={Link}
+                itemClasses="btn btn-warning btn-outline"
+              />
             )}
-            <Link
-              className={`${itemClasses} ${linkClasses}`}
-              title="Remove your account"
-              href="/account/actions/remove/"
-            >
-              <TrashIcon className="w-6 h-6 text-error" />
-              <span className="font-medium text-base-content">Remove your account</span>
-            </Link>
+            <ItemLink
+              title=""
+              href="/account/actions/remove"
+              icon={<TrashIcon />}
+              preview={<span className="font-medium">Remove your account</span>}
+              Link={Link}
+              itemClasses="btn btn-error btn-outline"
+            />
           </div>
         )}
       </div>
 
-      <div className="flex flex-row flex-wrap gap-2 md:gap-4 justify-end">
+      <div className="flex flex-row flex-wrap gap-2 md:gap-4 justify-end w-full">
         {account.role === 'admin' && (
-          <Link className={`${btnClasses} btn-accent md:w-64 text-accent-content`} href="/admin">
+          <Link className={`btn btn-accent flex flex-row gap-4`} href="/admin">
             <WrenchIcon className="w-6 h-6 text-accent-content" />
             <span className="text-accent-content">Administration</span>
           </Link>
         )}
         {control > 1 && (
-          <Link className={`${btnClasses} btn-secondary md:w-64`} href="/profile">
+          <Link className={`btn btn-secondary flex flex-row gap-4`} href="/profile">
             <UserIcon className="w-6 h-6 text-accent-content" />
             <span className="text-accent-content">Your Profile</span>
           </Link>
         )}
-        <button className={`${btnClasses} btn-neutral md:w-64`} onClick={() => signOut()}>
+        <button className={`btn btn-neutral flex flex-row gap-4`} onClick={() => signOut()}>
           <SignoutIcon />
           Sign Out
         </button>
@@ -352,3 +328,19 @@ export const Links = ({ Link = false }) => {
     </div>
   )
 }
+
+const ItemLink = ({ title, href, icon, preview, Link, itemClasses = 'btn btn-ghost' }) => (
+  <Link
+    title={title}
+    href={href}
+    className={`
+      flex flex-row items-center gap-2 justify-between p-2 px-4 rounded mb-1
+      ${itemClasses}
+    `}
+  >
+    <div className="flex flex-row items-center gap-2 font-medium">
+      {icon} {title}
+    </div>
+    <div>{preview}</div>
+  </Link>
+)
