@@ -1,8 +1,11 @@
-import { MDXProvider, useMDXComponents } from '@mdx-js/react'
+// Hooks
+import { useState, useEffect, useRef } from 'react'
+//import { useAnchorScroll } from 'hooks/useAnchorScroll'
+// Components
+import { MDXProvider as MdxProvider, useMDXComponents } from '@mdx-js/react'
 import { Link } from 'components/Link'
 import { YouTube } from './youtube.jsx'
 import { Term } from './term.jsx'
-import { Example } from './example.jsx'
 import { Legend } from './legend.jsx'
 import { MeasurementImage } from './measurement-image.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
@@ -34,7 +37,6 @@ const mdxComponents = {
   // Use client-side links
   a: (props) => <Link {...props}>{props.children}</Link>,
   // FreeSewing custom MDX components
-  Example,
   Legend,
   MeasurementImage,
   Popout,
@@ -45,8 +47,30 @@ const mdxComponents = {
 }
 
 // Export the Mdx wrapper
-export const MdxWrapper = ({ children, prose = true }) => (
-  <MDXProvider components={mdxComponents}>
-    <div className={prose ? 'prose' : ''}>{children}</div>
-  </MDXProvider>
-)
+export const MdxWrapper = ({ children, prose = true }) => {
+  return (
+    <MdxProvider components={mdxComponents}>
+      <div className={prose ? 'prose' : ''}>
+        <MdxInner hash={window.location.hash}>{children}</MdxInner>
+      </div>
+    </MdxProvider>
+  )
+}
+
+// Enforce anchor scrolling
+const MdxInner = ({ hash, children }) => {
+  useEffect(() => {
+    if (hash) {
+      // Only scroll once
+      const id = hash.replace('#', '')
+      const element = document.getElementById(id)
+      if (element) element.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      // Not an anchor link, so scroll to top
+      const element = document.getElementById('top')
+      if (element) element.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [hash])
+
+  return children
+}
