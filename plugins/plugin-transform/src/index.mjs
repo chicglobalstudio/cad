@@ -52,22 +52,21 @@ export const plugin = {
                     op.to = scalePoint(op.to, x, y, c)
                 }
               }
-              this.paths[newId] = path
           }
+          this.paths[newId] = path
         }
       }
 
       for (const pointId of points) {
         // Make sure the point exists
         if (this.points[pointId]) {
-          let point = clone ? this.points[pointId].clone() : this.points[pointId]
-
           const newId = clone
             ? typeof prefix == 'function'
               ? prefix(pointId, 'point')
               : `${prefix}${pointId}`
             : pointId
 
+          let point = this.points[pointId]
           switch (transform) {
             case 'rotate':
               point = point.rotate(angle, c)
@@ -79,7 +78,11 @@ export const plugin = {
               point = scalePoint(point, x, y, c)
               break
           }
-          this.points[newId] = point
+          if (clone) {
+            this.points[newId] = this.points[pointId].clone()
+          }
+          this.points[newId].x = point.x
+          this.points[newId].y = point.y
         }
       }
     },
