@@ -60,7 +60,7 @@ export const MdxWrapper = ({ children, prose = true }) => {
 // Enforce anchor scrolling
 const MdxInner = ({ hash, children }) => {
   useEffect(() => {
-    if (hash) {
+    if (hash && hash.length > 1) {
       // Only scroll once
       const id = hash.replace('#', '')
       const element = document.getElementById(id)

@@ -513,7 +513,7 @@ export const DesignInput = ({
 }) => (
   <Fieldset {...{ box, help, label, labelTR, labelBL, labelBR, legend }} forId={id}>
     {buttons ? (
-      <div className="flex flex-row flex-wrap items-center gap-0.5">
+      <div className="flex flex-row flex-wrap items-center gap-1">
         {collection.map((design) => (
           <button
             key={design}

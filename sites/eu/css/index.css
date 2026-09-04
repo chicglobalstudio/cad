@@ -32,6 +32,7 @@
 @source '../../packages/react/context/**/*.jsx';
 @source '../../packages/react/hooks/**/*.jsx';
 @source '../node_modules/daisyui/**/*.{js,mjs,ts,tsx}';
+@source './lib/force-tailwind.html';
 
 /* Dark mode variant
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -74,4 +75,31 @@
   h6 {
     @apply text-base py-1 font-medium italic m-0 tracking-tight lg:text-lg;
   }
+}
+
+/*
+ * Striped table support
+ */
+table.table-kv thead tr {
+  background: color-mix(in hsl, var(--morio-link) 45%, #ffffff00);
+}
+table.table-kv thead tr td {
+  font-weight: bold;
+}
+table.table-striped tbody tr:nth-child(2n + 1) {
+  background: color-mix(in hsl, var(--morio-link) 15%, #ffffff00);
+}
+table.table-striped tbody tr:hover {
+  background: color-mix(in hsl, var(--morio-link) 25%, #ffffff00);
+}
+table.table-kv tr td:nth-child(2n + 1) {
+  text-align: right;
+  font-style: italic;
+  vertical-align: top;
+}
+table.table-kv tbody tr td:nth-child(2n + 1):after {
+  content: ':';
+}
+table.table-kv tr td {
+  padding: 0.25rem 0.5rem;
 }

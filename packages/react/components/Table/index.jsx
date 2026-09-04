@@ -30,3 +30,26 @@ export const Table = ({ children }) => (
 export const TableWrapper = ({ children }) => (
   <div className="max-w-full overflow-x-auto">{children}</div>
 )
+
+/**
+ * A table component for simple key/value pairs
+ * @component
+ * @param {object} props - All component props
+ * @param {array} [th = ['Property', 'Value'] - The table headings
+ * @param {JSX.Element} props.children - The tbody children
+ * @returns {JSX.Element}
+ */
+export const KvTable = ({ th = ['Property', 'Value'], children }) => (
+  <div className="max-w-full overflow-x-auto mt-4">
+    <table className="w-full table-auto table-striped table-kv">
+      <thead>
+        <tr>
+          {(Array.isArray(th) ? th : th.split(',')).map((t) => (
+            <td key={t}>{t.trim()}</td>
+          ))}
+        </tr>
+      </thead>
+      <tbody>{children}</tbody>
+    </table>
+  </div>
+)

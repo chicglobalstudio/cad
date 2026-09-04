@@ -10,11 +10,11 @@ import { TipIcon, ChatIcon, WarningIcon } from '@freesewing/react/components/Ico
  * @returns {JSX.Element}
  */
 export const MiniTip = ({ children }) => (
-  <div className="flex flex-row border border-success rounded">
-    <div className="bg-success text-success-content p-1 rounded-l flex flex-row items-center">
-      <TipIcon className="w-6 h-6 text-success-content" />
+  <div className="flex flex-row border border-accent rounded">
+    <div className="bg-accent text-accent-content p-1 rounded-l flex flex-row items-center">
+      <TipIcon className="w-6 h-6 text-accent-content" />
     </div>
-    <div className="p-1 px-2 text-sm font-medium bg-success/10 grow rounded-r mini">{children}</div>
+    <div className="p-1 px-2 text-sm font-medium bg-accent/10 grow rounded-r mini">{children}</div>
   </div>
 )
 

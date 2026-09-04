@@ -126,6 +126,7 @@ packageJson:
       "./context/Backend": "./context/Backend/index.jsx"
       "./context/LoadingStatus": "./context/LoadingStatus/index.jsx"
       "./context/Modal": "./context/Modal/index.jsx"
+      "./context/Morio": "./context/Morio/index.jsx"
       # Hooks
       "./hooks/useAccount": "./hooks/useAccount/index.jsx"
       "./hooks/useBackend": "./hooks/useBackend/index.jsx"
@@ -134,6 +135,7 @@ packageJson:
       "./hooks/useDesign": "./hooks/useDesign/index.jsx"
       "./hooks/useDesignTranslation": "./hooks/useDesignTranslation/index.jsx"
       "./hooks/useFilter": "./hooks/useFilter/index.jsx"
+      "./hooks/useMorio": "./hooks/useMorio/index.jsx"
       "./hooks/useSelection": "./hooks/useSelection/index.jsx"
       "./hooks/useStateObject": "./hooks/useStateObject/index.jsx"
       "./hooks/useTheme": "./hooks/useTheme/index.jsx"

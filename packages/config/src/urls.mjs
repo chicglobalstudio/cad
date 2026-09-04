@@ -8,6 +8,8 @@ export const urls = {
   cdn: 'https://cdn.freesewing.eu',
   // Server that serves images directly without CDN
   static: 'https://static.freesewing.eu',
+  // FreeSewing Morio Instance
+  morio: 'https://morio.freesewing.eu',
   // FreeSewing website
   website: 'https://freesewing.eu',
   // FreeSewing monorepo

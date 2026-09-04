@@ -95,9 +95,11 @@ const loadAuthorData = async () => {
   }
 
   // Make it easy to look up an author by ID
-  const authors = {}
-  for (const entry of result || [])
-    authors[entry.id] = { username: entry.username, uuid: entry.uuid }
+  const authors = {
+    // This UUID is the reserved anynymous user (uid = 8)
+    'f2076abd-c81e-4844-a292-adbd1ca80270': 'anonymous',
+  }
+  for (const entry of result || []) authors[entry.uuid] = entry.username
 
   return authors
 }

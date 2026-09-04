@@ -40,9 +40,9 @@ const LoadingStatus = ({ loadingStatus }) => {
   if (loadingStatus[2]) {
     color = loadingStatus[3] ? 'success' : 'error'
     icon = loadingStatus[3] ? (
-      <OkIcon stroke={4} className="w-8 h-8" />
+      <OkIcon stroke={4} className="w-6 h-6 text-success-content" />
     ) : (
-      <WarningIcon className="w-8 h-8" stroke={2} />
+      <WarningIcon className="w-6 h-6" stroke={2} />
     )
   }
 

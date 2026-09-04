@@ -58,6 +58,7 @@ export const Stats = ({ Link = false }) => {
   useEffect(() => {
     getStats(backend, setStats, setError)
   }, [])
+  console.log(stats)
 
   if (!stats)
     return (

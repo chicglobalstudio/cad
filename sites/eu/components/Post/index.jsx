@@ -5,9 +5,9 @@ import postAuthors from 'prebuild/authors.json' with { type: 'json' }
 import { TimeAgo } from '@freesewing/react/components/Time'
 import { Link } from 'components/Link'
 
-// 8 is the magic user ID that represents and anonymous user (or when we have no author info)
+// This uuid represents an anonymous user (or when we have no author info)
 export const PostByline = ({ post = {}, noLinks = false }) => {
-  const { authors = [8], date = '2026-06-06' } = post
+  const { authors = ['f2076abd-c81e-4844-a292-adbd1ca80270'], date = '2026-06-06' } = post
 
   const by = []
   let i = 1
@@ -17,14 +17,10 @@ export const PostByline = ({ post = {}, noLinks = false }) => {
     i++
     by.push(
       noLinks ? (
-        <b key={authorId}>{author?.username}</b>
+        <b key={authorId}>{author}</b>
       ) : (
-        <Link
-          key={authorId}
-          href={`/users/?id=${author?.uuid}`}
-          title={`Show the profile of ${author?.username}`}
-        >
-          {author?.username}
+        <Link key={authorId} href={`/users/${authorId}`} title={`Show the profile of ${author}`}>
+          {author}
         </Link>
       )
     )

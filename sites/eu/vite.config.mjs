@@ -35,6 +35,7 @@ const resolve = (...parts) => pathResolve(__dirname, ...parts)
 // Local components/hooks/context we'll create aliases for
 const site = {
   components: [
+    'AddShowcase',
     'Blog',
     'Examples',
     'Layout',
@@ -44,6 +45,7 @@ const site = {
     'Newsletter',
     'Post',
     'Showcase',
+    'ShowcaseStatus',
   ],
   hooks: ['usePath'],
   context: [],

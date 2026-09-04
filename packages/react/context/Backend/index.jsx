@@ -6,7 +6,7 @@ import React, { createContext } from 'react'
 export const BackendContext = createContext({ url: 'https://backend.freesewing.eu' })
 
 /**
- * The BackendUrl context provider
+ * The Backend context provider
  *
  * @component
  * @param {object} props - All component props
