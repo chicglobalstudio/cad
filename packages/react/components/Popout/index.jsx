@@ -1,56 +1,84 @@
-import React, { useState } from 'react'
-import { CloseIcon } from '@freesewing/react/components/Icon'
+import {
+  ChatIcon as CommentIcon,
+  ErrorIcon,
+  WrenchIcon as FixmeIcon,
+  LinkIcon,
+  FlagIcon as NoteIcon,
+  BookmarkIcon as RelatedIcon,
+  TipIcon,
+  WarningIcon,
+} from '@freesewing/react/components/Icon'
 
 /*
  * Resist the urge to DRY this up by contructing classNames dynamically
  * as doing so will cause them to be dropped from the production bundle
+ *
+ * This is also why we leverage style with CSS vars rather than classNames
  */
-const types = {
+const css = {
+  base: {
+    borderColor: 'var(--color-base-300)',
+    backgroundColor: 'var(--color-base-200)',
+    color: 'var(--text-base-content)',
+  },
   comment: {
-    bg: 'bg-success/5',
-    border: 'border-success',
-    text: 'text-success',
+    borderColor: 'var(--color-success)',
+    backgroundColor: 'color-mix(in srgb, var(--color-success) 5%, transparent)',
+    color: 'var(--text-success-content)',
   },
   error: {
-    bg: 'bg-error/5',
-    border: 'border-error',
-    text: 'text-error',
+    borderColor: 'var(--color-error)',
+    backgroundColor: 'color-mix(in srgb, var(--color-error) 10%, transparent)',
+    color: 'var(--text-error-content)',
   },
   fixme: {
-    bg: 'bg-neutral/5',
-    border: 'border-neutral',
-    text: 'text-error',
+    borderColor: 'var(--color-warning)',
+    backgroundColor: 'color-mix(in srgb, var(--color-warning) 5%, transparent)',
+    color: 'var(--text-warning-content)',
   },
   info: {
-    bg: 'bg-base-200',
-    border: 'border-secondary',
-    text: 'text-base-content',
+    borderColor: 'var(--color-info)',
+    backgroundColor: 'color-mix(in srgb, var(--color-info) 5%, transparent)',
+    color: 'var(--text-info-content)',
   },
   link: {
-    bg: 'bg-secondary/5',
-    border: 'border-secondary',
-    text: 'text-secondary',
+    borderColor: 'var(--color-secondary)',
+    backgroundColor: 'color-mix(in srgb, var(--color-secondary) 5%, transparent)',
+    color: 'var(--text-secondary-content)',
   },
   note: {
-    bg: 'bg-primary/5',
-    border: 'border-primary',
-    text: 'text-primary',
+    borderColor: 'var(--color-info)',
+    backgroundColor: 'color-mix(in srgb, var(--color-info) 5%, transparent)',
+    color: 'var(--text-info-content)',
   },
   related: {
-    bg: 'bg-info/5',
-    border: 'border-info',
-    text: 'text-info',
+    borderColor: 'var(--color-secondary)',
+    backgroundColor: 'color-mix(in srgb, var(--color-secondary) 5%, transparent)',
+    color: 'var(--text-secondary-content)',
   },
   tip: {
-    bg: 'bg-accent/5',
-    border: 'border-accent',
-    text: 'text-accent',
+    borderColor: 'var(--color-success)',
+    backgroundColor: 'color-mix(in srgb, var(--color-success) 5%, transparent)',
+    color: 'var(--text-success-content)',
   },
   warning: {
-    bg: 'bg-warning/5',
-    border: 'border-warning',
-    text: 'text-warning',
+    borderColor: 'var(--color-warning)',
+    backgroundColor: 'color-mix(in srgb, var(--color-warning) 10%, transparent)',
+    color: 'var(--text-warning-content)',
   },
+}
+
+const icons = {
+  base: null,
+  comment: <CommentIcon className="text-success w-6 h-6" />,
+  error: <ErrorIcon className="text-error w-6 h-6" />,
+  fixme: <FixmeIcon className="text-warning w-6 h-6" />,
+  info: <CommentIcon className="text-info w-6 h-6" />,
+  link: <LinkIcon className="text-secondary 2-6 h-6" />,
+  note: <NoteIcon className="text-info w-6 h-6" />,
+  related: <RelatedIcon className="text-secondary w-6 h-6" />,
+  tip: <TipIcon className="text-success w-6 h-6" />,
+  warning: <WarningIcon className="text-error w-6 h-6" />,
 }
 
 /**
@@ -58,92 +86,34 @@ const types = {
  *
  * @component
  * @param {object} props - All React props
- * @param {string} [props.by = false] - When type is comment, this will be used to show who made the comment
  * @param {JSX.Element} props.children - The component children, will be rendered if props.js is not set
- * @param {boolean} [props.compact = false] - Set this to render a compact style
- * @param {boolean} [props.dense = false] - Set this to render a dense style (only for compact view)
- * @param {boolean} [props.hideable = false] - Set this to make the popout hideable/dismissable
+ * @param {boolean} [props.dense = false] - Set this to true to reduce vertical padding
  * @param {string} [props.type = note] - One of the available types: comment, error, fixme, link, note, related, tip, warning
  * @param {string} [props.title = false] - Set this to use a custom title
  * @returns {JSX.Element}
  */
-export const Popout = ({
-  by = false,
-  children = null,
-  compact = false,
-  dense = false,
-  hideable = false,
-  type = 'info',
-  title = false,
-}) => {
-  // Make this hideable/dismissable
-  const [hide, setHide] = useState(false)
+export const Popout = ({ type, title, dense = false, children }) => (
+  <PopoutWrapper styles={css[type]} dense={dense}>
+    <PopoutTitle icon={icons[type]}>{title ? title : type.toUpperCase()}</PopoutTitle>
+    <PopoutContent>{children}</PopoutContent>
+  </PopoutWrapper>
+)
 
-  if (hide) return null
-
-  return compact ? (
-    <CompactPopout {...{ by, compact, dense, hideable, type, title, setHide }}>
+const PopoutWrapper = ({ children, dense, styles = css.base }) => (
+  <div className={`relative ${dense ? 'my-2' : 'my-8'} -ml-4 -mr-4 sm:ml-0 sm:mr-0`}>
+    <div
+      className={`border-8 border-y-0 border-r-0 ${dense ? 'px-4 py-2' : 'p-4'} shadow text-base border-solid rounded`}
+      style={styles}
+    >
       {children}
-    </CompactPopout>
-  ) : (
-    <RegularPopout {...{ by, hideable, type, title, setHide }}>{children}</RegularPopout>
-  )
-}
-
-const RegularPopout = ({ by, children, hideable, type, title, setHide }) => (
-  <div className={`relative my-8 -ml-4 -mr-4 sm:ml-0 sm:mr-0 ${types[type].bg}`}>
-    <div
-      className={`
-        border-8 border-y-0 border-r-0 p-4
-        shadow text-base ${types[type].border} border-solid rounded
-      `}
-    >
-      <div className="text-lg">
-        <PopoutTitle {...{ by, hideable, setHide, title, type }} />
-      </div>
-      <div className="py-1 first:mt-0 popout-content">{children}</div>
-      {type === 'comment' && <div className={`font-bold italic ${types[type].text}`}>{by}</div>}
     </div>
   </div>
 )
 
-const CompactPopout = ({ by, children, compact, dense, hideable, type, title, setHide }) => (
-  <div
-    className={`relative ${dense ? 'my-1' : 'my-8'} ${types[type].bg} -ml-4 -mr-4 sm:ml-0 sm:mr-0`}
-  >
-    <div
-      className={`
-        border-l-8 px-4 rounded
-        shadow text-base ${types[type].border}
-        flex flex-row items-center
-        ${dense ? 'py-2' : 'py-4'}
-      `}
-    >
-      <PopoutTitle {...{ by, compact, hideable, setHide, title, type }} />
-      <div className="popout-content">{children}</div>
-    </div>
+const PopoutTitle = ({ children, icon = null }) => (
+  <div className="font-bold flex flex-row gap-1 items-end justify-between">
+    <div className="font-bold pr-2 text-lg">{children}</div>
+    {icon}
   </div>
 )
-
-const PopoutTitle = ({ by, compact, hideable, setHide, title, type }) => (
-  <div className={`font-bold flex flex-row gap-1 items-end justify-between`}>
-    <div className={`font-bold pr-2 ${types[type].text}`}>
-      {title ? title : types[type].title ? types[type].title : type.toUpperCase()}
-    </div>
-    {type === 'comment' && by && (
-      <span className={`font-normal text-base pr-2 ${types[type].text}`}>
-        {' '}
-        by <b>{by}</b>
-      </span>
-    )}
-    {hideable && (
-      <button
-        onClick={() => setHide(true)}
-        className={`${types[type].text} hover:text-neutral hover:cursor-pointer`}
-        title="Close"
-      >
-        <CloseIcon />
-      </button>
-    )}
-  </div>
-)
+const PopoutContent = ({ children }) => <div className="py-1 first:mt-0 prose">{children}</div>
