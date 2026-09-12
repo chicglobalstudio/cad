@@ -34,17 +34,19 @@ const AuthRequired = ({ Link, banner }) => {
   return (
     <Wrap>
       {banner}
-      <H3>Authentication Required</H3>
-      <p>This functionality requires a FreeSewing account</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
-        <Link href="/signup" className={`${horFlexClasses} btn btn-secondary w-full`}>
-          <PlusIcon />
-          Sign Up
-        </Link>
-        <Link href="/signin" className={`${horFlexClasses} btn btn-secondary btn-outline w-full`}>
-          <LockIcon />
-          Sign In
-        </Link>
+      <div className="prose bg-primary lg:bg-secondary">
+        <h3>Authentication Required</h3>
+        <p>This functionality requires a FreeSewing account</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
+          <Link href="/signup" className={`${horFlexClasses} btn btn-secondary w-full`}>
+            <PlusIcon />
+            Sign Up
+          </Link>
+          <Link href="/signin" className={`${horFlexClasses} btn btn-secondary btn-outline w-full`}>
+            <LockIcon />
+            Sign In
+          </Link>
+        </div>
       </div>
     </Wrap>
   )
