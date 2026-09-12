@@ -34,7 +34,7 @@ const AuthRequired = ({ Link, banner }) => {
   return (
     <Wrap>
       {banner}
-      <div className="prose bg-primary lg:bg-secondary">
+      <div className="prose">
         <h3>Authentication Required</h3>
         <p>This functionality requires a FreeSewing account</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
