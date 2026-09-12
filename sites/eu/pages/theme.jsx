@@ -120,27 +120,17 @@ const TypographyPage = () => {
         <h2>Popouts</h2>
         <p>The Popout component allows you to make something stand out in various ways.</p>
         <h3>No specific style</h3>
-        <h4 className="capitalize">Regular</h4>
-        <Popout>
-          <h5>I am the a title</h5>
-          {p}
-        </Popout>
-        <h4 className="capitalize">Compact</h4>
-        <Popout compact>I am compact</Popout>
-        {['comment', 'error', 'fixme', 'link', 'note', 'related', 'tip', 'warning'].map((type) => (
-          <div key={type}>
-            <h3 className="capitalize">{type}</h3>
-            <h4 className="capitalize">Regular {type}</h4>
-            <Popout by="joost" type={type}>
-              <h5>I am the {type} title</h5>
-              {p}
-            </Popout>
-            <h4 className="capitalize">Compact {type}</h4>
-            <Popout compact type={type}>
-              I am <b>{type}</b> + compact
-            </Popout>
-          </div>
-        ))}
+        <Popout title="This is the title">{p}</Popout>
+        {['comment', 'error', 'fixme', 'info', 'link', 'note', 'related', 'tip', 'warning'].map(
+          (type) => (
+            <div key={type}>
+              <h3 className="capitalize">{type}</h3>
+              <Popout by="joost" type={type} title={`This is the ${type} title`}>
+                {p}
+              </Popout>
+            </div>
+          )
+        )}
         <h2>Loading state</h2>
         <p className="flex flex-row items-center flex-wrap gap-2">
           Loading: {loading ? <BoolYesIcon /> : <BoolNoIcon />}

@@ -1,3 +1,43 @@
+/*
+ * Heading styles
+ *
+ * We used to depend on '@layer components' for this, but that was
+ * deprecated in TailwindCSS v4 and will no longer work with breakpoints
+ * See: https://tailwindcss.com/docs/upgrade-guide#adding-custom-utilities
+ *
+ * As such, we rely on either being inside a .prose block or assigning
+ * the prose class.
+ */
+.prose h1,
+h1.prose {
+  @apply text-4xl pt-2 pb-2 xl:pt-5 xl:pb-4 font-black tracking-tight lg:text-6xl;
+}
+
+.prose h2,
+h2.prose {
+  @apply text-3xl pt-4 pb-3 font-black m-0 tracking-tight lg:text-4xl;
+}
+
+.prose h3,
+h3.prose {
+  @apply text-2xl pt-3 pb-2 font-extrabold tracking-tight m-0 lg:text-3xl;
+}
+
+.prose h4,
+h4.prose {
+  @apply text-xl pt-2 pb-1 font-bold m-0 tracking-tight lg:text-2xl;
+}
+
+.prose h5,
+h5.prose {
+  @apply text-lg py-1 font-semibold m-0 tracking-tight lg:text-xl;
+}
+
+.prose h6,
+h6.prose {
+  @apply text-base py-1 font-medium italic m-0 tracking-tight lg:text-lg;
+}
+
 /* Let paragraphs breathe a bit */
 .prose p {
   margin-top: 0.25rem;

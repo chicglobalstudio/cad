@@ -32,7 +32,7 @@ export const ContentWrapper = ({ title, Icon, wide = false, children = null, ...
           {showWide ? <NarrowIcon /> : <WideIcon />}
         </button>
       </div>
-      <h1 className={`flex justify-between ${wClass}`}>
+      <h1 className={`prose flex justify-between ${wClass}`}>
         {title}
         <div className="hidden xl:block">
           {typeof Icon === 'function' ? <Icon className="w-16 h-16" /> : Icon}
