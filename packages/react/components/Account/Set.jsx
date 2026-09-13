@@ -467,7 +467,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           firstOption={<option value="">(No filter)</option>}
         />
       </div>
-      <button className="tw:daisy-btn tw:w-full tw:mt-4" onClick={() => toggleSort(!sort)}>
+      <button className="btn w-full mt-4" onClick={() => toggleSort(!sort)}>
         Sort {sort ? 'A->Z' : '\u{1F464}->\u{1F9B6}'}
       </button>
       {filterMeasurements().map((m) => (
