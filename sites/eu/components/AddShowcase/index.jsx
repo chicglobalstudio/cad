@@ -182,7 +182,7 @@ export const CreatePost = ({ type = 'showcase' }) => {
         <p>You can follow up the status of your submission with the link below:</p>
         <ul>
           <li>
-            <a className={linkClasses} href={`/status/showcase/${status.id}`}>
+            <a className={linkClasses} href={`/status/showcase`}>
               Showcase Status
             </a>
           </li>
@@ -202,7 +202,7 @@ export const CreatePost = ({ type = 'showcase' }) => {
           <button className="btn btn-primary btn-outline" onClick={() => setStatus({})}>
             Back
           </button>
-          <Link href={`/status/showcase/${status.id}`} className="btn btn-primary">
+          <Link href={`/status/showcase`} className="btn btn-primary">
             Track Showcase Status
           </Link>
         </div>
