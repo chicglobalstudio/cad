@@ -5,10 +5,10 @@ import { showcaseTimeline } from 'prebuild/sitetree-showcase.mjs'
 import { Link } from 'components/Link'
 import { PageWrapper } from 'components/Layout'
 import { PostByline } from 'components/Post'
-import { ShowcaseTags } from 'components/Showcase'
+import { ShowcaseTags, SubmitShowcaseInvite } from 'components/Showcase'
 import { ShowcaseIcon } from '@freesewing/react/components/Icon'
-import { ImageCard, CardGrid } from '@freesewing/react/components/Card'
 import { TimeAgo } from '@freesewing/react/components/Time'
+import { Popout } from '@freesewing/react/components/Popout'
 
 export default function ShowcaseListPage({ page = 1 }) {
   const perPage = 20 // Amount of posts per page
@@ -20,19 +20,32 @@ export default function ShowcaseListPage({ page = 1 }) {
 
   return (
     <PageWrapper title="FreeSewing Showcase" Icon={ShowcaseIcon} wide>
+      <SubmitShowcaseInvite />
       <ShowcaseTags />
-      <CardGrid>
+      <div className="flex flex-row flex-wrap items-center gap-2 justify-start items-stretch">
         {pagePosts.map((post) => (
-          <ImageCard
+          <Link
             key={post.path}
-            title={post.title}
             href={post.path}
-            img={imageStaticUrl({ type: 'showcase', id: post.path.split('/').pop() })}
-            desc={<PostByline post={post} noLinks />}
-            Link={Link}
-          />
+            title={post.title}
+            className={`card bg-base-100 w-96 rounded drop-shadow hover:bg-secondary/20`}
+          >
+            <div
+              className="w-full md:w-96 md:h-96 rounded"
+              style={{
+                backgroundImage: `url(${imageStaticUrl({ type: 'showcase', id: post.path.split('/').pop() })}`,
+                backgroundSize: 'cover',
+              }}
+            ></div>
+            <div className="p-1 text-center">
+              <span className="text-lg font-bold">{post.title}</span>
+              <div className="text-center italic">
+                <PostByline post={post} noLinks />
+              </div>
+            </div>
+          </Link>
         ))}
-      </CardGrid>
+      </div>
 
       <div className="flex flex-row flex-wrap gap-2 items-center mt-4 justify-center mx-8">
         {pages.map((i) =>
@@ -55,6 +68,7 @@ export default function ShowcaseListPage({ page = 1 }) {
           )
         )}
       </div>
+      <SubmitShowcaseInvite />
     </PageWrapper>
   )
 }

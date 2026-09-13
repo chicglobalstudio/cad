@@ -397,7 +397,7 @@ const PostEditor = ({
   </>
 )
 
-const imgPreviewMarkdown = (markdown, imgs) => {
+export const imgPreviewMarkdown = (markdown, imgs) => {
   let md = markdown
   for (const [key, img] of Object.entries(imgs)) {
     md = md.replaceAll(`__EXTRA_IMAGE_${key}__`, img)

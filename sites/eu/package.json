@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "bdev": "npm run prebuild && VITE_BACKEND_URL=http://localhost:3001 vite",
     "dev": "npm run prebuild && vite",
     "build": "npm run prebuild && vite build",
     "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/04* && node scripts/05*",

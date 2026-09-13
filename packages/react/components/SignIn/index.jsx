@@ -249,7 +249,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
           </>
         )}
         <button
-          className={`block md:flex md:flex-row md:justify-between md:items-center btn btn-primary btn-outline w-full mt-1`}
+          className={`block md:flex md:flex-row md:justify-between md:items-center btn btn-primary btn-outline w-full mt-2`}
           onClick={() => setMagicLink(!magicLink)}
         >
           <span className="hidden lg:block">{magicLink ? <LockIcon /> : <EmailIcon />}</span>

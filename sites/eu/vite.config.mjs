@@ -41,6 +41,7 @@ const site = {
     'Layout',
     'Link',
     'Mdx',
+    'Moderator',
     'Navigation',
     'Newsletter',
     'Post',

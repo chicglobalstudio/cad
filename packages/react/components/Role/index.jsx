@@ -306,3 +306,62 @@ export const UserVisitorContent = ({ userContent = null, visitorContent = null }
 
   return token && account.username ? userContent : visitorContent
 }
+
+/**
+ * A component to display access only for a given FreeSewing role.
+ *
+ * Note that in an SPA, blocking access to the user is merely a matter of providing a
+ * more intuitive UI. That actual access control is implemented on the backend.
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {string} [props.role = admin] - The role required to access the content. Typically admin or user.
+ * @param {JSX.Element} props.children - The component children, will be rendered if props.js is not set
+ * @returns {JSX.Element}
+ */
+export const RoleOnly = ({ children, role = 'admin' }) => {
+  const requiredRole = role
+
+  const { account, token } = useAccount()
+  const backend = useBackend()
+
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState(false)
+  const [refreshCount, setRefreshCount] = useState(0)
+
+  useEffect(() => {
+    const verifyUser = async () => {
+      if (!error) {
+        const [status, data] = await backend.ping()
+        if (status === 200 && data.result === 'success') {
+          // Refresh account in local storage
+          setAccount({
+            ...account,
+            ...data.account,
+            bestBefore: Date.now() + 3600000,
+          })
+        }
+        setReady(true)
+      }
+    }
+    // Don't hammer the backend. Check once per hour.
+    if (token && !error && (!account.bestBefore || account.bestBefore < Date.now())) verifyUser()
+    setReady(true)
+  }, [token, refreshCount])
+
+  const refresh = () => {
+    setRefreshCount(refreshCount + 1)
+    setError(false)
+  }
+
+  if (!ready) <Spinner />
+
+  if (!token || !account.username) return null
+  if (error) return null
+
+  if (!roles.levels[account.role] || roles.levels[account.role] < roles.levels[requiredRole]) {
+    return null
+  }
+
+  return children
+}

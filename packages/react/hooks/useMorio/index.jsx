@@ -15,11 +15,17 @@ const { morio } = urls
  *
  * This hook provides access to the Morio API
  */
-export function useMorio(headers = {}) {
+export function useMorio(token = false) {
   /*
    * Grab the URL from the context
    */
   const { url } = useContext(MorioContext)
+
+  /*
+   * Construct default headers
+   */
+  const headers = {}
+  if (token) headers.Authorization = `Bearer ${token}`
 
   /*
    * Memoize this call for efficiency
@@ -53,7 +59,7 @@ function Morio(url = false, headers = {}) {
  * @return {array} result - The REST response, a [status, data] array
  */
 Morio.prototype.addShowcase = async function (data) {
-  return await this.post(`/eda/webhooks/add/showcase`, data)
+  return await this.post(`/eda/webhooks/showcase`, data)
 }
 
 /*
@@ -63,5 +69,68 @@ Morio.prototype.addShowcase = async function (data) {
  * @return {array} result - The REST response, a [status, data] array
  */
 Morio.prototype.getShowcaseStatus = async function (id = false) {
-  return await this.get(`/eda/webhooks/status/showcase${id ? '/' + id : ''}`)
+  return await this.get(`/eda/webhooks/showcase${id ? '/' + id : ''}`)
+}
+
+/*
+ * Approve a showcase
+ *
+ * @param {string} id - The showcase ID
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Morio.prototype.approveShowcase = async function (id = false) {
+  if (!id) return [400, { error: 'id is required' }]
+
+  return await this.put(`/eda/webhooks/showcase/${id}`, { action: 'approve' })
+}
+
+/*
+ * Flag a showcase
+ *
+ * @param {string} id - The showcase ID
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Morio.prototype.flagShowcase = async function (id = false) {
+  if (!id) return [400, { error: 'id is required' }]
+
+  return await this.put(`/eda/webhooks/showcase/${id}`, { action: 'flag' })
+}
+
+/*
+ * Publish a showcase (create merge request)
+ *
+ * @param {string} id - The showcase ID
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Morio.prototype.publishShowcase = async function (id = false) {
+  if (!id) return [400, { error: 'id is required' }]
+
+  return await this.put(`/eda/webhooks/showcase/${id}`, { action: 'publish' })
+}
+
+/*
+ * Comment on a showcase
+ *
+ * @param {string} id - The showcase ID
+ * @param {string} comment - The comment to add
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Morio.prototype.commentOnShowcase = async function (id = false, comment = false) {
+  if (!id) return [400, { error: 'id is required' }]
+  if (!comment) return [400, { error: 'comment is required' }]
+
+  return await this.put(`/eda/webhooks/showcase/${id}`, { action: 'comment', comment })
+}
+
+/*
+ * Delete a showcase
+ *
+ * @param {string} id - The showcase ID
+ * @param {string} token - The JWT token from the FreeSewing backend
+ * @return {array} result - The REST response, a [status, data] array
+ */
+Morio.prototype.deleteShowcase = async function (id = false) {
+  if (!id) return [400, { error: 'id is required' }]
+
+  return await this.delete(`/eda/webhooks/showcase/${id}`, { action: 'flag' })
 }

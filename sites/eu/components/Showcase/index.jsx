@@ -7,6 +7,7 @@ import { TimeAgo } from '@freesewing/react/components/Time'
 import { PostByline } from 'components/Post'
 import { Link } from 'components/Link'
 import { Popout } from '@freesewing/react/components/Popout'
+import { ShowcaseIcon } from '@freesewing/react/components/Icon'
 
 export const ShowcasePost = ({ children, ...props }) => {
   const meta = frontmatter[props.path]
@@ -24,25 +25,49 @@ export const ShowcasePost = ({ children, ...props }) => {
       <section className="prose" id="post-content">
         {children}
       </section>
-      <Popout type="info" title="Designs featured:" compact>
-        {[...meta.tags].sort().map((tag) => (
-          <Link key={tag} href={`/showcase/tags/${tag}`}>
-            <b className="capitalize px-1">{tag}</b>
-          </Link>
-        ))}
-      </Popout>
+      <ShowcaseFeaturedDesigns tags={meta.tags} />
+      <SubmitShowcaseInvite />
     </article>
   )
 }
 
-export const ShowcaseTags = () => (
-  <Popout title="Browse by design">
-    <div className="flex flex-row flex-wrap gap1 items-center justify-start">
+export const ShowcaseFeaturedDesigns = ({ tags }) => (
+  <Popout type="related" title="Featured FreeSewing Designs" compact>
+    <div className="flex flex-row flex-wrap gap-1">
       {[...tags].sort().map((tag) => (
         <Link key={tag} href={`/showcase/tags/${tag}`}>
-          <b className="capitalize px-1">{tag}</b>
+          <span className="badge badge-secondary capitalize font-bold">{tag}</span>
         </Link>
       ))}
     </div>
+  </Popout>
+)
+
+export const ShowcaseTags = () => (
+  <div className="my-4">
+    <h6 className="prose">Browse by design</h6>
+    <div className="flex flex-row flex-wrap gap-0.5 items-center justify-start">
+      {[...tags].sort().map((tag) => (
+        <Link key={tag} href={`/showcase/tags/${tag}`}>
+          <span className="capitalize badge badge-secondary font-bold">{tag}</span>
+        </Link>
+      ))}
+    </div>
+  </div>
+)
+
+export const SubmitShowcaseInvite = () => (
+  <Popout type="tip" title="Share your makes with the FreeSewing community">
+    <p>
+      Did you make something based on a FreeSewing pattern? You can share your make by submitting it
+      for inclusion in our showcase list.
+    </p>
+    <p>
+      <Link href="/add/showcase" className="btn btn-lg btn-primary mt-4">
+        <ShowcaseIcon />
+        <span className="px-1" />
+        Submit Showcase
+      </Link>
+    </p>
   </Popout>
 )

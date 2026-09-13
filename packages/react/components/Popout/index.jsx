@@ -57,9 +57,9 @@ const css = {
     color: 'var(--text-secondary-content)',
   },
   tip: {
-    borderColor: 'var(--color-success)',
-    backgroundColor: 'color-mix(in srgb, var(--color-success) 5%, transparent)',
-    color: 'var(--text-success-content)',
+    borderColor: 'var(--color-primary)',
+    backgroundColor: 'color-mix(in srgb, var(--color-primary) 5%, transparent)',
+    color: 'var(--text-primary-content)',
   },
   warning: {
     borderColor: 'var(--color-warning)',
@@ -77,7 +77,7 @@ const icons = {
   link: <LinkIcon className="text-secondary 2-6 h-6" />,
   note: <NoteIcon className="text-info w-6 h-6" />,
   related: <RelatedIcon className="text-secondary w-6 h-6" />,
-  tip: <TipIcon className="text-success w-6 h-6" />,
+  tip: <TipIcon className="text-primary w-6 h-6" />,
   warning: <WarningIcon className="text-error w-6 h-6" />,
 }
 
@@ -94,7 +94,7 @@ const icons = {
  */
 export const Popout = ({ type, title, dense = false, children }) => (
   <PopoutWrapper styles={css[type]} dense={dense}>
-    <PopoutTitle icon={icons[type]}>{title ? title : type.toUpperCase()}</PopoutTitle>
+    <PopoutTitle icon={icons[type]}>{title ? title : type ? type.toUpperCase() : null}</PopoutTitle>
     <PopoutContent>{children}</PopoutContent>
   </PopoutWrapper>
 )

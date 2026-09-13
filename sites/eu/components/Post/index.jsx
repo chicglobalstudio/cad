@@ -17,10 +17,14 @@ export const PostByline = ({ post = {}, noLinks = false }) => {
     i++
     by.push(
       noLinks ? (
-        <b key={authorId}>{author}</b>
+        <b key={authorId}>{author.username}</b>
       ) : (
-        <Link key={authorId} href={`/users/${authorId}`} title={`Show the profile of ${author}`}>
-          {author}
+        <Link
+          key={authorId}
+          href={`/users/${authorId}`}
+          title={`Show the profile of ${author.username}`}
+        >
+          {author.username}
         </Link>
       )
     )

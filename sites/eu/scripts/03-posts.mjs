@@ -94,14 +94,24 @@ const loadAuthorData = async () => {
     console.warn(`Failed to load author data. Are we online?`, err)
   }
 
-  // Make it easy to look up an author by ID
-  const authors = {
-    // This UUID is the reserved anynymous user (uid = 8)
-    'f2076abd-c81e-4844-a292-adbd1ca80270': 'anonymous',
-  }
-  for (const entry of result || []) authors[entry.uuid] = entry.username
+  if (result) return result
 
-  return authors
+  return {}
+}
+
+const loadModeratorData = async () => {
+  // Fetch moderator data from the public moderators endpoint
+  let result
+  try {
+    result = await fetch(`https://backend.freesewing.eu/info/moderators`)
+    if (result) result = await result.json()
+  } catch (err) {
+    console.warn(`Failed to load moderator data. Are we online?`, err)
+  }
+
+  if (result) return result
+
+  return {}
 }
 
 /*
@@ -145,10 +155,12 @@ function writePostsRouting(type, routing) {
 async function prebuild() {
   // Load data
   const authors = await loadAuthorData()
+  const moderators = await loadModeratorData()
   const { examples, tags, recentBlogPosts, routing } = await parsePostsOnDisk()
 
   // Write to disk
   fs.writeFileSync(`./prebuild/authors.json`, JSON.stringify(authors, null, 2))
+  fs.writeFileSync(`./prebuild/moderators.json`, JSON.stringify(moderators, null, 2))
   fs.writeFileSync(
     `./prebuild/showcase-tags.mjs`,
     `export const tags = ${JSON.stringify([...new Set(tags.sort())])}`
