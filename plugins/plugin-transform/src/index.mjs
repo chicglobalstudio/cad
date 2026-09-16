@@ -36,7 +36,7 @@ export const plugin = {
 
           switch (transform) {
             case 'rotate':
-              path = path.rotate(angle, c)
+              path = path.rotate(angle, c, true)
               break
             case 'translate':
               path = path.translate(x, y)
