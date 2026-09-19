@@ -57,7 +57,7 @@ ConfirmationModel.prototype.guardedRead = async function ({ params }) {
   /*
    * Return data only if the check matches
    */
-  if (!this.clear.data.check === params.check) {
+  if (this.clear.data.check !== params.check) {
     this.log.debug(
       `Check did not match for ${this.record.type}. ${params.check} (${typeof params.check})  provided, ${this.clear.data.check} (${typeof this.clear.data.check}) expected`
     )
