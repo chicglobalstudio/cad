@@ -7,7 +7,9 @@
     dracula,
     dim,
     nord,
-    emerald;
+    emerald,
+    moriolight,
+    moriodark;
 }
 
 /* Custom CSS from FreeSewing (light/dark themes, code, patterns, prose) */
@@ -19,6 +21,8 @@
 @import './emerald.css';
 @import './code.css';
 @import './nord.css';
+@import './moriolight.css';
+@import './moriodark.css';
 @import './patterns.css';
 @import './prose.css';
 @import './custom.css';
