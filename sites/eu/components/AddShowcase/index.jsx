@@ -368,7 +368,7 @@ const PostEditor = ({
                 </Highlight>
                 <p className="text-right">
                   <button
-                    className="btn btn-sm btn-secondary btn-outline"
+                    className="btn btn-sm btn-primary btn-outline"
                     onClick={() => setBody(body + '\n\n' + markup)}
                   >
                     Add to post body
@@ -379,7 +379,7 @@ const PostEditor = ({
           </Fragment>
         )
       })}
-      <button className="btn btn-secondary mt-2" onClick={addImage}>
+      <button className="btn btn-primary mt-2" onClick={addImage}>
         <PlusIcon /> Add Image
       </button>
     </Item>
@@ -416,11 +416,11 @@ const AuthorChoice = ({ author, setAuthor, authorIsMe, setAuthorIsMe }) => {
     return (
       <Item title="Maker / Author" ok={author}>
         <div className="flex flex-col gap-2 my-4">
-          <button className="btn btn-lg btn-secondary w-full" onClick={() => setAuthorIsMe(true)}>
+          <button className="btn btn-lg btn-primary w-full" onClick={() => setAuthorIsMe(true)}>
             I am the Maker / Author
           </button>
           <button
-            className="btn btn-secondary btn-outline w-full"
+            className="btn btn-primary btn-outline w-full"
             onClick={() => setAuthorIsMe(false)}
           >
             I am submitting this on behalf of someone else
@@ -436,7 +436,7 @@ const AuthorChoice = ({ author, setAuthor, authorIsMe, setAuthorIsMe }) => {
     )
   else
     return (
-      <Item title="Maker / Author" ok={author} clear={author ? clear : false}>
+      <Item title="Maker / Author" ok={author} clear={clear}>
         <Tip>
           Enter the Username, UUID, or email address of the person who made this (if you know it).
         </Tip>
@@ -472,7 +472,7 @@ const DesignsChoice = ({ designs, setDesigns, updateDesigns }) => {
         <div className="text-base flex flex-row flex-wrap items-center gap-2">
           {designs.map((d) => (
             <button
-              className="btn btn-secondary btn-sm hover:btn-error"
+              className="btn btn-primary btn-sm hover:btn-error"
               key={d}
               onClick={() => updateDesigns(d, 'del')}
             >
@@ -480,7 +480,7 @@ const DesignsChoice = ({ designs, setDesigns, updateDesigns }) => {
             </button>
           ))}
           {addMore ? null : (
-            <button className="btn btn-neutral btn-outline btn-sm" onClick={() => setAddMore(true)}>
+            <button className="btn btn-primary btn-outline btn-sm" onClick={() => setAddMore(true)}>
               Add another featured design...
             </button>
           )}

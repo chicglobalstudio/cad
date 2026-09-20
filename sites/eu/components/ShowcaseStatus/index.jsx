@@ -41,7 +41,7 @@ async function updateShowcase(action = 'approve', id, morio, onSuccess, onError,
     onError(err)
   }
 
-  if (result?.[0] === 200) onSuccess()
+  if ([200, 204].includes(result?.[0])) onSuccess()
   else onError()
 }
 
@@ -63,20 +63,33 @@ export const ShowcaseStatusOverview = () => {
       try {
         setLoadingStatus([true, `Contacting Morio backend`])
         result = await morio.getShowcaseStatus()
-        if (Array.isArray(result) && result[0] === 200 && result[1]) {
-          setData(result[1])
-          setLoadingStatus([
-            true,
-            Object.keys(result[1]).length > 0
-              ? `Loaded ${Object.keys(result[1]).length} submitted showcases`
-              : `No submitted showcases found`,
-            true,
-            true,
-          ])
+        console.log({ result })
+        if (Array.isArray(result)) {
+          if (result[0] === 200) {
+            setData(result[1])
+            setLoadingStatus([
+              true,
+              `Loaded ${Object.keys(result[1]).length} submitted showcases`,
+              true,
+              true,
+            ])
+          } else if (result[0] === 204) {
+            setData({})
+            setLoadingStatus([true, `No submitted showcases found`, true, true])
+          } else {
+            setData({})
+            setLoadingStatus([
+              true,
+              'Failed to load submitted showcases. This is unexpected.',
+              true,
+              false,
+            ])
+          }
         } else {
           console.log({ result })
         }
       } catch (err) {
+        console.log(err)
         setError(err)
         setLoadingStatus([
           true,
@@ -105,8 +118,21 @@ export const ShowcaseStatusOverview = () => {
       </>
     )
 
-  return null
+  return (
+    <>
+      <Popout type="note" title="Your work here is done">
+        Currently, there are no showcase submissions to moderate.
+      </Popout>
+      <AddOne />
+    </>
+  )
 }
+
+const AddOne = () => (
+  <Popout type="link" title="Add a showcase">
+    You can submit your own showcase <Link href="/add/showcase">on this page</Link>.
+  </Popout>
+)
 
 const ShowcaseSubmission = ({ id, data, ...props }) => {
   return (
@@ -129,6 +155,8 @@ const ShowcaseSubmission = ({ id, data, ...props }) => {
       </summary>
       <h4 className="prose px-4 border-b-2 border-base-300">Data</h4>
       <ShowcaseData {...data} id={id} />
+      <h4 className="prose px-4 border-b-2 border-base-300">Comments</h4>
+      <ShowcaseComments comments={data.moderation.comments} id={id} />
       <h4 className="prose px-4 border-b-2 border-base-300">Preview</h4>
       <ShowcasePreview {...data.input} id={id} />
       <h4 className="prose px-4 border-b-2 border-base-300">Moderation</h4>
@@ -193,27 +221,6 @@ export const ShowcaseData = ({ input, moderation }) => (
         </td>
       </tr>
       <tr>
-        <td>Comments</td>
-        <td>
-          {Object.keys(moderation.comments || {}).length > 0 ? (
-            <ul className="list list-inside list-disc ml-4 prose">
-              {Object.keys(moderation.comments).map((ts) => (
-                <li key={ts} className="pb-2">
-                  <b>
-                    <TimeAgo iso={new Date(Number(ts)).toISOString()} /> by{' '}
-                    <Moderator uuid={moderation.comments[ts].by} />
-                  </b>
-
-                  <Markdown>{moderation.comments[ts].comment}</Markdown>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <span className="badge badge-success font-bold">none</span>
-          )}
-        </td>
-      </tr>
-      <tr>
         <td>Approved&nbsp;by</td>
         <td>
           {Object.keys(moderation.approvedBy).length > 0 ? (
@@ -244,6 +251,27 @@ export const ShowcaseData = ({ input, moderation }) => (
     </KvTable>
   </>
 )
+
+export const ShowcaseComments = ({ comments = {} }) =>
+  Object.keys(comments).length > 0 ? (
+    Object.keys(comments).map((ts) => (
+      <div key={ts} className="m-4 my-2 p-2">
+        <b>
+          <em>
+            <TimeAgo iso={new Date(Number(ts)).toISOString()} /> by{' '}
+            <Moderator uuid={comments[ts].by} />
+          </em>
+        </b>
+        <div className="bg-base-200 prose rounded p-2 px-4 shadow mt-1">
+          <Markdown>{comments[ts].comment}</Markdown>
+        </div>
+      </div>
+    ))
+  ) : (
+    <div key={td} className="m-4 my-2 p-2">
+      <span className="badge badge-success font-bold">none</span>
+    </div>
+  )
 
 export const ShowcasePreview = ({
   id,

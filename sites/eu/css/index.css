@@ -27,15 +27,16 @@
 @import './prose.css';
 @import './custom.css';
 /* Source scanning for Tailwind class generation */
-@source './src/**/*.{jsx,js,mjs}';
-@source './docs/**/*.mdx';
-@source './blog/**/*.mdx';
-@source './showcase/**/*.mdx';
-@source './newsletter/**/*.mdx';
-@source '../../packages/react/components/*/*.jsx';
-@source '../../packages/react/components/**/*.jsx';
-@source '../../packages/react/context/**/*.jsx';
-@source '../../packages/react/hooks/**/*.jsx';
+@source '../src/**/*.{jsx,js,mjs}';
+@source '../docs/**/*.mdx';
+@source '../blog/**/*.mdx';
+@source '../showcase/**/*.mdx';
+@source '../newsletter/**/*.mdx';
+@source '../../../packages/react/components/*/*.jsx';
+@source '../../../packages/react/components/**/*.jsx';
+@source '../../../packages/react/context/**/*.jsx';
+@source '../../../packages/react/hooks/**/*.jsx';
+@source '../../../packages/utils/src/*.mjs';
 @source '../node_modules/daisyui/**/*.{js,mjs,ts,tsx}';
 
 /* Force picking up classes in this file */
