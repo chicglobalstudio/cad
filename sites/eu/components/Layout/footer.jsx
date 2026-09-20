@@ -34,10 +34,10 @@ const sections = [
     title: 'Sections',
     links: [
       { label: 'FreeSewing Designs', href: '/designs' },
+      { label: 'FreeSewing Documentation', href: '/docs' },
       { label: 'FreeSewing Showcase', href: '/showcase' },
       { label: 'FreeSewing Blog', href: '/blog' },
       { label: 'FreeSewing Editor', href: '/editor' },
-      { label: 'Curated Measurements Sets', href: '/curated-sets' },
     ],
   },
   {
@@ -46,7 +46,7 @@ const sections = [
       { label: 'About FreeSewing', href: '/docs/about' },
       { label: 'Getting Started', href: '/docs/about' },
       { label: 'Frequently Asked Questions', href: '/docs/about/faq' },
-      { label: 'Documentation', href: '/docs' },
+      { label: 'Power Tools', href: '/tools' },
       { label: 'Need Help?', href: '/support' },
     ],
   },
@@ -63,38 +63,40 @@ const sections = [
 ]
 
 export const Footer = () => (
-  <footer className="bg-base-200 border-t border-base-300 mt-auto">
-    <div className="max-w-7xl mx-auto px-4 py-12">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-        {sections.map((section) => (
-          <FooterSection key={section.title} {...section} />
-        ))}
-      </div>
-      <div className="border-t border-base-300 pt-6 text-sm opacity-60">
-        <p className="text-center">
-          <a href={urls.website + '/'} className="font-bold no-underline hover:underline">
-            FreeSewing
-          </a>{' '}
-          is brought to you by{' '}
-          <a
-            href="https://codeberg.org/joostdecock"
-            className="font-bold no-underline hover:underline"
-          >
-            Joost De Cock
-          </a>{' '}
-          and{' '}
-          <a
-            href="https://codeberg.org/freesewing/freesewing/src/branch/develop/CONTRIBUTORS.md"
-            className="font-bold no-underline hover:underline"
-          >
-            contributors
-          </a>{' '}
-          with the financial support of{' '}
-          <Link to="/patrons/join" className="font-bold no-underline hover:underline">
-            our patrons
-          </Link>
-          .
-        </p>
+  <footer className="bg-base-100 border-t border-neutral mt-auto">
+    <div className="bg-neutral/10">
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          {sections.map((section) => (
+            <FooterSection key={section.title} {...section} />
+          ))}
+        </div>
+        <div className="border-t border-base-300 pt-6 text-sm opacity-60">
+          <p className="text-center">
+            <a href={urls.website + '/'} className="font-bold no-underline hover:underline">
+              FreeSewing
+            </a>{' '}
+            is brought to you by{' '}
+            <a
+              href="https://codeberg.org/joostdecock"
+              className="font-bold no-underline hover:underline"
+            >
+              Joost De Cock
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://codeberg.org/freesewing/freesewing/src/branch/develop/CONTRIBUTORS.md"
+              className="font-bold no-underline hover:underline"
+            >
+              contributors
+            </a>{' '}
+            with the financial support of{' '}
+            <Link to="/patrons/join" className="font-bold no-underline hover:underline">
+              our patrons
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </div>
   </footer>
