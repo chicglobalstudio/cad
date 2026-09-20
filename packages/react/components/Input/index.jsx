@@ -33,7 +33,7 @@ const HelpLink = ({ help, Link = false }) => {
   if (typeof help === 'function')
     return (
       <button onClick={help} title="Show help">
-        <HelpIcon className="w-5 h-5 text-secondary hover:cursor-pointer" />
+        <HelpIcon className="w-5 h-5 text-primary hover:cursor-pointer" />
       </button>
     )
 
@@ -130,11 +130,11 @@ export const ButtonFrame = ({ active, children, dense, noBg, onClick }) => (
     className={`
     btn btn-ghost h-fit
     w-full ${dense ? 'm-0 py-1 btn-sm font-light' : 'mt-2 py-4 h-auto content-start'}
-    border-2 border-secondary text-left bg-secondary/10
-    ${noBg ? 'hover:bg-transparent' : 'hover:bg-secondary/20'}
-    hover:border-secondary hover:border-solid hover:border-2
+    border-2 border-primary text-left bg-primary/10
+    ${noBg ? 'hover:bg-transparent' : 'hover:bg-primary/20'}
+    hover:border-primary hover:border-solid hover:border-2
     ${active ? 'border-solid' : 'border-dotted'}
-    ${active && !noBg ? 'bg-secondary' : 'bg-transparent'}
+    ${active && !noBg ? 'bg-primary' : 'bg-transparent'}
     `}
     onClick={onClick}
   >
@@ -194,7 +194,7 @@ export const NumberInput = ({
       value={current}
       onChange={(evt) => update(evt.target.value)}
       className={`input w-full input-bordered ${
-        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
+        current === original ? 'input-primary' : valid(current) ? 'input-success' : 'input-error'
       }`}
       {...{ max, min, step }}
     />
@@ -244,7 +244,7 @@ export const StringInput = ({
       value={current}
       onChange={(evt) => update(evt.target.value)}
       className={`input w-full input-bordered text-current ${
-        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
+        current === original ? 'input-primary' : valid(current) ? 'input-success' : 'input-error'
       }`}
     />
   </Fieldset>
@@ -498,7 +498,7 @@ export const EmailInput = ({
       value={current}
       onChange={(evt) => update(evt.target.value)}
       className={`input w-full input-bordered ${
-        current === original ? 'input-secondary' : valid(current) ? 'input-success' : 'input-error'
+        current === original ? 'input-primary' : valid(current) ? 'input-success' : 'input-error'
       }`}
     />
   </Fieldset>
@@ -607,15 +607,13 @@ export const ImageInput = ({
         {...getRootProps()}
         className={`
         flex rounded-lg w-full flex-col items-center justify-center
-        lg:p-6 lg:border-4 lg:border-secondary lg:border-dashed
+        lg:p-6 lg:border-4 lg:border-primary lg:border-dashed
       `}
       >
         <input {...getInputProps()} />
         <p className="hidden lg:block p-0 m-0">Drag and drop and image here</p>
         <p className="hidden lg:block p-0 my-2">or</p>
-        <button className={`btn btn-secondary btn-outline mt-4 px-8`}>
-          Select an image to use
-        </button>
+        <button className={`btn btn-primary btn-outline mt-4 px-8`}>Select an image to use</button>
       </div>
     </Fieldset>
   )
@@ -780,7 +778,7 @@ export const MeasurementInput = ({
   if (!m) return null
 
   // Various visual indicators for validating the input
-  let inputClasses = 'input-secondary'
+  let inputClasses = 'input-primary'
   let bottomLeftLabel = null
   if (valid === true) {
     inputClasses = 'input-success outline-success'
@@ -907,12 +905,12 @@ export const FileInput = ({
         {...getRootProps()}
         className={`
         flex rounded-lg w-full flex-col items-center justify-center
-        sm:p-6 sm:border-4 sm:border-secondary sm:border-dashed
+        sm:p-6 sm:border-4 sm:border-primary sm:border-dashed
       `}
       >
         <input {...getInputProps()} />
         <p className="hidden lg:block p-0 m-0">Drag and drop your file here</p>
-        <button className={`btn btn-secondary btn-outline mt-4 px-8`}>Browse...</button>
+        <button className={`btn btn-primary btn-outline mt-4 px-8`}>Browse...</button>
       </div>
     </Fieldset>
   )
@@ -1100,7 +1098,7 @@ export const UserInput = ({
             onChange={handleUpdate}
             className={`input w-full input-bordered text-current ${
               current === original
-                ? 'input-secondary'
+                ? 'input-primary'
                 : valid(current)
                   ? 'input-success'
                   : 'input-error'
@@ -1115,7 +1113,7 @@ export const UserInput = ({
 const SuggestedUser = ({ id, username, avatar, q, confirmUser }) => {
   return (
     <button
-      className="flex flex-row items-center gap-2 mt-1 hover:cursor-pointer bg-transparent hover:bg-secondary/20 rounded-lg p-1"
+      className="flex flex-row items-center gap-2 mt-1 hover:cursor-pointer bg-transparent hover:bg-primary/20 rounded-lg p-1"
       onClick={() => confirmUser(id)}
     >
       <SuggestedUserInner {...{ id, username, avatar, q }} />

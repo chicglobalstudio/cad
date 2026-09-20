@@ -259,7 +259,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
       </fieldset>
       {seenBefore ? (
         <button
-          className={`${horFlexClasses} btn btn-neutral mt-2 w-full`}
+          className={`${horFlexClasses} btn btn-secondary mt-2 w-full`}
           onClick={() => setSeenUser('')}
         >
           <UserIcon />

@@ -43,7 +43,7 @@ export const horFlexClassesNoSm =
 /*
  * These classes are what makes a link a link
  */
-export const linkClasses = 'text-secondary hover:underline hover:cursor-pointer'
+export const linkClasses = 'text-primary hover:underline hover:cursor-pointer'
 
 /*
  * FUNCTIONS

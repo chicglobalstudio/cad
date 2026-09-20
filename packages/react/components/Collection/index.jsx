@@ -92,7 +92,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <button
                   key={d}
                   onClick={() => onClick(d)}
-                  className="text-secondary decoration-2 underline capitalize hover:decoration-4 hover:text-secondary bg-transparent border-0 font-medium p-0 text-base hover:cursor-pointer"
+                  className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary bg-transparent border-0 font-medium p-0 text-base hover:cursor-pointer"
                 >
                   {d}
                 </button>
@@ -100,7 +100,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <Link
                   key={d}
                   href={linkBuilders[linkTo](d)}
-                  className="text-secondary decoration-2 underline capitalize hover:decoration-4 hover:text-secondary"
+                  className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary"
                 >
                   {d}
                 </Link>
@@ -120,8 +120,8 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                   className={`badge font-medium hover:shadow hover:cursor-pointer
                   ${
                     filter?.tag && Array.isArray(filter.tag) && filter.tag.includes(tag)
-                      ? 'badge-success hover:badge-error'
-                      : 'badge-primary hover:badge-success'
+                      ? 'badge-primary hover:badge-error'
+                      : 'badge border-primary hover:badge-primary'
                   }`}
                   onClick={() => toggle('tag', tag)}
                 >
@@ -137,8 +137,8 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                   className={`badge font-medium hover:shadow
                  ${
                    filter?.tech && Array.isArray(filter.tech) && filter.tech.includes(tech)
-                     ? 'badge badge-success hover:badge-error'
-                     : 'badge badge-accent hover:badge-success'
+                     ? 'badge-primary hover:badge-error'
+                     : 'badge border-primary hover:badge-primary'
                  }`}
                   onClick={() => toggle('tech', tech)}
                 >
@@ -152,8 +152,8 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
                 <button
                   onClick={() => updateFilter('difficulty', score)}
                   key={score}
-                  className={`btn btn-sm ${
-                    filter.difficulty === score ? 'btn-secondary btn-outline' : 'btn-ghost'
+                  className={`btn btn-sm hover:btn-primary ${
+                    filter.difficulty === score ? 'btn-primary btn-outline' : 'btn-ghost'
                   }`}
                 >
                   <Difficulty score={score} />
@@ -162,23 +162,20 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
             </div>
             <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
               <button
-                className="btn btn-secondary btn-outline"
+                className="btn btn-primary btn-outline"
                 onClick={() => updateFilter('ld', !filter.ld)}
               >
                 {filter.ld ? <CisFemaleIcon /> : <ShowcaseIcon />}
                 {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
               </button>
               <button
-                className="btn btn-secondary btn-outline"
+                className="btn btn-primary btn-outline"
                 onClick={() => setFilter({ ld: filter.ld })}
               >
                 <ResetIcon />
                 Clear Filters
               </button>
-              <button
-                className="btn btn-secondary btn-outline"
-                onClick={() => setShowFilters(false)}
-              >
+              <button className="btn btn-primary btn-outline" onClick={() => setShowFilters(false)}>
                 <FilterIcon />
                 Hide Filters
               </button>
@@ -187,13 +184,13 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
         ) : (
           <div className="flex flex-row gap-4 items-center justify-center flex-wrap my-2">
             <button
-              className="btn btn-secondary btn-outline"
+              className="btn btn-primary btn-outline"
               onClick={() => updateFilter('ld', !filter.ld)}
             >
               {filter.ld ? <ShowcaseIcon /> : <CisFemaleIcon />}
               {filter.ld ? 'Show Examples' : 'Show Line Drawings'}
             </button>
-            <button className="btn btn-secondary btn-outline" onClick={() => setShowFilters(true)}>
+            <button className="btn btn-primary btn-outline" onClick={() => setShowFilters(true)}>
               <FilterIcon />
               Show Filters
             </button>
@@ -233,12 +230,12 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
 
   const inner = (
     <div
-      className={`flex flex-col flex-nowrap justify-between gap-2 border-neutral-500 group-hover:border-secondary
+      className={`flex flex-col flex-nowrap justify-between gap-2 border-neutral-500 group-hover:border-primary
       w-full h-full border border-2 border-solid p-0 relative rounded-lg`}
       style={bg}
     >
       <h5
-        className={`text-center py-2 px-4 rounded-t m-0 group-hover:no-underline group-hover:bg-secondary/80 group-hover:text-secondary-content
+        className={`text-center py-2 px-4 rounded-t m-0 group-hover:no-underline group-hover:bg-primary/80 group-hover:text-primary-content
       ${lineDrawing ? '' : 'bg-neutral/80'}`}
       >
         <span className={lineDrawing ? 'text-base-100-content' : 'text-neutral-content'}>
@@ -256,7 +253,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
         className={`flex flex-row items-center justify-center py-1 px-2 rounded-b m-0
       ${lineDrawing ? '' : `text-neutral-content`}`}
       >
-        <Difficulty score={about[name].difficulty} className="group-hover:text-secondary" />
+        <Difficulty score={about[name].difficulty} className="group-hover:text-primary" />
       </div>
     </div>
   )
@@ -264,7 +261,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
   return onClick ? (
     <button
       onClick={() => onClick(name)}
-      className="hover:bg-secondary/10 rounded-lg group hover:no-underline bg-transparent border-0 hover:cursor-pointer p-0"
+      className="hover:bg-primary/10 rounded-lg group hover:no-underline bg-transparent border-0 hover:cursor-pointer p-0"
       title={about[name].description}
       data-component="Collection/DesignCard"
     >
@@ -273,7 +270,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
   ) : (
     <Link
       href={linkBuilders[linkTo](name)}
-      className="hover:bg-secondary/10 rounded-lg group hover:no-underline"
+      className="hover:bg-primary/10 rounded-lg group hover:no-underline"
       title={about[name].description}
       data-component="Collection/DesignCard"
     >
@@ -404,7 +401,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
           </div>
           {LineDrawingBack ? (
             <button
-              className="absolute top-2 left-2 start-auto btn btn-secondary btn-circle btn-sm btn-outline"
+              className="absolute top-2 left-2 start-auto btn btn-primary btn-circle btn-sm btn-outline"
               onClick={() => setBack(!back)}
             >
               <FlipIcon />
@@ -427,7 +424,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
             {tags.map((tag) => (
               <Link
                 key={tag}
-                className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                className="badge badge-primary badge-sm badge-outline font-bold hover:bg-primary hover:text-primary-content"
                 href={`/designs/#filter={"example"%3Atrue%2C"tag"%3A["${tag}"]}`}
               >
                 {tag}
@@ -443,7 +440,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
             {techniques.map((tech) => (
               <Link
                 key={tech}
-                className="badge badge-secondary badge-sm badge-outline font-bold hover:bg-secondary hover:text-secondary-content"
+                className="badge badge-primary badge-sm badge-outline font-bold hover:bg-primary hover:text-primary-content"
                 href={`/designs/#filter={"example"%3Atrue%2C"tech"%3A["${tech}"]}`}
               >
                 {tech}
@@ -456,10 +453,10 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
         <div className="flex flex-row flex-wrap gap-1 items-center">
           <b className="pr-2">Authors:</b>
           {codeBy.map((code) => (
-            <KeyVal key={code} k="code" val={code} color="secondary" />
+            <KeyVal key={code} k="code" val={code} color="primary" />
           ))}
           {designBy.map((code) => (
-            <KeyVal key={code} k="design" val={code} color="secondary" />
+            <KeyVal key={code} k="design" val={code} color="primary" />
           ))}
         </div>
       </div>
@@ -518,7 +515,7 @@ export const DesignInput = ({
           <button
             key={design}
             onClick={() => update(design)}
-            className="btn btn-secondary btn-outline btn-xs p-1"
+            className="btn btn-primary btn-outline btn-xs p-1"
           >
             {capitalize(design)}
           </button>
