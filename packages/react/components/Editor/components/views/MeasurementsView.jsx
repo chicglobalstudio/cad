@@ -1,6 +1,6 @@
 // Dependencies
 import { designMeasurements } from '../../lib/index.jsx'
-import { capitalize, horFlexClasses as horFlexClasses } from '@freesewing/utils'
+import { capitalize } from '@freesewing/utils'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Context
 import { ModalContext } from '@freesewing/react/context/Modal'
@@ -27,6 +27,8 @@ const iconClasses = {
   className: 'w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 shrink-0',
   stroke: 1.5,
 }
+
+const horFlexClasses = 'flex flex-row items-center justify-between gap-4 w-full'
 
 /**
  * The measurements view is loaded to update/set measurements
@@ -93,91 +95,6 @@ export const MeasurementsView = ({
     )
   }
 
-  // Construct accordion items based on the editor configuration
-  const items = []
-  if (config.enableBackend)
-    items.push(
-      [
-        <Fragment key={1}>
-          <div className={`${horFlexClasses} w-full`}>
-            <H5 id="ownsets">Choose one of your own measurements sets</H5>
-            <MeasurementsSetIcon {...iconClasses} />
-          </div>
-          <p className="text-left">
-            Pick any of your own measurements sets that have all required measurements to generate
-            this pattern.
-          </p>
-        </Fragment>,
-        <UserSetPicker
-          key={2}
-          size="md"
-          clickHandler={loadMeasurements}
-          missingClickHandler={loadMeasurements}
-          {...{ config, Design }}
-        />,
-        'ownSets',
-      ],
-      [
-        <Fragment key={1}>
-          <div className={`${horFlexClasses} w-full`}>
-            <H5 id="bookmarkedsets">Choose one of the measurements sets you have bookmarked</H5>
-            <BookmarkIcon {...iconClasses} />
-          </div>
-          <p className="text-left">
-            If you have bookmarked any measurements sets, you can select from those too.
-          </p>
-        </Fragment>,
-        <BookmarkedSetPicker
-          key={2}
-          size="md"
-          clickHandler={loadMeasurements}
-          missingClickHandler={loadMeasurements}
-          {...{ config, Design }}
-        />,
-        'bmSets',
-      ],
-      [
-        <Fragment key={1}>
-          <div className={`${horFlexClasses} w-full`}>
-            <H5 id="curatedsets">Choose one of FreeSewing&apos;s curated measurements sets</H5>
-            <CuratedMeasurementsSetIcon {...iconClasses} />
-          </div>
-          <p className="text-left">
-            If you&apos;re just looking to try out our platform, you can select from our list of
-            curated measurements sets.
-          </p>
-        </Fragment>,
-        <CuratedSetPicker key={2} clickHandler={loadMeasurements} {...{ config, Design }} />,
-        'csets',
-      ],
-      [
-        <Fragment key={1}>
-          <div className={`${horFlexClasses} w-full`}>
-            <H5 id="loadid">Load a measurements set by ID</H5>
-            <FingerprintIcon {...iconClasses} />
-          </div>
-          <p className="text-left">
-            If you know the ID of a measurements set — either one of your own or a public set — we
-            can load it for you.
-          </p>
-        </Fragment>,
-        <LoadMeasurementsSetById key={2} {...{ loadMeasurements, update }} />,
-        'setid',
-      ]
-    )
-  // Manual editing is always an option
-  items.push([
-    <Fragment key={1}>
-      <div className={`${horFlexClasses} w-full`}>
-        <H5 id="editmeasurements">Edit measurements by hand</H5>
-        <EditIcon {...iconClasses} />
-      </div>
-      <p className="text-left">You can manually set or override measurements below.</p>
-    </Fragment>,
-    <MeasurementsEditor key={2} {...{ Design, config, update, state }} />,
-    'edit',
-  ])
-
   return (
     <>
       <HeaderMenu state={state} {...{ config, update }} />
@@ -185,10 +102,10 @@ export const MeasurementsView = ({
         <H1>Measurements</H1>
         {missingMeasurements && missingMeasurements.length > 0 ? (
           <Popout type="note" dense>
-            <h3>
+            <h4>
               To generate this pattern, we need {missingMeasurements.length} additional measurement
               {missingMeasurements.length === 1 ? '' : 's'}:
-            </h3>
+            </h4>
             <ol className="list list-inside flex flex-row flex-wrap ml-0 pl-0">
               {missingMeasurements.map((m, i) => (
                 <li key={i} className="flex">
@@ -211,12 +128,93 @@ export const MeasurementsView = ({
             </div>
           </Popout>
         )}
-        {items.length > 1 ? <Accordion items={items} /> : items}
+        <div className="my-6" />
+        {config.enableBackend ? (
+          <>
+            {/* Own measurements sets */}
+            <MeasurementsPickerDetails
+              id="ownsets"
+              title="Choose one of your own measurements sets"
+              desc="Pick any of your own measurements sets that have all required measurements to generate this pattern."
+              Icon={MeasurementsSetIcon}
+            >
+              <UserSetPicker
+                size="md"
+                clickHandler={loadMeasurements}
+                missingClickHandler={loadMeasurements}
+                {...{ config, Design }}
+              />
+            </MeasurementsPickerDetails>
+
+            {/* Bookmarked measurements sets */}
+            <MeasurementsPickerDetails
+              id="bookmarkedsets"
+              title="Choose one of the own measurements sets you bookmarked"
+              desc="If you have bookmarked any measurements sets, you can select from those too."
+              Icon={BookmarkIcon}
+            >
+              <BookmarkedSetPicker
+                size="md"
+                clickHandler={loadMeasurements}
+                missingClickHandler={loadMeasurements}
+                {...{ config, Design }}
+              />
+            </MeasurementsPickerDetails>
+
+            {/* Curated measurements sets */}
+            <MeasurementsPickerDetails
+              id="curatedsets"
+              title="Choose one of FreeSewing's curated measurements sets"
+              desc="If you're just looking to try out our platform, you can select from our list of curated measurements sets."
+              Icon={CuratedMeasurementsSetIcon}
+            >
+              <CuratedSetPicker key={2} clickHandler={loadMeasurements} {...{ config, Design }} />
+            </MeasurementsPickerDetails>
+
+            {/* Load measurements sets by UUID */}
+            <MeasurementsPickerDetails
+              id="loadid"
+              title="Load a measurements set by UUID"
+              desc="If you know the UUID of a measurements set — either one of your own or a public set — we can load it for you."
+              Icon={FingerprintIcon}
+            >
+              <LoadMeasurementsSetById key={2} {...{ loadMeasurements, update }} />
+            </MeasurementsPickerDetails>
+          </>
+        ) : null}
+
+        {/* Manual input is always an option */}
+        <details name="pick" className="border border-base-content/30 rounded p-0 my-2">
+          <summary className="w-full flex flex-col hover:cursor-pointer hover:bg-primary/20 px-4 py-2">
+            <div
+              id="editmeasurements"
+              className="flex flex-row items-center justify-between gap-4 w-full"
+            >
+              <H5>Edit measurements by hand</H5>
+              <EditIcon {...iconClasses} />
+            </div>
+            <p className="text-left">You can manually set or override measurements below.</p>
+          </summary>
+          <MeasurementsEditor key={2} {...{ Design, config, update, state }} />
+        </details>
       </div>
       {modalContent}
     </>
   )
 }
+
+const MeasurementsPickerDetails = ({ id, title, Icon, desc, children }) => (
+  <details name="pick" className="border border-base-content/30 rounded p-0 my-2">
+    <summary className="w-full flex flex-col hover:cursor-pointer hover:bg-primary/20 px-4 py-2">
+      <div id={id} className="flex flex-row items-center justify-between gap-4 w-full">
+        <H5>{title}</H5>
+        <Icon {...iconClasses} />
+      </div>
+      <p className="text-left">{desc}</p>
+    </summary>
+    <div className="px-6 py-2">{children}</div>
+  </details>
+)
 
 const LoadMeasurementsSetById = ({ loadMeasurements, update }) => {
   const backend = useBackend()
