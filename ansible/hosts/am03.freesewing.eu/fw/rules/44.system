@@ -12,3 +12,11 @@ iptables -A OUTPUT \
   -m comment --comment "Allow outgoing HTTPS for APT" \
   -j ACCEPT
 
+# Allow SSH to the backend to sync showcase images uploaded via EdA
+iptables -A OUTPUT \
+  -m set --match-set server.am02 dst \
+  -p tcp -m tcp --dport 22 \
+  -m comment --comment "Allow SSH to backend" \
+  -j ACCEPT
+
+
