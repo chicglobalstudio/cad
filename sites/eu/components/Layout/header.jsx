@@ -44,13 +44,14 @@ export const ThemePicker = () => {
           tabIndex="-1"
           className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl flex flex-col gap-1"
         >
-          {themes.map((theme) => (
-            <li key={theme}>
+          {themes.map((themeName) => (
+            <li key={themeName}>
               <button
                 className="theme-controller btn btn-sm btn-primary w-full"
-                onClick={() => setTheme(theme)}
+                disabled={theme === themeName}
+                onClick={() => setTheme(themeName)}
               >
-                {theme}
+                {themeName}
               </button>
             </li>
           ))}

@@ -4,12 +4,12 @@
   themes:
     light --default,
     dark --prefersdark,
+    chocolate,
     dracula,
     dim,
     nord,
     emerald,
-    moriolight,
-    moriodark;
+    vanilla;
 }
 
 /* Custom CSS from FreeSewing (light/dark themes, code, patterns, prose) */
@@ -21,8 +21,8 @@
 @import './emerald.css';
 @import './code.css';
 @import './nord.css';
-@import './moriolight.css';
-@import './moriodark.css';
+@import './vanilla.css';
+@import './chocolate.css';
 @import './patterns.css';
 @import './prose.css';
 @import './custom.css';

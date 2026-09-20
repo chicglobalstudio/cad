@@ -1,0 +1,123 @@
+@plugin "daisyui/theme" {
+  name: 'chocolate';
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  font-family: 'system-ui, sans-serif';
+
+  /*
+   * Add some helper colors because there's now brown in tailwind colors
+   */
+  --color-brown-950: #1c0000;
+  --color-brown-900: #271616;
+  --color-brown-800: #342525;
+  --color-brown-50: #f6f6f6;
+
+  --color-base-100: var(--color-brown-950);
+  --color-base-200: var(--color-brown-900);
+  --color-base-300: var(--color-brown-800);
+  --color-base-content: var(--color-brown-50);
+  --color-primary: var(--color-yellow-400);
+  --color-primary-content: var(--color-yellow-950);
+  --color-secondary: var(--color-teal-400);
+  --color-secondary-content: var(--color-teal-950);
+  --color-accent: var(--color-fuchsia-300);
+  --color-accent-content: var(--color-fuchsia-950);
+  --color-neutral: var(--color-stone-800);
+  --color-neutral-content: var(--color-stone-200);
+  --color-info: var(--color-blue-400);
+  --color-success: var(--color-green-400);
+  --color-success-content: var(--color-green-950);
+  --color-warning: var(--color-orange-400);
+  --color-warning-content: var(--color-orange-950);
+  --color-error: var(--color-red-400);
+  --color-error-content: var(--color-red-950);
+
+  /*
+   * These are variables to style highlighted code blocks.
+   */
+  --code-background-color: oklch(0.269 0 0);
+  --code-background-highlight-color: #313131;
+  --code-border-color: oklch(0.205 0 0);
+  --code-color: oklch(0.97 0 0);
+  --code-font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --code-border-radius: 0.5rem;
+  --code-border-style: solid;
+  --code-border-width: 1;
+  --code-outer-padding: 0 0.5rem;
+  --code-inner-padding: 1rem;
+
+  /*
+   * These variables are used to style the highlighted tokens themselves
+   */
+  --code-color-keyword: oklch(0.795 0.184 86.047);
+  --code-font-weight-keyword: bold;
+  --code-color-entity: oklch(0.702 0.183 293.541);
+  --code-font-weight-entity: bold;
+  --code-color-constant: oklch(0.841 0.238 128.85);
+  --code-color-string: oklch(0.746 0.16 232.661);
+  --code-font-style-string: italic;
+  --code-color-variable: oklch(0.673 0.182 276.935);
+  --code-color-comment: oklch(0.708 0 0);
+  --code-color-tag: oklch(0.792 0.209 151.711);
+  --code-color-property: oklch(0.945 0.129 101.54);
+  --code-font-weight-property: bold;
+
+  /*
+   * These are variables to style FreeSewing SVG output (drafts, examples, and so on)
+   */
+  --pattern-bg: var(--color-base-100);
+  --pattern-fabric: var(--color-neutral-200);
+  --pattern-lining: var(--color-rose-300);
+  --pattern-interfacing: var(--color-neutral-400);
+  --pattern-canvas: var(--color-yellow-600);
+  --pattern-various: var(--color-fuchsia-500);
+  --pattern-mark: var(--color-fuchsia-300);
+  --pattern-contrast: var(--color-green-400);
+  --pattern-note: var(--color-sky-400);
+
+  --pattern-color-0: var(--color-rose-500);
+  --pattern-color-0: var(--color-fuchsia-500);
+  --pattern-color-1: var(--color-purple-500);
+  --pattern-color-2: var(--color-violet-500);
+  --pattern-color-3: var(--color-blue-500);
+  --pattern-color-4: var(--color-sky-500);
+  --pattern-color-5: var(--color-teal-500);
+  --pattern-color-6: var(--color-lime-500);
+  --pattern-color-7: var(--color-yellow-400);
+  --pattern-color-8: var(--color-orange-400);
+  --pattern-color-9: var(--color-red-400);
+
+  --pattern-sample-1: var(--pattern-color-0);
+  --pattern-sample-2: var(--pattern-color-1);
+  --pattern-sample-3: var(--pattern-color-2);
+  --pattern-sample-4: var(--pattern-color-3);
+  --pattern-sample-5: var(--pattern-color-4);
+  --pattern-sample-6: var(--pattern-color-5);
+  --pattern-sample-7: var(--pattern-color-6);
+  --pattern-sample-8: var(--pattern-color-7);
+  --pattern-sample-9: var(--pattern-color-8);
+  --pattern-sample-10: var(--pattern-color-9);
+
+  --pattern-text-xs: 0.2rem;
+  --pattern-text-sm: 0.3rem;
+  --pattern-text: 0.4rem;
+  --pattern-text-lg: 0.6rem;
+  --pattern-text-xl: 0.8rem;
+  --pattern-text-2xl: 1.5rem;
+  --pattern-text-3xl: 2rem;
+  --pattern-text-4xl: 3rem;
+
+  --pattern-scale: 1;
+  --pattern-stroke-xs: 0.2px;
+  --pattern-stroke-sm: 0.4px;
+  --pattern-stroke: 0.7px;
+  --pattern-stroke-lg: 1.3px;
+  --pattern-stroke-xl: 2px;
+  --pattern-stroke-2xl: 4px;
+  --pattern-stroke-3xl: 6px;
+  --pattern-stroke-4xl: 8px;
+  --pattern-stroke-5xl: 12px;
+  --pattern-stroke-6xl: 16px;
+  --pattern-stroke-7xl: 20px;
+}

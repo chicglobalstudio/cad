@@ -1,66 +1,167 @@
+/*
+ * This is the default FreeSewing theme for dark mode (non-light mode)
+ * It is a DaisyUI/TailwindCSS theme, see: https://daisyui.com/theme-generator/
+ */
 @plugin "daisyui/theme" {
+  /*
+   * The theme name
+   */
   name: 'dark';
+
+  /*
+   * This should be false for all themes except the default one (light)
+   */
   default: false;
+
+  /*
+   * Set this to true when the theme is intended for dark mode
+   */
   prefersdark: true;
+
+  /*
+   * Set this to dark when the theme is intended for dark mode
+   */
   color-scheme: dark;
-  font-family: 'system-ui, sans-serif';
 
   /*
-   * Add some helper colors because there's now brown in tailwind colors
+   * The font to use. Avoid relying on custom fonts.
+   * For inspiration, see: https://modernfontstacks.com/
    */
-  --color-brown-950: #1c0000;
-  --color-brown-900: #271616;
-  --color-brown-800: #342525;
-  --color-brown-50: #f6f6f6;
+  font-family: "Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, system-ui, sans-serif";
 
-  --color-base-100: var(--color-brown-950);
-  --color-base-200: var(--color-brown-900);
-  --color-base-300: var(--color-brown-800);
-  --color-base-content: var(--color-brown-50);
-  --color-primary: var(--color-yellow-400);
-  --color-primary-content: var(--color-yellow-950);
-  --color-secondary: var(--color-teal-400);
-  --color-secondary-content: var(--color-teal-950);
-  --color-accent: var(--color-fuchsia-300);
-  --color-accent-content: var(--color-fuchsia-950);
-  --color-neutral: var(--color-stone-800);
-  --color-neutral-content: var(--color-stone-200);
-  --color-info: var(--color-blue-400);
+  /*
+   * Typically, we will use colors that are defined
+   * in the TailwindCSS color scheme.
+   * See: https://tailwindcolor.com/
+   *
+   * However, sometimes you may want to add some extra colors to your theme,
+   * so we tend to define these in additional variables to keep the theme
+   * DRY and make it easier to maintain consistent themeing over time.
+   */
+  --color-freesewing-light: #8ecae6;
+  --color-freesewing-mid: #219ebc;
+  --color-freesewing-dark: #0a0a0a;
+  --color-freesewing-bg: #004252;
+  --color-freesewing-accent1: #ffb703;
+  --color-freesewing-accent2: #fb8500;
+  --color-freesewing-white: #f5f5f5;
+
+  /*
+   * The base colors define:
+   *
+   *  - 100: The main background color
+   *  - 200: A slightly darker version
+   *  - 300: A mid-dark color
+   */
+  --color-base-100: var(--color-freesewing-bg);
+  --color-base-200: var(--color-neutral-700);
+  --color-base-300: var(--color-neutral-600);
+
+  /*
+   * The base-content color is the main text color
+   */
+  --color-base-content: var(--color-neutral-200);
+
+  /*
+   * The primary color is the main brand color
+   */
+  --color-primary: var(--color-freesewing-mid);
+
+  /*
+   * The -content variant is teh color to use for text on the equivalent
+   * background. So in this case, primary-content is the text color for
+   * when we put text on a primary background (such as on a primary button)
+   */
+  --color-primary-content: var(--color-freesewing-bg);
+
+  /*
+   * Secondary color and content, focus is for the focus state
+   */
+  --color-secondary: var(--color-teal-500);
+  --color-secondary-focus: var(--color-teal-500);
+  --color-secondary-content: var(--color-teal-900);
+
+  /*
+   * Accent is used as an stand-out different color for certain things
+   */
+  --color-accent: var(--color-freesewing-accent1);
+  --color-accent-focus: var(--color-fuchsia-300);
+  --color-accent-content: var(--color-neutral-900);
+
+  /*
+   * Neutral is assumed to be black or dark color that can stand in for black
+   */
+  --color-neutral: var(--color-freesewing-dark);
+  --color-neutral-focus: var(--color-neutral-700);
+  --color-neutral-content: var(--color-freesewing-white);
+
+  /*
+   * Info is typically a more neutral color that is not very attention grabbing
+   */
+  --color-info: var(--color-sky-400);
+  --color-info-content: var(--color-neutral-900);
+
+  /*
+   * Success indicates something welt well or is OK
+   */
   --color-success: var(--color-green-400);
-  --color-success-content: var(--color-green-950);
-  --color-warning: var(--color-orange-400);
-  --color-warning-content: var(--color-orange-950);
-  --color-error: var(--color-red-400);
-  --color-error-content: var(--color-red-950);
+  --color-success-content: var(--color-neutral-900);
 
   /*
-   * These are variables to style highlighted code blocks.
+   * Warning indicates something needs attention or might go wrong
    */
-  --code-background-color: oklch(0.269 0 0);
-  --code-background-highlight-color: #313131;
-  --code-border-color: oklch(0.205 0 0);
-  --code-color: oklch(0.97 0 0);
-  --code-font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --color-warning: var(--color-orange-400);
+  --color-warning-content: var(--color-neutral-900);
+
+  /*
+   * Error indicates a problem or danger
+   */
+  --color-error: var(--color-red-400);
+  --color-error-content: var(--color-neutral-900);
+
+  /*
+   * These vars further customize the appearance of DaisyUI components
+   */
+  --rounded-box: 0.5rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 1.9rem;
+  --animation-btn: 0.25s;
+  --animation-input: 0.4s;
+  --padding-card: 2rem;
+  --btn-text-case: uppercase;
+  --navbar-padding: 0.5rem;
+  --border-btn: 1px;
+  --focus-ring: 2px;
+  --focus-ring-offset: 2px;
+
+  /*
+   * These variables control syntax highlighting for code blocks
+   */
+  --code-background-color: #111;
+  --code-background-highlight-color: #191919;
+  --code-border-color: var(--color-neutral-800);
+  --code-color: var(--color-neutral-300);
+  --code-font-family: '"SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace';
   --code-border-radius: 0.5rem;
   --code-border-style: solid;
-  --code-border-width: 1;
+  --code-border-width: 2;
   --code-outer-padding: 0 0.5rem;
   --code-inner-padding: 1rem;
 
   /*
    * These variables are used to style the highlighted tokens themselves
    */
-  --code-color-keyword: oklch(0.795 0.184 86.047);
+  --code-color-keyword: var(--color-yellow-500);
   --code-font-weight-keyword: bold;
-  --code-color-entity: oklch(0.702 0.183 293.541);
+  --code-color-entity: var(--colors.violet-400);
   --code-font-weight-entity: bold;
-  --code-color-constant: oklch(0.841 0.238 128.85);
-  --code-color-string: oklch(0.746 0.16 232.661);
+  --code-color-constant: var(--color-lime-300);
+  --code-color-string: var(--color-sky-300);
   --code-font-style-string: italic;
-  --code-color-variable: oklch(0.673 0.182 276.935);
-  --code-color-comment: oklch(0.708 0 0);
-  --code-color-tag: oklch(0.792 0.209 151.711);
-  --code-color-property: oklch(0.945 0.129 101.54);
+  --code-color-variable: var(--color-indigo-300);
+  --code-color-comment: var(--color-neutral-400);
+  --code-color-tag: var(--color-green-600);
+  --code-color-property: var(--color-yellow-200);
   --code-font-weight-property: bold;
 
   /*
@@ -76,6 +177,9 @@
   --pattern-contrast: var(--color-green-400);
   --pattern-note: var(--color-sky-400);
 
+  /*
+   * These are used to style FreeSewing sampling output
+   */
   --pattern-color-0: var(--color-rose-500);
   --pattern-color-0: var(--color-fuchsia-500);
   --pattern-color-1: var(--color-purple-500);
@@ -88,6 +192,9 @@
   --pattern-color-8: var(--color-orange-400);
   --pattern-color-9: var(--color-red-400);
 
+  /*
+   * Same, but starting from 1 instead of zero
+   */
   --pattern-sample-1: var(--pattern-color-0);
   --pattern-sample-2: var(--pattern-color-1);
   --pattern-sample-3: var(--pattern-color-2);
@@ -99,6 +206,9 @@
   --pattern-sample-9: var(--pattern-color-8);
   --pattern-sample-10: var(--pattern-color-9);
 
+  /*
+   * Pattern text sizes
+   */
   --pattern-text-xs: 0.2rem;
   --pattern-text-sm: 0.3rem;
   --pattern-text: 0.4rem;
@@ -108,16 +218,16 @@
   --pattern-text-3xl: 2rem;
   --pattern-text-4xl: 3rem;
 
+  /*
+   * Pattern scale
+   */
   --pattern-scale: 1;
+
+  /*
+   * Pattern stroke sizes
+   */
   --pattern-stroke-xs: 0.2px;
   --pattern-stroke-sm: 0.4px;
   --pattern-stroke: 0.7px;
   --pattern-stroke-lg: 1.3px;
-  --pattern-stroke-xl: 2px;
-  --pattern-stroke-2xl: 4px;
-  --pattern-stroke-3xl: 6px;
-  --pattern-stroke-4xl: 8px;
-  --pattern-stroke-5xl: 12px;
-  --pattern-stroke-6xl: 16px;
-  --pattern-stroke-7xl: 20px;
 }

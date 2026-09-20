@@ -2,11 +2,11 @@
 export const themes = [
   'light',
   'dark',
+  'chocolate',
   'dim',
   'dracula',
   'emerald',
   'hax0r',
-  'moriodark',
-  'moriolight',
   'nord',
+  'vanilla',
 ]
