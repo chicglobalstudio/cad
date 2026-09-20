@@ -194,6 +194,11 @@ export const BookmarkedSetPicker = ({
           </div>
         </div>
       )}
+      {okSets.length < 1 && lackingSets.length < 1 ? (
+        <Popout type="note">
+          <h5>You do not seem to have any bookmarked measurements sets</h5>
+        </Popout>
+      ) : null}
     </>
   )
 }

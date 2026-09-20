@@ -222,20 +222,18 @@ const LoadMeasurementsSetById = ({ loadMeasurements, update }) => {
 
   return (
     <div>
-      <div className="flex flex-row gap-2 items-end">
-        <NumberInput
-          label="Measurements Set ID"
-          update={setId}
-          current={id}
-          valid={(val) => Number(val) == val}
-        />
-        <button
-          className="btn btn-primary"
-          onClick={() => loadPublicMeasurementsSet(id, backend, loadMeasurements, update)}
-        >
-          Load set
-        </button>
-      </div>
+      <NumberInput
+        label="Measurements Set ID"
+        update={setId}
+        current={id}
+        valid={(val) => Number(val) == val}
+      />
+      <button
+        className="btn btn-primary"
+        onClick={() => loadPublicMeasurementsSet(id, backend, loadMeasurements, update)}
+      >
+        Load set
+      </button>
     </div>
   )
 }

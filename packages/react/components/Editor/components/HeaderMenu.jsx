@@ -563,7 +563,7 @@ export const HeaderMenuViewMenu = (props) => {
           <a
             className={`w-full text-base-content
             flex flex-row items-center gap-2 md:gap-4 p-2 px-4
-            hover:cursor-pointer hover:text-base-content hover:cursor-pointer`}
+            hover:cursor-pointer hover:text-base-content hover:bg-base-300`}
             onClick={() => update.view(viewName)}
           >
             <ViewIcon
