@@ -136,6 +136,7 @@ const config = {
       output: {
         // We control chunking here for the best results
         manualChunks(id) {
+          if (id.includes('css')) console.log(id)
           // Split larger libraries into their own chunks
           if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/'))
             return 'react'
@@ -171,6 +172,13 @@ const config = {
               if (id.includes(`components/${entry}`)) return `fs-site-${type}-${entry}`
             }
           }
+        },
+        // We want CSS to be bundled under a deterministic filename so we can load it from EdA
+        assetFileNames: (assetInfo) => {
+          // Use style.css for the style bundle
+          if (assetInfo.names.some((n) => n?.endsWith('.css'))) return 'style.css'
+          // Use Vite's default for everything else
+          return 'assets/[name]-[hash][extname]'
         },
       },
     },
