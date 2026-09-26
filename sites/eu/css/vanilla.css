@@ -6,6 +6,9 @@
 
   font-family: 'system-ui, sans-serif';
 
+  /* Custom FreeSewing extra light background */
+  --color-washed: #ffffff;
+
   --color-base-100: var(--color-neutral-50);
   --color-base-200: var(--color-neutral-100);
   --color-base-300: var(--color-neutral-300);

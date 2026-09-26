@@ -11,7 +11,7 @@ import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 import { ModalContext } from '@freesewing/react/context/Modal'
 
 // Components
-import { Link } from '@freesewing/react/components/Link'
+import { Link as DfltLink } from '@freesewing/react/components/Link'
 import { LeftIcon, HelpIcon, KeyIcon, EmailIcon } from '@freesewing/react/components/Icon'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { EmailInput, OtpInput } from '@freesewing/react/components/Input'
@@ -29,7 +29,10 @@ import { EmailHelp } from '@freesewing/react/components/Help'
  * @param {boolean} [props.embed = false] - Set this tot rue to use a H2 level heading instead of H1 so the form can be embedded in an existing page
  * @returns {JSX.Element}
  */
-export const SignUp = ({ embed = false }) => {
+export const SignUp = ({ embed = false, Link = false }) => {
+  // Allow passing in a Link component
+  if (!Link) Link = DfltLink
+
   // State
   const [email, setEmail] = useState('')
   const [emailValid, setEmailValid] = useState(false)
@@ -176,22 +179,25 @@ export const SignUp = ({ embed = false }) => {
                 placeholder="scritchies@cat.co"
                 update={updateEmail}
               />
-              <IconButton
+              <button
                 onClick={signupHandler}
                 btnProps={{ type: 'submit' }}
-                className="lg:w-full grow mt-2"
+                className="btn btn-primary w-full grow mt-2 flex flex-row items-center"
               >
                 <EmailIcon />
-                Send me an invite
-              </IconButton>
+                <span className="grow text-right">Send me an invite</span>
+              </button>
             </form>
           </fieldset>
-          <IconButton color="neutral" href="/signin" className="btn-lg mt-4 w-full">
-            <span className="hidden md:block text-neutral-content">
+          <Link
+            href="/signin"
+            className="btn btn-lg btn-primary btn-outline mt-4 w-full flex flex-row w-full items-center"
+          >
+            <span className="hidden md:block">
               <KeyIcon className="h-8 w-8" />
             </span>
-            <span className="text-neutral-content">Sign in here</span>
-          </IconButton>
+            <span className="grow w-full text-right font-bold">Sign in here</span>
+          </Link>
         </>
       )}
     </div>

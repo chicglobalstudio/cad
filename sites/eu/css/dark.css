@@ -58,6 +58,9 @@
   --color-base-200: var(--color-freesewing-mid);
   --color-base-300: var(--color-freesewing-dark);
 
+  /* Custom FreeSewing extra light background */
+  --color-washed: #004b5d;
+
   /*
    * The base-content color is the main text color
    */

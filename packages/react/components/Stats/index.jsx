@@ -67,6 +67,7 @@ export const Stats = ({ Link = false }) => {
       </div>
     )
 
+  /*
   const designTop = orderBy(
     Object.entries(stats.designs).map(([design, count]) => ({ design, count })),
     'count',
@@ -107,6 +108,8 @@ export const Stats = ({ Link = false }) => {
         This is unexpected. You may want to report this.
       </Popout>
     )
+    */
+  return <pre>{JSON.stringify(stats, null, 2)}</pre>
 
   return (
     <>

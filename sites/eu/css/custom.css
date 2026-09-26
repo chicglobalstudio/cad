@@ -24,3 +24,8 @@ table.table-kv tbody tr td:nth-child(2n + 1):after {
 table.table-kv tr td {
   padding: 0.25rem 0.5rem;
 }
+
+/* Whiter than white, paler than dark */
+.bg-washed {
+  background-color: var(--color-washed);
+}

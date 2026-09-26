@@ -29,7 +29,6 @@ import {
   BruceFront,
   SimonFront,
 } from '@freesewing/react/components/LineDrawing'
-import { CardLink } from '@freesewing/react/components/Link'
 import { PleaseSubscribe } from '@freesewing/react/components/Patrons'
 import { SplashLayout } from 'components/Layout'
 import model0 from 'site/static/img/models/model-0.png'
@@ -44,13 +43,29 @@ import model7 from 'site/static/img/models/model-7.png'
 const models = [model0, model1, model2, model3, model4, model5, model6, model7]
 
 const Card = ({ title, children, icon }) => (
-  <div className="px-8 bg-primary/5 py-10 rounded-lg block shadow-lg grow">
+  <div className="px-8 bg-washed py-10 rounded-lg block shadow-lg grow prose">
     <h2 className="mb-4 text-inherit flex flex-row gap-4 justify-between items-center font-medium">
       {title}
       {icon}
     </h2>
     {children}
   </div>
+)
+
+const CardLink = ({ children, href, title, icon }) => (
+  <Link
+    href={href}
+    to={href}
+    className={`prose px-8 pt-4 pb-8 rounded-lg block
+    bg-primary/10 hover:bg-primary/20 shadow-lg
+    transition-color duration-300 grow hover:no-underline no-hover-decoration`}
+  >
+    <h2 className="mb-4 text-base-content flex flex-row gap-4 justify-between items-center">
+      <span className="text-base-content">{title}</span>
+      <span className="shrink-0 text-base-content">{icon}</span>
+    </h2>
+    <div className="text-base-content">{children}</div>
+  </Link>
 )
 
 const lineDrawings = [
@@ -203,13 +218,10 @@ const reasonsToJoin = [
 const BlogPostTeaser = ({ post }) => (
   <Link
     to={post.permalink}
-    className="block p-4 rounded-lg bg-base-200 hover:bg-base-300 no-underline text-base-content"
+    className="block p-4 lg:p-6 rounded-lg bg-primary/10 hover:bg-primary/20 no-underline text-base-content shadow"
   >
-    <div className="text-sm italic px-2 text-right">
-      <PostByline post={post} />
-    </div>
-    <img src={post.img} />
-    <h3 className="text-lg font-semibold m-0">{post.title}</h3>
+    <img src={post.img} className="rounded" />
+    <h3 className="text-lg font-semibold m-0 pt-2">{post.title}</h3>
     <div>{post.intro}</div>
   </Link>
 )
@@ -228,7 +240,7 @@ export default function HomePage() {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-8 xl:grid xl:grid-cols-2 xl:gap-4 mt-12 xl:mt-20 xl:px-4">
+        <div className="flex flex-col gap-4 xl:grid xl:grid-cols-2 mt-12 xl:mt-20 xl:px-4">
           <Card
             title="What is FreeSewing?"
             icon={<OkIcon className="w-12 h-12 text-success" stroke={4} />}
@@ -247,24 +259,50 @@ export default function HomePage() {
             icon={<NoIcon className="w-12 h-12 text-error" stroke={3} />}
           >
             <p className="font-medium text-lg mb-4">
-              FreeSewing is not a company. We do not sell anything. We do not have staff or
-              employees. We do not have an office. We do not get paid.
+              FreeSewing is not a company. We do not sell anything. We do not get paid.
             </p>
             <p className="font-medium text-lg">
-              Our website does not contain any advertising. We do not track you. We do not sell your
-              personal data, or use it to train AI algorithms. We do not violate your privacy.
+              Our website does not contain any advertising. We do not sell your personal data. We do
+              not violate your privacy. We do not use AI.
             </p>
           </Card>
         </div>
 
-        <div className="text-center mt-20">
-          <HowDoesItWorkAnimation />
+        <div className="flex flex-col gap-4 mt-8  xl:px-4">
+          <details className="bg-neutral rounded rounded-lg text-neutral-content">
+            <summary className="flex text-center font-bold text-lg rounded my-2 w-full align-center justify-center hover:cursor-pointer">
+              AI-Free Zone
+            </summary>
+            <div className="p-4 px-8 prose -mt-4">
+              <h3>FreeSewing is a slop-free zone</h3>
+              <p className="font-medium text-lg">
+                You are looking at something that is increasingly rare on the internet:
+              </p>
+              <ul>
+                <li>Our code is written by humans</li>
+                <li>All our documentation is written by hand</li>
+                <li>
+                  All illustrations are created by{' '}
+                  <a href="https://cargocollective.com/angrygirlsclub/Freesewing">real</a> human
+                  artists
+                </li>
+              </ul>
+              <p className="font-medium text-lg">
+                We have been working on this since 2011, and will continue as long as people
+                appreciate our work.
+                <br />
+                We will not pivot to AI, nor will we accept slop as contributions.
+              </p>
+            </div>
+          </details>
         </div>
 
-        <div className="p-1 -mx-4 bg-primary/5 mt-12 rounded-none xl:rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0">
+        {/* <div className="text-center mt-20"><HowDoesItWorkAnimation /></div> */}
+
+        <div className="p-1 -mx-4 bg-washed mt-12 rounded-none xl:rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0 prose">
           <div className="flex flex-col xl:gap-12 xl:grid xl:grid-cols-2">
             <div className="-mx-4 xl:mx-0 xl:pt-8 pb-8 lg:py-12 grow m-auto">
-              <SignUp embed />
+              <SignUp embed Link={Link} />
             </div>
             <div className="-mx-4 xl:mx-0 xl:mt-0 pt-0 xl:pt-8 pb-8 lg:py-12 max-w-prose m-auto">
               <h2 className="text-inherit mb-4 hidden xl:block">Reasons to join</h2>
@@ -275,7 +313,7 @@ export default function HomePage() {
                     <span className="font-medium">{reason}</span>
                   </li>
                 ))}
-                <li className="pl-8">
+                <li className="pl-8 flex mt-4">
                   <small>
                     How about this reason provided by <b>{rrtj[1]}</b>:
                   </small>
@@ -284,17 +322,17 @@ export default function HomePage() {
                   <OkIcon stroke={4} className="text-accent w-6 h-6 shrink-0" />
                   <span className="font-medium">{rrtj[0]}</span>
                 </li>
-                <li className="pl-8">
+                <li className="pl-8 flex">
                   <small>
                     <button
-                      className={linkClasses}
+                      className="btn btn-link"
                       onClick={() => setRrtj(randomReasonToJoin(rrtj[2]))}
                     >
                       Show another reason
                     </button>
-                    <span className="px-4">|</span>
+                    <span className="hidden lg:inline px-4">|</span>
                     <a
-                      className={linkClasses}
+                      className="btn btn-link"
                       href="https://forum.freesewing.eu/t/why-did-you-join-freesewing/1124"
                     >
                       Share your own reason
@@ -306,8 +344,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <h2 className="mt-16">Recent Blog Posts</h2>
-        <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 max-w-7xl mb-16">
+        <div className="prose mt-12 mb-4">
+          <h2 className="mt-16">Recent Blog Posts</h2>
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 max-w-7xl mb-16">
           {recentBlogPosts.map((post) => (
             <BlogPostTeaser
               key={post.slug}
@@ -326,6 +366,7 @@ export default function HomePage() {
             href="/designs"
             title="Designs"
             icon={<DesignIcon className="w-12 h-12 shrink-0" />}
+            className="bg-washed"
           >
             <p className="font-medium text-inherit italic text-lg">
               Browse our collection of designs, and turn them into sewing patterns that are

@@ -4,6 +4,9 @@
   prefersdark: true;
   color-scheme: dark;
 
+  /* Custom FreeSewing extra light background */
+  --color-washed: #353b48;
+
   /*
    * These are variables to style FreeSewing SVG output (drafts, examples, and so on)
    */

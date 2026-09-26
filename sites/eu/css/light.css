@@ -52,9 +52,12 @@
    *  - 200: A slightly darker version
    *  - 300: A mid-dark color
    */
-  --color-base-100: var(--color-neutral-50);
-  --color-base-200: var(--color-neutral-100);
+  --color-base-100: var(--color-neutral-100);
+  --color-base-200: var(--color-neutral-200);
   --color-base-300: var(--color-neutral-300);
+
+  /* Custom FreeSewing extra light background */
+  --color-washed: var(--color-neutral-50);
 
   /*
    * The base-content color is the main text color
