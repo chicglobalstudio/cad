@@ -259,11 +259,12 @@ export default function HomePage() {
             icon={<NoIcon className="w-12 h-12 text-error" stroke={3} />}
           >
             <p className="font-medium text-lg mb-4">
-              FreeSewing is not a company. We do not sell anything. We do not get paid.
+              FreeSewing is not a company. We do not sell anything. We do not have staff. We do not
+              get paid.
             </p>
             <p className="font-medium text-lg">
-              Our website does not contain any advertising. We do not sell your personal data. We do
-              not violate your privacy. We do not use AI.
+              Our website does not contain any advertising. We do not track you. We do not sell your
+              personal data. We do not violate your privacy.
             </p>
           </Card>
         </div>
@@ -271,28 +272,11 @@ export default function HomePage() {
         <div className="flex flex-col gap-4 mt-8  xl:px-4">
           <details className="bg-neutral rounded rounded-lg text-neutral-content">
             <summary className="flex text-center font-bold text-lg rounded my-2 w-full align-center justify-center hover:cursor-pointer">
-              AI-Free Zone
+              Absolutely no AI
             </summary>
             <div className="p-4 px-8 prose -mt-4">
               <h3>FreeSewing is a slop-free zone</h3>
-              <p className="font-medium text-lg">
-                You are looking at something that is increasingly rare on the internet:
-              </p>
-              <ul>
-                <li>Our code is written by humans</li>
-                <li>All our documentation is written by hand</li>
-                <li>
-                  All illustrations are created by{' '}
-                  <a href="https://cargocollective.com/angrygirlsclub/Freesewing">real</a> human
-                  artists
-                </li>
-              </ul>
-              <p className="font-medium text-lg">
-                We have been working on this since 2011, and will continue as long as people
-                appreciate our work.
-                <br />
-                We will not pivot to AI, nor will we accept slop as contributions.
-              </p>
+              <p className="font-medium text-lg">If you like slop, FreeSewing is not for you.</p>
             </div>
           </details>
         </div>
