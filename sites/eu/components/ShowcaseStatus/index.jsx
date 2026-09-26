@@ -45,6 +45,29 @@ async function updateShowcase(action = 'approve', id, morio, onSuccess, onError,
   else onError()
 }
 
+// Pretty messages while loading
+const msgs = {
+  approve: 'Approving showcase submission',
+  flag: 'Flagging showcase submission',
+  delete: 'Removing showcase submission',
+  comment: 'Adding comment to showcase submission',
+  publish: 'Starting worflow to create merge request (this will take a while)',
+}
+
+// Pretty versions of the status (when it needs a pretty version only
+const statuses = {
+  open: (
+    <span className="badge badge-primary badge-sm">
+      <b>OPEN</b>
+    </span>
+  ),
+  pr_created: (
+    <span className="badge badge-success badge-sm">
+      <b>PR CREATED</b>
+    </span>
+  ),
+}
+
 export const ShowcaseStatusOverview = () => {
   const [error, setError] = useState(true)
   const [refresh, setRefresh] = useState(0)
@@ -54,8 +77,33 @@ export const ShowcaseStatusOverview = () => {
   const { loading, setLoadingStatus } = useContext(LoadingStatusContext)
 
   // Helper method for updates
-  const update = (action, id, comment) =>
-    updateShowcase(action, id, morio, setRefresh, setError, comment)
+  const update = (action, id, comment) => {
+    setLoadingStatus([true, msgs[action], false])
+    return updateShowcase(
+      action,
+      id,
+      morio,
+      () => {
+        setLoadingStatus([
+          true,
+          `Completed ${action} moderation action, will reload data`,
+          true,
+          true,
+        ])
+        setRefresh(refresh + 1)
+      },
+      (err) => {
+        setLoadingStatus([
+          true,
+          'Failed to update submitted showcases. This is unexpected.',
+          true,
+          false,
+        ])
+        setError(err)
+      },
+      comment
+    )
+  }
 
   useEffect(() => {
     const getList = async () => {
@@ -135,23 +183,36 @@ const AddOne = () => (
 )
 
 const ShowcaseSubmission = ({ id, data, ...props }) => {
+  const approvals = Object.keys(data.moderation?.approvedBy || {}).length
+  const comments = Object.keys(data.moderation?.comments || {}).length
+  const flags = Object.keys(data.moderation?.flaggedBy || {}).length
+
   return (
     <details name="list" className="my-1 rounded group border border-2 border-secondary/30">
-      <summary
-        className={`flex flex-row flex-wrap gap-2 py-1 items-center hover:bg-secondary/30
-        hover:cursor-pointer group-open:bg-secondary/20 px-2`}
-      >
+      <summary className="hover:bg-secondary/30 hover:cursor-pointer group-open:bg-secondary/20 px-2 flex flex-row gap-4 py-1 items-center">
         <RightIcon className="w-6 h-6 group-open:rotate-90 transition-all duration-200" />
-        <h5 className="grow">{data.input.title}</h5>
-        <em>
-          <b>
-            <TimeAgo iso={new Date(Number(id)).toISOString()} />
-          </b>{' '}
-          by{' '}
-          <b>
-            <Author uuid={data.input.author} />
-          </b>
-        </em>
+        <div className="flex flex-col w-full pr-2 prose">
+          <div className="flex flex-row flex-wrap gap-2 py-1 w-full items-center">
+            <h5 className="grow">{data.input.title}</h5>
+            <em>
+              <b>
+                <TimeAgo iso={new Date(Number(id)).toISOString()} />
+              </b>{' '}
+              by{' '}
+              <b>
+                <Author uuid={data.input.author} />
+              </b>
+            </em>
+          </div>
+          <div className="pb-1 flex flex-row items-end gap-2 w-full">
+            <div className="grow">{statuses[data.status] || null}</div>
+            <div className="flex flex-row flex-wrap gap-2 py-1 items-center">
+              {approvals ? <KeyVal k="Approvals" small val={approvals} color="success" /> : null}
+              {flags ? <KeyVal k="Flagged" small val={flags} color="warning" /> : null}
+              {comments ? <KeyVal k="Comments" small val={comments} color="info" /> : null}
+            </div>
+          </div>
+        </div>
       </summary>
       <h4 className="prose px-4 border-b-2 border-base-300">Data</h4>
       <ShowcaseData {...data} id={id} />
