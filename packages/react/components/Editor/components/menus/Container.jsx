@@ -252,11 +252,18 @@ export const MenuItemGroup = ({
           : () => <span>¯\_(ツ)_/¯</span>
 
     return [
-      <div className="flex flex-row items-center justify-between w-full" key="a">
-        <div className="flex flex-row items-center gap-4 w-full">
+      <div
+        className="flex flex-row items-center justify-between w-full py-0 MenuItemGroupWrapper"
+        key="a"
+      >
+        <div className="flex flex-row items-center gap-4 w-full MenuItemGroupSummary">
           <ItemIcon />
           <span className="font-medium capitalize">
-            {item.title ? item.title : getItemLabel(i18n, itemName)}
+            {item.isGroup ? (
+              <b>{item.title ? item.title : getItemLabel(i18n, itemName)}</b>
+            ) : (
+              <>{item.title ? item.title : getItemLabel(i18n, itemName)}</>
+            )}
           </span>
         </div>
         <div className="font-bold">

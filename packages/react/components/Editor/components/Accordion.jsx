@@ -15,16 +15,11 @@ export const BaseAccordion = ({
       .filter((item) => item[0])
       .map((item, i) => {
         return (
-          <details
-            key={i}
-            name={name}
-            className=""
-            onClick={(evt) => evt.stopImmediatePropagation()}
-          >
+          <details key={i} name={name} onClick={(evt) => evt.stopImmediatePropagation()}>
             <summary className="flex flex-row w-full content-start p-2 hover:bg-base-300 rounded-lg hover:cursor-pointer">
               {item[0]}
             </summary>
-            <div className="p-0 pl-4 -mt-2">{item[1]}</div>
+            <div className="p-0 pl-4 pr-4 -mt-2">{item[1]}</div>
           </details>
         )
       })}

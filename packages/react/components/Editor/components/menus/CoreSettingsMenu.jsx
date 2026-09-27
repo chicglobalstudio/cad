@@ -68,7 +68,6 @@ export const CoreSettingsMenu = ({ Design, state, i18n, update }) => {
 
   return (
     <MenuItemGroup
-      name="coreSettings"
       {...{
         structure,
         ux: state.ui.ux,
@@ -78,7 +77,7 @@ export const CoreSettingsMenu = ({ Design, state, i18n, update }) => {
           <CoreSetting updateHandler={update} {...{ inputs, values, Design, i18n }} {...props} />
         ),
         isFirst: true,
-        name: 'Core Settings',
+        name: 'editor-menu',
         passProps: {
           ux: state.ui.ux,
           settings,

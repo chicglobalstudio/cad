@@ -26,7 +26,6 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
 
   return (
     <MenuItemGroup
-      name="UiPrefs"
       {...{
         structure,
         ux: state.ui?.ux,
@@ -35,7 +34,7 @@ export const UiPreferencesMenu = ({ update, state, Design }) => {
           <UiPreference updateHandler={update} {...{ inputs, values, Design }} {...props} />
         ),
         isFirst: true,
-        name: 'UI Preferences',
+        name: 'editor-menu',
         language: state.locale,
         passProps: {
           ux: state.ui?.ux,

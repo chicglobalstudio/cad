@@ -62,6 +62,8 @@ import { Umbra, UmbraFront, UmbraBack } from './umbra.jsx'
 import { Wahid, WahidFront, WahidBack } from './wahid.jsx'
 import { Waralee, WaraleeFront /*, WaraleeBack*/ } from './waralee.jsx'
 import { Yuri, YuriFront, YuriBack } from './yuri.jsx'
+// Missing linedrawing
+import { MissingLinedrawing } from './missing.jsx'
 
 /**
  * An object where the key is the design name and the value the front LineDrawing component
@@ -498,4 +500,6 @@ export {
   Yuri,
   YuriFront,
   YuriBack,
+  // Missing
+  MissingLinedrawing,
 }

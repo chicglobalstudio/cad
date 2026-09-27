@@ -1,10 +1,11 @@
 // Dependencies
+import { atomWithHash } from 'jotai-location'
 import { about, collection, tags, techniques, examples } from '@freesewing/collection'
 import { capitalize, linkClasses, mutateObject } from '@freesewing/utils'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Hooks
 import React, { useState, Fragment } from 'react'
-import { useFilter } from '@freesewing/react/hooks/useFilter'
+import { useAtom } from 'jotai'
 // Components
 import { Link as WebLink } from '@freesewing/react/components/Link'
 import {
@@ -21,12 +22,19 @@ import {
 import {
   lineDrawingsFront as lineDrawings,
   lineDrawingsBack,
+  MissingLinedrawing,
 } from '@freesewing/react/components/LineDrawing'
 import { IconButton } from '@freesewing/react/components/Button'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
-import { MissingLinedrawing } from '../LineDrawing/missing.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
 import { Fieldset } from '@freesewing/react/components/Input'
+
+/*
+ * These are here as a bit of a workaround to avoid
+ * circular dependencies by importing useFilter
+ */
+const filterAtom = atomWithHash('filter', {})
+const useCollectionFilter = () => useAtom(filterAtom)
 
 /**
  * A component to show the FreeSewing collection and pick a design.
@@ -43,7 +51,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
   if (!Link) Link = WebLink
 
   // State
-  const [filter, setFilter] = useFilter()
+  const [filter, setFilter] = useCollectionFilter()
   const [showFilters, setShowFilters] = useState(true)
 
   /*

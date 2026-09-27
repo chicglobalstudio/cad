@@ -43,15 +43,15 @@ const PatternAsideMenu = (props) => {
   if (props.state.view === 'draft' || props.state.view === 'inspect')
     return (
       <PatternAsideWrapper>
-        <h5 className="capitalize">{props.pattern.designConfig.data.id} Options</h5>
+        <h5 className="capitalize prose">{props.pattern.designConfig.data.id} Options</h5>
         <SideMenuUl>
           <DesignOptionsMenu {...props} />
         </SideMenuUl>
-        <h5>Core Settings</h5>
+        <h5 className="prose">Core Settings</h5>
         <SideMenuUl>
           <CoreSettingsMenu {...props} />
         </SideMenuUl>
-        <h5>UI Preferences</h5>
+        <h5 className="prose">UI Preferences</h5>
         <SideMenuUl>
           <UiPreferencesMenu {...props} />
         </SideMenuUl>
@@ -90,10 +90,10 @@ const PatternAsideWrapper = ({ children }) => (
 )
 
 export const SideMenuUl = ({ children }) => (
-  <ul
-    className="menu dropdown-content flex-nowrap bg-base-200 rounded-box z-50 w-full p-0 pl-0"
+  <div
+    className="menu dropdown-content flex-nowrap bg-base-200 rounded-box z-50 w-full p-0 pl-0 mb-2"
     style={{ padding: 0 }}
   >
     {children}
-  </ul>
+  </div>
 )

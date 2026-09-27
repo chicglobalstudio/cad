@@ -9,7 +9,6 @@ import { useEditorState } from './hooks/useEditorState.jsx'
 // Components
 import { View, viewLabels } from './components/views/index.jsx'
 import { Spinner } from '@freesewing/react/components/Spinner'
-import { AsideViewMenu } from './components/AsideViewMenu.jsx'
 import { LoadingStatus } from './components/LoadingStatus.jsx'
 import { ModalContextProvider } from '@freesewing/react/context/Modal'
 import { LoadingStatusContextProvider } from '@freesewing/react/context/LoadingStatus'
@@ -139,7 +138,6 @@ export const Editor = ({
 
   return (
     <div className="flex flex-row items-top">
-      {editorConfig.withAside ? <AsideViewMenu update={update} state={passDownState} /> : null}
       <div
         className={
           state.ui?.kiosk

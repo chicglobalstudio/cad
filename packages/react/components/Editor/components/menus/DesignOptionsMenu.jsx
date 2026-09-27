@@ -78,7 +78,6 @@ export const DesignOptionsMenu = ({ Design, isFirst = true, state, i18n, update 
 
   return (
     <MenuItemGroup
-      name="designOptions"
       {...{
         structure,
         ux: state.ui.ux,
@@ -86,7 +85,7 @@ export const DesignOptionsMenu = ({ Design, isFirst = true, state, i18n, update 
         Icon: OptionsIcon,
         Item: (props) => <DesignOption {...{ inputs, values, update, Design }} {...props} />,
         isFirst,
-        name: 'Design Options',
+        name: 'editor-menu',
         passProps: {
           ux: state.ui.ux,
           settings,
