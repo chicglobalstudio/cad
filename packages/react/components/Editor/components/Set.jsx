@@ -239,7 +239,7 @@ export const CuratedMeasurementsSetLineup = ({ sets = [], clickHandler }) => (
       sets.length > 1 ? 'justify-start px-8' : 'justify-center'
     } overflow-x-scroll`}
     style={{
-      backgroundImage: `url(/img/lineup-backdrop.svg)`,
+      backgroundImage: `url(https://static.freesewing.eu/ui/lineup-backdrop.svg)`,
       width: 'auto',
       backgroundSize: 'auto 100%',
       backgroundRepeat: 'repeat-x',
