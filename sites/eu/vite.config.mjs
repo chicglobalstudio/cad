@@ -130,6 +130,7 @@ const config = {
   },
   build: {
     outDir: 'build',
+    reportCompressedSize: false,
     // Warn at 1.5 MB as the bundle is sizable
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
