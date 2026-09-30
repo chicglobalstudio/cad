@@ -262,18 +262,6 @@ export default function HomePage() {
           </Card>
         </div>
 
-        <div className="flex flex-col gap-4 mt-8  xl:px-4">
-          <details className="bg-neutral rounded rounded-lg text-neutral-content">
-            <summary className="flex text-center font-bold text-lg rounded my-2 w-full align-center justify-center hover:cursor-pointer">
-              Absolutely no AI
-            </summary>
-            <div className="p-4 px-8 prose -mt-4">
-              <h3>FreeSewing is a slop-free zone</h3>
-              <p className="font-medium text-lg">If you like slop, FreeSewing is not for you.</p>
-            </div>
-          </details>
-        </div>
-
         <div className="text-center mt-20">
           <HowDoesItWorkAnimation />
         </div>
