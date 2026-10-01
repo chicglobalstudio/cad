@@ -19,6 +19,14 @@ const testSubscribers = [
     email: 'joost@joost.at',
     uuid: 'testuuidhere',
   },
+  {
+    email: 'joost2@joost.at',
+    uuid: 'testuuidhere',
+  },
+  {
+    email: 'joost3@joost.at',
+    uuid: 'testuuidhere',
+  },
 ]
 
 // Current working directory
@@ -68,7 +76,7 @@ const send = async (test = true) => {
 
   for (let sub of subscribers) {
     if (i > start) {
-      if (i % 100 === 0) fs.writeFileSync('./local/subsdone', `${i}`)
+      if (i % 10 === 0) fs.writeFileSync('./local/subsdone', `${i}`)
       const unsubGet = `https://freesewing.eu/newsletter/unsubscribe?x=${sub.uuid}`
       const unsubPost = `https://backend.freesewing.eu/ocunsub/${sub.uuid}`
       const body = mustache.render(template, {
@@ -113,6 +121,7 @@ const send = async (test = true) => {
       } catch (err) {
         console.log(`Failed to POST email data to Scaleway: ${err.message}`)
       }
+      await sleep(3)
       i++
     }
   }
@@ -122,3 +131,8 @@ const sendTest = () => send(true)
 const sendReal = () => send(false)
 
 export { sendTest, sendReal }
+
+// Take it slow
+function sleep(s) {
+  return new Promise((resolve) => setTimeout(resolve, s * 1000))
+}
