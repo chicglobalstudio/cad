@@ -17,7 +17,14 @@ import { useDropzone } from 'react-dropzone'
 import { useBackend } from '@freesewing/react/hooks/useBackend'
 // Components
 import { Link as WebLink } from '@freesewing/react/components/Link'
-import { TrashIcon, ResetIcon, UploadIcon, HelpIcon } from '@freesewing/react/components/Icon'
+import {
+  TrashIcon,
+  ResetIcon,
+  UploadIcon,
+  HelpIcon,
+  ClearIcon,
+  FilterIcon,
+} from '@freesewing/react/components/Icon'
 import { isDegreeMeasurement } from '@freesewing/config'
 import { Popout } from '@freesewing/react/components/Popout'
 
@@ -1156,3 +1163,38 @@ const Highlight = ({ string, q }) => {
     </span>
   )
 }
+
+export const FilterInput = ({
+  filter,
+  setFilter,
+  Icon = FilterIcon,
+  placeholder = 'Filter data',
+  hitCount = 0,
+}) => (
+  <div className="mb-4">
+    <div className="relative">
+      <Icon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-base-content/50" />
+      <input
+        type="text"
+        placeholder={placeholder}
+        className="input input-bordered w-full px-4"
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      />
+      {filter && hitCount ? (
+        <span className="absolute text-sm font-bold right-12 top-1/2 transform -translate-y-1/2">
+          {hitCount} hits
+        </span>
+      ) : null}
+      {filter ? (
+        <button
+          className="absolute right-3 top-1/2 transform -translate-y-1/2"
+          onClick={() => setFilter('')}
+          title="Clear filter"
+        >
+          <ClearIcon className="text-error w-6 h-6" />
+        </button>
+      ) : null}
+    </div>
+  </div>
+)
