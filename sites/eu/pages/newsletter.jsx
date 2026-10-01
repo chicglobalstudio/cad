@@ -16,23 +16,25 @@ export default function BlogListPage() {
 
   return (
     <PageWrapper title="FreeSewing Newsletter" Icon={NewsletterIcon}>
-      <UserVisitorContent
-        userContent={<Newsletter Link={Link} />}
-        visitorContent={<NewsletterSignup />}
-      />
-      <h2>Previous editions</h2>
-      <ul className="list list-inside list-disc ml-4">
-        {allPosts.map((post) => (
-          <li key={post.path} className="mb-1">
-            <Link href={post.path} title={post.title}>
-              <b>{post.title}</b>
-            </Link>
-            <span className="opacity-70 px-2 italic">
-              (<TimeAgo iso={new Date(post.date).toISOString()} />)
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="prose">
+        <UserVisitorContent
+          userContent={<Newsletter Link={Link} />}
+          visitorContent={<NewsletterSignup />}
+        />
+        <h2>Previous editions</h2>
+        <ul className="list list-inside list-disc ml-4">
+          {allPosts.map((post) => (
+            <li key={post.path} className="mb-1">
+              <Link href={post.path} title={post.title}>
+                <b>{post.title}</b>
+              </Link>
+              <span className="opacity-70 px-2 italic">
+                (<TimeAgo iso={new Date(post.date).toISOString()} />)
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </PageWrapper>
   )
 }
