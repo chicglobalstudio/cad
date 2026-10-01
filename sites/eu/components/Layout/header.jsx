@@ -9,7 +9,13 @@ import { ModalContext } from '@freesewing/react/context/Modal'
 // Components
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { Link } from 'components/Link'
-import { ThemeIcon, FreeSewingIcon, HelpIcon, MenuIcon } from '@freesewing/react/components/Icon'
+import {
+  ThemeIcon,
+  FreeSewingIcon,
+  HelpIcon,
+  MenuIcon,
+  SearchIcon,
+} from '@freesewing/react/components/Icon'
 import { CodebergIcon } from '@freesewing/react/components/Icon'
 import { Markdown } from '@freesewing/react/components/Markdown'
 import { MainMobileMenu } from 'components/Navigation'
@@ -201,6 +207,9 @@ export const Header = () => {
             </div>
           </div>
           <ThemePicker themes={themes} />
+          <NavbarButton href="/sitemap" label="Find pages">
+            <SearchIcon />
+          </NavbarButton>
           <NavbarButton href="/support" label="Get help">
             <HelpIcon />
           </NavbarButton>

@@ -23,6 +23,7 @@ import {
   HelpIcon,
   CodebergIcon,
   ChatIcon,
+  SearchIcon,
 } from '@freesewing/react/components/Icon'
 import { SiteTreeNav } from './sitetree.jsx'
 
@@ -135,17 +136,17 @@ export const MainMobileMenu = () => {
           >
             <ChatIcon /> Forum
           </a>
-          <a
-            href="https://codeberg.org/freesewing/freesewing"
+          <Link
+            href="/sitemap"
             className="btn btn-secondary w-full flex flex-row items-center justify-between"
           >
-            <HelpIcon /> Support
-          </a>
+            <SearchIcon /> Search
+          </Link>
           <Link
             href="/support"
             className="btn btn-secondary w-full flex flex-row items-center justify-between"
           >
-            <CodebergIcon /> Code
+            <HelpIcon /> Support
           </Link>
         </div>
       </div>

@@ -3,10 +3,23 @@ import { linkClasses } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
 import { orderBy } from '@freesewing/utils'
 // Hooks
+import { useState } from 'react'
 import { usePath } from 'hooks/usePath'
 // Components
+import { Fragment } from 'react'
 import { Link } from 'components/Link'
 import { RightIcon } from '@freesewing/react/components/Icon'
+import { FilterInput } from '@freesewing/react/components/Input'
+
+// Not need to do this at run time
+const sitePages = []
+addPages(siteTree, sitePages)
+function addPages(obj, list) {
+  for (const page of Object.values(obj)) {
+    list.push({ path: page.path, title: page.title })
+    if (page.children) addPages(Object.values(page.children), list)
+  }
+}
 
 /**
  * This SiteTree component shows a nested list of the page's sitetree object (site structure)
@@ -27,7 +40,7 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }
   if (depth > 5) return <p>Navigation depth exceeded</p>
 
   // Order entries alphabetically by title
-  const ordered = orderBy(tree, 'title')
+  const ordered = orderBy(tree, 'path')
 
   return (
     <ul className="list list-disc ml-4">
@@ -49,6 +62,52 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * This Sitemap component shows a filterable list of the page's sitetree object (site structure)
+ *
+ * @component
+ * @param {object} props - All React props
+ * @param {string} [props.from = ''] - Set this to a page path to not start at the top of the tree (subpages of a given page)
+ * @param {number} [props.depth = 0] - This is a guardrail to protect against endless loops when siteTree in incorrectly pruned
+ * @returns {JSX.Element}
+ */
+export const Sitemap = () => {
+  const [filter, setFilter] = useState('')
+
+  // Order entries alphabetically by title
+  const ordered = orderBy(sitePages, 'path')
+
+  // Apply filter
+  const filtered = filter
+    ? ordered.filter((entry) =>
+        `${entry.path}${entry.title}`.toLowerCase().includes(filter.toLowerCase())
+      )
+    : ordered
+
+  return (
+    <>
+      <FilterInput
+        {...{ filter, setFilter }}
+        placeholder={`Filter ${ordered.length} pages`}
+        hitCount={filter ? filtered.length : 0}
+      />
+      <ul className="list list-disc ml-4">
+        {filtered.map((page) => {
+          const level = page.path.split('/').length
+          return (
+            <li key={page.path} style={{ marginLeft: filter ? 0 : `${level - 3}rem` }}>
+              <Link href={page.path} className={`${linkClasses} block hover:bg-primary/10`}>
+                <b>{page.title}</b>
+                <span className="block text-sm italic text-base-content">{page.path}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </>
   )
 }
 
