@@ -275,6 +275,25 @@ export const CisMaleIcon = (props) => (
   </IconWrapper>
 )
 
+/***
+ * ClearIcon - Looks like a backspace key
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
+ * @param {number} [props.stroke = 2] - The stroke width
+ * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
+ * @param {boolean} [props.fill = false] - Whether or not to fill the icon
+ * @param {number} [props.fillOpacity = 1] - The fillOpacity to apply
+ * @param {string} [props.dashArray = null] - An optional stroke dashArray to apply to the stroke
+ * @returns {JSX.Element}
+ */
+export const ClearIcon = (props) => (
+  <IconWrapper {...props}>
+    <path d="M12 9.75 14.25 12m0 0 2.25 2.25M14.25 12l2.25-2.25M14.25 12 12 14.25m-2.58 4.92-6.374-6.375a1.125 1.125 0 0 1 0-1.59L9.42 4.83c.21-.211.497-.33.795-.33H19.5a2.25 2.25 0 0 1 2.25 2.25v10.5a2.25 2.25 0 0 1-2.25 2.25h-9.284c-.298 0-.585-.119-.795-.33Z" />
+  </IconWrapper>
+)
+
 /**
  * An SVG icon that look like FIXME
  *
