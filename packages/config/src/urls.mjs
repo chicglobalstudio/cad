@@ -26,6 +26,7 @@ export const urls = {
     Reddit: 'https://www.reddit.com/r/freesewing/',
     Mastodon: 'https://freesewing.social/@freesewing',
     Bluesky: 'https://bsky.app/profile/freesewing.org',
+    Matrix: 'https://chat.freesewing.eu',
   },
 }
 

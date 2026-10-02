@@ -1,62 +1,71 @@
 import React from 'react'
 import { Link } from 'react-router'
 import { urls } from '@freesewing/config'
+import { MastodonIcon, ChatIcon } from '@freesewing/react/components/Icon'
 
 const FooterSection = ({ title, links }) => (
   <div>
     <h3 className="font-bold text-sm uppercase tracking-wide mb-3 opacity-60">{title}</h3>
     <ul className="space-y-2">
-      {links.map(({ label, href, external }) => (
-        <li key={label}>
-          {external || (href && (href.startsWith('http') || href.startsWith('//'))) ? (
-            <a
-              href={href}
-              className="text-sm opacity-80 hover:opacity-100 no-underline hover:underline"
-            >
-              {label}
-            </a>
-          ) : (
-            <Link
-              to={href}
-              className="text-sm opacity-80 hover:opacity-100 no-underline hover:underline"
-            >
-              {label}
-            </Link>
-          )}
-        </li>
-      ))}
+      {links.map(({ label, href, external }) =>
+        href ? (
+          <li key={label}>
+            {external || (href && (href.startsWith('http') || href.startsWith('//'))) ? (
+              <a
+                href={href}
+                className="text-sm opacity-80 hover:opacity-100 no-underline hover:underline"
+              >
+                {label}
+              </a>
+            ) : (
+              <Link
+                to={href}
+                className="text-sm opacity-80 hover:opacity-100 no-underline hover:underline"
+              >
+                {label}
+              </Link>
+            )}
+          </li>
+        ) : (
+          label
+        )
+      )}
     </ul>
   </div>
 )
 
 const sections = [
   {
-    title: 'Sections',
+    title: 'Website sections',
     links: [
-      { label: 'FreeSewing Designs', href: '/designs' },
-      { label: 'FreeSewing Documentation', href: '/docs' },
-      { label: 'FreeSewing Showcase', href: '/showcase' },
       { label: 'FreeSewing Blog', href: '/blog' },
       { label: 'FreeSewing Editor', href: '/editor' },
+      { label: 'FreeSewing Designs', href: '/designs' },
+      { label: 'FreeSewing Showcase', href: '/showcase' },
+      { label: 'FreeSewing Documentation', href: '/docs' },
     ],
   },
   {
-    title: 'Help & Support',
+    title: 'Info & Support',
     links: [
-      { label: 'About FreeSewing', href: '/docs/about' },
-      { label: 'Getting Started', href: '/docs/about' },
-      { label: 'Frequently Asked Questions', href: '/docs/about/faq' },
+      { label: 'Support', href: '/support' },
       { label: 'Power Tools', href: '/tools' },
-      { label: 'Need Help?', href: '/support' },
+      { label: 'Getting Started', href: '/docs/about' },
+      { label: 'About FreeSewing', href: '/docs/about' },
+      { label: 'Frequently Asked Questions', href: '/docs/about/faq' },
     ],
   },
   {
-    title: 'More',
+    title: 'Community',
     links: [
-      { label: 'FreeSewing.eu', href: urls.website, external: true },
-      { label: 'FreeSewing.dev', href: 'https://freesewing.dev/', external: true },
-      { label: 'FreeSewing.social', href: urls.social.Mastodon, external: true },
-      { label: 'Code on Codeberg', href: urls.monorepo, external: true },
+      { label: 'Where to find us', href: '/support' },
+      { label: 'Community standards', href: '/docs/about/community-standards' },
+      { label: 'Source code on Codeberg', href: urls.monorepo, external: true },
+      {
+        label: 'Contributor code of conduct',
+        href: 'https://freesewing.dev/guides/code-of-conduct/',
+        external: true,
+      },
       { label: 'FreeSewing Revenue Pledge 💜', href: '/docs/about/pledge' },
     ],
   },
