@@ -9,7 +9,7 @@ export const Sidebar = ({ page, role }) => {
 
   return (
     <div
-      className={`hidden xl:block 2xl:w-96 xl:w-64 min-h-screen pt-4
+      className={`hidden lg:block lg:w-64 2xl:w-96 xl:w-64 min-h-screen pt-4
       shrink-0 grow-0 self-stretch
       transition-all
       ${dense ? 'lg:-ml-[13rem] 2xl:-ml-[21rem]' : 'ml-0'}`}
