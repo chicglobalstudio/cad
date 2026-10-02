@@ -1,6 +1,6 @@
 @plugin "daisyui/theme" {
   name: 'vanilla';
-  default: true;
+  default: false;
   prefersdark: false;
   color-scheme: light;
 

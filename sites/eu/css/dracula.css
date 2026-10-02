@@ -1,7 +1,7 @@
 @plugin "daisyui/theme" {
   name: 'dracula';
-  default: true;
-  prefersdark: true;
+  default: false;
+  prefersdark: false;
   color-scheme: dark;
 
   /* Custom FreeSewing extra light background */

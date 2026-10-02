@@ -9,12 +9,12 @@
   name: 'dark';
 
   /*
-   * This should be false for all themes except the default one (light)
+   * This should be false for all themes except this default one for light mode
    */
   default: false;
 
   /*
-   * Set this to true when the theme is intended for dark mode
+   * This should be false for all themes except this default one for dark mode
    */
   prefersdark: true;
 
