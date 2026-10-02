@@ -152,7 +152,7 @@ const HowDoesItWorkAnimation = () => {
   }, [step])
 
   return (
-    <div className="flex flex-col xl:grid xl:grid-cols-3 my-12 bg-transparent">
+    <div className="flex flex-col lg:grid lg:grid-cols-3 my-12 bg-transparent">
       <div className="relative w-full">
         <div className="relative h-72 xl:h-96 overflow-hidden">
           {slides.map((i) => (
@@ -233,7 +233,7 @@ export default function HomePage() {
           </h2>
         </div>
 
-        <div className="flex flex-col gap-4 xl:grid xl:grid-cols-2 mt-12 xl:mt-20 xl:px-4">
+        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 mt-12 lg:mt-20 lg:px-4">
           <Card
             title="What is FreeSewing?"
             icon={<OkIcon className="w-12 h-12 text-success" stroke={4} />}
@@ -266,8 +266,8 @@ export default function HomePage() {
           <HowDoesItWorkAnimation />
         </div>
 
-        <div className="p-1 -mx-4 bg-washed mt-12 rounded-none xl:rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0 prose">
-          <div className="flex flex-col xl:gap-12 xl:grid xl:grid-cols-2">
+        <div className="p-1 bg-washed mt-12 rounded-lg lg:rounded-xl xl:shadow-lg xl:mx-4 p-8 lg:px-12 xl:py-0 prose">
+          <div className="flex flex-col lg:gap-12 lg:grid lg:grid-cols-2">
             <div className="-mx-4 xl:mx-0 xl:pt-8 pb-8 lg:py-12 grow m-auto">
               <SignUp embed Link={Link} />
             </div>
@@ -327,7 +327,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="flex flex-col xl:grid xl:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
           <CardLink
             Link={Link}
             href="/designs"
@@ -375,11 +375,11 @@ export default function HomePage() {
           </CardLink>
         </div>
 
-        <div className="-ml-4 -mr-4 xl:ml-0 xl:mr-0 max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <PleaseSubscribe />
         </div>
 
-        <div className="flex flex-col xl:grid xl:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-4 max-w-7xl m-auto mb-24">
           <CardLink
             href="/newsletter"
             title="FreeSewing Newsletter"

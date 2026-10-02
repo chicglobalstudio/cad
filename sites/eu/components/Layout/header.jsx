@@ -136,7 +136,7 @@ export const Header = () => {
   return (
     <header className="w-full" id="top">
       {/* Mobile Header */}
-      <div className="m-auto pb-2 p-4 lg:px-8 xl:hidden">
+      <div className="m-auto pb-2 p-4 md:px-8 lg:hidden">
         <div className="p-0 flex flex-row gap-0 justify-between items-center">
           <Link
             href="/"
@@ -161,7 +161,7 @@ export const Header = () => {
         </div>
       </div>
       {/* Desktop Header */}
-      <div className="m-auto p-2 py-0 lg:px-8 hidden xl:block">
+      <div className="m-auto p-2 py-0 lg:px-8 hidden lg:block">
         <div className="p-0 flex flex-row gap-0 justify-between items-center">
           <Link
             href="/"
