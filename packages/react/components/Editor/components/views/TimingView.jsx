@@ -48,12 +48,16 @@ const option = (parts, data, took, setData) => ({
   title: {
     text: `Timing of most recent draft: ${timeScore(took)}`,
     left: 'center',
+    textStyle: {
+      color: 'currentColor',
+    },
   },
   tooltip: {
     trigger: 'axis',
     axisPointer: {
       type: 'cross',
       label: {
+        color: 'currentColor',
         backgroundColor: 'transparent',
       },
     },
@@ -98,6 +102,9 @@ const option = (parts, data, took, setData) => ({
   legend: {
     data: parts,
     bottom: '0',
+    textStyle: {
+      color: 'currentColor',
+    },
   },
   grid: {
     left: '1%',
@@ -124,7 +131,6 @@ const option = (parts, data, took, setData) => ({
     showSymbol: false,
     areaStyle: {
       opacity: 0.8,
-      //color: 'red',
     },
     emphasis: {
       focus: 'series',

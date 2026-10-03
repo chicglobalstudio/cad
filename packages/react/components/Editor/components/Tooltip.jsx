@@ -6,7 +6,7 @@ export const Tooltip = (props) => {
   return (
     <div
       {...rest}
-      className={`tooltip tooltip-bottom before:bg-base-200 before:shadow before:text-base-content`}
+      className={`tooltip before:bg-base-200 before:shadow before:text-base-content`}
       data-tip={tip}
     >
       {children}

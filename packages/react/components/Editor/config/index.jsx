@@ -75,7 +75,6 @@ export const defaultConfig = {
     ui: {
       renderer: 4,
       aside: 3,
-      kiosk: 3,
       rotate: 4,
       ux: 1,
     },
@@ -104,7 +103,6 @@ export const defaultConfig = {
     settings: {},
     ui: {
       renderer: 'react',
-      kiosk: 0,
       aside: 0,
       ux: 4,
     },

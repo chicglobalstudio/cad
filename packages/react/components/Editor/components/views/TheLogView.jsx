@@ -13,7 +13,7 @@ import { draft } from '../../lib/index.jsx'
 import React from 'react'
 // Components
 import { H1, H3 } from '@freesewing/react/components/Heading'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { Tabs, Tab } from '@freesewing/react/components/Tab'
 import { LogEntry } from './LogEntry.jsx'
 
@@ -35,8 +35,8 @@ export const LogView = (props) => {
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="m-auto mt-8 max-w-2xl px-4 mb-8">
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="m-auto mt-8 max-w-7xl px-4 mb-16">
         <H1>Pattern Logs</H1>
         <Tabs tabs="Set 0 Logs, Pattern Logs">
           <Tab tabId="Set 0 Logs">

@@ -7,7 +7,7 @@ import { translateStrings } from '../../../Pattern/index.jsx'
 import React, { useState } from 'react'
 // Components
 import { H1, H2, H3, H5 } from '@freesewing/react/components/Heading'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { CopyToClipboardButton } from '@freesewing/react/components/Button'
 import { Highlight } from '@freesewing/react/components/Highlight'
 import { EditIcon, CodeIcon, TipIcon, PrintIcon } from '@freesewing/react/components/Icon'
@@ -52,8 +52,8 @@ export const ExportView = (props) => {
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="m-auto mt-8 max-w-2xl px-4 mb-8">
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="m-auto mt-8 max-w-7xl px-4 mb-16">
         <H1>Export Pattern</H1>
         <H2>Share your pattern</H2>
         <p>If you merely want to share your pattern with others, you can copy these URLs:</p>
@@ -114,7 +114,7 @@ export const ExportView = (props) => {
         <H2>Export for printing</H2>
         <p>You can export your pattern in a variety of page formats for printing:</p>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-          <div className="flex flex-col gap-2 max-w-md">
+          <div className="flex flex-col gap-2">
             <H3>ISO paper sizes</H3>
             {['a4', 'a3', 'a2', 'a1', 'a0'].map((format) => (
               <button
@@ -127,7 +127,7 @@ export const ExportView = (props) => {
               </button>
             ))}
           </div>
-          <div className="flex flex-col gap-2 max-w-md">
+          <div className="flex flex-col gap-2">
             <H3>Other paper sizes</H3>
             {['letter', 'legal', 'tabloid', 'arch d', 'arch e'].map((format) => (
               <button

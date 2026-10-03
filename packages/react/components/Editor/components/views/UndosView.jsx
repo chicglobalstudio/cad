@@ -3,7 +3,7 @@ import { orderBy } from '@freesewing/utils'
 import { ButtonFrame } from '@freesewing/react/components/Input'
 import { Popout } from '@freesewing/react/components/Popout'
 import { UndoIcon, LeftIcon } from '@freesewing/react/components/Icon'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { H1 } from '@freesewing/react/components/Heading'
 import { MiniTip } from '@freesewing/react/components/Mini'
 
@@ -22,8 +22,8 @@ export const UndosView = ({ Design, update, state, config }) => {
 
   return (
     <>
-      <HeaderMenu {...{ update, Design, config, state }} />
-      <div className="text-left mt-8 mb-24 px-4 max-w-xl mx-auto">
+      <MobileMenu {...{ update, Design, config, state }} />
+      <div className="text-left mt-8 mb-24 px-4 max-w-7xl mx-auto">
         <H1>Undo History</H1>
         <p className="mb-4">Time-travel through your recent pattern changes.</p>
         {steps.length < 1 ? (

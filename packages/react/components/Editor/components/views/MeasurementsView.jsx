@@ -20,7 +20,7 @@ import {
 import { Accordion } from '../Accordion.jsx'
 import { MeasurementsEditor } from '../MeasurementsEditor.jsx'
 import { BookmarkedSetPicker, CuratedSetPicker, UserSetPicker } from '../Set.jsx'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { H1, H5 } from '@freesewing/react/components/Heading'
 
 const iconClasses = {
@@ -97,8 +97,8 @@ export const MeasurementsView = ({
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="max-w-7xl mt-8 mx-auto px-4 mb-4">
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="max-w-7xl mt-8 mx-auto px-4 mb-16">
         <H1>Measurements</H1>
         {missingMeasurements && missingMeasurements.length > 0 ? (
           <Popout type="note" dense>

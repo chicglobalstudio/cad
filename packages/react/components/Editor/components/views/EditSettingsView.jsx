@@ -4,11 +4,11 @@ import yaml from 'yaml'
 // Hooks
 import React, { useState } from 'react'
 import { useStateObject } from '@freesewing/react/hooks/useStateObject'
-import { useColorMode } from '@freesewing/react/hooks/useColorMode'
+import { useTheme } from '@freesewing/react/hooks/useTheme'
 // Components
 import { H1, H4 } from '@freesewing/react/components/Heading'
 import { DiffViewer, diffCheck } from '@freesewing/react/components/DiffViewer'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { ResetIcon, OkIcon } from '@freesewing/react/components/Icon'
 import CodeMirror from '@uiw/react-codemirror'
 import { basicDark, basicLight } from '@uiw/codemirror-themes-all'
@@ -27,8 +27,8 @@ export const EditSettingsView = (props) => {
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="m-auto mt-8 max-w-4xl px-4 mb-8">
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="m-auto mt-8 max-w-7xl px-4 mb-16">
         <H1>Edit settings by hand</H1>
         <p className="mb-4">
           You can hand-edit your pattern settings below.
@@ -46,8 +46,9 @@ export const EditSettingsView = (props) => {
  * This is the React component for the settings editor itself
  */
 export const PrimedSettingsEditor = (props) => {
-  const { colorMode } = useColorMode()
-  const editorTheme = colorMode === 'dark' ? basicDark : basicLight
+  const { theme } = useTheme()
+  const darkThemes = ['dark', 'chocolate', 'dim', 'dracula', 'hax0r']
+  const editorTheme = darkThemes.includes(theme) ? basicDark : basicLight
 
   /*
    * Destructure props

@@ -702,14 +702,8 @@ export const HeaderMenu = ({ config, Design, pattern, state, update, strings }) 
     !missingMeasurements(state) && headerMenus[state.view] ? headerMenus[state.view] : Null
 
   return (
-    <div
-      className={`flex sticky top-0 ${
-        state.ui.kiosk ? 'z-50' : 'z-20'
-      } transition-[top] duration-300 ease-in-out`}
-    >
-      <div
-        className={`flex flex-row items-center flex-wrap gap-0.5 lg:gap-1 w-full items-start justify-center py-1 md:py-1.5`}
-      >
+    <div className="bg-base-300 flex sticky top-0 z-20 transition-[top] duration-300 ease-in-out">
+      <div className="flex flex-row items-center flex-wrap gap-0.5 lg:gap-1 w-full items-start justify-center py-1 md:py-1.5">
         <HeaderMenuViewMenu {...{ config, state, update, open, setOpen, strings }} />
         <ViewSpecificMenu {...{ config, state, update, Design, pattern, open, setOpen, strings }} />
       </div>

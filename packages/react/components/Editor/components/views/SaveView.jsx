@@ -13,7 +13,7 @@ import { MarkdownInput } from '@freesewing/react/components/Markdown'
 import { SaveAsIcon, SaveIcon } from '@freesewing/react/components/Icon'
 import { H1 } from '@freesewing/react/components/Heading'
 import { Link, SuccessLink } from '@freesewing/react/components/Link'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 
 /**
  * This is the save view, it allows you to save your pattern to a FreeSewing account
@@ -86,85 +86,93 @@ export const SaveView = ({ config, state, update }) => {
   }
 
   return (
-    <RoleBlock role="user">
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="m-auto mt-8 max-w-2xl px-4">
+    <>
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="m-auto mt-8 max-w-7xl px-4">
         {saveAs && saveAs.pattern ? (
           <>
             <h2>Save Pattern</h2>
-            {savedId && (
-              <Popout type="link">
-                <h5>Pattern Saved</h5>
-                See: <Link href={`/account/patterns/${savedId}`}>/account/patterns/{savedId}</Link>
-              </Popout>
-            )}
-            <button
-              className={`flex flex-row items-center gap-2 btn btn-primary btn-lg w-full mt-2 my-8`}
-              onClick={savePattern}
-            >
-              <SaveIcon className="h-8 w-8" />
-              Save Pattern #{saveAs.pattern}
-            </button>
+            <RoleBlock role="user">
+              {savedId && (
+                <Popout type="link">
+                  <h5>Pattern Saved</h5>
+                  See:{' '}
+                  <Link href={`/account/patterns/${savedId}`}>/account/patterns/{savedId}</Link>
+                </Popout>
+              )}
+              <button
+                className={`flex flex-row items-center gap-2 btn btn-primary btn-lg w-full mt-2 my-8`}
+                onClick={savePattern}
+              >
+                <SaveIcon className="h-8 w-8" />
+                Save Pattern #{saveAs.pattern}
+              </button>
+            </RoleBlock>
           </>
         ) : null}
         <H1>Save As New Pattern</H1>
-        <div className="mb-4">
-          <StringInput
-            label="Pattern title"
-            current={name}
-            update={setName}
-            valid={notEmpty}
-            labelBR={
-              <>
-                {withNotes ? (
-                  <div className="flex flex-row items-center gap-4">
+        <RoleBlock role="user">
+          <div className="mb-4">
+            <StringInput
+              label="Pattern title"
+              current={name}
+              update={setName}
+              valid={notEmpty}
+              labelBR={
+                <>
+                  {withNotes ? (
+                    <div className="flex flex-row items-center gap-4">
+                      <button
+                        className={`font-bold ${linkClasses}`}
+                        onClick={() => setWithNotes(false)}
+                      >
+                        Hide notes
+                      </button>
+                      <button className={`font-bold ${linkClasses}`} onClick={addSettingsToNotes}>
+                        Add settings to notes
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       className={`font-bold ${linkClasses}`}
-                      onClick={() => setWithNotes(false)}
+                      onClick={() => setWithNotes(true)}
                     >
-                      Hide notes
+                      Add notes
                     </button>
-                    <button className={`font-bold ${linkClasses}`} onClick={addSettingsToNotes}>
-                      Add settings to notes
-                    </button>
-                  </div>
-                ) : (
-                  <button className={`font-bold ${linkClasses}`} onClick={() => setWithNotes(true)}>
-                    Add notes
-                  </button>
-                )}
-              </>
-            }
-          />
-          {withNotes ? (
-            <MarkdownInput label="Pattern notes" current={notes} update={setNotes} />
-          ) : null}
-          <div className="flex flex-row gap-2 mt-8">
-            <button
-              className={`btn btn-primary lg:btn-lg btn-outline`}
-              onClick={update.viewBack}
-              title="Cancel"
-            >
-              <span>Cancel</span>
-            </button>
-            <button
-              className={`flex flex-row items-center justify-between btn btn-primary lg:btn-lg grow`}
-              onClick={saveAsNewPattern}
-              title="Save as new pattern"
-            >
-              <SaveAsIcon className="w-8 h-8" />
-              <span>Save as new pattern</span>
-            </button>
+                  )}
+                </>
+              }
+            />
+            {withNotes ? (
+              <MarkdownInput label="Pattern notes" current={notes} update={setNotes} />
+            ) : null}
+            <div className="flex flex-row gap-2 mt-8">
+              <button
+                className={`btn btn-primary lg:btn-lg btn-outline`}
+                onClick={update.viewBack}
+                title="Cancel"
+              >
+                <span>Cancel</span>
+              </button>
+              <button
+                className={`flex flex-row items-center justify-between btn btn-primary lg:btn-lg grow`}
+                onClick={saveAsNewPattern}
+                title="Save as new pattern"
+              >
+                <SaveAsIcon className="w-8 h-8" />
+                <span>Save as new pattern</span>
+              </button>
+            </div>
+            <p className="text-sm text-right">
+              To access your saved patterns, go to:
+              <b>
+                {' '}
+                <Link href="/account/data/patterns/">/account/data/patterns</Link>
+              </b>
+            </p>
           </div>
-          <p className="text-sm text-right">
-            To access your saved patterns, go to:
-            <b>
-              {' '}
-              <Link href="/account/data/patterns/">/account/data/patterns</Link>
-            </b>
-          </p>
-        </div>
+        </RoleBlock>
       </div>
-    </RoleBlock>
+    </>
   )
 }

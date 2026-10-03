@@ -8,7 +8,7 @@ import React, { useContext } from 'react'
 // Components
 import { H1, H2 } from '@freesewing/react/components/Heading'
 import { modalDocsHelp } from '@freesewing/react/components/Help'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
 
 /**
@@ -24,8 +24,8 @@ export const DocsView = ({ state, config, update }) => {
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update }} />
-      <div className="m-auto mt-8 max-w-2xl px-4 mb-8">
+      <MobileMenu state={state} {...{ config, update }} />
+      <div className="m-auto mt-8 max-w-7xl px-4 mb-8">
         <H1>Documentation</H1>
         {state?.design ? (
           <>

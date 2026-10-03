@@ -8,9 +8,12 @@ import { orderBy } from '@freesewing/utils'
 import { Null } from '@freesewing/react/components/Null'
 import { ZoomablePattern } from '../ZoomablePattern.jsx'
 import { PatternLayout } from '../PatternLayout.jsx'
-import { HeaderMenu } from '../HeaderMenu.jsx'
+import { MobileMenu } from '../MobileMenu.jsx'
 import { H1, H3, H4, H5 } from '@freesewing/react/components/Heading'
 import { OptionsIcon, MeasurementsIcon } from '@freesewing/react/components/Icon'
+
+const btnClasses =
+  'my-1 block btn btn-primary btn-outline btn-sm flex flex-row items-center justify-between w-full max-w-96'
 
 /**
  * The test view allows users to test options and measurements
@@ -84,13 +87,11 @@ export const TestView = ({ Design, state, update, config }) => {
     't',
     'ASC'
   )
-  const btnClasses =
-    'my-0.5 block btn btn-primary btn-outline btn-xs flex flex-row items-center justify-between w-full max-w-64'
 
   return (
     <>
-      <HeaderMenu state={state} {...{ config, update, Design }} />
-      <div className="m-auto mt-8 max-w-4xl px-4 mb-8">
+      <MobileMenu state={state} {...{ config, update, Design }} />
+      <div className="m-auto mt-8 max-w-7xl px-4 mb-16">
         <H1>Test Pattern</H1>
         <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-4">
           <div className="flex flex-col gap-4">
@@ -159,8 +160,6 @@ const SampleOptionsMenu = ({ Design, state, update }) => {
 
 const SampleOptionsSubMenu = ({ structure, update, level = 1 }) => {
   const output = []
-  const btnClasses =
-    'my-0.5 block btn btn-primary btn-outline btn-xs flex flex-row items-center justify-between w-full max-w-64'
   /*
    * Show entries alphabetic, but force groups last, and advanced last among them
    */
