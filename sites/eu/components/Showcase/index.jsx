@@ -8,26 +8,29 @@ import { PostByline } from 'components/Post'
 import { Link } from 'components/Link'
 import { Popout } from '@freesewing/react/components/Popout'
 import { ShowcaseIcon } from '@freesewing/react/components/Icon'
+import { MdxWrapper } from '../Mdx/index.jsx'
 
 export const ShowcasePost = ({ children, ...props }) => {
   const meta = frontmatter[props.path]
   const img = imageStaticUrl({ type: 'showcase', id: props.path.split('/').pop() })
 
   return (
-    <article>
-      <div className="text-sm italic px-2 text-right">
-        <PostByline post={meta} />
-      </div>
-      <figure>
-        <img src={img} className="w-full rounded shadow-lg" />
-        <figcaption className="text-center italic text-sm mt-2 mb-4">{meta.caption}</figcaption>
-      </figure>
-      <section className="prose" id="post-content">
-        {children}
-      </section>
-      <ShowcaseFeaturedDesigns tags={meta.tags} />
-      <SubmitShowcaseInvite />
-    </article>
+    <MdxWrapper>
+      <article>
+        <div className="text-sm italic px-2 text-right">
+          <PostByline post={meta} />
+        </div>
+        <figure>
+          <img src={img} className="w-full rounded shadow-lg" />
+          <figcaption className="text-center italic text-sm mt-2 mb-4">{meta.caption}</figcaption>
+        </figure>
+        <section className="prose" id="post-content">
+          {children}
+        </section>
+        <ShowcaseFeaturedDesigns tags={meta.tags} />
+        <SubmitShowcaseInvite />
+      </article>
+    </MdxWrapper>
   )
 }
 
