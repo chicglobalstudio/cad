@@ -484,7 +484,12 @@ export function stateUpdateFactory(setState, setEphemeralState, config) {
     /*
      * This allows raw access to the entire state object
      */
-    state: (path, val) => setState((cur) => objUpdate({ ...cur }, path, val)),
+    state: (path, val) => {
+      return setState((cur) => {
+        console.log('in setState', { path, val, cur })
+        return objUpdate({ ...cur }, path, val)
+      })
+    },
     /*
      * These hold an object, so we take a path
      */

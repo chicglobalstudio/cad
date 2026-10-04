@@ -135,7 +135,6 @@ export const MobileMenuTestViewDesignMeasurements = (props) => {
 
 export const MobileMenuDropdown = (props) => {
   const { toggle, open, setOpen, id, tooltip } = props
-  console.log(props.tooltip)
 
   return props.disabled ? (
     <button

@@ -20,7 +20,7 @@ export const PointXray = ({
   // Don't include parts outside the part bounding box
   if (!withinPartBounds(point, part)) return null
 
-  const { info = {} } = drillProps
+  const { info = {}, highlight = [] } = drillProps
 
   /*
    * We use the Point component from Pattern here
@@ -30,11 +30,39 @@ export const PointXray = ({
    */
   const { Point } = patternComponents
 
+  /*
+   * If this point needs to be highlighted
+   */
+  const doHighlight = highlight.indexOf(`${stackName}.points.${pointName}`)
+  const highlightIndex = doHighlight % 10
+
   return (
     <>
       <Point
         {...{ stackName, pointName, part, point, settings, components, strings, drillProps }}
       />
+      {doHighlight === -1 ? null : (
+        <g className="animate-ping origin-center" style={{ transformBox: 'fill-box' }}>
+          <circle
+            cx={point.x}
+            cy={point.y}
+            r={15 * (settings.scale || 1)}
+            style={{
+              stroke: `var(--pattern-color-${highlightIndex})`,
+              strokeDasharray: '3 2',
+              strokeLinecap: 'round',
+            }}
+          />
+          <path
+            d={`M ${point.x - 10.5},${point.y - 10.5} l 21,21 M ${point.x + 10.5},${point.y - 10.5} l -21,21`}
+            style={{
+              stroke: `var(--pattern-color-${highlightIndex})`,
+              strokeDasharray: '3 2',
+              strokeLinecap: 'round',
+            }}
+          />
+        </g>
+      )}
       <circle
         cx={point.x}
         cy={point.y}

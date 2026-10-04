@@ -1173,11 +1173,11 @@ export const FilterInput = ({
 }) => (
   <div className="mb-4">
     <div className="relative">
-      <Icon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-base-content/50" />
+      <Icon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-base-content/50 z-20" />
       <input
         type="text"
         placeholder={placeholder}
-        className="input input-bordered w-full px-4"
+        className="input input-bordered w-full px-4 pl-10"
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
       />

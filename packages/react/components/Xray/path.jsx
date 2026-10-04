@@ -58,7 +58,13 @@ export const PathXray = ({
    * would be this very PathXray component.
    */
   const { Path } = patternComponents
-  const { info = {} } = drillProps
+  const { info = {}, highlight = [] } = drillProps
+
+  /*
+   * If this path needs to be highlighted
+   */
+  const doHighlight = highlight.indexOf(`${stackName}.paths.${pathName}`)
+  const highlightIndex = doHighlight % 10
 
   const output = []
   let prev
@@ -86,7 +92,31 @@ export const PathXray = ({
     i++
   }
   output.push(
-    <path key="path" d={path.d} {...getProps(path)} markerStart="none" markerEnd="none" />,
+    <path key="path" d={path.d} {...getProps(path)} markerStart="none" markerEnd="none" />
+  )
+  if (doHighlight !== -1)
+    output.push(
+      <path
+        key={i + 'highlight'}
+        d={path.d}
+        style={{
+          stroke: `var(--pattern-color-${highlightIndex})`,
+          strokeWidth: '5',
+        }}
+        strokeDasharray="0.2 12"
+        markerStart="none"
+        markerEnd="none"
+      >
+        <animate
+          attributeName="stroke-dashoffset"
+          from="36.6"
+          to="0"
+          dur="2s"
+          repeatCount="indefinite"
+        />
+      </path>
+    )
+  output.push(
     <path
       key="hovertrap"
       d={path.d}

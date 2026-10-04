@@ -1,5 +1,5 @@
 // Dependencies
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.jsx'
 import { draft, missingMeasurements } from '../../lib/index.jsx'
 // Context
@@ -11,6 +11,8 @@ import { ZoomablePattern } from '../ZoomablePattern.jsx'
 import { PatternLayout } from '../PatternLayout.jsx'
 import { Xray } from '@freesewing/react/components/Xray'
 import { DraftErrorHandler } from './DraftErrorHandler.jsx'
+import { FilterInput } from '@freesewing/react/components/Input'
+import { KioskIcon, ScaleIcon, BulletIcon, IncludeIcon } from '@freesewing/react/components/Icon'
 
 /**
  * The inspect view allows users to inspect their pattern
@@ -25,6 +27,7 @@ import { DraftErrorHandler } from './DraftErrorHandler.jsx'
  * @return {function} DraftView - React component
  */
 export const InspectView = ({ Design, state, update, config }) => {
+  const [highlight, setHighlight] = useState([]) // List of things to highlight in the view
   const { settings = {} } = state // Guard against undefined settings
   const { setModal, clearModal, modalContent } = useContext(ModalContext)
 
@@ -57,9 +60,21 @@ export const InspectView = ({ Design, state, update, config }) => {
    */
   const strings = useDesignTranslation(pattern.designConfig.data.id)
 
+  /*
+   * This method maintains a list of content to highlight in the Xray view
+   */
+  const toggleHighlight = (entry, evt) => {
+    // Prevent click from bubbling up
+    evt.stopPropagation()
+    if (highlight.includes(entry)) setHighlight([...highlight].filter((item) => item !== entry))
+    else setHighlight([...highlight, entry])
+  }
+  const clearHighlight = () => setHighlight([])
+
   const renderProps = pattern.getRenderProps()
   const output = (
     <>
+      <InspectFilter {...{ renderProps, highlight, toggleHighlight, clearHighlight }} />
       <DraftErrorHandler {...{ failure, errors }} />
       <ZoomablePattern
         renderProps={renderProps}
@@ -69,7 +84,7 @@ export const InspectView = ({ Design, state, update, config }) => {
       >
         <Xray
           renderProps={renderProps}
-          drillProps={{ info }}
+          drillProps={{ info, highlight }}
           className={`freesewing pattern w-full ${state.ui?.rotate ? '-rotate-90' : ''}`}
           strings={strings}
         />
@@ -79,4 +94,99 @@ export const InspectView = ({ Design, state, update, config }) => {
   )
 
   return <PatternLayout {...{ update, Design, output, state, pattern, config, strings }} />
+}
+
+const colors = {
+  point: 'btn-primary',
+  path: 'btn-secondary',
+  snippet: 'btn-info',
+  other: 'btn-accent',
+}
+const getColorIcon = (entry, small) => {
+  let color = 'btn-accent'
+  let icon = small ? <IncludeIcon className="w-3 h-3" /> : <IncludeIcon />
+  if (entry.includes('.points.')) {
+    color = 'btn-primary'
+    icon = small ? <BulletIcon className="w-3 h-3" /> : <BulletIcon />
+  } else if (entry.includes('.paths.')) {
+    color = 'btn-path'
+    icon = small ? <ScaleIcon className="w-3 h-3" /> : <ScaleIcon />
+  } else if (entry.includes('.snippets.')) {
+    color = 'btn-info'
+    icon = small ? <KioskIcon className="w-3 h-3" /> : <KioskIcon />
+  }
+
+  return [color, icon]
+}
+
+const InspectFilter = ({ renderProps, highlight, toggleHighlight, clearHighlight }) => {
+  const [filter, setFilter] = useState('')
+
+  const list = []
+  for (const stack of Object.values(renderProps.stacks)) {
+    list.push(`${stack.name}`)
+    for (const part of stack.parts) {
+      for (const [name, point] of Object.entries(part.points)) {
+        list.push(`${stack.name}.points.${name}`)
+      }
+      for (const [name, path] of Object.entries(part.paths)) {
+        list.push(`${stack.name}.paths.${name}`)
+      }
+      for (const [name, snippet] of Object.entries(part.snippets)) {
+        list.push(`${stack.name}.snippets.${name}`)
+      }
+    }
+  }
+
+  const filtered = filter
+    ? list.filter((entry) => entry.toLowerCase().includes(filter.toLowerCase())).sort()
+    : list.sort()
+
+  return (
+    <div className="relative">
+      <FilterInput
+        {...{ filter, setFilter }}
+        placeholder="Filter points or paths"
+        hitCount={filter ? filtered.length : false}
+      />
+      {filter ? (
+        <ul
+          className="absolute top-12 left-2 bg-base-100/90 z-20 w-full"
+          onClick={() => setFilter('')}
+        >
+          {filtered.map((entry) => {
+            const [color, icon] = getColorIcon(entry)
+            return (
+              <li key={entry} className="py-0.5">
+                <button
+                  className={`btn btn-sm ${color} ${highlight.includes(entry) ? 'btn-outline' : ''}`}
+                  onClick={(evt) => toggleHighlight(entry, evt)}
+                >
+                  {icon} {entry}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      ) : null}
+      <div className="flex flex-row flex-wrap items-center gap-1">
+        {highlight.map((entry, i) => (
+          <button
+            className={`btn btn-xs btn-outline btn-secondary text-base-content hover:text-error-content hover:border-error hover:btn-error`}
+            style={{
+              border: `2px solid var(--pattern-color-${i})`,
+            }}
+            onClick={(evt) => toggleHighlight(entry, evt)}
+          >
+            {getColorIcon(entry, 1)[1]} {entry}
+          </button>
+        ))}
+        {highlight.length > 1 ? (
+          <button className="btn btn-xs btn-error" onClick={clearHighlight}>
+            Clear all
+          </button>
+        ) : null}
+      </div>
+    </div>
+  )
 }
