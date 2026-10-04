@@ -109,6 +109,7 @@ packageJson:
       "./components/Patrons": "./components/Patrons/index.jsx"
       "./components/Popout": "./components/Popout/index.jsx"
       "./components/Profile": "./components/Profile/index.jsx"
+      "./components/Robot": "./components/Robot/index.jsx"
       "./components/Role": "./components/Role/index.jsx"
       "./components/Set": "./components/Set/index.jsx"
       "./components/SignIn": "./components/SignIn/index.jsx"
