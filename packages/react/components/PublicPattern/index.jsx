@@ -15,6 +15,7 @@ import { CloneIcon, FreeSewingIcon, ShowcaseIcon } from '@freesewing/react/compo
 import { TimeAgo } from '@freesewing/react/components/Time'
 import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { KeyVal } from '@freesewing/react/components/KeyVal'
+import { Uuid } from '@freesewing/react/components/Uuid'
 import { BadgeLink, PatternCard } from '@freesewing/react/components/Account'
 
 /**
@@ -100,7 +101,7 @@ const PatternHeader = ({ pattern, Link, account, setModal, clone, backend }) => 
   <>
     <h2>{pattern.name}</h2>
     <div className="flex flex-row flex-wrap gap-2 text-sm items-center mb-2">
-      <KeyVal k="UUID" val={pattern.uuid} color="secondary" />
+      <Uuid uuid={pattern.uuid} />
       <KeyVal
         k="Created"
         val={<TimeAgo iso={new Date(pattern.createdAt).toISOString()} />}
