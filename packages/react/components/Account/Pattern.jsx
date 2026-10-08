@@ -333,11 +333,13 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
       <KeyVal
         k="Created"
         val={<TimeAgo iso={new Date(pattern.createdAt).toISOString()} />}
+        copyVal={new Date(pattern.createdAt).toISOString()}
         color="secondary"
       />
       <KeyVal
         k="Updated"
         val={<TimeAgo iso={new Date(pattern.updatedAt).toISOString()} />}
+        copyVal={new Date(pattern.updatedAt).toISOString()}
         color="secondary"
       />
       <KeyVal k="Public" val={pattern.public ? 'yes' : 'no'} color="secondary" />
@@ -368,22 +370,13 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
           <ShowcaseIcon />
           Show Image
         </button>
-        {account.control > 3 ? (
-          <button
-            onClick={() => togglePublic()}
-            className={`btn btn-${pattern.public ? 'error' : 'success'} btn-outline ${horFlexClasses} hover:text-${pattern.public ? 'error' : 'success'}-content`}
-          >
-            {pattern.public ? <BoolNoIcon /> : <BoolYesIcon />}
-            Make pattern {pattern.public ? 'private' : 'public'}
-          </button>
-        ) : null}
         {pattern.userId === account.id && (
           <>
             <Link
               href={patternUrlFromState(pattern, true)}
-              className={`btn btn-primary btn-outline ${horFlexClasses}`}
+              className={`btn btn-primary ${horFlexClasses}`}
             >
-              <FreeSewingIcon /> Update Pattern
+              <FreeSewingIcon /> View Pattern
             </Link>
             <button className={`btn btn-primary btn-outline ${horFlexClasses}`} onClick={clone}>
               <CloneIcon /> Clone Pattern
@@ -391,6 +384,15 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
             <button onClick={() => setEdit(true)} className={`btn btn-primary ${horFlexClasses}`}>
               <EditIcon /> Edit Pattern Metadata
             </button>
+            {account.control > 3 ? (
+              <button
+                onClick={() => togglePublic()}
+                className={`btn btn-${pattern.public ? 'error' : 'success'} btn-outline ${horFlexClasses} hover:text-${pattern.public ? 'error' : 'success'}-content`}
+              >
+                {pattern.public ? <BoolNoIcon /> : <BoolYesIcon />}
+                Make pattern {pattern.public ? 'private' : 'public'}
+              </button>
+            ) : null}
           </>
         )}
       </div>

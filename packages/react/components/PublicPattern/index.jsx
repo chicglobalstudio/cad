@@ -104,11 +104,13 @@ const PatternHeader = ({ pattern, Link, account, setModal, clone, backend }) => 
       <KeyVal
         k="Created"
         val={<TimeAgo iso={new Date(pattern.createdAt).toISOString()} />}
+        copyVal={new Date(pattern.createdAt).toISOString()}
         color="secondary"
       />
       <KeyVal
         k="Updated"
         val={<TimeAgo iso={new Date(pattern.updatedAt).toISOString()} />}
+        copyVal={new Date(pattern.updatedAt).toISOString()}
         color="secondary"
       />
     </div>
