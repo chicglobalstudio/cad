@@ -768,8 +768,6 @@ export function validateTld(email) {
  * @param {string} text - The text to copy to the clipboard
  */
 export function copyToClipboard(text) {
-  const textToCopy = text
-
   /*
    * This is only available in a secure browser context
    * So when we are running a localhost dev instance,
