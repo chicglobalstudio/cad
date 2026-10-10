@@ -1,6 +1,5 @@
 // Dependencies
 import postAuthors from 'prebuild/authors.json' with { type: 'json' }
-//import { imageStaticUrl } from '@freesewing/utils'
 // Components
 import { TimeAgo } from '@freesewing/react/components/Time'
 import { Link } from 'components/Link'
@@ -17,14 +16,10 @@ export const PostByline = ({ post = {}, noLinks = false }) => {
     i++
     by.push(
       noLinks ? (
-        <b key={authorId}>{author.username}</b>
+        <b key={authorId}>{author}</b>
       ) : (
-        <Link
-          key={authorId}
-          href={`/users/${authorId}`}
-          title={`Show the profile of ${author.username}`}
-        >
-          {author.username}
+        <Link key={authorId} href={`/users/${authorId}`} title={`Show the profile of ${author}`}>
+          {author}
         </Link>
       )
     )
