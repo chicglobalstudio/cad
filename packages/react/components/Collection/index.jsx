@@ -52,7 +52,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
 
   // State
   const [filter, setFilter] = useCollectionFilter()
-  const [showFilters, setShowFilters] = useState(true)
+  const [showFilters, setShowFilters] = useState(false)
 
   /*
    * Apply filter
@@ -91,32 +91,32 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
 
   return (
     <>
-      <div className="max-w-7xl m-auto" data-component="Collection/Collection">
-        <div className="flex flex-row flex-wrap gap-1 justify-center font-medium mb-2">
-          {Object.keys(filtered)
-            .sort()
-            .map((d) =>
-              onClick ? (
-                <button
-                  key={d}
-                  onClick={() => onClick(d)}
-                  className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary bg-transparent border-0 font-medium p-0 text-base hover:cursor-pointer"
-                >
-                  {d}
-                </button>
-              ) : (
-                <Link
-                  key={d}
-                  href={linkBuilders[linkTo](d)}
-                  className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary"
-                >
-                  {d}
-                </Link>
-              )
-            )}
-        </div>
+      <div className="max-w-7xl m-auto">
         {showFilters ? (
           <>
+            <div className="flex flex-row flex-wrap gap-1 justify-center font-medium mb-2">
+              {Object.keys(filtered)
+                .sort()
+                .map((d) =>
+                  onClick ? (
+                    <button
+                      key={d}
+                      onClick={() => onClick(d)}
+                      className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary bg-transparent border-0 font-medium p-0 text-base hover:cursor-pointer"
+                    >
+                      {d}
+                    </button>
+                  ) : (
+                    <Link
+                      key={d}
+                      href={linkBuilders[linkTo](d)}
+                      className="text-primary decoration-2 underline capitalize hover:decoration-4 hover:text-primary"
+                    >
+                      {d}
+                    </Link>
+                  )
+                )}
+            </div>
             <h6 className="text-center mb-0 mt-4">
               Filtered Designs ({Object.keys(filtered).length}/{collection.length})
             </h6>
@@ -206,7 +206,7 @@ export const Collection = ({ Link = false, linkTo = 'about', editor = false, onC
         )}
       </div>
       <div
-        className={`grid grid-cols-2 gap-2 mt-4 justify-center sm:grid-cols-3 md:grid-cols-4 ${editor ? 'lg:grid-cols-6 2xl:grid-cols-12' : ''} mb-8`}
+        className={`grid grid-cols-2 gap-1 mt-4 justify-center sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8 mb-8`}
       >
         {Object.keys(filtered)
           .sort()
@@ -243,7 +243,7 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
       style={bg}
     >
       <h5
-        className={`text-center py-2 px-4 rounded-t m-0 group-hover:no-underline group-hover:bg-primary/80 group-hover:text-primary-content
+        className={`text-center font-bold text-sm py-2 px-2 rounded-t m-0 group-hover:no-underline group-hover:bg-primary/80 group-hover:text-primary-content
       ${lineDrawing ? '' : 'bg-neutral/80'}`}
       >
         <span className={lineDrawing ? 'text-base-100-content' : 'text-neutral-content'}>
@@ -257,12 +257,6 @@ const DesignCard = ({ name, lineDrawing = false, linkTo, Link, onClick }) => {
       ) : (
         <span />
       )}
-      <div
-        className={`flex flex-row items-center justify-center py-1 px-2 rounded-b m-0
-      ${lineDrawing ? '' : `text-neutral-content`}`}
-      >
-        <Difficulty score={about[name].difficulty} className="group-hover:text-primary" />
-      </div>
     </div>
   )
 
