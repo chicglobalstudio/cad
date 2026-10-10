@@ -27,6 +27,7 @@ const pages = [
   `const SignupPage = page(() => import('pages/signup.jsx'))`,
   `// Confirmation pages`,
   `const SigninConfirmationPage = page(() => import('pages/confirm/signin.jsx'))`,
+  `const SignupConfirmationPage = page(() => import('pages/confirm/signup.jsx'))`,
   `// Index pages for posts of various types`,
   `const BlogPage = page(() => import('pages/blog.jsx'))`,
   `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
@@ -59,6 +60,7 @@ const routes = [
   `<Route path="/account/data/sets/set" element={<AccountMsetPage />} />`,
   `<Route path="/account/data/patterns/pattern" element={<AccountPatternPage />} />`,
   `<Route path="/confirm/signin" element={<SigninConfirmationPage />} />`,
+  `<Route path="/confirm/signup" element={<SignupConfirmationPage />} />`,
   `<Route path="/pattern" element={<PublicPatternPage />} />`,
   `<Route path="/users" element={<UserProfilePage />} />`,
 
