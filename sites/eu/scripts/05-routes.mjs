@@ -22,20 +22,31 @@ const pages = [
   `const ThemePage = page(() => import('pages/theme.jsx'))`,
   `const SitemapPage = page(() => import('pages/sitemap.jsx'))`,
   `const NotFoundPage = page(() => import('pages/404.jsx'))`,
+
   `// Login, Signin, and oauth flow pages`,
   `const SigninPage = page(() => import('pages/signin.jsx'))`,
   `const SignupPage = page(() => import('pages/signup.jsx'))`,
+
   `// Confirmation pages`,
   `const SigninConfirmationPage = page(() => import('pages/confirm/signin.jsx'))`,
   `const SignupConfirmationPage = page(() => import('pages/confirm/signup.jsx'))`,
+
+  `// Welcome pages`,
+  `const WelcomePage = page(() => import('pages/welcome/index.jsx'))`,
+  `const WelcomeNewsletterPage = page(() => import('pages/welcome/newsletter.jsx'))`,
+  `const WelcomeUnitsPage = page(() => import('pages/welcome/units.jsx'))`,
+  `const WelcomeComparePage = page(() => import('pages/welcome/compare.jsx'))`,
+  `const WelcomeUsernamePage = page(() => import('pages/welcome/username.jsx'))`,
+
   `// Index pages for posts of various types`,
   `const BlogPage = page(() => import('pages/blog.jsx'))`,
   `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
   `const ShowcaseTagPage = page(() => import('pages/showcasetag.jsx'))`,
   `const NewsletterPage = page(() => import('pages/newsletter.jsx'))`,
-  '',
+
   `// Designs`,
   `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
+
   `// Dynamic URL pages`,
   `const AccountMsetPage = page(() => import('pages/account/data/sets/__uuid.jsx'))`,
   `const AccountPatternPage = page(() => import('pages/account/data/patterns/__uuid.jsx'))`,
@@ -71,6 +82,13 @@ const routes = [
   `<Route path="/curated-sets/:uuid" element={<CuratedSetPage />} />`,
   `<Route path="/patterns/:uuid" element={<PublicPatternPage />} />`,
   `<Route path="/users/:uuid" element={<UserProfilePage />} />`,
+
+  `{/* Welcome pages */}`,
+  `<Route path="/welcome" element={<WelcomePage />} />`,
+  `<Route path="/welcome/newsletter" element={<WelcomeNewsletterPage />} />`,
+  `<Route path="/welcome/units" element={<WelcomeUnitsPage />} />`,
+  `<Route path="/welcome/compare" element={<WelcomeComparePage />} />`,
+  `<Route path="/welcome/username" element={<WelcomeUsernamePage />} />`,
 
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,

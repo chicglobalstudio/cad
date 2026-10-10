@@ -34,7 +34,7 @@ const strings = {
  * @params {bool} [props.welcome = false] - Set to true to render the welcome/onboarding view
  * @returns {JSX.Element}
  */
-export const Compare = ({ welcome = false }) => {
+export const Compare = ({ welcome = false, Link }) => {
   // Hooks
   const { account, setAccount } = useAccount()
   const backend = useBackend()
@@ -90,7 +90,7 @@ export const Compare = ({ welcome = false }) => {
       />
       {welcome ? (
         <>
-          <IconButton href={nextHref} className="mt-4">
+          <IconButton href={nextHref} className="btn btn-primary mt-4" Link={Link}>
             <RightIcon stroke={3} /> Continue
           </IconButton>
           {welcomeSteps[account?.control].length > 0 ? (

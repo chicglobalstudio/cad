@@ -1,15 +1,20 @@
-import React from 'react'
+import { PageWrapper, SplashLayout } from 'components/Layout'
 import { RoleBlock } from '@freesewing/react/components/Role'
 import { Control } from '@freesewing/react/components/Account'
+import { Link } from 'components/Link'
 
 export default function WelcomeStartPage() {
   return (
-    <div className="tw:text-base-content tw:max-w-prose tw:mx-auto tw:my-8 tw:px-4">
-      <h1>Welcome</h1>
-      <p>We will ask you a few questions to set up your account. This won&apos;t take long.</p>
-      <RoleBlock role="user">
-        <Control welcome />
-      </RoleBlock>
-    </div>
+    <PageWrapper wide layout={SplashLayout} withoutContentWrapper title="Welcome">
+      <div className="flex flex-col items-center text-base-content px-4 py-12 prose">
+        <div className="max-w-2xl w-full">
+          <h1>Welcome</h1>
+          <p>We will ask you a few questions to set up your account. This won&apos;t take long.</p>
+          <RoleBlock role="user">
+            <Control welcome Link={Link} />
+          </RoleBlock>
+        </div>
+      </div>
+    </PageWrapper>
   )
 }

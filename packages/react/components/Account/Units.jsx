@@ -20,7 +20,7 @@ import { WelcomeIcons } from './shared.jsx'
  * @param {bool} [props.welcome = false] - Set to true to render the welcome/onboarding view
  * @returns {JSX.Element}
  */
-export const Units = ({ welcome = false }) => {
+export const Units = ({ welcome = false, Link }) => {
   // Hooks
   const { account, setAccount } = useAccount()
   const { setLoadingStatus } = useContext(LoadingStatusContext)
@@ -73,7 +73,7 @@ export const Units = ({ welcome = false }) => {
       />
       {welcome ? (
         <>
-          <IconButton href={nextHref} className="mt-4">
+          <IconButton href={nextHref} className="mt-4 btn btn-primary" Link={Link}>
             <RightIcon stroke={3} /> Continue
           </IconButton>
           {welcomeSteps[account?.control].length > 0 ? (

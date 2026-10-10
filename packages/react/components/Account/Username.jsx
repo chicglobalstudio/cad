@@ -84,7 +84,7 @@ export const Username = ({ welcome = false, Link = false }) => {
       <p className="text-right">
         <button
           disabled={!available}
-          className="btn btn-primary w-full lg:w-auto mt-8"
+          className="btn btn-secondary w-full lg:w-auto mt-8"
           onClick={save}
         >
           <SaveIcon /> Save Username
@@ -93,7 +93,7 @@ export const Username = ({ welcome = false, Link = false }) => {
 
       {welcome ? (
         <>
-          <IconButton href={nextHref} className="mt-4">
+          <IconButton href={nextHref} className="btn btn-primary mt-4" Link={Link}>
             <RightIcon stroke={3} /> Continue
           </IconButton>
           {welcomeSteps[account.control].length > 0 ? (
