@@ -61,7 +61,7 @@ export const SignUp = ({ embed = false, Link = false }) => {
     if (status === 201 && body.result === 'created') setResult('success')
     else if (status === 429) {
       setModal(
-        <ModalWrapper bg="base-100 lg:bg-base-300">
+        <ModalWrapper bg="bg-base-100 lg:bg-base-300">
           <div className="bg-base-100 rounded-lg p-4 lg:px-8 max-w-xl">
             <h3>Your sign up request was rate limited</h3>
             <p className="text-lg">
@@ -87,7 +87,7 @@ export const SignUp = ({ embed = false, Link = false }) => {
       )
     } else {
       setModal(
-        <ModalWrapper bg="base-100 lg:bg-base-300">
+        <ModalWrapper bg="bg-base-100 lg:bg-base-300">
           <div className="bg-base-100 rounded-lg p-4 lg:px-8 max-w-xl lg:shadow-lg">
             <h3>An error occured while trying to process your request</h3>
             <p className="text-lg">

@@ -18,8 +18,7 @@ const slideClasses = {
  * @param {string} [props.flex = row] - Flexbox direction (row or col)
  * @param {string} [props.justify = center] - Flexbox justify value
  * @param {string} [props.items = center] - Flexbox items value
- * @param {string} [props.bg = neutral] - Background color (one of the DaisyUI named colors)
- * @param {string} [props.bgOpacity = 70] - Background opacity
+ * @param {string} [props.bg = neutral] - Background classes
  * @param {bool} [props.bare = false] - Set true to not handle layout within the wrapper
  * @param {bool} [keepOpenOnClick = false] - Set to true to prevent a click in the modal content from closing the modal
  * @param {string} [slideFrom = left] - Direction to slide in from on mobile
@@ -32,8 +31,7 @@ export const ModalWrapper = ({
   flex = 'row',
   justify = 'center',
   items = 'center',
-  bg = 'neutral',
-  bgOpacity = '70',
+  bg = 'bg-neutral/70',
   bare = false,
   keepOpenOnClick = false,
   slideFrom = 'left',
@@ -72,7 +70,7 @@ export const ModalWrapper = ({
     <div
       className={`fixed top-0 left-0 m-0 p-0 shadow w-full h-screen
         transform-all duration-150 ${animation}
-        bg-${bg}/${bgOpacity} hover:cursor-pointer
+        ${bg} hover:cursor-pointer
         flex flex-${flex} justify-${justify} items-${items} lg:p-12 backdrop-blur-md`}
       onClick={close}
       style={{ zIndex: 250 }}
