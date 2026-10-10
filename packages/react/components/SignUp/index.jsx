@@ -77,7 +77,7 @@ export const SignUp = ({ embed = false, Link = false }) => {
               bots and abuse.
             </p>
             <div className="flex flex-row gap-4 items-center justify-center p-8 flex-wrap">
-              <IconButton onClick={() => setResult(false)}>
+              <IconButton onClick={() => setResult(false)} Link={Link}>
                 <LeftIcon />
                 Back
               </IconButton>
@@ -98,11 +98,11 @@ export const SignUp = ({ embed = false, Link = false }) => {
               Feel free to try again, or reach out to support so we can assist you.
             </p>
             <div className="flex flex-row gap-4 items-center justify-center p-8 flex-wrap">
-              <IconButton onClick={() => setResult(false)}>
+              <IconButton onClick={() => setResult(false)} Link={Link}>
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="btn-outline">
+              <IconButton href="/support" className="btn-outline" Link={Link}>
                 <HelpIcon />
                 Contact support
               </IconButton>
@@ -136,11 +136,11 @@ export const SignUp = ({ embed = false, Link = false }) => {
           <>
             <EmailHelp type="signup" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-8">
-              <IconButton onClick={() => setResult(false)}>
+              <IconButton onClick={() => setResult(false)} Link={Link}>
                 <LeftIcon />
                 Back
               </IconButton>
-              <IconButton href="/support" className="btn-outline">
+              <IconButton href="/support" className="btn btn-primary btn-outline" Link={Link}>
                 <HelpIcon />
                 Contact support
               </IconButton>

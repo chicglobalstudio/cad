@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react'
 import { copyToClipboard } from '@freesewing/utils'
 import { CopyIcon, OkIcon } from '@freesewing/react/components/Icon'
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
+import { Link as GenericLink } from '@freesewing/react/components/Link'
 
 const handleCopied = (content, setCopied, setLoadingStatus, label, handler = false) => {
   copyToClipboard(content)
@@ -82,31 +83,36 @@ export const CopyToClipboardButton = ({
 export const IconButton = ({
   btnProps = {},
   children = [],
-  className = '',
-  color = 'primary',
+  className = 'btn btn-primary',
   href = false,
   onClick = false,
   title = '',
+  Link = GenericLink,
 }) => {
   const allProps = {
-    className: `btn btn-${color} hover:text-${color}-content ${className}`,
+    className,
     title: title,
     ...btnProps,
   }
   if (onClick) allProps.onClick = onClick
   else if (href) allProps.href = href
+  const inner = (
+    <div className="flex flex-row flex-wrap gap-2 lg:gap-6 items-center grow justify-between w-full md:w-auto">
+      {children}
+    </div>
+  )
 
   return onClick ? (
-    <button {...allProps}>
-      <div className={`text-${color}-content ${staticLinkClasses}`}>{children}</div>
+    <button title={title} {...allProps}>
+      {inner}
     </button>
   ) : (
-    <a {...allProps}>
-      <div className={`text-${color}-content ${staticLinkClasses}`}>{children}</div>
-    </a>
+    <Link title={title} {...allProps}>
+      {inner}
+    </Link>
   )
 }
 
 const staticLinkClasses =
   'flex flex-row gap-2 lg:gap-6 items-center grow ' +
-  'justify-between w-full md:w-auto btn hover:no-underline capitalize'
+  'justify-between w-full md:w-auto hover:no-underline capitalize'
