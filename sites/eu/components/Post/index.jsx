@@ -7,11 +7,10 @@ import { Link } from 'components/Link'
 // This uuid represents an anonymous user (or when we have no author info)
 export const PostByline = ({ post = {}, noLinks = false }) => {
   const { authors = ['f2076abd-c81e-4844-a292-adbd1ca80270'], date = '2026-06-06' } = post
-
   const by = []
   let i = 1
   for (const authorId of Array.isArray(authors) ? authors : [authors]) {
-    const author = postAuthors[authorId.toString()] || { username: 'FIXME', uuid: 'none' }
+    const author = postAuthors[authorId.toString()] || 'FIXME'
     if (i % 2 === 0) by.push(<span> and </span>)
     i++
     by.push(
