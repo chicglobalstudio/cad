@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react'
 import { defaultComponents as patternComponents } from '@freesewing/react/components/Pattern'
+import { StackXray } from './stack.jsx'
 import { PointXray } from './point.jsx'
 import { PathXray } from './path.jsx'
 
@@ -10,6 +11,7 @@ import { PathXray } from './path.jsx'
  * @constant
  */
 const defaultComponents = {
+  Stack: StackXray,
   Point: PointXray,
   Path: PathXray,
 }
