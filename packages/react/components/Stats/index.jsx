@@ -58,7 +58,6 @@ export const Stats = ({ Link = false }) => {
   useEffect(() => {
     getStats(backend, setStats, setError)
   }, [])
-  console.log(stats)
 
   if (!stats)
     return (
@@ -67,7 +66,6 @@ export const Stats = ({ Link = false }) => {
       </div>
     )
 
-  /*
   const designTop = orderBy(
     Object.entries(stats.designs).map(([design, count]) => ({ design, count })),
     'count',
@@ -76,6 +74,7 @@ export const Stats = ({ Link = false }) => {
 
   const optionD = clone(option)
   optionD.title.text = 'Top 50 FreeSewing Designs'
+  optionD.title.textStyle = { color: 'currentColor' }
   optionD.xAxis = {
     type: 'category',
     data: designTop.map((entry) => entry.design),
@@ -88,28 +87,12 @@ export const Stats = ({ Link = false }) => {
     },
   ]
 
-  const optionU = clone(option)
-  optionU.title.text = 'Top 25 FreeSewing Users'
-  optionU.xAxis = {
-    type: 'category',
-    data: stats.topUsers.map((user) => user.username),
-    name: 'User',
-  }
-  optionU.series = [
-    {
-      data: stats.topUsers.map((user) => user.calls),
-      type: 'bar',
-    },
-  ]
-
   if (error)
     return (
       <Popout type="error" title="Something went wrong" compact>
         This is unexpected. You may want to report this.
       </Popout>
     )
-    */
-  return <pre>{JSON.stringify(stats, null, 2)}</pre>
 
   return (
     <>
@@ -124,24 +107,7 @@ export const Stats = ({ Link = false }) => {
           <Stat title="JWT Calls" value={stats.activity.jwt} desc="Total Number Seen" />
           <Stat title="API Key Calls" value={stats.activity.key} desc="Total Number Seen" />
         </div>
-        <h2>Top Users</h2>
-        <ChartWrapper option={optionU} />
-        <small className="ml-4 py-1 opacity-80">
-          <b>Note:</b> Ordered by JWT calls made to the FreeSewing backend
-        </small>
-        <div className="max-h-96 overflow-scroll">
-          <ol className="list list-inside list-decimal ml-4">
-            {stats.topUsers.map((u) => (
-              <li key={u.id}>
-                <Link href={`/users/?id=${u.id}`} className={linkClasses}>
-                  {u.username}
-                </Link>
-                : {formatNumber(u.calls)}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <h2>Top Designs</h2>
+        <h2 className="prose">Top Designs</h2>
         <ChartWrapper option={optionD} />
         <small className="ml-4 py-1 opacity-80">
           <b>Note:</b> Ordered by patterns stored in the FreeSewing backend
