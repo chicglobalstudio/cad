@@ -85,11 +85,8 @@ export const MeasurementsView = ({
     update.notifySuccess(
       <div className="flex flex-row items-center justify-between w-full flex-wrap gap-2">
         <span>Measurements loaded</span>
-        <button
-          className="btn btn-success btn-outline border-white"
-          onClick={() => update.view('draft')}
-        >
-          <span className="text-white">Load Draft View</span>
+        <button className="btn btn-neutral" onClick={() => update.view('draft')}>
+          Load Draft View
         </button>
       </div>
     )
@@ -250,11 +247,8 @@ async function loadPublicMeasurementsSet(id, backend, loadMeasurements, update) 
     update.notifySuccess(
       <div className="flex flex-row items-center justify-between w-full flex-wrap gap-2">
         <span>Measurements set loaded</span>
-        <button
-          className="btn btn-success btn-outline border-white"
-          onClick={() => update.view('draft')}
-        >
-          <span className="text-white">Load Draft View</span>
+        <button className="btn btn-neutral" onClick={() => update.view('draft')}>
+          Load Draft View
         </button>
       </div>
     )
