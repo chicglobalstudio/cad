@@ -26,27 +26,29 @@ export const SubscriberAdministration = () => {
   const [q, setQ] = useState()
   const [hits, setHits] = useState([])
   const backend = useBackend()
+  const { setLoadingStatus } = useContext(LoadingStatusContext)
 
   const loadSubscribers = async () => {
+    setLoadingStatus([true, 'Loading subscribers. This will take a while...'])
     const [status, body] = await backend.adminLoadSubscribers()
-    if (status === 200 && body.subscribers) setSubscribers(body.subscribers)
+    if (status === 200 && body.subscribers) {
+      setSubscribers(body.subscribers)
+      setLoadingStatus([true, `Subscribers loaded`, true, true])
+    } else setLoadingStatus([true, 'An error occured', true, false])
   }
 
   const search = async () => {
     if (!subscribers) await loadSubscribers()
-    const found = []
-    for (const lang in subscribers) {
-      found.push(
-        ...subscribers[lang]
-          .filter((sub) => sub.email.toLowerCase().includes(q.toLowerCase()))
-          .map((sub) => ({ ...sub, lang }))
+    setHits(
+      subscribers.filter(
+        (sub) =>
+          sub.email.toLowerCase().includes(q.toLowerCase()) || sub.uuid.includes(q.toLowerCase)
       )
-    }
-    setHits(found)
+    )
   }
 
-  const unsubscribe = async (ehash) => {
-    await backend.newsletterUnsubscribe(ehash)
+  const unsubscribe = async (uuid) => {
+    await backend.newsletterUnsubscribe(uuid)
     await loadSubscribers()
     await search()
   }
@@ -54,7 +56,7 @@ export const SubscriberAdministration = () => {
   return (
     <>
       {subscribers ? (
-        <>
+        <div className="prose">
           <h5>Search subscribers</h5>
           <div className="flex flex-row gap-2 items-center">
             <input
@@ -73,7 +75,7 @@ export const SubscriberAdministration = () => {
             <thead>
               <tr>
                 <th className="text-right">Email</th>
-                <th className="w-12">Language</th>
+                <th className="">UUID</th>
                 <th>Unsubscribe</th>
               </tr>
             </thead>
@@ -83,9 +85,12 @@ export const SubscriberAdministration = () => {
                   <td className="text-right">
                     <b>{hit.email}</b>
                   </td>
-                  <td className="w-12">{hit.lang.toUpperCase()}</td>
+                  <td className="w-12">{hit.uuid}</td>
                   <td className="w-full">
-                    <button className="btn btn-link" onClick={() => unsubscribe(hit.ehash)}>
+                    <button
+                      className="btn btn-primary btn-outline btn-sm"
+                      onClick={() => unsubscribe(hit.uuid)}
+                    >
                       Unsubscribe
                     </button>
                   </td>
@@ -93,7 +98,7 @@ export const SubscriberAdministration = () => {
               ))}
             </tbody>
           </table>
-        </>
+        </div>
       ) : (
         <button className="btn btn-primary btn-lg" onClick={loadSubscribers}>
           Load Subscribers
@@ -221,6 +226,20 @@ const User = ({ user, Link }) => {
     } else setLoadingStatus([true, 'An error occured', true, false])
   }
 
+  /*
+   * Make user an author
+   */
+  const changeAuthorStatus = async (author = false) => {
+    setLoadingStatus([true, 'Contacting backend'])
+    const [status, body] = await backend.adminUpdateUser({
+      id: user.uuid,
+      data: { author },
+    })
+    if (status === 200 && body.result === 'success') {
+      setLoadingStatus([true, `Author status ${author ? 'enabled' : 'disabled'}`, true, true])
+    } else setLoadingStatus([true, 'An error occured', true, false])
+  }
+
   return (
     <div className="flex flex-row w-full gap-4 my-2">
       <button
@@ -252,32 +271,57 @@ const User = ({ user, Link }) => {
             className="btn btn-primary btn-sm btn-outline"
             onClick={() =>
               setModal(
-                <ModalWrapper>
-                  <pre>{JSON.stringify(user, null, 2)}</pre>
+                <ModalWrapper keepOpenOnClick>
+                  <div className="prose">
+                    <h2>{user.username}</h2>
+                    <p>{user.uuid}</p>
+                    <h3>Actions</h3>
+                    <div className="flex flex-row flex-wrap items-center gap-2">
+                      <ImpersonateButton userId={user.uuid} />
+
+                      {user.author ? (
+                        <button
+                          className="btn btn-warning"
+                          onClick={() => changeAuthorStatus(false)}
+                        >
+                          Unmake Author
+                        </button>
+                      ) : (
+                        <button
+                          className="btn btn-success"
+                          onClick={() => changeAuthorStatus(true)}
+                        >
+                          Make Author
+                        </button>
+                      )}
+
+                      {user.mfaEnabled ? (
+                        <button className="btn btn-warning" onClick={disableMfa}>
+                          Disable MFA
+                        </button>
+                      ) : null}
+
+                      {user.consent < 1 ? (
+                        <button className="btn btn-warning" onClick={setConsent}>
+                          Grant Consent
+                        </button>
+                      ) : null}
+
+                      {user.status === -1 ? (
+                        <button className="btn btn-warning" onClick={unfreezeAccount}>
+                          Unfreeze Account
+                        </button>
+                      ) : null}
+                    </div>
+                    <h3>Data</h3>
+                    <pre>{JSON.stringify(user, null, 2)}</pre>
+                  </div>
                 </ModalWrapper>
               )
             }
           >
             Details
           </button>
-          <ImpersonateButton userId={user.uuid} />
-          {user.mfaEnabled ? (
-            <button className="btn btn-warning btn-sm" onClick={disableMfa}>
-              Disable MFA
-            </button>
-          ) : null}
-
-          {user.consent < 1 ? (
-            <button className="btn btn-warning btn-sm" onClick={setConsent}>
-              Grant Consent
-            </button>
-          ) : null}
-
-          {user.status === -1 ? (
-            <button className="btn btn-warning btn-sm" onClick={unfreezeAccount}>
-              Unfreeze Account
-            </button>
-          ) : null}
         </div>
       </div>
     </div>
@@ -301,7 +345,7 @@ const ImpersonateButton = ({ userId }) => {
   }
 
   return (
-    <button className="btn btn-primary btn-sm btn-outline" onClick={impersonateUser}>
+    <button className="btn btn-primary" onClick={impersonateUser}>
       Impersonate
     </button>
   )
