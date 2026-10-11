@@ -74,7 +74,7 @@ export const SignIn = ({ onSuccess = false, silent = false }) => {
       }
       checkSession()
     }
-    if (seenUser) {
+    if (seenUser && seenUser !== 'false') {
       setSeenBefore(seenUser)
       setUsername(seenUser)
     } else {
