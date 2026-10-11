@@ -74,6 +74,26 @@ describe(`Support tests`, () => {
       assert.equal(status, 403)
     })
 
+    it(`Should change the author status of a user account (${a})`, async () => {
+      const [status, data] = await api.patch(
+        `/admin/user/${store.altaccount.uuid}/${a}`,
+        { author: true },
+        auth[a]()
+      )
+      assert.equal(status, 200)
+      assert.equal(1, data.user.author)
+    })
+
+    it(`Should change the author status back of a user account (${a})`, async () => {
+      const [status, data] = await api.patch(
+        `/admin/user/${store.altaccount.uuid}/${a}`,
+        { author: false },
+        auth[a]()
+      )
+      assert.equal(status, 200)
+      assert.equal(0, data.user.author)
+    })
+
     it(`Should load update a user (change username back to original) (${a})`, async () => {
       const [status, data] = await api.patch(
         `/admin/user/${store.altaccount.uuid}/${a}`,

@@ -1491,6 +1491,7 @@ UserModel.prototype.asAccount = function () {
     status: this.record.status,
     username: this.record.username,
     lusername: this.record.lusername,
+    author: this.record.author,
   }
 }
 
@@ -1567,6 +1568,7 @@ UserModel.prototype.asAccountList = async function (list) {
       'updatedAt',
       'username',
       'lusername',
+      'author',
     ])
       clear[field] = record[field]
     clear.passwordType = JSON.parse(record.password).type

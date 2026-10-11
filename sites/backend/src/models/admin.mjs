@@ -135,6 +135,13 @@ AdminModel.prototype.updateUser = async function ({ params, body, user }) {
   }
 
   /*
+   * Update author status?
+   */
+  if (typeof body.author !== 'undefined' && [true, false].includes(body.author)) {
+    data.author = body.author ? true : false
+  }
+
+  /*
    * Update role?
    * Note that only admins can do this
    */
