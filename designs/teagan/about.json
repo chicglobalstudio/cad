@@ -1,9 +1,9 @@
 {
   "id": "teagan",
   "name": "Teagan T-shirt",
-  "code": "Joost De Cock",
+  "code": ["Joost De Cock", "Jam Jenkins"],
   "description": "A FreeSewing pattern for a T-shirt",
-  "design": "Joost De Cock",
+  "design": ["Joost De Cock", "Jam Jenkins"], 
   "difficulty": 2,
   "tags": [
     "tops"

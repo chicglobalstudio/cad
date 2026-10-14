@@ -11,6 +11,7 @@ import { rectangle } from './rectangle/index.mjs'
 import { sleeve } from './sleeve/index.mjs'
 import { topsleeve, undersleeve, twoPartSleeve } from './two-part-sleeve/index.mjs'
 import { threePartHood, hoodCenter, hoodSide } from './three-part-hood/index.mjs'
+import { crewneckCollar } from './collar/crewneck-collar.mjs'
 
 // Setup our new design
 const Library = new Design({
@@ -24,6 +25,7 @@ const Library = new Design({
     threePartHood,
     hoodCenter,
     hoodSide,
+    crewneckCollar,
   ],
 })
 
@@ -37,6 +39,7 @@ export {
   threePartHood,
   hoodCenter,
   hoodSide,
+  crewneckCollar,
   Library,
   i18n,
   rectangleI18n,

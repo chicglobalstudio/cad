@@ -1,7 +1,7 @@
 {
   "id": "toni",
-  "code": "Jonathan Haas",
-  "design": "Jonathan Haas",
+  "code": ["Jonathan Haas", "Jam Jenkins"],
+  "design": ["Jonathan Haas", "Jam Jenkins"],
   "description": "A FreeSewing pattern for a fitted top",
   "name": "Toni Top",
   "difficulty": 2,

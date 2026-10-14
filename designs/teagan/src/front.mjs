@@ -1,5 +1,6 @@
 import { base } from '@freesewing/brian'
 import { hidePresets, pctBasedOn } from '@freesewing/core'
+import { beamsIntersect } from '@freesewing/core'
 
 function teaganFront({
   complete,
@@ -88,12 +89,6 @@ function teaganFront({
     replace: { length: units(points.hps.dy(points.hem)) },
   })
 
-  // Store length of neck opening for finish
-  store.set(
-    'lengthFrontNeckOpening',
-    new Path().move(points.neck).curve(points.neckCp2, points.cfNeckCp1, points.cfNeck).length() * 2
-  )
-
   // Draw seamline
   if (options.fitWaist) {
     // Fix problem when length bonus becomes too small and the hem is above the hips
@@ -125,18 +120,75 @@ function teaganFront({
   }
   paths.hemBase = new Path().move(points.cfHem).line(points.hem).hide()
 
+  const cfShoulderIntersection = beamsIntersect(
+    points.shoulder,
+    points.neck,
+    points.cfHem,
+    points.cfNeck
+  )
+
   paths.saBase = new Path()
     .move(points.armhole)
     .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
     .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
     .line(points.neck)
-    .curve(points.neckCp2, points.cfNeckCp1, points.cfNeck)
-    .hide()
+
+  const distanceDifference =
+    points.neck.dist(cfShoulderIntersection) - points.cfNeck.dist(cfShoulderIntersection)
+  const span = points.cfNeck.angle(points.cfHem) - points.neck.angle(points.shoulder)
+  paths.necklineArc = new Path().move(points.neck)
+  if (!options.includeCollar) {
+    // use the neckline bend settings
+    paths.necklineArc = paths.necklineArc
+      .curve(points.neckCp2, points.cfNeckCp1, points.cfNeck)
+      .hide()
+  } else if (distanceDifference > 0) {
+    // collar is an arc, so use arcs
+    // draw a straight line from center front neck, then finish with an arc to neck
+    const arcCenter = cfShoulderIntersection.shiftTowards(
+      points.neck,
+      (points.cfNeck.y - cfShoulderIntersection.y - cfShoulderIntersection.dist(points.neck)) /
+        (Math.cos(((points.shoulder.angle(points.neck) - 90) * Math.PI) / 180.0) - 1)
+    )
+    paths.necklineArc = paths.necklineArc.circleSegment(span, arcCenter).line(points.cfNeck).hide()
+  } else {
+    // collar is an arc, so use arcs
+    // draw a straight line from neck, then finish with an arc to center front neck
+    const smallerRadius = points.cfNeck.y - cfShoulderIntersection.y
+    const largerRadius = points.neck.dist(cfShoulderIntersection)
+    const cfShoulderAngle = ((points.shoulder.angle(points.neck) - 90) / 180.0) * Math.PI
+    const straightLength =
+      (largerRadius - smallerRadius) /
+      (1.0 / Math.tan(cfShoulderAngle) - 1.0 / Math.sin(cfShoulderAngle))
+
+    const arcCenter = cfShoulderIntersection.shiftTowards(
+      points.cfNeck,
+      straightLength / Math.sin(cfShoulderAngle)
+    )
+    const neckShift = points.neck.shift(points.neck.angle(points.shoulder) - 90, straightLength)
+    paths.necklineArc = paths.necklineArc.line(neckShift).circleSegment(span, arcCenter).hide()
+  }
+
+  // Store length of neck opening for finish
+  store.set('lengthFrontNeckOpening', paths.necklineArc.length() * 2)
+  // we can't put the notches in until everything is complete, so register a callback
+  store.set('addCollarNotches', [
+    ...(store.get('addCollarNotches') ?? []),
+    () => {
+      const frontNecklineLength = store.get('lengthFrontNeckOpening')
+      const necklineLength = frontNecklineLength + store.get('lengthBackNeckOpening')
+      const quarterNotch = paths.necklineArc.reverse().shiftAlong(necklineLength / 4)
+      snippets.cfNeck = new Snippet('notch', points.cfNeck)
+      snippets.quarterNeck = new Snippet('notch', quarterNotch)
+    },
+  ])
+
   paths.seam = new Path()
     .move(points.cfHem)
     .join(paths.hemBase)
     .join(paths.sideSeam)
     .join(paths.saBase)
+    .join(paths.necklineArc)
     .line(points.cfHem)
     .close()
     .attr('class', 'fabric')
@@ -147,6 +199,7 @@ function teaganFront({
       .join(paths.hemBase.offset(sa * 3))
       .join(paths.sideSeam.offset(sa))
       .join(paths.saBase.offset(sa))
+      .join(paths.necklineArc.offset(sa))
       .line(points.cfNeck)
       .attr('class', 'fabric sa')
 
@@ -314,7 +367,12 @@ export const front = {
     hipsEase: { pct: 18, min: 8, max: 30, ...pctBasedOn('hips'), menu: 'fit' },
     necklineDepth: { pct: 25, min: 20, max: 40, menu: 'style' },
     necklineWidth: { pct: 30, min: 10, max: 50, menu: 'style' },
-    necklineBend: { pct: 30, min: 0, max: 70, menu: 'style' },
+    necklineBend: {
+      pct: 30,
+      min: 0,
+      max: 70,
+      menu: (_settings, mergedOptions) => (mergedOptions?.includeCollar ? false : 'style'),
+    },
   },
   draft: teaganFront,
 }

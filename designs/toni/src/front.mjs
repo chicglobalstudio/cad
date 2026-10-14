@@ -384,6 +384,8 @@ export const front = {
       )
       paths.raglanCollar = paths.frontCollar.split(points.raglanCollar)[1]
 
+      store.set('raglanCollarHalf', paths.raglanCollar.length())
+
       snippets.armholePitchNotch = new Snippet(
         'notch',
         paths.raglanFrontSplit.shiftAlong(store.get('library.sleeve.frontArmholeToArmholePitch'))
@@ -747,6 +749,23 @@ export const front = {
         snippets.armholePitchNotch.anchor.flipX()
       )
     }
+    store.set('addCollarNotches', [
+      ...(store.get('addCollarNotches') ?? []),
+      () => {
+        snippets.cfNeck = new Snippet('notch', paths.frontCollar.shiftFractionAlong(1.0))
+        const quarterLength =
+          (store.get('backNeckSeamLength') + store.get('frontNeckSeamLength')) / 2
+        points.quarterNotchPoint = paths.frontCollar.reverse().shiftAlong(quarterLength)
+
+        macro('mirror', {
+          clone: true,
+          mirror: [paths.center.start(), paths.center.end()],
+          points: ['quarterNotchPoint'],
+        })
+        snippets.quarterNeck = new Snippet('notch', points.quarterNotchPoint.clone())
+        snippets.mirroredQuarterNeck = new Snippet('notch', points.mirroredQuarterNotchPoint)
+      },
+    ])
 
     // Store length of the neck seam
     store.set('frontNeckSeamLength', paths.frontCollar.length())

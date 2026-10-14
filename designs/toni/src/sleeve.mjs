@@ -306,6 +306,15 @@ export const sleeve = {
     macro('title', { at: points.centerBiceps.translate(15 * scale, 0), nr: 3, title: 'sleeve' })
 
     // Notches
+    const raglanCollarHalf = store.get('raglanCollarHalf')
+    if (raglanCollarHalf) {
+      const quarterLength = (store.get('backNeckSeamLength') + store.get('frontNeckSeamLength')) / 2
+      snippets.quarter = new Snippet(
+        'notch',
+        paths.raglanFrontTop.shiftAlong(quarterLength - raglanCollarHalf)
+      )
+    }
+
     let stretch = 1 + options.sleevecapEase
     points.frontNotch = paths.sleevecap.shiftAlong(
       store.get('library.sleeve.frontArmholeToArmholePitch') * stretch

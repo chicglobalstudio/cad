@@ -35,12 +35,15 @@ function teaganBack({
   } else {
     paths.sideSeam = new Path().move(points.hem).curve_(points.waistCp2, points.armhole).hide()
   }
+  paths.necklineArc = new Path()
+    .move(points.neck)
+    .curve(points.neckCp2, points.cbNeckCp1, points.cbNeck)
+
   paths.saBase = new Path()
     .move(points.armhole)
     .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
     .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
-    .line(points.neck)
-    .curve(points.neckCp2, points.cbNeckCp1, points.cbNeck)
+    .join(paths.necklineArc)
     .hide()
   paths.seam = new Path()
     .move(points.cfHem)
@@ -80,18 +83,14 @@ function teaganBack({
     store.get('library.sleeve.backArmholeLength') / 2
   )
 
+  // Store length of neck opening for finish
+  store.set('lengthBackNeckOpening', 2 * paths.necklineArc.length())
+
   // Let the user know how long the neck opening is
   store.flag.info({
     msg: 'teagan:neckOpeningLength',
     replace: {
-      length: units(
-        store.get('lengthFrontNeckOpening') +
-          2 *
-            new Path()
-              .move(points.neck)
-              .curve(points.neckCp2, points.cbNeckCp1, points.cbNeck)
-              .length()
-      ),
+      length: units(store.get('lengthFrontNeckOpening') + store.get('lengthBackNeckOpening')),
     },
   })
 
@@ -117,6 +116,7 @@ function teaganBack({
 
   // Notches
   snippets.armholeNotch = new Snippet('bnotch', points.armholeNotchBack)
+  snippets.cfNeck = new Snippet('notch', paths.necklineArc.end())
 
   // Dimensions
   macro('vd', {

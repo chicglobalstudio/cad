@@ -1,0 +1,31 @@
+{
+  "t": "Library/Collar",
+  "d": "A collar from the library of FreeSewing design parts",
+  "p": {
+    "collar": "Collar"
+  },
+  "s": {
+  },
+  "o": {
+    "allowedSmallerThanNeck": {
+      "t": "Smaller neck allowance",
+      "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+    },
+    "collarSmaller": {
+      "t": "Collar reduction",
+      "d": "How much smaller the collar is than the neck opening."
+    },
+    "collarWidth": {
+      "t": "Collar width",
+      "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+    },
+    "headStretchFactor": {
+      "t": "Head stretch factor",
+      "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+    },
+    "includeCollar": {
+      "t": "Include collar",
+      "d": "Draft the collar and use standard neckline curves."
+    }
+  }
+}
