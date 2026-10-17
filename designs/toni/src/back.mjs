@@ -561,7 +561,7 @@ export const back = {
       )
     }
 
-    snippets.cfBack = new Snippet('notch', paths.backCollar.shiftFractionAlong(1.0))
+    snippets.cfBack = new Snippet('bnotch', paths.backCollar.shiftFractionAlong(1.0))
 
     // Store length of the neck seam
     store.set('backNeckSeamLength', paths.backCollar.length())

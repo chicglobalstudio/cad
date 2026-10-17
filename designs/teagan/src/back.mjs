@@ -116,7 +116,7 @@ function teaganBack({
 
   // Notches
   snippets.armholeNotch = new Snippet('bnotch', points.armholeNotchBack)
-  snippets.cfNeck = new Snippet('notch', paths.necklineArc.end())
+  snippets.cfNeck = new Snippet('bnotch', paths.necklineArc.end())
 
   // Dimensions
   macro('vd', {

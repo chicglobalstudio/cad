@@ -1,5 +1,6 @@
 import { Design } from '@freesewing/core'
 import about from '../about.json' with { type: 'json' }
+import { i18n as crewnecki18n } from '../i18n/collar-crewneck/index.mjs'
 import { i18n } from '../i18n/index.mjs'
 import { i18n as rectangleI18n } from '../i18n/rectangle/index.mjs'
 import { i18n as sleeveI18n } from '../i18n/sleeve/index.mjs'
@@ -11,7 +12,7 @@ import { rectangle } from './rectangle/index.mjs'
 import { sleeve } from './sleeve/index.mjs'
 import { topsleeve, undersleeve, twoPartSleeve } from './two-part-sleeve/index.mjs'
 import { threePartHood, hoodCenter, hoodSide } from './three-part-hood/index.mjs'
-import { crewneckCollar } from './collar/crewneck-collar.mjs'
+import { crewneckCollar } from './collar-crewneck/crewneck-collar.mjs'
 
 // Setup our new design
 const Library = new Design({
@@ -41,6 +42,7 @@ export {
   hoodSide,
   crewneckCollar,
   Library,
+  crewnecki18n,
   i18n,
   rectangleI18n,
   sleeveI18n,

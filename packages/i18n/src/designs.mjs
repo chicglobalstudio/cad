@@ -1888,6 +1888,7 @@ export const designs = {
       "threePartHood": "Three-Part Hood (base)",
       "hoodCenter": "Hood center",
       "hoodSide": "Hood side",
+      "crewneckCollar": "Crewneck Collar",
       "back": "Back",
       "front": "Front",
       "base": "Base",
@@ -2145,6 +2146,7 @@ export const designs = {
       "threePartHood": "Three-Part Hood (base)",
       "hoodCenter": "Hood center",
       "hoodSide": "Hood side",
+      "crewneckCollar": "Crewneck Collar",
       "back": "Back",
       "front": "Front",
       "base": "Base",
@@ -3512,6 +3514,7 @@ export const designs = {
       "threePartHood": "Three-Part Hood (base)",
       "hoodCenter": "Hood center",
       "hoodSide": "Hood side",
+      "crewneckCollar": "Crewneck Collar",
       "back": "Back",
       "front": "Front",
       "base": "Base",
@@ -3627,6 +3630,26 @@ export const designs = {
       "sleeveBend": {
         "t": "Sleeve bend",
         "d": "Controls the bend of the sleeve at the elbow."
+      },
+      "allowedSmallerThanNeck": {
+        "t": "Smaller neck allowance",
+        "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+      },
+      "collarSmaller": {
+        "t": "Collar reduction",
+        "d": "How much smaller the collar is than the neck opening."
+      },
+      "collarWidth": {
+        "t": "Collar width",
+        "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+      },
+      "headStretchFactor": {
+        "t": "Head stretch factor",
+        "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+      },
+      "hasCollar": {
+        "t": "Include collar",
+        "d": "Draft the collar and use standard neckline curves."
       },
       "acrossBackFactor": {
         "t": "Across back factor",
@@ -3908,7 +3931,10 @@ export const designs = {
       "topOfFin": "Top of fin",
       "upperTeeth": "Upper teeth"
     },
-    "s": {},
+    "s": {
+      "scale.t": "Stuffing",
+      "scale.d": "Your shark will need about {{volume}} liters of stuffing. When using polyfill, we estimate you'll need between {{minPoly}} grams (soft and squishy, matching Blåhaj) and {{maxPoly}} grams (rigid and firm)."
+    },
     "o": {
       "hungry": {
         "t": "Hungry",
@@ -5335,7 +5361,8 @@ export const designs = {
       "twoPartSleeve": "Two-Part Sleeve (base)",
       "threePartHood": "Three-Part Hood (base)",
       "hoodCenter": "Hood center",
-      "hoodSide": "Hood side"
+      "hoodSide": "Hood side",
+      "crewneckCollar": "Crewneck Collar"
     },
     "s": {
       "backArmholeLength": "The length of the armhole at the back of the garment",
@@ -5458,6 +5485,26 @@ export const designs = {
       "sleeveBend": {
         "t": "Sleeve bend",
         "d": "Controls the bend of the sleeve at the elbow."
+      },
+      "allowedSmallerThanNeck": {
+        "t": "Smaller neck allowance",
+        "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+      },
+      "collarSmaller": {
+        "t": "Collar reduction",
+        "d": "How much smaller the collar is than the neck opening."
+      },
+      "collarWidth": {
+        "t": "Collar width",
+        "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+      },
+      "headStretchFactor": {
+        "t": "Head stretch factor",
+        "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+      },
+      "hasCollar": {
+        "t": "Include collar",
+        "d": "Draft the collar and use standard neckline curves."
       }
     }
   },
@@ -9976,12 +10023,33 @@ export const designs = {
       "neckOpeningLength.d": "The full length of the T-Shirt's neck opening is {{{ length }}}. This is relevant for the knit binding finish."
     },
     "p": {
+      "crewneckCollar": "Crewneck Collar",
       "sleeve": "Sleeve",
       "back": "Back",
       "front": "Front",
       "base": "Base"
     },
     "o": {
+      "allowedSmallerThanNeck": {
+        "t": "Smaller neck allowance",
+        "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+      },
+      "collarSmaller": {
+        "t": "Collar reduction",
+        "d": "How much smaller the collar is than the neck opening."
+      },
+      "collarWidth": {
+        "t": "Collar width",
+        "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+      },
+      "headStretchFactor": {
+        "t": "Head stretch factor",
+        "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+      },
+      "hasCollar": {
+        "t": "Include collar",
+        "d": "Draft the collar and use standard neckline curves."
+      },
       "cuffEase": {
         "t": "Cuff ease",
         "d": "The amount of ease at your wrist."
@@ -10299,6 +10367,7 @@ export const designs = {
       "splitFrontPartYes.d": "Create a front bottom part, if the front coverage option is high enough"
     },
     "p": {
+      "crewneckCollar": "Crewneck Collar",
       "sleeve": "Sleeve",
       "back": "Back",
       "front": "Front",
@@ -10308,6 +10377,26 @@ export const designs = {
       "frontBottom": "Front Bottom"
     },
     "o": {
+      "allowedSmallerThanNeck": {
+        "t": "Smaller neck allowance",
+        "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+      },
+      "collarSmaller": {
+        "t": "Collar reduction",
+        "d": "How much smaller the collar is than the neck opening."
+      },
+      "collarWidth": {
+        "t": "Collar width",
+        "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+      },
+      "headStretchFactor": {
+        "t": "Head stretch factor",
+        "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+      },
+      "hasCollar": {
+        "t": "Include collar",
+        "d": "Draft the collar and use standard neckline curves."
+      },
       "sleevecapEase": {
         "t": "Sleevecap ease",
         "d": "The amount by which the sleevecap seam is longer than the armhole seam."
@@ -10797,6 +10886,7 @@ export const designs = {
       "hipsFittingFailed.d": "The pattern was not able to get an optimal side seam shape to fit your waist and hips measurements at the same time using the given measurements and options.\n\nThis is likely because your waist-to-hips measurement is small and the difference between the waist and hips measurements is large.\n\nPlease retake your measurements and verify that they are correct.\n\nIf this doesn't help, increase the waist ease option to make more room for fitting the hips."
     },
     "p": {
+      "crewneckCollar": "Crewneck Collar",
       "sleeve": "Sleeve",
       "back": "Back",
       "front": "Front",
@@ -10805,6 +10895,26 @@ export const designs = {
       "cuff": "Cuff"
     },
     "o": {
+      "allowedSmallerThanNeck": {
+        "t": "Smaller neck allowance",
+        "d": "If the collar is too small it will crowd your neck, but some stretch is okay."
+      },
+      "collarSmaller": {
+        "t": "Collar reduction",
+        "d": "How much smaller the collar is than the neck opening."
+      },
+      "collarWidth": {
+        "t": "Collar width",
+        "d": "Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline)."
+      },
+      "headStretchFactor": {
+        "t": "Head stretch factor",
+        "d": "How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all."
+      },
+      "hasCollar": {
+        "t": "Include collar",
+        "d": "Draft the collar and use standard neckline curves."
+      },
       "sleevecapEase": {
         "t": "Sleevecap ease",
         "d": "The amount by which the sleevecap seam is longer than the armhole seam."

@@ -6,10 +6,13 @@ toc_max_heading_level: 5
 ---
 
 import Acrossbackfactor from '@site/docs/docs/designs/toni/options/acrossbackfactor/readme.mdx'
+import Allowedsmallerthanneck from '@site/docs/docs/designs/toni/options/allowedsmallerthanneck/readme.mdx'
 import Armholedepth from '@site/docs/docs/designs/toni/options/armholedepth/readme.mdx'
 import Backneckcutout from '@site/docs/docs/designs/toni/options/backneckcutout/readme.mdx'
 import Bicepsease from '@site/docs/docs/designs/toni/options/bicepsease/readme.mdx'
 import Chestease from '@site/docs/docs/designs/toni/options/chestease/readme.mdx'
+import Collarsmaller from '@site/docs/docs/designs/toni/options/collarsmaller/readme.mdx'
+import Collarwidth from '@site/docs/docs/designs/toni/options/collarwidth/readme.mdx'
 import Construction from '@site/docs/docs/designs/toni/options/construction/readme.mdx'
 import Dart from '@site/docs/docs/designs/toni/options/dart/readme.mdx'
 import Dolmansleevelength from '@site/docs/docs/designs/toni/options/dolmansleevelength/readme.mdx'
@@ -18,8 +21,10 @@ import Extrabustease from '@site/docs/docs/designs/toni/options/extrabustease/re
 import Fitwaist from '@site/docs/docs/designs/toni/options/fitwaist/readme.mdx'
 import Fitwaistdartpct from '@site/docs/docs/designs/toni/options/fitwaistdartpct/readme.mdx'
 import Frontneckopening from '@site/docs/docs/designs/toni/options/frontneckopening/readme.mdx'
+import Headstretchfactor from '@site/docs/docs/designs/toni/options/headstretchfactor/readme.mdx'
 import Hemallowance from '@site/docs/docs/designs/toni/options/hemallowance/readme.mdx'
 import Holeallowance from '@site/docs/docs/designs/toni/options/holeallowance/readme.mdx'
+import Includecollar from '@site/docs/docs/designs/toni/options/includecollar/readme.mdx'
 import Lengthbelowwaist from '@site/docs/docs/designs/toni/options/lengthbelowwaist/readme.mdx'
 import Neckbasedon from '@site/docs/docs/designs/toni/options/neckbasedon/readme.mdx'
 import Neckopeningsize from '@site/docs/docs/designs/toni/options/neckopeningsize/readme.mdx'
@@ -104,6 +109,46 @@ import Wristease from '@site/docs/docs/designs/toni/options/wristease/readme.mdx
 - Maximum: **200%**
 
 <Wristease />
+
+### Smaller neck allowance {#allowedsmallerthanneck}
+
+**If the collar is too small it will crowd your neck, but some stretch is okay.**
+- Type: **Percentage**
+- Default: **0%**
+- Minimum: **-20%**
+- Maximum: **20%**
+
+<Allowedsmallerthanneck />
+
+### Collar reduction {#collarsmaller}
+
+**How much smaller the collar is than the neck opening.**
+- Type: **Percentage**
+- Default: **85%**
+- Minimum: **60%**
+- Maximum: **100%**
+
+<Collarsmaller />
+
+### Head stretch factor {#headstretchfactor}
+
+**How much smaller the collar can be than the head circumference.  Too small and it won't fit over your head comfortably or at all.**
+- Type: **Percentage**
+- Default: **60%**
+- Minimum: **50%**
+- Maximum: **100%**
+
+<Headstretchfactor />
+
+### Collar width {#collarwidth}
+
+**Target width of the collar.  It may be smaller if there's not enough room to make it this wide (i.e. a small neckline).**
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **1%**
+- Maximum: **20%**
+
+<Collarwidth />
 
 ### Opening seam allowance {#holeallowance}
 
@@ -600,6 +645,14 @@ import Wristease from '@site/docs/docs/designs/toni/options/wristease/readme.mdx
 - Maximum: **100%**
 
 <Acrossbackfactor />
+
+### Include collar {#includecollar}
+
+**Draft the collar and use standard neckline curves.**
+- Type: **Boolean**
+- Default: **false**
+
+<Includecollar />
 
 ### Shoulder slope reduction {#shoulderslopereduction}
 

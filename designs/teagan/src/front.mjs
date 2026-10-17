@@ -137,7 +137,7 @@ function teaganFront({
     points.neck.dist(cfShoulderIntersection) - points.cfNeck.dist(cfShoulderIntersection)
   const span = points.cfNeck.angle(points.cfHem) - points.neck.angle(points.shoulder)
   paths.necklineArc = new Path().move(points.neck)
-  if (!options.includeCollar) {
+  if (!options.hasCollar) {
     // use the neckline bend settings
     paths.necklineArc = paths.necklineArc
       .curve(points.neckCp2, points.cfNeckCp1, points.cfNeck)
@@ -371,7 +371,7 @@ export const front = {
       pct: 30,
       min: 0,
       max: 70,
-      menu: (_settings, mergedOptions) => (mergedOptions?.includeCollar ? false : 'style'),
+      menu: (_settings, mergedOptions) => (mergedOptions?.hasCollar ? false : 'style'),
     },
   },
   draft: teaganFront,

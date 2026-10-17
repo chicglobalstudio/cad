@@ -1,7 +1,7 @@
 import en from './en.json' with { type: 'json' }
 import rectangle from './rectangle/en.json' with { type: 'json' }
 import sleeve from './sleeve/en.json' with { type: 'json' }
-import collar from './collar/en.json' with { type: 'json' }
+import crewneckCollar from './collar-crewneck/en.json' with { type: 'json' }
 import twoPartSleeve from './two-part-sleeve/en.json' with { type: 'json' }
 import threePartHood from './three-part-hood/en.json' with { type: 'json' }
 
@@ -13,21 +13,21 @@ export const i18n = {
       ...sleeve.p,
       ...twoPartSleeve.p,
       ...threePartHood.p,
-      ...collar.p,
+      ...crewneckCollar.p,
     },
     s: {
       ...rectangle.s,
       ...sleeve.s,
       ...twoPartSleeve.s,
       ...threePartHood.s,
-      ...collar.s,
+      ...crewneckCollar.s,
     },
     o: {
       ...rectangle.o,
       ...sleeve.o,
       ...twoPartSleeve.o,
       ...threePartHood.o,
-      ...collar.o,
+      ...crewneckCollar.o,
     },
   },
 }
