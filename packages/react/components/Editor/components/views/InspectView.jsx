@@ -9,10 +9,22 @@ import { ModalWrapper } from '@freesewing/react/components/Modal'
 import { Null } from '@freesewing/react/components/Null'
 import { ZoomablePattern } from '../ZoomablePattern.jsx'
 import { PatternLayout } from '../PatternLayout.jsx'
-import { Xray } from '@freesewing/react/components/Xray'
+import {
+  Xray,
+  StackXrayInfo,
+  PathXrayInfo,
+  PointXrayInfo,
+  SnippetXrayInfo,
+} from '@freesewing/react/components/Xray'
 import { DraftErrorHandler } from './DraftErrorHandler.jsx'
 import { FilterInput } from '@freesewing/react/components/Input'
-import { KioskIcon, ScaleIcon, BulletIcon, IncludeIcon } from '@freesewing/react/components/Icon'
+import {
+  CloseIcon,
+  KioskIcon,
+  ScaleIcon,
+  BulletIcon,
+  IncludeIcon,
+} from '@freesewing/react/components/Icon'
 
 /**
  * The inspect view allows users to inspect their pattern
@@ -30,11 +42,6 @@ export const InspectView = ({ Design, state, update, config }) => {
   const [highlight, setHighlight] = useState([]) // List of things to highlight in the view
   const { settings = {} } = state // Guard against undefined settings
   const { setModal, clearModal, modalContent } = useContext(ModalContext)
-
-  const info = {
-    set: (info) => setModal(<ModalWrapper keepOpenOnClick>{info}</ModalWrapper>),
-    clear: clearModal,
-  }
 
   /*
    * Don't trust that we have all measurements
@@ -72,9 +79,86 @@ export const InspectView = ({ Design, state, update, config }) => {
   const clearHighlight = () => setHighlight([])
 
   const renderProps = pattern.getRenderProps()
+
+  /*
+   * Helpers for triggering info modal
+   */
+  const info = {
+    set: (info) => setModal(<ModalWrapper keepOpenOnClick>{info}</ModalWrapper>),
+    clear: clearModal,
+    // This loads stack/path/point info based on the highlight ID
+    load: (id) => {
+      let content = null
+      const chunks = id.split('.')
+      const stackName = chunks.length > 1 ? `${chunks[0]}.${chunks[1]}` : false
+      // Points
+      if (chunks[2] === 'points') {
+        return setModal(
+          <ModalWrapper keepOpenOnClick>
+            <PointXrayInfo
+              {...{
+                point: renderProps.stacks[stackName].parts[0].points[chunks[3]],
+                pointName: chunks[3],
+                part: renderProps.stacks[stackName].parts[0],
+                stackName,
+              }}
+            />
+          </ModalWrapper>
+        )
+      }
+      // Paths
+      else if (chunks[2] === 'paths') {
+        return setModal(
+          <ModalWrapper keepOpenOnClick>
+            <PathXrayInfo
+              {...{
+                path: renderProps.stacks[stackName].parts[0].paths[chunks[3]],
+                pathName: chunks[3],
+                part: renderProps.stacks[stackName].parts[0],
+                stackName,
+              }}
+            />
+          </ModalWrapper>
+        )
+      }
+      // Snippets
+      else if (chunks[2] === 'snippets') {
+        return setModal(
+          <ModalWrapper keepOpenOnClick>
+            <SnippetXrayInfo
+              {...{
+                snippet: renderProps.stacks[stackName].parts[0].snippets[chunks[3]],
+                snippetName: chunks[3],
+                part: renderProps.stacks[stackName].parts[0],
+                stackName,
+              }}
+            />
+          </ModalWrapper>
+        )
+      }
+      // Stacks
+      else if (chunks.length === 2) {
+        return setModal(
+          <ModalWrapper keepOpenOnClick>
+            <StackXrayInfo
+              {...{
+                stack: renderProps.stacks[stackName],
+                stackName,
+              }}
+            />
+          </ModalWrapper>
+        )
+      }
+      // This should not happen
+      else {
+      }
+      console.log(`Load ${id}`, chunks, pattern, renderProps)
+    },
+  }
+
   const output = (
     <>
-      <InspectFilter {...{ renderProps, highlight, toggleHighlight, clearHighlight }} />
+      <InspectFilter {...{ pattern, highlight, toggleHighlight, clearHighlight, info }} />
       <DraftErrorHandler {...{ failure, errors }} />
       <ZoomablePattern
         renderProps={renderProps}
@@ -84,7 +168,7 @@ export const InspectView = ({ Design, state, update, config }) => {
       >
         <Xray
           renderProps={renderProps}
-          drillProps={{ info, highlight }}
+          drillProps={{ info, highlight, toggleHighlight }}
           className={`freesewing pattern w-full ${state.ui?.rotate ? '-rotate-90' : ''}`}
           strings={strings}
         />
@@ -96,34 +180,28 @@ export const InspectView = ({ Design, state, update, config }) => {
   return <PatternLayout {...{ update, Design, output, state, pattern, config, strings }} />
 }
 
-const colors = {
-  point: 'btn-primary',
-  path: 'btn-secondary',
-  snippet: 'btn-info',
-  other: 'btn-accent',
-}
 const getColorIcon = (entry, small) => {
-  let color = 'btn-accent'
-  let icon = small ? <IncludeIcon className="w-3 h-3" /> : <IncludeIcon />
+  let color = 'var(--pattern-contrast)'
+  let icon = small ? <IncludeIcon className="w-4 h-4" /> : <IncludeIcon />
   if (entry.includes('.points.')) {
-    color = 'btn-primary'
-    icon = small ? <BulletIcon className="w-3 h-3" /> : <BulletIcon />
+    color = 'var(--pattern-mark)'
+    icon = small ? <BulletIcon className="w-4 h-4" /> : <BulletIcon />
   } else if (entry.includes('.paths.')) {
-    color = 'btn-path'
-    icon = small ? <ScaleIcon className="w-3 h-3" /> : <ScaleIcon />
+    color = 'var(--pattern-note)'
+    icon = small ? <ScaleIcon className="w-4 h-4" /> : <ScaleIcon />
   } else if (entry.includes('.snippets.')) {
-    color = 'btn-info'
-    icon = small ? <KioskIcon className="w-3 h-3" /> : <KioskIcon />
+    color = 'var(--pattern-lining)'
+    icon = small ? <KioskIcon className="w-4 h-4" /> : <KioskIcon />
   }
 
   return [color, icon]
 }
 
-const InspectFilter = ({ renderProps, highlight, toggleHighlight, clearHighlight }) => {
+const InspectFilter = ({ pattern, highlight, toggleHighlight, clearHighlight, info }) => {
   const [filter, setFilter] = useState('')
 
   const list = []
-  for (const stack of Object.values(renderProps.stacks)) {
+  for (const stack of Object.values(pattern.stacks)) {
     list.push(`${stack.name}`)
     for (const part of stack.parts) {
       for (const [name, point] of Object.entries(part.points)) {
@@ -169,21 +247,40 @@ const InspectFilter = ({ renderProps, highlight, toggleHighlight, clearHighlight
           })}
         </ul>
       ) : null}
-      <div className="flex flex-row flex-wrap items-center gap-1">
+      <div
+        className={`flex flex-row flex-wrap items-center gap-1 ${highlight.length > 0 ? 'mb-4' : ''}`}
+      >
         {highlight.map((entry, i) => (
-          <button
-            className={`btn btn-xs btn-outline btn-secondary text-base-content hover:text-error-content hover:border-error hover:btn-error`}
-            style={{
-              border: `2px solid var(--pattern-color-${i})`,
-            }}
-            onClick={(evt) => toggleHighlight(entry, evt)}
-          >
-            {getColorIcon(entry, 1)[1]} {entry}
-          </button>
+          <div key={i}>
+            <button
+              className={`btn btn-xs btn-primary rounded-r-none px-1`}
+              onClick={() => info.load(entry)}
+              style={{
+                backgroundColor: getColorIcon(entry, 1)[0],
+                borderColor: getColorIcon(entry, 1)[0],
+              }}
+            >
+              {getColorIcon(entry, 1)[1]}
+            </button>
+            <button
+              className={`btn btn-xs btn-primary rounded-none`}
+              onClick={() => info.load(entry)}
+            >
+              {entry}
+            </button>
+            <button
+              className={`btn btn-xs btn-primary btn-outline rounded-l-none px-0.5`}
+              onClick={(evt) => toggleHighlight(entry, evt)}
+              title="Show info"
+            >
+              <CloseIcon className="w-5 h-5" stroke={3} />
+            </button>
+          </div>
         ))}
         {highlight.length > 1 ? (
-          <button className="btn btn-xs btn-error" onClick={clearHighlight}>
-            Clear all
+          <button className="btn btn-xs btn-error ml-2" onClick={clearHighlight}>
+            <CloseIcon className="w-5 h-5" stroke={3} />
+            <span className="pl-1 text-sm">Clear all</span>
           </button>
         ) : null}
       </div>

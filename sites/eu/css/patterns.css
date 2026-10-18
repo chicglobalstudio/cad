@@ -316,6 +316,87 @@ svg.freesewing.pattern .svg-layout-button:hover > rect.button {
   stroke: none;
 }
 
+/* Inspect/Xray highlights */
+/*
+ * Ported this animation from SMIL to CSS to limit the CPU use
+ * but it still causes significant load, so disabled this for now
+@keyframes highlight-inspect {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+*/
+svg.freesewing.pattern g.highlight-point > circle {
+  stroke: var(--pattern-mark);
+  stroke-width: 1.5;
+  stroke-dasharray: 0 2;
+  /*
+   * Ported this animation from SMIL to CSS to limit the CPU use
+   * but it still causes significant load, so disabled this for now
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  */
+}
+svg.freesewing.pattern g.highlight-point > path {
+  stroke: var(--pattern-mark);
+  stroke-width: 0.5;
+}
+svg.freesewing.pattern path.highlight-path {
+  stroke: var(--pattern-note);
+  stroke-width: 4.5;
+  stroke-dasharray: 0 5;
+  /*
+   * Ported this animation from SMIL to CSS to limit the CPU use
+   * but it still causes significant load, so disabled this for now
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  */
+}
+svg.freesewing.pattern g.highlight-snippet > path {
+  stroke: var(--pattern-lining);
+  stroke-width: 0.5;
+  /*
+   * Ported this animation from SMIL to CSS to limit the CPU use
+   * but it still causes significant load, so disabled this for now
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  */
+}
+svg.freesewing.pattern g.highlight-snippet > path.snippet-box {
+  stroke-width: 3;
+  stroke-dasharray: 0 3.5;
+  /*
+   * Ported this animation from SMIL to CSS to limit the CPU use
+   * but it still causes significant load, so disabled this for now
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  */
+}
+svg.freesewing.pattern path.highlight-stack {
+  stroke: var(--pattern-contrast);
+  stroke-width: 2.5;
+  stroke-dasharray: 20 5;
+  /*
+   * Ported this animation from SMIL to CSS to limit the CPU use
+   * but it still causes significant load, so disabled this for now
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  */
+}
+
 /* Developer view */
 g.develop.point {
   circle.center {

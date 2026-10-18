@@ -58,12 +58,13 @@ export const PathXray = ({
    * would be this very PathXray component.
    */
   const { Path } = patternComponents
-  const { info = {}, highlight = [] } = drillProps
+  const { info = {}, highlight = [], toggleHighlight } = drillProps
 
   /*
    * If this path needs to be highlighted
    */
-  const doHighlight = highlight.indexOf(`${stackName}.paths.${pathName}`)
+  const hlid = `${stackName}.paths.${pathName}`
+  const doHighlight = highlight.indexOf(hlid)
   const highlightIndex = doHighlight % 10
 
   const output = []
@@ -99,46 +100,32 @@ export const PathXray = ({
       <path
         key={i + 'highlight'}
         d={path.d}
-        style={{
-          stroke: `var(--pattern-color-${highlightIndex})`,
-          strokeWidth: '5',
-        }}
-        strokeDasharray="0.2 12"
         markerStart="none"
         markerEnd="none"
-      >
-        <animate
-          attributeName="stroke-dashoffset"
-          from="36.6"
-          to="0"
-          dur="2s"
-          repeatCount="indefinite"
-        />
-      </path>
+        className="highlight-path"
+      />
     )
   output.push(
     <path
       key="hovertrap"
       d={path.d}
       style={{
-        stroke: 'var(--pattern-lining)',
-        strokeWidth: '5',
+        stroke: 'var(--pattern-note)',
+        strokeWidth: '4.5',
       }}
       strokeWidth="12"
-      strokeDasharray="20 10"
-      className="hover:cursor-pointer opacity-0 hover:opacity-30"
+      strokeDasharray="0 5"
+      className="hover:cursor-pointer opacity-0 hover:opacity-70"
       onClick={() =>
-        info?.set ? info.set(<PathXrayInfo {...{ path, pathName, part, stackName }} />) : null
+        info?.set
+          ? info.set(
+              <PathXrayInfo
+                {...{ path, pathName, part, stackName, highlight, toggleHighlight, hlid }}
+              />
+            )
+          : null
       }
-    >
-      <animate
-        attributeName="stroke-dashoffset"
-        from="30"
-        to="0"
-        dur="2s"
-        repeatCount="indefinite"
-      />
-    </path>
+    />
   )
 
   return (
@@ -149,7 +136,7 @@ export const PathXray = ({
   )
 }
 
-const PathXrayInfo = ({ path, pathName, stackName }) => {
+export const PathXrayInfo = ({ path, pathName, stackName, highlight, toggleHighlight, hlid }) => {
   const [rounded, setRounded] = useState(true)
   const rounder = rounded ? round : (val) => val
 
@@ -284,6 +271,14 @@ const PathXrayInfo = ({ path, pathName, stackName }) => {
       </table>
       <H6>Pathstring</H6>
       <Highlight language="SVG">{path.d}</Highlight>
+      {typeof toggleHighlight === 'function' && hlid ? (
+        <button
+          className="btn btn-primary btn-sm w-full mt-4"
+          onClick={(evt) => toggleHighlight(hlid, evt)}
+        >
+          {highlight.includes(hlid) ? 'Unhighlight' : 'Highlight'} Path
+        </button>
+      ) : null}
     </div>
   )
 }

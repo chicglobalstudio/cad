@@ -24,8 +24,6 @@ export const StackXray = ({ stackName, stack, settings, components, strings, dri
   const { Stack } = patternComponents
   const { info = {}, highlight = [] } = drillProps
 
-  console.log({ drillProps, stackName, stack, transform: stack.transform })
-
   /*
    * If this stack needs to be highlighted
    */
@@ -48,39 +46,11 @@ export const StackXray = ({ stackName, stack, settings, components, strings, dri
       <path
         key={i + 'highlight'}
         d={d}
-        style={{
-          stroke: `var(--pattern-color-${highlightIndex})`,
-          strokeWidth: '2',
-        }}
-        strokeDasharray="0.1 5"
+        className="highlight-stack"
         markerStart="none"
         markerEnd="none"
         transform={stack.attributes.list.transform}
       />
-    )
-    // And add the hovertrap. (only on highlight)
-    output.push(
-      <path
-        key="hovertrap"
-        d={d}
-        style={{
-          stroke: 'var(--pattern-lining)',
-          strokeWidth: '5',
-        }}
-        strokeWidth="12"
-        strokeDasharray="20 10"
-        transform={stack.attributes.list.transform}
-        className="hover:cursor-pointer opacity-0 hover:opacity-30"
-        onClick={() => (info?.set ? info.set(<StackXrayInfo {...{ stack, stackName }} />) : null)}
-      >
-        <animate
-          attributeName="stroke-dashoffset"
-          from="30"
-          to="0"
-          dur="2s"
-          repeatCount="indefinite"
-        />
-      </path>
     )
   }
 
@@ -92,7 +62,7 @@ export const StackXray = ({ stackName, stack, settings, components, strings, dri
   )
 }
 
-const StackXrayInfo = ({ stack, stackName }) => {
+export const StackXrayInfo = ({ stack, stackName }) => {
   const [rounded, setRounded] = useState(true)
   const rounder = rounded ? round : (val) => val
 

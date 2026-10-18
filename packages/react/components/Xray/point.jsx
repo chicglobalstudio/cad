@@ -20,7 +20,7 @@ export const PointXray = ({
   // Don't include parts outside the part bounding box
   if (!withinPartBounds(point, part)) return null
 
-  const { info = {}, highlight = [] } = drillProps
+  const { info = {}, highlight = [], toggleHighlight } = drillProps
 
   /*
    * We use the Point component from Pattern here
@@ -33,7 +33,8 @@ export const PointXray = ({
   /*
    * If this point needs to be highlighted
    */
-  const doHighlight = highlight.indexOf(`${stackName}.points.${pointName}`)
+  const hlid = `${stackName}.points.${pointName}`
+  const doHighlight = highlight.indexOf(hlid)
   const highlightIndex = doHighlight % 10
 
   return (
@@ -42,24 +43,10 @@ export const PointXray = ({
         {...{ stackName, pointName, part, point, settings, components, strings, drillProps }}
       />
       {doHighlight === -1 ? null : (
-        <g className="animate-ping origin-center" style={{ transformBox: 'fill-box' }}>
-          <circle
-            cx={point.x}
-            cy={point.y}
-            r={15 * (settings.scale || 1)}
-            style={{
-              stroke: `var(--pattern-color-${highlightIndex})`,
-              strokeDasharray: '3 2',
-              strokeLinecap: 'round',
-            }}
-          />
+        <g className="highlight-point" style={{ transformBox: 'fill-box' }}>
+          <circle cx={point.x} cy={point.y} r={15 * (settings.scale || 1)} />
           <path
             d={`M ${point.x - 10.5},${point.y - 10.5} l 21,21 M ${point.x + 10.5},${point.y - 10.5} l -21,21`}
-            style={{
-              stroke: `var(--pattern-color-${highlightIndex})`,
-              strokeDasharray: '3 2',
-              strokeLinecap: 'round',
-            }}
           />
         </g>
       )}
@@ -68,9 +55,7 @@ export const PointXray = ({
         cy={point.y}
         r={1.5 * (settings.scale || 1)}
         className="opacity-70 hover:cursor-pointer hover:stroke-lg"
-        style={{
-          stroke: 'var(--pattern-contrast)',
-        }}
+        style={{ stroke: 'var(--pattern-contrast)' }}
       />
       <g className="hover:cursor-pointer opacity-0 hover:opacity-100">
         <circle
@@ -84,7 +69,11 @@ export const PointXray = ({
           className="hover:cursor-pointer opacity-0 hover:opacity-30"
           onClick={() =>
             info?.set
-              ? info.set(<PointXrayInfo {...{ point, pointName, part, stackName }} />)
+              ? info.set(
+                  <PointXrayInfo
+                    {...{ point, pointName, part, stackName, toggleHighlight, highlight, hlid }}
+                  />
+                )
               : null
           }
         ></circle>
@@ -99,7 +88,14 @@ export const PointXray = ({
   )
 }
 
-const PointXrayInfo = ({ point, pointName, stackName }) => {
+export const PointXrayInfo = ({
+  point,
+  pointName,
+  stackName,
+  highlight,
+  toggleHighlight,
+  hlid,
+}) => {
   const [rounded, setRounded] = useState(true)
   const rounder = rounded ? round : (val) => val
 
@@ -132,6 +128,14 @@ const PointXrayInfo = ({ point, pointName, stackName }) => {
             ))}
           </div>
         </>
+      ) : null}
+      {typeof toggleHighlight === 'function' && hlid ? (
+        <button
+          className="btn btn-primary btn-sm w-full mt-4"
+          onClick={(evt) => toggleHighlight(hlid, evt)}
+        >
+          {highlight.includes(hlid) ? 'Unhighlight' : 'Highlight'} Point
+        </button>
       ) : null}
     </div>
   )
