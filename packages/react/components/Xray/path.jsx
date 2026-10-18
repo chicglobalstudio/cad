@@ -115,7 +115,7 @@ export const PathXray = ({
       }}
       strokeWidth="12"
       strokeDasharray="0 5"
-      className="hover:cursor-pointer opacity-0 hover:opacity-70"
+      className="hover:cursor-pointer opacity-0 hover:opacity-70 path-animate"
       onClick={() =>
         info?.set
           ? info.set(

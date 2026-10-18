@@ -320,6 +320,7 @@ svg.freesewing.pattern .svg-layout-button:hover > rect.button {
 /*
  * Ported this animation from SMIL to CSS to limit the CPU use
  * but it still causes significant load, so disabled this for now
+ */
 @keyframes highlight-inspect {
   from {
     stroke-dashoffset: 0;
@@ -328,7 +329,14 @@ svg.freesewing.pattern .svg-layout-button:hover > rect.button {
     stroke-dashoffset: 20;
   }
 }
-*/
+svg.freesewing.pattern path.path-animate:hover {
+  stroke: var(--pattern-note);
+  animation-name: highlight-inspect;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
 svg.freesewing.pattern g.highlight-point > circle {
   stroke: var(--pattern-mark);
   stroke-width: 1.5;
