@@ -125,7 +125,7 @@ const config = {
     port: 3000,
     fs: {
       // Allow serving files from the monorepo
-      allow: ['..'],
+      allow: ['../..'],
     },
   },
   build: {
