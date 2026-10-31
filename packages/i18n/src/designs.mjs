@@ -3909,6 +3909,10 @@ export const designs = {
       "upperTeeth": "Upper teeth"
     },
     "s": {
+      "color1UpperBody": "color 1 (upper body)",
+      "color2Belly": "color 2 (belly)",
+      "color3Mouth": "color 3 (mouth)",
+      "color4Teeth": "color 4 (teeth)",
       "scale.t": "Stuffing",
       "scale.d": "Your shark will need about {{volume}} liters of stuffing. When using polyfill, we estimate you'll need between {{minPoly}} grams (soft and squishy, matching Blåhaj) and {{maxPoly}} grams (rigid and firm)."
     },
@@ -6032,6 +6036,7 @@ export const designs = {
       "headSection2": "Head section 2"
     },
     "s": {
+      "undersideFabric": "underside fabric",
       "eye": "Eye",
       "mouth": "Mouth",
       "stitchLine": "Stitch line",
@@ -6791,13 +6796,13 @@ export const designs = {
       "lowBackHeight.t": "Back waist too low",
       "lowBackHeight.d": "The back cross seam curve was adjusted as the back waistband was unexpectedly low.\n\nThe generated pattern is likely not correct. Please verify your measurements before contacting support.",
       "cutCuff.t": "The cuff is not shown",
-      "cutCuff.d": "The **Cuff** (4) is a rectangular piece of lining {{{ w }}} wide and {{{ l }}} long.",
+      "cutCuff.d": "The **Cuff** (4) is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long.",
       "cutWaistband.t": "The waistband is not shown",
-      "cutWaistband.d": "The **Waistband** (3) is a rectangular piece of lining {{{ w }}} wide and {{{ l }}} long.",
+      "cutWaistband.d": "The **Waistband** (3) is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long.",
       "cutBackPocketBag.t": "The back pocket bag is not shown",
       "cutBackPocketBag.d": "The **Back pocket bag** (6) is a rectangular piece of lining {{{ w }}} wide and {{{ l }}} long.",
       "cutBackPocketWelt.t": "The back pocket welt is not shown",
-      "cutBackPocketWelt.d": "The **Back pocket welt** (7) is a rectangular piece of lining {{{ w }}} wide and {{{ l }}} long.",
+      "cutBackPocketWelt.d": "The **Back pocket welt** (7) is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long.",
       "cutBackPocketWeltInterfacing.t": "The back pocket welt interfacing is not shown",
       "cutBackPocketWeltInterfacing.d": "The **Back pocket welt interfacing** (8) is a rectangular piece of fusible interfacing {{{ w }}} wide and {{{ l }}} long."
     },
