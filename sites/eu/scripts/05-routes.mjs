@@ -37,6 +37,7 @@ const pages = [
   `const WelcomeUnitsPage = page(() => import('pages/welcome/units.jsx'))`,
   `const WelcomeComparePage = page(() => import('pages/welcome/compare.jsx'))`,
   `const WelcomeUsernamePage = page(() => import('pages/welcome/username.jsx'))`,
+  `const WelcomeBioPage = page(() => import('pages/welcome/bio.jsx'))`,
 
   `// Index pages for posts of various types`,
   `const BlogPage = page(() => import('pages/blog.jsx'))`,
@@ -89,6 +90,7 @@ const routes = [
   `<Route path="/welcome/units" element={<WelcomeUnitsPage />} />`,
   `<Route path="/welcome/compare" element={<WelcomeComparePage />} />`,
   `<Route path="/welcome/username" element={<WelcomeUsernamePage />} />`,
+  `<Route path="/welcome/bio" element={<WelcomeBioPage />} />`,
 
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
