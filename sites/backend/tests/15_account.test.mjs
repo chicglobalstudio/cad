@@ -171,6 +171,31 @@ for (const a of ['jwt', 'key']) {
       assert.equal(data.result, `success`)
       await stopEmailTrap()
     })
+    it(`Should not confirm the email change without a check (${a})`, async () => {
+      const [status, data] = await api.patch(
+        `/account/${a}`,
+        {
+          confirm: 'emailchange',
+          confirmation: store.account.emailChangeConfirmation.uuid,
+        },
+        auth[a]()
+      )
+      assert.equal(status, 400)
+      assert.equal(data.result, `error`)
+    })
+    it(`Should not confirm the email change with the wrong check (${a})`, async () => {
+      const [status, data] = await api.patch(
+        `/account/${a}`,
+        {
+          confirm: 'emailchange',
+          confirmation: store.account.emailChangeConfirmation.uuid,
+          check: 'wrong',
+        },
+        auth[a]()
+      )
+      assert.equal(status, 400)
+      assert.equal(data.result, `error`)
+    })
     it(`Should confirm the email change (${a})`, async () => {
       const [status, data] = await api.patch(
         `/account/${a}`,

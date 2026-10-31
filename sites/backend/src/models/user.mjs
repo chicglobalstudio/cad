@@ -1781,8 +1781,6 @@ UserModel.prototype.papersPlease = async function (id, type, payload) {
  * @returns {UserModel} object - The UserModel
  */
 UserModel.prototype.getAuthors = async function () {
-  const all = new Set()
-
   /*
    * Load all authors from the database
    */
@@ -1790,8 +1788,6 @@ UserModel.prototype.getAuthors = async function () {
     where: { author: { equals: true } },
     limit: 500,
   })
-
-  console.log(authors)
 
   return authors
 }
