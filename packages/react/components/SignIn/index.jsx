@@ -1,4 +1,4 @@
-import { confirmCheck } from '../SignUp/index.jsx'
+import { confirmCheck } from '@freesewing/react/components/SignUp'
 // Utils
 import { horFlexClasses, horFlexClassesNoSm, getSearchParam, navigate } from '@freesewing/utils'
 // Context

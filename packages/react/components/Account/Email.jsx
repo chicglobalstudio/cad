@@ -12,7 +12,7 @@ import { SaveIcon } from '@freesewing/react/components/Icon'
 import { EmailInput, OtpInput } from '@freesewing/react/components/Input'
 import { Popout } from '@freesewing/react/components/Popout'
 import { Spinner } from '@freesewing/react/components/Spinner'
-import { confirmCheck } from '../SignUp/index.mjs'
+import { confirmCheck } from '@freesewing/react/components/SignUp'
 
 /**
  * A component to manage the user's email address
