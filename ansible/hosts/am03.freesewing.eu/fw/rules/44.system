@@ -18,5 +18,3 @@ iptables -A OUTPUT \
   -p tcp -m tcp --dport 22 \
   -m comment --comment "Allow SSH to backend" \
   -j ACCEPT
-
-
