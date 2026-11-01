@@ -1,12 +1,28 @@
-import React from 'react'
+// Dependencies
+import { getSearchParam } from '@freesewing/utils'
+// Hooks
+import { useParams } from 'react-router'
+// Components
+import { PageWrapper } from 'components/Layout'
+import { SplashLayout } from 'components/Layout'
 import { EmailChangeConfirmation } from '@freesewing/react/components/Account'
 
-export default function EmailChangePage() {
+export default function EmailChangeConfirmationInPage() {
+  // Clean URL = uuid (/confirm/emailchange/uuid)
+  const { uuid } = useParams()
+  // Dirty URL = altId (/confirm/emailchange?id=uuid)
+  const altId = getSearchParam('id')
+
   return (
-    <div className="tw:flex tw:flex-col tw:items-center tw:text-base-content tw:px-4 tw:py-12">
-      <div className="tw:max-w-lg tw:w-full">
-        <EmailChangeConfirmation onSuccess={() => (window.location.href = '/account')} />
+    <PageWrapper wide layout={SplashLayout} withoutContentWrapper>
+      <div className="flex flex-col items-center text-base-content px-4 py-12">
+        <div className="max-w-4xl w-full">
+          <EmailChangeConfirmation
+            onSuccess={() => (window.location.href = '/account')}
+            id={uuid ? uuid : altId}
+          />
+        </div>
       </div>
-    </div>
+    </PageWrapper>
   )
 }

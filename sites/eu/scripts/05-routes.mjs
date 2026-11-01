@@ -30,6 +30,7 @@ const pages = [
   `// Confirmation pages`,
   `const SigninConfirmationPage = page(() => import('pages/confirm/signin.jsx'))`,
   `const SignupConfirmationPage = page(() => import('pages/confirm/signup.jsx'))`,
+  `const EmailChangeConfirmationPage = page(() => import('pages/confirm/emailchange.jsx'))`,
 
   `// Welcome pages`,
   `const WelcomePage = page(() => import('pages/welcome/index.jsx'))`,
@@ -73,6 +74,8 @@ const routes = [
   `<Route path="/account/data/patterns/pattern" element={<AccountPatternPage />} />`,
   `<Route path="/confirm/signin" element={<SigninConfirmationPage />} />`,
   `<Route path="/confirm/signup" element={<SignupConfirmationPage />} />`,
+  `<Route path="/confirm/emailchange" element={<EmailChangeConfirmationPage />} />`,
+  `<Route path="/confirm/emailchange/:uuid" element={<EmailChangeConfirmationPage />} />`,
   `<Route path="/pattern" element={<PublicPatternPage />} />`,
   `<Route path="/users" element={<UserProfilePage />} />`,
 

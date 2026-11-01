@@ -93,12 +93,12 @@ export const Email = ({ Link = false }) => {
  * @param {function} [props.onSuccess = false] - A method to call after the email is changed
  * @returns {JSX.Element}
  */
-export const EmailChangeConfirmation = ({ onSuccess = false }) => {
+export const EmailChangeConfirmation = ({ onSuccess = false, id }) => {
   // State
   const [error, setError] = useState(false)
-  const [id, setId] = useState()
   const [check, setCheck] = useState()
   const [checkConfirmed, setCheckConfirmed] = useState()
+  const [valid, setValid] = useState(null)
 
   // Hooks
   const { setAccount } = useAccount()
@@ -107,56 +107,36 @@ export const EmailChangeConfirmation = ({ onSuccess = false }) => {
   // Context
   const { setLoadingStatus } = useContext(LoadingStatusContext)
 
-  // Effects
-  useEffect(() => {
-    const newId = getSearchParam('id')
-    const newCheck = getSearchParam('check')
-    if (!newId) setError('noId')
-    if (newId !== id) setId(newId)
-    if (newCheck && newCheck !== check) {
-      setCheck(newCheck)
-      confirmCheck(backend, newId || id, newCheck, setCheckConfirmed)
-    }
-  }, [id, check])
-
-  useEffect(() => {
-    // Call async method
-    if (id && check && checkConfirmed) getConfirmation()
-  }, [id, check, checkConfirmed])
-
-  // Gets the confirmation
-  const getConfirmation = async () => {
-    setLoadingStatus([true, 'Contacting the backend', true, true])
-    // Reach out to backend
-    const [status, body] = await backend.updateAccount({
-      confirm: 'emailchange',
-      confirmation: id,
-      check,
-    })
-
-    // If it works, store account, which runs the onSuccess handler
-    if (status === 200 && body.result === 'success' && body.account) return storeAccount(body)
-    // If we get here, we're not sure what's wrong
-    if (body.error) return setError(body.error)
-    return setError(true)
-  }
-
-  // Updates the (local) account data
-  const storeAccount = async (data) => {
-    if (data?.account) {
-      setAccount(data.account)
-      setLoadingStatus([true, 'Email change completed', true, true])
-      if (typeof onSuccess === 'function') onSuccess(data)
-      else navigate('/account', true)
-    } else {
-      setError(data)
-      setLoadingStatus([true, 'Something went wrong. Please report this', true, true])
-    }
-  }
-
-  const checkOtp = (val) => {
+  // This does all the work
+  const confirmEmailChange = async (val) => {
+    setLoadingStatus([true, 'Contacting backend'])
     setCheck(val)
-    confirmCheck(backend, id, val, setCheckConfirmed)
+    let result
+    try {
+      // Check the confirmation
+      result = await backend.getConfirmation({ id, check: val })
+    } catch (err) {
+      console.log(err)
+      return false
+    }
+    if (result[0] === 200 && result[1]?.result === 'success') {
+      setValid(true)
+      setLoadingStatus([true, 'Updating E-mail address'])
+      // Update the account
+      result = await backend.updateAccount({
+        confirm: 'emailchange',
+        confirmation: id,
+        check: val,
+      })
+      if (result[0] === 200 && result[1]?.result === 'success') {
+        setAccount(result[1].account)
+        setLoadingStatus([true, 'Email updated', true, true])
+        if (typeof onSuccess === 'function') onSuccess()
+      } else setLoadingStatus([true, 'Something went wrong. Please report this', true, true])
+    } else {
+      setValid(false)
+      setLoadingStatus([true, 'Failed to validate confirmation code', true, true])
+    }
   }
 
   // Short-circuit errors
@@ -177,19 +157,19 @@ export const EmailChangeConfirmation = ({ onSuccess = false }) => {
   // Prompt for the check
   if (!check || !checkConfirmed)
     return (
-      <>
+      <div className="prose w-full">
         <h1 className="mt-24">Enter your confirmation code</h1>
-        <OtpInput onComplete={checkOtp} valid={checkConfirmed} />
+        <OtpInput onComplete={(val) => confirmEmailChange(val)} valid={valid} />
         {check && check.length === 4 ? null : (
           <p>Enter the 4-digit confirmation code that was included in the email.</p>
         )}
-      </>
+      </div>
     )
 
   return (
-    <>
+    <div className="prose">
       <h1>One moment please</h1>
-      <Spinner className="tw:w-8 tw:h-8 tw:m-auto tw:animate-spin" />
-    </>
+      <Spinner className="w-8 h-8 m-auto animate-spin" />
+    </div>
   )
 }

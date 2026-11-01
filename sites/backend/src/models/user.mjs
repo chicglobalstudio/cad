@@ -1197,7 +1197,7 @@ UserModel.prototype.guardedUpdate = async function ({ body, user }) {
         check,
         actionUrl: i18nUrl(
           this.record.language,
-          `/confirm/emailchange/?id=${this.Confirmation.record.id}`
+          `/confirm/emailchange/${this.Confirmation.record.id}`
         ),
       },
     })
