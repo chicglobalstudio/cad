@@ -1,7 +1,7 @@
 // Dependencies
 import { missingMeasurements, flattenFlags } from '../lib/index.jsx'
 // Hooks
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { useBackend } from '@freesewing/react/hooks/useBackend'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useDesignTranslation } from '@freesewing/react/hooks/useDesignTranslation'
@@ -9,6 +9,7 @@ import { useDesignTranslation } from '@freesewing/react/hooks/useDesignTranslati
 import { Null } from '@freesewing/react/components/Null'
 import { ViewIcon, viewLabels } from './views/index.jsx'
 import { Tooltip } from './Tooltip.jsx'
+import { ZoomContext } from './ZoomablePattern.jsx'
 import {
   AsideIcon,
   CompactIcon,
@@ -20,11 +21,13 @@ import {
   MeasurementsIcon,
   OptionsIcon,
   PaperlessIcon,
+  PatternIcon,
   PrintIcon,
   ResetAllIcon,
   ResetIcon,
   RightIcon,
   RocketIcon,
+  RotateIcon,
   SaIcon,
   SaveAsIcon,
   SaveIcon,
@@ -33,6 +36,8 @@ import {
   UiIcon,
   UndoIcon,
   UnitsIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from '@freesewing/react/components/Icon'
 import { ButtonFrame } from '@freesewing/react/components/Input'
 import { DesignOptionsMenu } from './menus/DesignOptionsMenu.jsx'
@@ -54,6 +59,7 @@ const headerMenuIcons = {
   ui: UiIcon,
   layout: PrintIcon,
   measurements: MeasurementsIcon,
+  zoom: ZoomInIcon,
 }
 
 export const MobileMenuIcon = (props) => {
@@ -77,6 +83,7 @@ export const MobileMenuDraftView = (props) => {
         <MobileMenuDraftViewCoreSettings {...props} i18n={i18n} />
         <MobileMenuDraftViewUiPreferences {...props} i18n={i18n} />
         {flags ? <MobileMenuDraftViewFlags {...props} flags={flags} i18n={i18n} /> : null}
+        <MobileMenuDraftViewZoom {...props} i18n={i18n} />
       </div>
       <MobileMenuDraftViewIcons {...props} />
       <MobileMenuUndoIcons {...props} />
@@ -247,6 +254,63 @@ export const MobileMenuDraftViewFlags = (props) => {
       }
     >
       <FlagsAccordionEntries {...props} />
+    </MobileMenuDropdown>
+  )
+}
+
+export const MobileMenuDraftViewZoom = (props) => {
+  const { renderProps, rotate, components = {}, strings = {} } = props
+  const { onTransformed, zoomFunctions, setZoomFunctions } = useContext(ZoomContext)
+  const btnClasses = `w-full flex flex-row items-center justify-between py-2 px-4 hover:cursor-pointer hover:bg-base-300`
+
+  return (
+    <MobileMenuDropdown
+      {...props}
+      tooltip="Zoom or rotate your pattern."
+      id="zoom"
+      toggle={
+        <>
+          <MobileMenuIcon name="zoom" extraClasses="text-secondary" />
+          <span className="hidden lg:inline">Zoom</span>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-0 items-center">
+        {props.update ? (
+          <button
+            onClick={() => props.update.ui('rotate', props.state?.ui?.rotate ? 0 : 1)}
+            className={btnClasses}
+          >
+            <RotateIcon className="h-6 w-6" />
+            <span className="pl-4">Rotate</span>
+            <RotateIcon className="h-6 w-6" className="w-6 h-6 hidden xl:inline" />
+          </button>
+        ) : null}
+        <button
+          onClick={() => (zoomFunctions.zoomIn ? zoomFunctions.zoomIn() : null)}
+          className={btnClasses}
+        >
+          <ZoomInIcon />
+          <span className="pl-4">Zoom In</span>
+          <ZoomInIcon className="w-6 h-6 hidden xl:inline" />
+        </button>
+        <button
+          onClick={() => (zoomFunctions.zoomOut ? zoomFunctions.zoomOut() : null)}
+          className={btnClasses}
+        >
+          <ZoomOutIcon />
+          <span className="pl-4">Zoom Out</span>
+          <ZoomOutIcon className="w-6 h-6 hidden xl:inline" />
+        </button>
+        <button
+          onClick={() => (zoomFunctions.resetTransform ? zoomFunctions.resetTransform() : null)}
+          className={btnClasses}
+        >
+          <PatternIcon />
+          <span className="pl-4">Reset Zoom</span>
+          <PatternIcon className="w-6 h-6 hidden xl:inline" />
+        </button>
+      </div>
     </MobileMenuDropdown>
   )
 }

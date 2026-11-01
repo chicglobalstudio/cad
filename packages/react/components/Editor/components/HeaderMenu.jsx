@@ -77,6 +77,7 @@ export const HeaderMenuDraftView = (props) => {
         <HeaderMenuDraftViewCoreSettings {...props} i18n={i18n} />
         <HeaderMenuDraftViewUiPreferences {...props} i18n={i18n} />
         {flags ? <HeaderMenuDraftViewFlags {...props} flags={flags} i18n={i18n} /> : null}
+        <HeaderMenuDraftViewZoom {...props} i18n={i18n} />
       </div>
       <HeaderMenuDraftViewIcons {...props} />
       <HeaderMenuUndoIcons {...props} />
@@ -266,6 +267,23 @@ export const HeaderMenuDraftViewFlags = (props) => {
     </HeaderMenuDropdown>
   )
 }
+
+export const HeaderMenuDraftViewZoom = (props) => (
+  <HeaderMenuDropdown
+    {...props}
+    tooltip="Zoom and rotate the pattern"
+    id="zoom"
+    toggle={
+      <>
+        test
+        <HeaderMenuIcon name="flag" extraClasses="text-secondary" />
+        <span className="hidden lg:inline">Zoom</span>
+      </>
+    }
+  >
+    <FlagsAccordionEntries {...props} />
+  </HeaderMenuDropdown>
+)
 
 const NumberBadge = ({ value, color = 'secondary', className = '' }) => {
   return (

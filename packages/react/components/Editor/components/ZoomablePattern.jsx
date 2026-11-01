@@ -26,64 +26,31 @@ export const ZoomablePattern = forwardRef(function ZoomablePatternRef(props, ref
   const { onTransformed, zoomFunctions, setZoomFunctions } = useContext(ZoomContext)
 
   return (
-    <>
-      <div className="relative">
-        <div className="absolute top-0 right-0 z-1">
-          <div className="flex flex-row gap-1 items-center">
-            {props.update ? (
-              <button
-                onClick={() => props.update.ui('rotate', rotate ? 0 : 1)}
-                className="hover:text-secondary"
-              >
-                <RotateIcon className={`h-6 w-6 ${rotate ? 'text-success' : ''}`} />
-              </button>
-            ) : null}
-            <button
-              onClick={() => (zoomFunctions.zoomIn ? zoomFunctions.zoomIn() : null)}
-              className="hover:text-secondary"
-            >
-              <ZoomInIcon />
-            </button>
-            <button
-              onClick={() => (zoomFunctions.zoomOut ? zoomFunctions.zoomOut() : null)}
-              className="hover:text-secondary"
-            >
-              <ZoomOutIcon />
-            </button>
-            <button
-              onClick={() => (zoomFunctions.resetTransform ? zoomFunctions.resetTransform() : null)}
-              className="hover:text-secondary"
-            >
-              <PatternIcon />
-            </button>
-          </div>
-        </div>
-
-        <TransformWrapper
-          minScale={0.1}
-          centerZoomedOut={true}
-          wheel={{ activationKeys: ['Control'] }}
-          doubleClick={{ mode: 'reset' }}
-          onTransformed={onTransformed}
-          onInit={setZoomFunctions}
+    <div className="relative">
+      <TransformWrapper
+        minScale={0.1}
+        centerZoomedOut={true}
+        wheel={{ activationKeys: ['Control'] }}
+        doubleClick={{ mode: 'reset' }}
+        onTransformed={onTransformed}
+        onInit={setZoomFunctions}
+      >
+        <TransformComponent
+          wrapperStyle={{ width: '100%', height: 'calc(100vh - 11rem)' }}
+          contentStyle={{ width: '100%', height: 'calc(100vh - 11rem)' }}
+          wrapperClass={'pan-zoom-pattern'}
+          id="pan-zoom-pattern"
         >
-          <TransformComponent
-            wrapperStyle={{ width: '100%', height: 'calc(100vh - 11rem)' }}
-            contentStyle={{ width: '100%', height: 'calc(100vh - 11rem)' }}
-            wrapperClass={'pan-zoom-pattern'}
-            id="pan-zoom-pattern"
-          >
-            {props.children || (
-              <Pattern
-                {...{ renderProps, components, strings }}
-                ref={ref}
-                className={`freesewing pattern w-full ${rotate ? '-rotate-90' : ''}`}
-              />
-            )}
-          </TransformComponent>
-        </TransformWrapper>
-      </div>
-    </>
+          {props.children || (
+            <Pattern
+              {...{ renderProps, components, strings }}
+              ref={ref}
+              className={`freesewing pattern w-full ${rotate ? '-rotate-90' : ''}`}
+            />
+          )}
+        </TransformComponent>
+      </TransformWrapper>
+    </div>
   )
 })
 
@@ -91,7 +58,7 @@ export const ZoomablePattern = forwardRef(function ZoomablePatternRef(props, ref
  * A context for managing zoom state of a ZoomablePattern
  * Makes transform handlers to be available in components
  */
-const ZoomContext = React.createContext({})
+export const ZoomContext = React.createContext({})
 
 /**
  * Provider for the ZoomContext
