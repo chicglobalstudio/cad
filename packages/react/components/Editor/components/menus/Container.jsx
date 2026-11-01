@@ -1,11 +1,6 @@
 // Dependencies
 import { menuValueWasChanged } from '../../lib/index.jsx'
 import { designOptionType } from '@freesewing/utils'
-import {
-  modalDesignOptionHelp,
-  modalCoreSettingHelp,
-  modalUiPreferenceHelp,
-} from '@freesewing/react/components/Help'
 // Context
 import { ModalContext } from '@freesewing/react/context/Modal'
 // Hooks
@@ -87,36 +82,42 @@ export const MenuItem = ({
   const buttons = []
   if (type === 'designOption')
     buttons.push(
-      <button
+      <a
         key="help"
         className="btn btn-xs btn-ghost px-0 text-success"
-        onClick={() => modalDesignOptionHelp(Design.designConfig.data.id, name, setModal)}
+        href={`/docs/designs/${Design.designConfig.data.id}/options/${name}`}
         title="Show help for this design option"
+        target="_BLANK"
+        rel="nofollow"
       >
         <HelpIcon />
-      </button>
+      </a>
     )
   else if (type === 'coreSetting')
     buttons.push(
-      <button
+      <a
         key="help"
         className="btn btn-xs btn-ghost px-0 text-success"
-        onClick={() => modalCoreSettingHelp(name, setModal)}
+        href={`/docs/editor/menus/settings/${name}`}
         title="Show help for this core setting"
+        target="_BLANK"
+        rel="nofollow"
       >
         <HelpIcon />
-      </button>
+      </a>
     )
   else if (type === 'uiPreference')
     buttons.push(
-      <button
+      <a
         key="help"
         className="btn btn-xs btn-ghost px-0 text-success"
-        onClick={() => modalUiPreferenceHelp(name, setModal)}
+        href={`/docs/editor/menus/preferences/${name}`}
         title="Show help for this UI preference"
+        target="_BLANK"
+        rel="nofollow"
       >
         <HelpIcon />
-      </button>
+      </a>
     )
   if (allowOverride)
     buttons.push(

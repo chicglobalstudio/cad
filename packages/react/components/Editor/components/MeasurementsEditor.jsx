@@ -4,7 +4,6 @@ import { measurements as measurementTranslations } from '@freesewing/i18n'
 import { ModalContext } from '@freesewing/react/context/Modal'
 // Components
 import { MeasurementInput } from '@freesewing/react/components/Input'
-import { modalMeasurementHelp } from '@freesewing/react/components/Help'
 
 /**
  * This MeasurementsEditor component allows inline-editing of the measurements
@@ -48,7 +47,7 @@ export const MeasurementsEditor = ({ Design, update, state }) => {
               update={(m, newVal) => onUpdate(m, newVal)}
               id={`edit-${m}`}
               label={measurementTranslations[m]}
-              help={() => modalMeasurementHelp(m, setModal)}
+              help={`/docs/measurements/${m}`}
             />
           ))}
           <br />
@@ -66,7 +65,7 @@ export const MeasurementsEditor = ({ Design, update, state }) => {
             original={settings.measurements?.[m]}
             update={(m, newVal) => onUpdate(m, newVal)}
             id={`edit-${m}`}
-            help={() => modalMeasurementHelp(m, setModal)}
+            help={`/docs/measurements/${m}`}
           />
         ))
       )}

@@ -17,7 +17,6 @@ import {
   shortDate,
   timeAgo,
 } from '@freesewing/utils'
-import { modalMeasurementHelp } from '@freesewing/react/components/Help'
 // Context
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 import { ModalContext } from '@freesewing/react/context/Modal'
@@ -480,7 +479,7 @@ export const Set = ({ uuid, publicOnly = false, Link = false }) => {
           current={mset.measies[m]}
           original={mset.measies[m]}
           update={updateMeasies}
-          help={() => modalMeasurementHelp(m, setModal)}
+          help={`/docs/measurements/${m}`}
         />
       ))}
 

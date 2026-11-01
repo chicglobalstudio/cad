@@ -7,7 +7,6 @@ import { ModalContext } from '@freesewing/react/context/Modal'
 import React, { useContext } from 'react'
 // Components
 import { H1, H2 } from '@freesewing/react/components/Heading'
-import { modalDocsHelp } from '@freesewing/react/components/Help'
 import { MobileMenu } from '../MobileMenu.jsx'
 import { Popout } from '@freesewing/react/components/Popout'
 
@@ -38,12 +37,6 @@ export const DocsView = ({ state, config, update }) => {
                 >{`FreeSewing.eu/docs/designs/${state.design}`}</a>
               </div>
             </Popout>
-            <button
-              className="btn btn-secondary btn-outline mt-4"
-              onClick={() => modalDocsHelp(`docs/designs/${state.design}`, setModal)}
-            >
-              Open without leaving the Editor
-            </button>
           </>
         ) : null}
         <H2>Editor Documentation</H2>
@@ -55,12 +48,6 @@ export const DocsView = ({ state, config, update }) => {
             >{`FreeSewing.eu/docs/editor`}</a>
           </div>
         </Popout>
-        <button
-          className="btn btn-secondary btn-outline mt-4"
-          onClick={() => modalDocsHelp(`docs/editor`, setModal)}
-        >
-          Open without leaving the Editor
-        </button>
         <H2>Developer Documentation</H2>
         <Popout type="link" compact>
           <b>

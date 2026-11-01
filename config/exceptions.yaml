@@ -87,7 +87,6 @@ packageJson:
       "./components/Echart": "./components/Echart/index.jsx"
       "./components/Editor": "./components/Editor/index.jsx"
       "./components/Heading": "./components/Heading/index.jsx"
-      "./components/Help": "./components/Help/index.jsx"
       "./components/Highlight": "./components/Highlight/index.jsx"
       "./components/Icon": "./components/Icon/index.jsx"
       "./components/Input": "./components/Input/index.jsx"
