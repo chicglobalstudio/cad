@@ -12,6 +12,7 @@ import { Tooltip } from './Tooltip.jsx'
 import { ZoomContext } from './ZoomablePattern.jsx'
 import {
   AsideIcon,
+  CloseIcon,
   CompactIcon,
   DetailIcon,
   ExpandIcon,
@@ -276,16 +277,6 @@ export const MobileMenuDraftViewZoom = (props) => {
       }
     >
       <div className="flex flex-col gap-0 items-center">
-        {props.update ? (
-          <button
-            onClick={() => props.update.ui('rotate', props.state?.ui?.rotate ? 0 : 1)}
-            className={btnClasses}
-          >
-            <RotateIcon className="h-6 w-6" />
-            <span className="pl-4">Rotate</span>
-            <RotateIcon className="h-6 w-6" className="w-6 h-6 hidden xl:inline" />
-          </button>
-        ) : null}
         <button
           onClick={() => (zoomFunctions.zoomIn ? zoomFunctions.zoomIn() : null)}
           className={btnClasses}
@@ -306,9 +297,9 @@ export const MobileMenuDraftViewZoom = (props) => {
           onClick={() => (zoomFunctions.resetTransform ? zoomFunctions.resetTransform() : null)}
           className={btnClasses}
         >
-          <PatternIcon />
+          <CloseIcon />
           <span className="pl-4">Reset Zoom</span>
-          <PatternIcon className="w-6 h-6 hidden xl:inline" />
+          <CloseIcon className="w-6 h-6 hidden xl:inline" />
         </button>
       </div>
     </MobileMenuDropdown>
