@@ -3096,6 +3096,10 @@ export const designs = {
         "t": "Straighter princess seam",
         "d": "The princess seam will have the v2 curvature"
       },
+      "nobleSleeve": {
+        "t": "Sleeve",
+        "d": "Add sleeves to the garment"
+      },
       "cuffWidth": {
         "t": "Cuff width",
         "d": "The width of the cuff."
@@ -5897,7 +5901,8 @@ export const designs = {
       "front": "Front",
       "frontInside": "Front inside",
       "frontOutside": "Front outside",
-      "frontPoints": "Front base"
+      "frontPoints": "Front base",
+      "sleeve": "Sleeve"
     },
     "s": {},
     "o": {
@@ -6020,6 +6025,10 @@ export const designs = {
       "fullChestEaseReduction": {
         "t": "Full chest ease reduction",
         "d": "Allows you to independently reduce the ease around the chest to make it fit tight(er) in that area"
+      },
+      "nobleSleeve": {
+        "t": "Sleeve",
+        "d": "Add sleeves to the garment"
       }
     }
   },
@@ -8068,6 +8077,10 @@ export const designs = {
       "fullChestEaseReduction": {
         "t": "Full chest ease reduction",
         "d": "Allows you to independently reduce the ease around the chest to make it fit tight(er) in that area"
+      },
+      "nobleSleeve": {
+        "t": "Sleeve",
+        "d": "Add sleeves to the garment"
       },
       "cuffEase": {
         "t": "Cuff ease",
@@ -11197,6 +11210,7 @@ export const designs = {
       "frontInside": "Front inside",
       "frontOutside": "Front outside",
       "frontPoints": "Front base",
+      "sleeve": "Sleeve",
       "peplumFront": "Peplum front",
       "peplumBack": "Peplum back"
     },
