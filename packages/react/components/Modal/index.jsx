@@ -15,9 +15,7 @@ const slideClasses = {
  * @component
  * @param {object} props - All component props
  * @param {JSX.Element} props.children - The component children, will be rendered inside the mini tip
- * @param {string} [props.flex = row] - Flexbox direction (row or col)
- * @param {string} [props.justify = center] - Flexbox justify value
- * @param {string} [props.items = center] - Flexbox items value
+ * @param {string} [props.flexClasses = row] - Flexbox classes
  * @param {string} [props.bg = neutral] - Background classes
  * @param {bool} [props.bare = false] - Set true to not handle layout within the wrapper
  * @param {bool} [keepOpenOnClick = false] - Set to true to prevent a click in the modal content from closing the modal
@@ -28,14 +26,13 @@ const slideClasses = {
  */
 export const ModalWrapper = ({
   children = null,
-  flex = 'row',
-  justify = 'center',
-  items = 'center',
+  flexClasses = 'flex-row justify-center items-center',
   bg = 'bg-neutral/70',
   bare = false,
   keepOpenOnClick = false,
   slideFrom = 'left',
   fullWidth = false,
+  aside = false,
   wide = false,
 }) => {
   const { clearModal } = useContext(ModalContext)
@@ -66,12 +63,15 @@ export const ModalWrapper = ({
     if (!evt.target.attributes.href) evt.stopPropagation()
   }
 
+  const style = {}
+  if (aside) style.marginRight = '3rem'
+
   return (
     <div
       className={`fixed top-0 left-0 m-0 p-0 shadow w-full h-screen
         transform-all duration-150 ${animation}
         ${bg} hover:cursor-pointer
-        flex flex-${flex} justify-${justify} items-${items} lg:p-12 backdrop-blur-md`}
+        flex ${flexClasses} lg:p-12 ${aside ? '' : 'backdrop-blur-md'}`}
       onClick={close}
       style={{ zIndex: 250 }}
     >
@@ -81,8 +81,10 @@ export const ModalWrapper = ({
         <div
           onClick={keepOpenOnClick ? stopClick : null}
           className={`z-30 bg-base-100 p-4 lg:px-8 lg:rounded-lg lg:shadow-lg max-h-full overflow-auto hover:cursor-default ${
-            fullWidth ? 'w-full' : ''
-          } ${wide ? 'max-w-5xl w-full' : ''} `}
+            fullWidth ? 'w-full ' : ' '
+          } ${aside ? 'w-full ' : ''}
+            ${wide ? 'max-w-5xl w-full' : ''} `}
+          style={style}
         >
           {children}
           <button

@@ -112,7 +112,7 @@ export const MainMobileMenu = () => {
   }
 
   return (
-    <div className="min-h-screen" onClickCapture={handleClick}>
+    <div className="min-h-screen w-full" onClickCapture={handleClick}>
       <div className="flex flex-row items-center justify-between w-full">
         <Link
           href="/"
@@ -122,33 +122,15 @@ export const MainMobileMenu = () => {
         >
           <span className="font-black text-xl tracking-tighter">FreeSewing</span>
         </Link>
-        <ThemePicker themes={themes} />
       </div>
       <SiteTreeNav mainMenu altTree={tree} />
       <div className="flex flex-col items-start p-0 mt-4 gap-1 mb-8">
-        <Link className="btn btn-primary w-full" href={account.username ? '/account' : '/signin'}>
+        <Link
+          className="btn btn-primary btn-outline w-full"
+          href={account.username ? '/account' : '/signin'}
+        >
           {account.username ? 'Your Account' : 'Sign In'}
         </Link>
-        <div className="grid grid-cols-3 gap-1 w-full">
-          <a
-            className="btn btn-secondary w-full flex flex-row items-center justify-between"
-            href="https://forum.freesewing.eu/"
-          >
-            <ChatIcon /> Forum
-          </a>
-          <Link
-            href="/sitemap"
-            className="btn btn-secondary w-full flex flex-row items-center justify-between"
-          >
-            <SearchIcon /> Search
-          </Link>
-          <Link
-            href="/support"
-            className="btn btn-secondary w-full flex flex-row items-center justify-between"
-          >
-            <HelpIcon /> Support
-          </Link>
-        </div>
       </div>
     </div>
   )

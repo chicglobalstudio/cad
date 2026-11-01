@@ -137,7 +137,20 @@ export const Header = () => {
     <header className="w-full" id="top">
       {/* Mobile Header */}
       <div className="m-auto pb-2 p-4 md:px-8 lg:hidden">
-        <div className="p-0 flex flex-row gap-0 justify-between items-center">
+        <div className="p-0 flex flex-row gap-4 justify-between items-center">
+          <button
+            className="hover:cursor-pointer hover:text-secondary"
+            onClick={() =>
+              setModal(
+                <ModalWrapper keepOpenOnClick aside>
+                  <MainMobileMenu />
+                </ModalWrapper>
+              )
+            }
+          >
+            <MenuIcon />
+          </button>
+
           <Link
             href="/"
             label="Home"
@@ -146,18 +159,28 @@ export const Header = () => {
           >
             <span className="font-black text-xl tracking-tighter">FreeSewing</span>
           </Link>
-          <button
-            className="hover:cursor-pointer hover:text-secondary"
-            onClick={() =>
-              setModal(
-                <ModalWrapper keepOpenOnClick fullWidth>
-                  <MainMobileMenu />
-                </ModalWrapper>
-              )
-            }
+          <div className="grow items-center justify-center flex flex-row">
+            <Link href="/" label="Home" title="Home" className="text-base-content">
+              <FreeSewingIcon className="h-8" />
+            </Link>
+          </div>
+          <Link
+            href="/sitemap"
+            label="Search"
+            title="Search"
+            className="text-current hover:text-secondary flex flex-row gap-2 items-center"
           >
-            <MenuIcon />
-          </button>
+            <SearchIcon />
+          </Link>
+          <Link
+            href="/support"
+            label="Support"
+            title="Support"
+            className="text-current hover:text-secondary flex flex-row gap-2 items-center"
+          >
+            <HelpIcon />
+          </Link>
+          <ThemePicker themes={themes} />
         </div>
       </div>
       {/* Desktop Header */}
@@ -201,6 +224,7 @@ export const Header = () => {
                 href="https://forum.freesewing.eu/"
                 label="FreeSewing Forum"
                 target="_BLANK"
+                extraClasses="hidden xl:block"
               >
                 Forum
               </NavbarButton>

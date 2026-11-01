@@ -52,6 +52,7 @@ export const PageWrapper = ({
   header = true,
   layout = DefaultLayout,
   withoutContentWrapper = false,
+  limitMaxWidth = true,
   ...props
 }) => {
   /*
@@ -102,6 +103,9 @@ export const PageWrapper = ({
     <ContentWrapper {...props}>{children}</ContentWrapper>
   )
 
+  const extraStyle = {}
+  if (limitMaxWidth) extraStyle.maxWidth = '1800px'
+
   /*
    * Return wrapper
    */
@@ -115,7 +119,10 @@ export const PageWrapper = ({
         <title>{props.title || 'FreeSewing'}</title>
       </Helmet>
       <LoadingStatus />
-      <div className="flex flex-col justify-between bg-base-100 w-full">
+      <div
+        className="flex flex-col justify-between bg-base-100 w-full mx-auto overflow-clip"
+        style={extraStyle}
+      >
         {header && <Header {...{ theme, toggleTheme }} />}
         <main className={`bg-base-100 grow ${header ? 'xl:mt-2' : ''}`}>
           {Layout ? (
