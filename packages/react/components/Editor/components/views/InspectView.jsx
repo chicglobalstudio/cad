@@ -201,16 +201,16 @@ const InspectFilter = ({ pattern, highlight, toggleHighlight, clearHighlight, in
   const [filter, setFilter] = useState('')
 
   const list = []
-  for (const stack of Object.values(pattern.stacks)) {
+  for (const stack of Object.values(pattern.stacks || {})) {
     list.push(`${stack.name}`)
     for (const part of stack.parts) {
-      for (const [name, point] of Object.entries(part.points)) {
+      for (const [name, point] of Object.entries(part.points || {})) {
         list.push(`${stack.name}.points.${name}`)
       }
-      for (const [name, path] of Object.entries(part.paths)) {
+      for (const [name, path] of Object.entries(part.paths || {})) {
         list.push(`${stack.name}.paths.${name}`)
       }
-      for (const [name, snippet] of Object.entries(part.snippets)) {
+      for (const [name, snippet] of Object.entries(part.snippets || {})) {
         list.push(`${stack.name}.snippets.${name}`)
       }
     }
