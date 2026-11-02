@@ -476,48 +476,110 @@ export function statePrefixPath(prefix, path) {
   else return [prefix, ...path.split('.')]
 }
 
+/**
+ * Helper method to grab an array of URL params relevant to the editor state (design & view)
+ *
+ * @param {object} config - The editor config
+ * @return {array} params - The URL parameters when using dynamic routing
+ */
+export function getLocationParams(config) {
+  return location.pathname
+    .slice(config.urlPrefix.length)
+    .split('/')
+    .filter((entry) => entry.length > 0)
+}
+
+/**
+ * Helper method to get the design from the URL with fallback to hash state
+ *
+ * @param {object} config - The editor config
+ * @param {object} hashState - The hashstate object
+ * @return {array} params - The URL parameters when using dynamic routing
+ */
+export function getDesignFromUrl(config, hashState) {
+  let design = '-'
+  if (config.urlPrefix && location?.pathname) {
+    design = getLocationParams(config).shift()
+  } else if (hashState.design) design = hashState.design
+
+  return design
+}
+
+/**
+ * Helper method to get the view from the URL with fallback to hash state
+ *
+ * @param {object} config - The editor config
+ * @param {object} hashState - The hashstate object
+ * @return {array} params - The URL parameters when using dynamic routing
+ */
+export function getViewFromUrl(config, hashState) {
+  let view = 'draft'
+  if (config.urlPrefix && location?.pathname) {
+    view = getLocationParams(config).pop()
+  } else if (hashState.view) view = hashState.view
+
+  return view
+}
+
 /*
  * This creates the helper object for state updates
  */
-export function stateUpdateFactory(setState, setEphemeralState, config) {
+export function stateUpdateFactory({
+  hashState,
+  locationState,
+  setHashState,
+  setLocationState,
+  setEphemeralState,
+  config,
+}) {
+  function mergedState(hashState = {}, locationState = {}) {
+    if (config.urlPrefix && location?.pathname) {
+      const { design = false, view = false } = locationState
+      const newState = { ...hashState }
+      if (design) {
+        if (design === null) delete newState.design
+        else newState.design = design
+      }
+      if (view) {
+        if (view === null) delete newState.view
+        else newState.view = view
+      }
+
+      return newState
+    }
+    return hashState
+  }
+
   return {
     /*
-     * This allows raw access to the entire state object
+     * This allows raw access to the hash state object
      */
-    state: (path, val) => {
-      return setState((cur) => {
-        console.log('in setState', { path, val, cur })
+    hashState: (path, val) => {
+      return setHashState((cur) => {
         return objUpdate({ ...cur }, path, val)
       })
     },
     /*
      * These hold an object, so we take a path
      */
-    settings: (path = null, val = null) => {
-      /*
-       * This check can be removed once all code is migrated to the new editor
-       */
-      if (Array.isArray(path) && Array.isArray(path[0]) && val === null) {
-        throw new Error(
-          'Update.settings was called with an array of operations. This is no longer supported.'
+    settings: (path = null, val = null) =>
+      mergedState(
+        setHashState((cur) =>
+          undoableObjUpdate(
+            'settings',
+            { ...cur },
+            statePrefixPath('settings', path),
+            val,
+            setEphemeralState
+          )
         )
-      }
-      return setState((cur) =>
-        undoableObjUpdate(
-          'settings',
-          { ...cur },
-          statePrefixPath('settings', path),
-          val,
-          setEphemeralState
-        )
-      )
-    },
+      ),
     /*
      * Helper to restore from undo state
      * Takes the index of the undo step in the array in ephemeral state
      */
     restore: async (i, ephemeralState) => {
-      setState(ephemeralState.undos[i].restore)
+      setHashState(ephemeralState.undos[i].restore)
       setEphemeralState((cur) => {
         cur.undos = cur.undos.slice(i + 1)
         return cur
@@ -527,59 +589,80 @@ export function stateUpdateFactory(setState, setEphemeralState, config) {
      * Helper to toggle SA on or off as that requires managing sa, samm, and sabool
      */
     toggleSa: () =>
-      setState((cur) => {
-        const sa = cur.settings?.samm || (cur.settings?.units === 'imperial' ? 15.3125 : 10)
-        const restore = cloneObject(cur)
-        // This requires 3 changes
-        const update = cur.settings.sabool
-          ? [
-              ['sabool', 0],
-              ['sa', 0],
-              ['samm', sa],
-            ]
-          : [
-              ['sabool', 1],
-              ['sa', sa],
-              ['samm', sa],
-            ]
-        for (const [key, val] of update) objUpdate(cur, `settings.${key}`, val)
-        // Which we'll group as 1 undo action
-        addUndoStep(
-          {
-            name: 'settings',
-            path: ['settings', 'sa'],
-            new: cur.settings.sabool ? 0 : sa,
-            old: cur.settings.sabool ? sa : 0,
-          },
-          restore,
-          setEphemeralState
-        )
+      mergedState(
+        setHashState((cur) => {
+          const sa = cur.settings?.samm || (cur.settings?.units === 'imperial' ? 15.3125 : 10)
+          const restore = cloneObject(cur)
+          // This requires 3 changes
+          const update = cur.settings.sabool
+            ? [
+                ['sabool', 0],
+                ['sa', 0],
+                ['samm', sa],
+              ]
+            : [
+                ['sabool', 1],
+                ['sa', sa],
+                ['samm', sa],
+              ]
+          for (const [key, val] of update) objUpdate(cur, `settings.${key}`, val)
+          // Which we'll group as 1 undo action
+          addUndoStep(
+            {
+              name: 'settings',
+              path: ['settings', 'sa'],
+              new: cur.settings.sabool ? 0 : sa,
+              old: cur.settings.sabool ? sa : 0,
+            },
+            restore,
+            setEphemeralState
+          )
 
-        return cur
-      }),
+          return cur
+        })
+      ),
     ui: (path, val) =>
-      setState((cur) =>
-        undoableObjUpdate('ui', { ...cur }, statePrefixPath('ui', path), val, setEphemeralState)
+      mergedState(
+        setHashState((cur) =>
+          undoableObjUpdate('ui', { ...cur }, statePrefixPath('ui', path), val, setEphemeralState)
+        )
       ),
     /*
      * These only hold a string, so we only take a value
      */
-    design: (val) => setState((cur) => objUpdate({ ...cur }, 'design', val)),
+    design: (val) => {
+      if (config.urlPrefix) {
+        setLocationState((cur) => ({
+          ...cur,
+          pathname: `/editor/${val}/${getViewFromUrl(config, hashState)}`,
+        }))
+        return mergedState(hashState, { view: getViewFromUrl(config, hashState), design: val })
+      } else return mergedState(setHashState((cur) => objUpdate({ ...cur }, 'design', val)))
+    },
     view: (val) => {
       // Only take valid view names
       if (!config.views.includes(val)) return console.log('not a valid view:', val)
-      setState((cur) => ({ ...cur, view: val }))
+
       // Also add it onto the views (history)
       setEphemeralState((cur) => {
         if (!Array.isArray(cur.views)) cur.views = []
         return { ...cur, views: [val, ...cur.views] }
       })
+
+      // Set view in location if the config asks for it
+      if (config.urlPrefix) {
+        setLocationState((cur) => ({
+          ...cur,
+          pathname: `/editor/${getDesignFromUrl(config, hashState)}/${val}`,
+        }))
+        return mergedState(hashState)
+      } else return mergedState(setHashState((cur) => ({ ...cur, view: val })))
     },
     viewBack: () => {
       setEphemeralState((eph) => {
         if (Array.isArray(eph.views) && config.views.includes(eph.views[1])) {
           // Load view at the 1 position of the history
-          setState((cur) => ({ ...cur, view: eph.views[1] }))
+          setView(eph.views[1])
           return { ...eph, views: eph.views.slice(1) }
         }
 
@@ -587,25 +670,34 @@ export function stateUpdateFactory(setState, setEphemeralState, config) {
       })
     },
     // Pattern ID (pid)
-    pid: (val) => setState((cur) => ({ ...cur, pid: val })),
-    ux: (val) => setState((cur) => objUpdate({ ...cur }, 'ux', val)),
+    pid: (val) => mergedState(setHashState((cur) => ({ ...cur, pid: val }))),
+    ux: (val) => mergedState(setHashState((cur) => objUpdate({ ...cur }, 'ux', val))),
     clearPattern: () =>
-      setState((cur) => {
-        const newState = { ...cur }
-        objUpdate(newState, 'settings', {
-          measurements: cur.settings.measurements,
-          // also keep the measurement set name in the metadata, since it belongs to the measurements.
-          metadata: cur.settings.metadata,
-          // keep the selected units
-          units: cur.settings.units,
+      mergedState(
+        setHashState((cur) => {
+          const newState = { ...cur }
+          objUpdate(newState, 'settings', {
+            measurements: cur.settings.measurements,
+            // also keep the measurement set name in the metadata, since it belongs to the measurements.
+            metadata: cur.settings.metadata,
+            // keep the selected units
+            units: cur.settings.units,
+          })
+          /*
+           * Let's also reset the renderer to React as that feels a bit like a pattern setting even though it's UI
+           */
+          objUpdate(newState, 'ui', { ...newState.ui, renderer: 'react' })
+          return newState
         })
-        /*
-         * Let's also reset the renderer to React as that feels a bit like a pattern setting even though it's UI
-         */
-        objUpdate(newState, 'ui', { ...newState.ui, renderer: 'react' })
-        return newState
-      }),
-    clearAll: () => setState(config.initialState),
+      ),
+    clearAll: () => {
+      // Clear design/view from location if the config asks for it
+      if (config.urlPrefix) {
+        setLocationState((cur) => ({ ...cur, pathname: '/editor' }))
+      }
+
+      return mergedState(setHashState(config.initialState))
+    },
     /*
      * These are setters for the ephemeral state which is passed down as part of the
      * state object, but is not managed in the state backend because it's ephemeral

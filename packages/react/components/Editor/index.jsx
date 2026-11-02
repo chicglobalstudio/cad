@@ -30,6 +30,7 @@ import { useAccount } from '../../hooks/useAccount/index.jsx'
  * @param {function} [props.setTitle = false] - A way to set the page title
  * @param {object} [props.localDesigns = {}] - A way to add local designs to the editor
  * @param {function} [props.measurementsHelpProvider = false] - A function that should return to a URL for measurements help
+ * @param {object} [props.urlParams = false] - An object with current URL parameters, used when using dynamic routing with urlPrefix
  */
 export const Editor = ({
   config = {},
@@ -38,6 +39,7 @@ export const Editor = ({
   setTitle = false,
   localDesigns = {},
   measurementHelpProvider = false,
+  urlParams = false,
 }) => {
   /*
    * Bundle all designs
@@ -58,14 +60,12 @@ export const Editor = ({
   /*
    * The Editor state is kept in a state backend (URL)
    */
-  const allState = useEditorState(
-    initialEditorState(preload, config),
+  const { state, update } = useEditorState({
+    init: initialEditorState(preload, config),
     setEphemeralState,
-    editorConfig
-  )
-
-  const state = allState[0]
-  const update = allState[2]
+    config: editorConfig,
+    urlParams,
+  })
 
   /*
    * If state is not loaded, we return early

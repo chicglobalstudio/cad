@@ -4,6 +4,9 @@
 export const defaultConfig = {
   // Enable use of a (FreeSewing) backend to load data from
   enableBackend: true,
+  // Through this prefix, we use both hash and location to keep state
+  // To disable this and use hash only, set this to false
+  urlPrefix: '/editor',
   // Link to create a new measurements set, set to false to disable
   // TODO: this is the link to the sets page, the new set button is a dynamic popover on that page
   // TODO and not directly linkable

@@ -21,7 +21,7 @@ export default function EditorPage() {
         measurementHelpProvider={(m) => `/docs/measurements/${m.toLowerCase()}`}
         urlParamDesign="design"
         urlParamView="view"
-        getUrlParams={useParams}
+        urlParams={useParams()}
       />
     </PageWrapper>
   )

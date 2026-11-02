@@ -1,6 +1,6 @@
 // Dependenicies
-import { atomWithHash } from 'jotai-location'
-import { stateUpdateFactory } from '../lib/index.jsx'
+import { atomWithHash, atomWithLocation } from 'jotai-location'
+import { stateUpdateFactory, getDesignFromUrl, getViewFromUrl } from '../lib/index.jsx'
 // Hooks
 import { useAtom } from 'jotai'
 import { useMemo, useEffect } from 'react'
@@ -8,7 +8,10 @@ import { useMemo, useEffect } from 'react'
 /*
  * Set up the atom
  */
-const urlAtom = atomWithHash('s', { setHash: 'replaceState' })
+const hashAtom = atomWithHash('s', { setHash: 'replaceState' })
+const locationAtom = atomWithLocation({
+  replace: true,
+})
 
 /**
  * Url state backend
@@ -16,34 +19,69 @@ const urlAtom = atomWithHash('s', { setHash: 'replaceState' })
  * This holds the editor state, using session storage.
  * It also provides helper methods to manipulate state.
  *
- * @params {object} init - Initial pattern settings
- * @params {function} setEphemeralState - Method to set the ephemeral state
- * @params {object] config - The editor config
+ * @param {object} props - All React props
+ * @params {object} props.init - Initial pattern settings
+ * @params {function} props.setEphemeralState - Method to set the ephemeral state
+ * @params {object} props.config - The editor config
+ * @param {object} [props.urlParams = {}] - An object of URL parameters when using dynamic routing with config.urlPrefix
  * @return {array} return - And array with get, set, and update methods
  */
-export const useEditorState = (init = {}, setEphemeralState, config) => {
-  const [state, setState] = useAtom(urlAtom)
+export const useEditorState = ({ init = {}, setEphemeralState, config, urlParams = false }) => {
+  const [hashState, setHashState] = useAtom(hashAtom)
+  const [locationState, setLocationState] = useAtom(locationAtom)
 
-  const update = useMemo(() => stateUpdateFactory(setState, setEphemeralState, config), [setState])
+  // Merge state
+  const state = {
+    ...hashState,
+    design: getDesignFromUrl(config, hashState),
+    view: getViewFromUrl(config, hashState),
+  }
+
+  const update = useMemo(
+    () =>
+      stateUpdateFactory({
+        state,
+        hashState,
+        setHashState,
+        locationState,
+        setLocationState,
+        setEphemeralState,
+        config,
+        locationState,
+      }),
+    [setHashState, setLocationState]
+  )
 
   /*
    * Set the initial state
    */
   useEffect(() => {
-    // Handle state on a hard reload or cold start
+    // Handle hash state on a hard reload or cold start
     if (typeof URLSearchParams !== 'undefined') {
       try {
         const data = getHashData()
-        if (typeof data.s === 'object') setState(data.s)
-        else setState(init)
+        if (typeof data.s === 'object') setHashState(data.s)
+        else setHashState(init)
       } catch (err) {
         console.log(err)
-        setState(init)
+        setHashState(init)
       }
+    }
+    // Handle location state on a hard reload or cold start
+    if (config.urlPrefix) {
+      if (urlParams.design) update.design(urlParams.design)
+      if (urlParams.view) update.view(urlParams.view)
     }
   }, [])
 
-  return [state, setState, update]
+  return {
+    state,
+    hashState,
+    locationState,
+    setHashState,
+    setLocationState,
+    update,
+  }
 }
 
 function getHashData() {
