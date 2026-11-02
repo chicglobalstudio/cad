@@ -19,7 +19,8 @@ import { IconButton } from '@freesewing/react/components/Button'
 import { Spinner } from '@freesewing/react/components/Spinner'
 import { Consent } from '@freesewing/react/components/Consent'
 import { Popout } from '@freesewing/react/components/Popout'
-import { EmailHelp } from '@freesewing/react/components/Help'
+import { NumberCircle } from '@freesewing/react/components/Number'
+import { MiniTip } from '@freesewing/react/components/Mini'
 
 /**
  * The SignUp component holds the entire sign-up form
@@ -282,4 +283,67 @@ export async function confirmCheck(backend, id, check, setResult) {
 
   if (result[0] === 200 && result[1]?.result === 'success') return setResult(true)
   setResult(false)
+}
+
+export const EmailHelp = ({ type }) => {
+  if (type === 'signin')
+    return (
+      <>
+        <h2>Success! So now what?</h2>
+        <p className="text-inherit text-lg">
+          You will receive an email from us that includes a <b>confirmation link</b> and a{' '}
+          <b>login code</b>.
+        </p>
+        <ul className="text-inherit text-lg">
+          <li className="flex flex-row items-center gap-2">
+            <b>
+              <NumberCircle nr="1" />
+            </b>
+            <span>Click the confirmation link</span>
+          </li>
+          <li className="flex flex-row items-center gap-2">
+            <b>
+              <NumberCircle nr="2" />
+            </b>
+            <span>Enter the login code</span>
+          </li>
+        </ul>
+        <p className="text-inherit text-lg">
+          There is no step 3
+          <br />
+          <span className="opacity-50 text-sm">(unless you have MFA enabled)</span>
+        </p>
+        <MiniTip>
+          The email will be sent from <b>no-reply@{domains.email.notifications}</b>
+        </MiniTip>
+      </>
+    )
+  if (type === 'signup')
+    return (
+      <>
+        <h2>Success! So what happens next?</h2>
+        <p className="text-inherit text-lg">
+          You will receive an email from us that includes an <b>invite link</b> and a{' '}
+          <b>login code</b>.
+        </p>
+        <ul className="text-inherit text-lg">
+          <li className="flex flex-row items-center gap-2">
+            <b>
+              <NumberCircle nr="1" />
+            </b>
+            <span>Click the invite link</span>
+          </li>
+          <li className="flex flex-row items-center gap-2">
+            <b>
+              <NumberCircle nr="2" />
+            </b>
+            <span>Enter the login code</span>
+          </li>
+        </ul>
+        <p className="text-inherit text-lg">Complete these two steps to create your account.</p>
+        <MiniTip>
+          The email will be sent from <b>no-reply@{domains.email.notifications}</b>
+        </MiniTip>
+      </>
+    )
 }

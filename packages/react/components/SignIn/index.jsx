@@ -21,7 +21,7 @@ import {
 } from '@freesewing/react/components/Icon'
 import { OtpInput, MfaInput, StringInput, PasswordInput } from '@freesewing/react/components/Input'
 import { H1 } from '@freesewing/react/components/Heading'
-import { EmailHelp } from '@freesewing/react/components/Help'
+import { EmailHelp } from '@freesewing/react/components/SignUp'
 
 /*
  *
