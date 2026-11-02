@@ -8,7 +8,7 @@
     "dev": "npm run prebuild && vite",
     "build": "npm run prebuild && vite build",
     "prebuild": "find mdx/designs/ ! -name 'index.mdx' -type f -exec rm {} + && mkdir -p ./prebuild && node scripts/01* && node scripts/02* && node scripts/03* && node scripts/04* && node scripts/05*",
-    "postbuild": "cp -R static/* build/",
+    "postbuild": "node scripts/06* && cp -R static/* build/",
     "vbuild": "vite build",
     "lint": "npx eslint 'src/**.jsx'",
     "prettier": "npx prettier --write .",
@@ -45,7 +45,9 @@
     "remark-smartypants": "^3.0.2"
   },
   "devDependencies": {
+    "@fontsource/outfit": "^5.3.0",
     "@mdx-js/rollup": "^3.0.0",
+    "@resvg/resvg-wasm": "^2.6.2",
     "@tailwindcss/vite": "^4.1.3",
     "@vitejs/plugin-react": "^4.0.0",
     "daisyui": "^5.0.19",
@@ -53,6 +55,7 @@
     "gray-matter": "^4.0.3",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^4.0.0",
+    "satori": "^0.63.2",
     "tailwindcss": "^4.1.3",
     "vite": "^6.0.0",
     "wrangler": "^4.0.0"
