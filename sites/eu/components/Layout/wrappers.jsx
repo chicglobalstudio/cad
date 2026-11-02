@@ -6,6 +6,7 @@ import { useWindowScrollPosition } from '@n8tb1t/use-scroll-position'
 import { useContext, useEffect, useState } from 'react'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useTheme } from '@freesewing/react/hooks/useTheme'
+import { usePath } from 'hooks/usePath'
 // Components
 import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
@@ -69,6 +70,11 @@ export const PageWrapper = ({
   const { account, setAccount, logout } = useAccount()
 
   /*
+   * Grab the path so we can link to the correct open graph image
+   */
+  const { path } = usePath()
+
+  /*
    * This forces a re-render upon initial bootstrap of the app
    * This is needed to avoid hydration errors because theme can't be set reliably in SSR
    */
@@ -117,6 +123,28 @@ export const PageWrapper = ({
     >
       <Helmet>
         <title>{props.title || 'FreeSewing'}</title>
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://freesewing.eu/" />
+        <meta property="og:site_name" content="FreeSewing.eu" />
+        <meta property="og:title" content="FreeSewing.eu" />
+        <meta property="og:description" content={props.title || 'FreeSewing'} />
+        <meta property="og:image" content={`https://preview.freesewing.eu/og${path}.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
+        <meta property="og:locale" content="en_GB" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="FreeSewing.eu" />
+        <meta
+          property="twitter:description"
+          content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
+        />
+        <meta name="twitter:image" content={`https://preview.freesewing.eu/og${path}.png`} />
+        <meta
+          property="description"
+          content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
+        />
+        <link rel="canonical" href="https://preview.freesewing.eu/" />
       </Helmet>
       <LoadingStatus />
       <div
