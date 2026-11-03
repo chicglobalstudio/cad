@@ -270,6 +270,32 @@ function titanBack({
   // Paths
   paths.seam = drawPath().attr('class', 'fabric')
 
+  // it's expensive to make these lines fit inside exactly and
+  // it's a guide, so do a good enough job quickly/easily
+  points.hipsOut = points.waistOut.translate(0, measurements.waistToHips)
+  points.hipsIn = points.waistIn.translate(0, measurements.waistToHips)
+  points.seatIn = points.waistIn.translate(0, measurements.waistToSeat)
+  macro('ld', {
+    id: 'hips',
+    from: points.hipsIn,
+    to: points.hipsOut,
+    text: 'titan:hipsLine',
+    force: complete,
+  })
+  macro('ld', {
+    id: 'seat',
+    from: points.seatIn,
+    to: points.seatOut,
+    text: 'titan:seatLine',
+    force: complete,
+  })
+  if (complete) {
+    paths.__macro_ld_hips_line.setClass('contrast help')
+    paths.__macro_ld_hips_line.attr('data-text-class', 'fill-contrast center', true)
+    paths.__macro_ld_seat_line.setClass('contrast help')
+    paths.__macro_ld_seat_line.attr('data-text-class', 'fill-contrast center', true)
+  }
+
   if (sa) {
     paths.saBase = drawOutseam()
       .join(

@@ -261,7 +261,7 @@ function titanFront({
       // Revert back to the previous rotation.
       for (const i of rotate) {
         points[i] = saved[i]
-  }
+      }
       points.fork = saved.fork
     }
     if (Math.abs(delta) > 1 || Math.abs(delta) > Math.abs(previous_delta)) {
@@ -318,8 +318,11 @@ function titanFront({
   }
   // Now angle the waist (if requested)
   // create a backup of the unangled position, for use in dependent patterns
-  points.styleWaistInNoAngle = points.styleWaistIn.clone()  
-  if (options.waistAngle != 0 && (options.useWaistAngleFor === 'both' || options.useWaistAngleFor === 'frontOnly') ) {
+  points.styleWaistInNoAngle = points.styleWaistIn.clone()
+  if (
+    options.waistAngle != 0 &&
+    (options.useWaistAngleFor === 'both' || options.useWaistAngleFor === 'frontOnly')
+  ) {
     // calculate how much to add/subtract
     // assume that from the crossSeamCurveStart upwards, the crotch seam will be vertical
     // base of the triangle is then horizontal distance from crossSeamCurveStart to fork
@@ -327,13 +330,16 @@ function titanFront({
     // use negative value for triangleBase: positive angle means lower front
     triangleBase = points.fork.dx(points.crotchSeamCurveStart)
     // length of opposite side is length of adjacent side times tangent of the angle
-    triangleHeight = Math.tan(options.waistAngle * Math.PI/180) * triangleBase
-    
+    triangleHeight = Math.tan((options.waistAngle * Math.PI) / 180) * triangleBase
+
     // top of cross seam is a straight line, so just extend
-    points.styleWaistIn = points.crotchSeamCurveStart.shiftOutwards(points.styleWaistIn,triangleHeight)
-    
+    points.styleWaistIn = points.crotchSeamCurveStart.shiftOutwards(
+      points.styleWaistIn,
+      triangleHeight
+    )
+
     // report the change in height
-    log.info(['heightReductionCenterFront',units(-triangleHeight)])    
+    log.info(['heightReductionCenterFront', units(-triangleHeight)])
   }
 
   // Seamline
@@ -391,6 +397,32 @@ function titanFront({
     title: 'front',
     at: points.titleAnchor,
   })
+
+  // it's expensive to make these lines fit inside exactly and
+  // it's a guide, so do a good enough job quickly/easily
+  points.hipsOut = points.waistOut.translate(0, measurements.waistToHips)
+  points.hipsIn = points.waistIn.translate(0, measurements.waistToHips)
+  points.seatIn = points.waistIn.translate(0, measurements.waistToSeat)
+  macro('ld', {
+    id: 'hips',
+    from: points.hipsOut,
+    to: points.hipsIn,
+    text: 'titan:hipsLine',
+    force: complete,
+  })
+  macro('ld', {
+    id: 'seat',
+    from: points.seatOut,
+    to: points.seatIn,
+    text: 'titan:seatLine',
+    force: complete,
+  })
+  if (complete) {
+    paths.__macro_ld_hips_line.setClass('contrast help')
+    paths.__macro_ld_hips_line.attr('data-text-class', 'fill-contrast center', true)
+    paths.__macro_ld_seat_line.setClass('contrast help')
+    paths.__macro_ld_seat_line.attr('data-text-class', 'fill-contrast center', true)
+  }
 
   // Dimensions
   macro('hd', {
