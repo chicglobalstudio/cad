@@ -18,13 +18,15 @@ describe('Dart Plugin Tests', () => {
 
       console.log('macro dart 1')
       macro('dart', {
-        path: pA,
-        depth: 0,
-        width: 0,
+        name: 'dart1',
+        path: paths.pA,
+        depth: 60,
+        width: 10,
       })
       console.log('macro dart 2')
       macro('dart', {
-        path: pB,
+        name: 'dart2',
+        path: paths.pB,
         depth: 60,
         width: 10,
       })
@@ -37,4 +39,7 @@ describe('Dart Plugin Tests', () => {
   const Pattern = new Design({ parts: [part] })
   const pattern = new Pattern()
   pattern.draft()
+
+  console.log(JSON.parse(JSON.stringify(pattern.parts[0].test.paths)))
+  console.log(JSON.parse(JSON.stringify(pattern.parts[0].test.paths.dart1DartRight.ops[1].to)))
 })
