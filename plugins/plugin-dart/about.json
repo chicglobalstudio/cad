@@ -1,0 +1,5 @@
+{
+  "id": "plugin-dart",
+  "description": "A FreeSewing plugin to add a dart to a path",
+  "version": "4.9.0"
+}

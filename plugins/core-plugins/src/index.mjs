@@ -1,4 +1,5 @@
 import { annotationsPlugin, i18n as annotationsI18n } from '@freesewing/plugin-annotations'
+import { dartPlugin } from '@freesewing/plugin-dart'
 import { measurementsPlugin } from '@freesewing/plugin-measurements'
 import { mirrorPlugin } from '@freesewing/plugin-mirror'
 import { transformPlugin } from '@freesewing/plugin-transform'
@@ -9,6 +10,7 @@ import about from '../about.json' with { type: 'json' }
 
 const bundledPlugins = [
   annotationsPlugin,
+  dartPlugin,
   measurementsPlugin,
   mirrorPlugin,
   roundPlugin,
