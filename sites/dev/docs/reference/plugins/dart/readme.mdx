@@ -1,0 +1,41 @@
+---
+title: plugin-dart
+---
+
+Published as [@freesewing/plugin-dart][1], this plugin provides the [the dart
+macro](/reference/macros/dart) which adds a dart to a `path`. This simplifies the
+addition of darts, and provides a standard method of adding these.
+
+## Installation
+
+```bash
+npm install @freesewing/plugin-dart
+```
+
+## Usage
+
+Either [add it as a part plugins](/reference/api/part/config/plugins) in your
+design, or [add it to a pattern instance with
+Pattern.use()](/reference/api/pattern/use).
+
+To import the plugin for use:
+
+```js
+import { dartPlugin } from '@freesewing/plugin-dart'
+// or
+import { pluginDart } from '@freesewing/plugin-dart'
+```
+
+To import the plugin and condition method for conditional loading:
+
+```js
+import { withCondition } from '@freesewing/plugin-dart'
+```
+
+## Notes
+
+This plugin is part of the [core-plugins bundle](/reference/plugins/core),
+so there is no need to install or import it manually unless you wish to forego
+loading of core plugins yet still want to load this plugin.
+
+[1]: https://www.npmjs.com/package/@freesewing/plugin-dart

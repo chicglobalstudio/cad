@@ -151,15 +151,9 @@ const removeBalanceline = function (id = macroDefaults.id, { store, part }) {
 }
 
 /*
- * This method removes all balancelines
- */
-const removeAllBalancelines = function ({ macro }) {}
-
-/*
  * Export macros
  */
 export const balancelinesMacros = {
   balanceline: (config, props) => addBalanceline(config, props),
   rmbalanceline: (id) => removeBalanceline(id),
-  rmabalanceline: () => removeAllBalancelines(),
 }

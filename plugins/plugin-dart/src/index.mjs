@@ -102,9 +102,6 @@ export const plugin = {
         name = 'dart',
       } = mc
 
-      console.log('dart!')
-      console.log(JSON.parse(JSON.stringify(mc)))
-
       if (null === path) return null
       if (path instanceof Path !== true)
         log.warn("Called `Macro('dart',{path: p}) but `p` is not a `Path` object")
