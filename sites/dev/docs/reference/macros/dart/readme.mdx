@@ -7,11 +7,7 @@ of the `path`. The seam line of a `part` in FreeSewing is going in a counter clo
 direction, so if you look at the `path` from the start to the end, the dart will be
 added on the left side of the `path`.
 
-The macro leaves the original path as-is. It creates several new paths:
-
-paths.<name>Left : the far side of the original `path`, with the opening of the dart missing
-paths.<name>Right : the near side of the original `path`, with the opening of the dart missing
-paths.<name>DartLeft : the near side of the original `path`, with the opening of the dart missing
+The macro leaves the original path as-is. It creates several new paths. See below for an annotated list.
 
 ## Signature
 
@@ -33,26 +29,30 @@ macro('dart', {
 <Example caption="An example of the dart macro">
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
-  points.start = new Point(0,0)
-  points.startCpE = new Point(20,-10)
-  points.end = new Point(60,0)
-  points.endCpS = new Point(40,-10)
+  points.start = new Point(60,0)
+  points.startCpE = new Point(40,-5)
+  points.end = new Point(0,0)
+  points.endCpS = new Point(20,-5)
 
 paths.thePath = new Path()
 .move(points.start)
 .curve(points.startCpE,points.endCpS,points.end)
+.attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
 
 macro('dart',{
+path: paths.thePath,
 depth: 30,
 width: 10,
 curvature: -9,
-angle: 80
+angle: 90
 })
+
+paths.dart.unhide()
 
 return part
 }
 
-```
+````
 </Example>
 
 ## Configuration
@@ -68,6 +68,51 @@ return part
 | `curveDepth`    | 0.35     | Number | The curvature depth. This is specified in the percentage for the control point towards the tip of the dart. |
 | `angle`         | 90       | Number | The angle in degrees that the dart should have to the `path` (at the insertion point) |
 
-## Notes
+## New paths
 
-```
+Below are all the added paths the macro creates when the name is "dart"
+
+<Example caption="Annotated new paths">
+```js
+({ Point, points, Path, paths, macro, part }) => {
+  points.start = new Point(60,0)
+  points.startCpE = new Point(40,-5)
+  points.end = new Point(0,0)
+  points.endCpS = new Point(20,-5)
+
+  paths.thePath = new Path()
+    .move(points.start)
+    .curve(points.startCpE,points.endCpS,points.end)
+    .hide()
+
+  macro('dart',{
+    path: paths.thePath,
+    depth: 30,
+    width: 10
+  })
+
+  paths.dart.unhide().attr('style', 'stroke: black; stroke-dasharray: 1; stroke-opacity: 1;')
+  paths.dartRight.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
+  paths.dartLeft.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: red;')
+  paths.dartDartRight.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: blue;')
+  paths.dartDartLeft.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: green;')
+  paths.dartDartSA.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: brown;')
+  paths.dartSA.unhide().attr('style', 'stroke-opacity: 0.5; stroke: black;')
+
+  paths.legendDart = new Path().move(new Point(0,-40)).line(new Point(30,-40)).addText('dart','text-xs').attr('style', 'stroke: black; stroke-dasharray: 1; stroke-opacity: 1;')
+  paths.legendDartRight = new Path().move(new Point(0,-35)).line(new Point(30,-35)).addText('dartRight','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
+  paths.legendDartLeft = new Path().move(new Point(0,-30)).line(new Point(30,-30)).addText('dartLeft','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: red;')
+  paths.legendDartDartRight = new Path().move(new Point(0,-25)).line(new Point(30,-25)).addText('dartDartRight','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: blue;')
+  paths.legendDartDartLeft = new Path().move(new Point(0,-20)).line(new Point(30,-20)).addText('dartDartLeft','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: green;')
+  paths.legendDartDartSA = new Path().move(new Point(0,-15)).line(new Point(30,-15)).addText('dartDartSA','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: brown;')
+  paths.legendDartSA = new Path().move(new Point(0,-10)).line(new Point(30,-10)).addText('dartSA','text-xs').attr('style', 'stroke-opacity: 0.5; stroke: black;')
+
+
+  return part
+}
+
+````
+
+</Example>
+
+## Notes

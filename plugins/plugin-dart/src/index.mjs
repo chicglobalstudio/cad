@@ -9,12 +9,12 @@ import about from '../about.json' with { type: 'json' }
 const mod = (n, d) => ((n % d) + d) % d
 
 const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth) => {
-  let control = 'Cp1'
+  const controlR = mode === 'Right' ? 'Cp2' : 'Cp1'
+  const controlL = mode === 'Left' ? 'Cp1' : 'Cp2'
   let direction = -1
   if (mode === 'Left') {
     // reverse the direction so we can keep the adjustment code the same for both sides
     paths[name + mode] = paths[name + mode].reverse().hide()
-    control = 'Cp2'
     direction = 1
   }
 
@@ -38,7 +38,9 @@ const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth
     paths[name + mode].replaceop(ops, newOps)
     ops = newOps
   }
-  const opsCp2Dist = ops.to.dist(ops.cp2) * ((100 - Math.abs(angleAdjustment) * 2) / 100)
+  const opsCp2Dist =
+    ops.to.dist(ops.cp2) *
+    ((100 - Math.abs(mode === 'Left' ? mod(angleAdjustment, 180) : angleAdjustment) * 2) / 100)
 
   let iter = 0
   let pathDiff = 0
@@ -46,22 +48,17 @@ const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth
   const lengthDart = points[name + 'Middle'].dist(points[name + 'Bottom'])
   const targetPathPoint = paths[name + mode].start()
   do {
-    ops.cp1 = ops.cp1.shiftTowards(targetPathPoint, pathDiff)
-    ops.cp2 = ops.to.shift(
-      mod(paths[name + 'Dart' + mode].angleAt(points[name + mode]), 180) + direction * 90,
-      opsCp2Dist
-    )
     ops.to = ops.to.shiftTowards(targetPathPoint, pathDiff)
     ops.to = ops.to.shiftTowards(points[name + 'Bottom'], dartDiff)
     points[name + mode] = ops.to.copy()
-    points[name + mode + control] = points[name + mode].shift(
+    points[name + mode + controlL] = points[name + mode].shift(
       points[name + mode].angle(points[name + 'Bottom']) + curvature * direction,
       points[name + mode].dist(points[name + 'Bottom']) * curveDepth
     )
 
     paths[name + 'Dart' + mode] = new Path()
       .move(points[name + mode])
-      .curve_(points[name + mode + control], points[name + 'Bottom'])
+      .curve_(points[name + mode + controlL], points[name + 'Bottom'])
       .hide()
     pathDiff = paths[name + mode].length() - lengthPath
     dartDiff = paths[name + 'Dart' + mode].length() - lengthDart
@@ -77,8 +74,8 @@ const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth
 
   paths[name + mode].ops[0].to.name = path.ops[0].to.name
   paths[name + mode].ops[1].to.name = name + mode
-  paths[name + mode].ops[1].cp2.name = name + mode + (mode === 'Right' ? 'Cp2' : 'Cp1')
-  points[name + mode + (mode === 'Right' ? 'Cp2' : 'Cp1')] = paths[name + mode].ops[1].cp2.clone()
+  paths[name + mode].ops[1].cp2.name = name + mode + controlR
+  points[name + mode + controlR] = paths[name + mode].ops[1].cp2.clone()
 
   if (mode === 'Left') {
     paths[name + mode] = paths[name + mode].reverse().hide()
@@ -90,7 +87,7 @@ export const plugin = {
   name: about.id,
   version: about.version,
   macros: {
-    dart: function (mc, { points, paths, Path, store, utils, log }) {
+    dart: function (mc, { points, paths, Path, store, macro, utils, log }) {
       const {
         path = null,
         depth = 0,
@@ -110,12 +107,14 @@ export const plugin = {
       const pathLength = path.length()
       points[name + 'Middle'] = path.shiftFractionAlong(middle)
       if (null === points[name + 'Middle']) return null
+
       points[name + 'Right'] = path.shiftAlong(pathLength * middle - width / 2)
       points[name + 'Left'] = path.shiftAlong(pathLength * middle + width / 2)
 
       const pathAngle = path.angleAt(points[name + 'Middle'])
 
-      points[name + 'Bottom'] = points[name + 'Middle'].shift(pathAngle + angle, depth)
+      // points[name + 'Bottom'] = points[name + 'Middle'].shift(pathAngle + angle, depth)
+      points[name + 'Bottom'] = points[name + 'Middle'].shift(pathAngle + 90, depth)
 
       points[name + 'RightCp1'] = points[name + 'Right'].shift(
         points[name + 'Right'].angle(points[name + 'Bottom']) + curvature,
@@ -143,6 +142,52 @@ export const plugin = {
 
       adjustPath('Right', Path, paths, points, path, name, curvature, curveDepth)
       adjustPath('Left', Path, paths, points, path, name, curvature, curveDepth)
+
+      if (angle != 90) {
+        const opsR = paths[name + 'Right'].ops[paths[name + 'Right'].ops.length - 1]
+        const opsL0 = paths[name + 'Left'].ops[0]
+        const opsL1 = paths[name + 'Left'].ops[1]
+        points[name + 'opsR'] = opsR.cp2.clone()
+        points[name + 'opsL'] = opsL1.cp1.clone()
+
+        macro('transform', {
+          transform: 'rotate',
+          clone: false,
+          points: [
+            name + 'Bottom',
+            name + 'Left',
+            name + 'LeftCp1',
+            name + 'LeftCp2',
+            name + 'Right',
+            name + 'RightCp1',
+            name + 'RightCp2',
+            name + 'opsR',
+            name + 'opsL',
+          ],
+          paths: [name + 'DartRight', name + 'DartLeft'],
+          c: points[name + 'Middle'],
+          angle: angle - 90,
+        })
+        const newOpsR = {
+          type: opsR.type,
+          cp1: opsR.cp1,
+          cp2: points[name + 'opsR'].copy(),
+          to: points[name + 'Right'].copy(),
+        }
+        const newOpsL0 = {
+          type: opsL0.type,
+          to: points[name + 'Left'].copy(),
+        }
+        const newOpsL1 = {
+          type: opsL1.type,
+          cp1: points[name + 'opsL'].copy(),
+          cp2: opsL1.cp2,
+          to: opsL1.to.copy(),
+        }
+        paths[name + 'Right'].replaceop(opsR, newOpsR)
+        paths[name + 'Left'].replaceop(opsL0, newOpsL0)
+        paths[name + 'Left'].replaceop(opsL1, newOpsL1)
+      }
 
       const intersect = utils.beamsIntersect(
         points[name + 'Left'],
