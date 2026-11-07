@@ -22,15 +22,22 @@ macro('balanceline', {
 
 ## Example
 
-<Example caption="An example of the balanceline macro">
+<Example caption="Examples of the balanceline macro">
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
-  points.start = new Point(60,0)
-  points.startCpE = new Point(40,-5)
-  points.end = new Point(0,0)
-  points.endCpS = new Point(20,-5)
-  points.from = new Point(60,20)
-  points.to = new Point(0,20)
+  points.start = new Point(0,20)
+  points.startCpE = new Point(100,50)
+  points.end = new Point(300,20)
+  points.endCpS = new Point(200,50)
+  points.from = new Point(0,0)
+  points.to = new Point(300,0)
+  points.patternLeftUp = new Point(0,-20)
+  points.patternRightUp = new Point(300,-20)
+  points.patternLeftDown = new Point(0,50)
+  points.patternRightDown = new Point(300,50)
+
+paths.patternLeft = new Path().move(points.patternLeftUp).line(points.patternLeftDown)
+paths.patternRight = new Path().move(points.patternRightUp).line(points.patternRightDown)
 
 paths.thePath = new Path()
 .move(points.start)
@@ -38,15 +45,17 @@ paths.thePath = new Path()
 .hide()
 
 macro('balanceline',{
-path: paths.thePath,
+id: 'waist',
+from: points.from,
+to: points.to,
 type: 'waist',
 })
 
-// macro('balanceline',{
-// from: points.from,
-// to: points.to,
-// type: 'hips',
-// })
+macro('balanceline',{
+id: 'knee',
+path: paths.thePath,
+type: 'hips',
+})
 
 return part
 }

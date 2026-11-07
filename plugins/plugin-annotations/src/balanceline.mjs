@@ -1,5 +1,3 @@
-// import { Path } from "glob"
-
 // Export defs
 export const balancelineDefs = [
   {
@@ -25,6 +23,7 @@ const macroDefaults = {
   text: false,
   noStartMarker: false,
   noEndMarker: false,
+  addMeasurement: true,
   classes: {
     line: 'contrast help',
     leaders: 'contrast dotted',
@@ -32,18 +31,10 @@ const macroDefaults = {
   },
 }
 
-// /*
-//  * Low-level method to draw a leader
-//  */
-// function drawLeader({ paths, Path }, from, to, id) {
-//   paths[id] = new Path().move(from).line(to).attr('class', 'contrast dotted')
-// }
-
 /*
- * This method handles all balanceline macros
+ * This method handles the balanceline macro
  */
 const addBalanceline = (config, props) => {
-  console.log('bal')
   /*
    * Merge macro defaults with user-provided config to create the macro config (mc)
    */
@@ -54,49 +45,47 @@ const addBalanceline = (config, props) => {
     classes: macroDefaults.classes,
   }
   if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
+  const { Path } = props
 
-  console.log(JSON.parse(JSON.stringify(mc)))
   /*
    * Get the list of IDs
    */
-  const ids = props.store.generateMacroIds(['line', 'from', 'to'], mc.id)
+  const ids = props.store.generateMacroIds(['line'], mc.id)
 
   /*
    * Draw the balanceline
    */
   if (typeof mc.d === 'undefined') mc.d = 10 * props.scale
 
-  let text = 'Balance line'
+  mc.text = 'Balance line'
   if (typeof mc.type !== 'undefined') {
-    text = 'Approx. ' + mc.type + ' line'
+    mc.text = 'Approx. ' + mc.type + ' line'
   }
   if (typeof mc.from !== 'undefined' && typeof mc.to !== 'undefined') {
-    mc.line = new Path().move(from).line(to)
+    props.paths[ids.line] = new Path().move(mc.from).line(mc.to)
   } else {
-    mc.line = mc.path.clone()
+    props.paths[ids.line] = mc.path.clone().unhide()
   }
   if (mc.addMeasurement) {
-    let measurement = mc.measurement
-    if (typeof measurement === 'undefined') {
-      // if (typeof mc.from === 'undefined' || typeof mc.to === 'undefined') {
-      measurement = mc.line.length()
-      // } else {
-      //   measurement = mc.from.dist(mc.to)
-      // }
+    if (typeof mc.measurement === 'undefined') {
+      mc.measurement = props.paths[ids.line].length()
     }
-    text += ' (' + units(measurement) + ')'
+    mc.text += ' (' + props.units(mc.measurement) + ')'
   }
-  // props.paths[ids.line] = mc.line.attr('class', mc.classes.line).addText(text)
-  // if (!mc.noStartMarker)
-  //   props.paths[ids.line].attributes.set('marker-start', 'url(#balancelineFrom)')
-  // if (!mc.noEndMarker) props.paths[ids.line].attributes.set('marker-end', 'url(#balancelineTo)')
-  // drawLeader(props, mc.line.start(), props.paths[ids.line].start(), ids.from)
-  // drawLeader(props, mc.line.end(), props.paths[ids.line].end(), ids.to)
 
-  // /*
-  //  * Store all IDs in the store so we can remove this macro with rm variants
-  //  */
-  // props.store.storeMacroIds(mc.id, { paths: ids })
+  props.paths[ids.line]
+    .attr('class', 'contrast help')
+    .attr('data-text', mc.text)
+    .attr('data-text-class', 'fill-contrast center')
+    .attr('data-macro-id', mc.id)
+  if (!mc.noStartMarker)
+    props.paths[ids.line].attributes.set('marker-start', 'url(#balancelineFrom)')
+  if (!mc.noEndMarker) props.paths[ids.line].attributes.set('marker-end', 'url(#balancelineTo)')
+
+  /*
+   * Store all IDs in the store so we can remove this macro with rm variants
+   */
+  props.store.storeMacroIds(mc.id, { paths: ids })
 
   /*
    * Returning ids is a best practice for FreeSewing macros
@@ -105,10 +94,10 @@ const addBalanceline = (config, props) => {
 }
 
 /*
- * This method handles the 'remove' part for all macros
+ * This method handles the 'remove' part for the macro
  */
-const removeBalanceline = function (id = macroDefaults.id, { store, part }) {
-  return store.removeMacroNodes(id, part)
+const removeBalanceline = function (id, { store, part }, type) {
+  return store.removeMacroNodes(id, type, part)
 }
 
 /*
@@ -116,5 +105,5 @@ const removeBalanceline = function (id = macroDefaults.id, { store, part }) {
  */
 export const balancelinesMacros = {
   balanceline: (config, props) => addBalanceline(config, props),
-  rmbalanceline: (id) => removeBalanceline(id),
+  rmbalanceline: (id, props) => removeBalanceline(id, props, 'balanceline'),
 }
