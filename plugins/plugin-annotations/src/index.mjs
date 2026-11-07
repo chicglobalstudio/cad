@@ -14,6 +14,7 @@ import { cutlistStores, cutlistHooks } from './cutlist.mjs'
 import { scaleboxMacros } from './scalebox.mjs'
 import { titleMacros } from './title.mjs'
 // Defs and Macros
+import { balancelinesMacros, balancelineDefs } from './balanceline.mjs'
 import { cutonfoldMacros, cutonfoldDefs } from './cutonfold.mjs'
 import { dimensionsMacros, dimensionsDefs } from './dimensions.mjs'
 import { grainlineMacros, grainlineDefs } from './grainline.mjs'
@@ -29,6 +30,7 @@ export const plugin = {
     preRender: [
       function (svg) {
         const defs = [
+          ...balancelineDefs,
           ...buttonsDefs,
           ...cutonfoldDefs,
           ...dimensionsDefs,
@@ -49,6 +51,7 @@ export const plugin = {
     prePartDraft: [...cutlistHooks.prePartDraft],
   },
   macros: {
+    ...balancelinesMacros,
     ...bannerMacros,
     ...bannerboxMacros,
     ...bartackMacros,
