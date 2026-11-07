@@ -105,5 +105,5 @@ const removeBalanceline = function (id, { store, part }, type) {
  */
 export const balancelinesMacros = {
   balanceline: (config, props) => addBalanceline(config, props),
-  rmbalanceline: (id, props) => removeBalanceline(id, props, 'balanceline'),
+  rmBalanceline: (id, props) => removeBalanceline(id, props, 'balanceline'),
 }
