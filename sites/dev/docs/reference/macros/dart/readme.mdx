@@ -1,66 +1,58 @@
 ---
-title: balanceline
+title: dart
 ---
 
-The `balanceline` macro is used to add a balance line to a `part`. Balance lines are used to
-indicate where a reference body point is on the pattern piece. These can be used to find
-potential fit issues.
+The `dart` macro is used to add a dart to a `path`. The dart is created on the 'inside'
+of the `path`. The seam line of a `part` in FreeSewing is going in a counter clockwise
+direction, so if you look at the `path` from the start to the end, the dart will be
+added on the left side of the `path`.
+
+The macro leaves the original path as-is. It creates several new paths. See below for an annotated list.
 
 ## Signature
 
 ```js
-macro('balanceline', {
-  String id = 'balanceline',
+macro('dart', {
+  String name = 'dart',
   Path path,
-  Point from,
-  Point to,
-  String type,
-  Boolean addMeasurement = true,
-  Number measurement,
+  Number depth,
+  Number width,
+  Number middle = 0.5,
+  Number curvature = 0,
+  Number curveDepth = 0.35,
+  Number angle = 90,
 })
 ```
 
 ## Example
 
-<Example caption="Examples of the balanceline macro">
+<Example caption="An example of the dart macro">
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
-  points.start = new Point(0,20)
-  points.startCpE = new Point(100,50)
-  points.end = new Point(300,20)
-  points.endCpS = new Point(200,50)
-  points.from = new Point(0,0)
-  points.to = new Point(300,0)
-  points.patternLeftUp = new Point(0,-20)
-  points.patternRightUp = new Point(300,-20)
-  points.patternLeftDown = new Point(0,50)
-  points.patternRightDown = new Point(300,50)
-
-paths.patternLeft = new Path().move(points.patternLeftUp).line(points.patternLeftDown)
-paths.patternRight = new Path().move(points.patternRightUp).line(points.patternRightDown)
+  points.start = new Point(60,0)
+  points.startCpE = new Point(40,-5)
+  points.end = new Point(0,0)
+  points.endCpS = new Point(20,-5)
 
 paths.thePath = new Path()
 .move(points.start)
 .curve(points.startCpE,points.endCpS,points.end)
-.hide()
+.attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
 
-macro('balanceline',{
-id: 'waist',
-from: points.from,
-to: points.to,
-type: 'waist',
-})
-
-macro('balanceline',{
-id: 'knee',
+macro('dart',{
 path: paths.thePath,
-type: 'hips',
+depth: 30,
+width: 10,
+curvature: -9,
+angle: 90
 })
+
+paths.dart.unhide()
 
 return part
 }
 
-```
+````
 </Example>
 
 ## Configuration
@@ -76,6 +68,51 @@ return part
 | `curveDepth`    | 0.35     | Number | The curvature depth. This is specified in the percentage for the control point towards the tip of the dart. |
 | `angle`         | 90       | Number | The angle in degrees that the dart should have to the `path` (at the insertion point) |
 
+## New paths
+
+Below are all the added paths the macro creates when the name is "dart"
+
+<Example caption="Annotated new paths">
+```js
+({ Point, points, Path, paths, macro, part }) => {
+  points.start = new Point(60,0)
+  points.startCpE = new Point(40,-5)
+  points.end = new Point(0,0)
+  points.endCpS = new Point(20,-5)
+
+  paths.thePath = new Path()
+    .move(points.start)
+    .curve(points.startCpE,points.endCpS,points.end)
+    .hide()
+
+  macro('dart',{
+    path: paths.thePath,
+    depth: 30,
+    width: 10
+  })
+
+  paths.dart.unhide().attr('style', 'stroke: black; stroke-dasharray: 1; stroke-opacity: 1;')
+  paths.dartRight.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
+  paths.dartLeft.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: red;')
+  paths.dartDartRight.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: blue;')
+  paths.dartDartLeft.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: green;')
+  paths.dartDartSA.unhide().attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: brown;')
+  paths.dartSA.unhide().attr('style', 'stroke-opacity: 0.5; stroke: black;')
+
+  paths.legendDart = new Path().move(new Point(0,-40)).line(new Point(30,-40)).addText('dart','text-xs').attr('style', 'stroke: black; stroke-dasharray: 1; stroke-opacity: 1;')
+  paths.legendDartRight = new Path().move(new Point(0,-35)).line(new Point(30,-35)).addText('dartRight','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: orange;')
+  paths.legendDartLeft = new Path().move(new Point(0,-30)).line(new Point(30,-30)).addText('dartLeft','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: red;')
+  paths.legendDartDartRight = new Path().move(new Point(0,-25)).line(new Point(30,-25)).addText('dartDartRight','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: blue;')
+  paths.legendDartDartLeft = new Path().move(new Point(0,-20)).line(new Point(30,-20)).addText('dartDartLeft','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: green;')
+  paths.legendDartDartSA = new Path().move(new Point(0,-15)).line(new Point(30,-15)).addText('dartDartSA','text-xs').attr('style', 'stroke-width: 2px; stroke-opacity: 0.5; stroke: brown;')
+  paths.legendDartSA = new Path().move(new Point(0,-10)).line(new Point(30,-10)).addText('dartSA','text-xs').attr('style', 'stroke-opacity: 0.5; stroke: black;')
+
+
+  return part
+}
+
+````
+
+</Example>
 
 ## Notes
-```
