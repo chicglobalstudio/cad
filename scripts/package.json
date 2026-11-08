@@ -43,7 +43,7 @@
     "prompts": "2.4.2",
     "rehype-format": "5.0.1",
     "rehype-stringify": "10.0.1",
-    "remark-parse": "11.0.1",
+    "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
     "tlds": "1.261.0",
     "unified": "11.0.5"
