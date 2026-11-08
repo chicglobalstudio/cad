@@ -53,8 +53,8 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "mocha": "10.4.0",
-    "chai": "5.1.1",
+    "mocha": "12.0.3",
+    "chai": "6.3.0",
     "@freesewing/models": "4.10.2",
     "@freesewing/plugin-timing": "4.10.2"
   },
@@ -69,6 +69,6 @@
     "tag": "latest"
   },
   "engines": {
-    "node": ">= 20"
+    "node": ">= 24"
   }
 }

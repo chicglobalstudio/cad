@@ -32,9 +32,9 @@
   },
   "peerDependencies": {},
   "dependencies": {
-    "lodash": "^4.17.21",
-    "slugify": "^1.6.6",
-    "tlds": "^1.255.0"
+    "lodash": "4.18.1",
+    "slugify": "1.6.9",
+    "tlds": "1.261.0"
   },
   "devDependencies": {},
   "files": [
@@ -48,6 +48,6 @@
     "tag": "latest"
   },
   "engines": {
-    "node": ">= 20"
+    "node": ">= 24"
   }
 }
