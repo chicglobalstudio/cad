@@ -10,16 +10,15 @@ import {
   readJsonFile,
   writeJsonFile,
 } from './fs.mjs'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 import chalk from 'chalk'
 import mustache from 'mustache'
 import conf from '../lerna.json' with { type: 'json' }
 const { version } = conf
 import { getSoftware } from './software.mjs'
-import { capitalize } from '../packages/utils/src/index.mjs'
 
 /*
- * When we're building a site (on Netlify for example) SITEBUILD
+ * When we're building a site (on statichost.eu for example) SITEBUILD
  * will be set and we'll do things differently to speed up the build.
  * To make that check easy, we setup this SITEBUILD variable
  */
@@ -54,9 +53,6 @@ const repo = {
     i18n: readTemplateFile('i18n.mustache'),
   },
   contributors: SITEBUILD ? null : fs.readFileSync(path.join(root, 'CONTRIBUTORS.md'), 'utf-8'),
-  ac: SITEBUILD
-    ? null
-    : JSON.parse(fs.readFileSync(path.join(root, '.all-contributorsrc'), 'utf-8')),
   software: await getSoftware(),
 }
 
@@ -129,10 +125,7 @@ for (const op of cpFiles) await cp(op.from, op.to)
 if (!SITEBUILD) {
   log.write(chalk.blueBright('Templating out main README file...'))
   const template = await readFile(['config', 'templates', 'readme.main.md'])
-  await writeFile(
-    'README.md',
-    mustache.render(template, { allcontributors: repo.ac.contributors.length }) + repo.contributors
-  )
+  await writeFile('README.md', mustache.render(template, {}))
   log.write(chalk.green(' Done\n'))
 }
 
@@ -158,9 +151,18 @@ for (const type of ['designs', 'packages', 'plugins']) {
     }
   }
 }
-// Backend changelog
+
+// Also write the backend changelog
 await writeFile(['sites', 'backend', 'CHANGELOG.md'], changelog('backend', 'sites', 'test'))
 
+// Also handle the top-level folders that are not published (scripts)
+for (const folder of Object.keys(repo.software._)) {
+  const about = await readJsonFile([folder, 'about.json'])
+  await writeJsonFile([folder, 'package.json'], packageJson(folder, '_', about))
+  if (!SITEBUILD) {
+    await writeJsonFile([folder, 'about.json'], { ...about, version })
+  }
+}
 log.write(chalk.green(' Done\n'))
 
 // Step 4: Generate overall CHANGELOG.md
@@ -247,10 +249,10 @@ function readTemplateFile(file) {
  */
 function readConfigFile(file, replace = false) {
   if (replace)
-    return yaml.load(
+    return loadYaml(
       mustache.render(fs.readFileSync(path.join(root, 'config', file), 'utf-8'), replace)
     )
-  return yaml.load(fs.readFileSync(path.join(root, 'config', file), 'utf-8'))
+  return loadYaml(fs.readFileSync(path.join(root, 'config', file), 'utf-8'))
 }
 
 /**
@@ -383,7 +385,7 @@ function badges(pkgName) {
   for (let group of ['_all', '_social']) {
     markup += "<p align='center'>"
     for (let key of Object.keys(repo.badges[group])) {
-      const name = key === 'contributors' ? repo.ac.contributors.length : pkgName
+      const name = pkgName
       markup += formatBadge(repo.badges[group][key], name, fullName(pkgName))
     }
     markup += '</p>'
@@ -538,4 +540,20 @@ function validate() {
   // Nothing to validate, perhaps we should change that
 
   return true
+}
+
+/**
+ * A method to capitalize a string
+ *
+ * Copied from packages/utils/src/index.mjs
+ * This is not very DRY, but importing from the package means we need to have
+ * all dependencies ready to even run the reconfigure scripts.
+ *
+ * So inlining this one-liner function here is the better option IMHO.
+ *
+ * @param {string} string - The input string
+ * @return {string} String - The input string capitalized (first letter only)
+ */
+export function capitalize(string) {
+  return typeof string === 'string' ? string.charAt(0).toUpperCase() + string.slice(1) : ''
 }
