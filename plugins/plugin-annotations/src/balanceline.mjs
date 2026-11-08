@@ -24,6 +24,8 @@ const macroDefaults = {
   noStartMarker: false,
   noEndMarker: false,
   addMeasurement: true,
+  repeat: 10,
+  spaces: 12,
   classes: {
     line: 'contrast help',
     leaders: 'contrast dotted',
@@ -45,12 +47,17 @@ const addBalanceline = (config, props) => {
     classes: macroDefaults.classes,
   }
   if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
-  const { Path } = props
+  const { Path, complete } = props
+
+  /*
+   * Don't add a banner when complete is false, unless force is true
+   */
+  if (!complete && !config.force) return
 
   /*
    * Get the list of IDs
    */
-  const ids = props.store.generateMacroIds(['line'], mc.id)
+  const ids = props.store.generateMacroIds(['line', 'linemeasurement'], mc.id)
 
   /*
    * Draw the balanceline
@@ -66,12 +73,24 @@ const addBalanceline = (config, props) => {
   } else {
     props.paths[ids.line] = mc.path.clone().unhide()
   }
+
   if (mc.addMeasurement) {
     if (typeof mc.measurement === 'undefined') {
       mc.measurement = props.paths[ids.line].length()
     }
-    mc.text += ' (' + props.units(mc.measurement) + ')'
+    // mc.text += ' (' + props.units(mc.measurement) + ')'
+    mc.text2 = '(' + props.units(mc.measurement) + ')'
+    props.paths[ids.linemeasurement] = props.paths[ids.line]
+      .clone()
+      .attr('data-text', mc.text2)
+      .attr('class', 'contrast help')
+      .attr('data-text-dy', '1.2em')
+      .attr('data-text-class', 'fill-contrast center')
+      .attr('data-macro-id', mc.id)
   }
+
+  const spacer = '&#160;'.repeat(mc.spaces)
+  for (let i = 0; i < mc.repeat; i++) props.paths[ids.line].addText(mc.text).addText(spacer)
 
   props.paths[ids.line]
     .attr('class', 'contrast help')
