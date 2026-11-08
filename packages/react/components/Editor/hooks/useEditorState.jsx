@@ -47,7 +47,6 @@ export const useEditorState = ({ init = {}, setEphemeralState, config, urlParams
         setLocationState,
         setEphemeralState,
         config,
-        locationState,
       }),
     [setHashState, setLocationState]
   )
