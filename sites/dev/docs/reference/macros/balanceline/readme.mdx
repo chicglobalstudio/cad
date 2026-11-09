@@ -98,7 +98,7 @@ from: points.seatLeft,
 to: points.seatRight,
 type: "seat",
 measurement: 280,
-measurementFrom: 'center',
+measurementFrom: "center",
 });
 
 return part;
@@ -111,18 +111,18 @@ return part;
 
 | Property        | Default  | Type                | Description |
 |----------------:|----------|---------------------|-------------|
-| `id`            | 'balanceline' | `string` | The id of this macro instance. |
+| `id`            | 'balanceline' | `string`       | The id of this macro instance. |
 | `from`          |          | [Point](/reference/api/point) | The point from which the balanceline is drawn. |
 | `to`            |          | [Point](/reference/api/point) | The point to which the balanceline is drawn. |
 | `path`          |          | [Path](/reference/api/path) | The path along which the balanceline is drawn. This is not used if `from` and `to` are used. |
-| `type`          | 'Balanceline' | `string` | The type of balanceline. This is just a specified custom string. |
-| `addDimension`  | `true`   | `bool` | Adds the dimension to the balanceline. Specifies this in the units the user has selected. |
-| `dimension`     | see description | `number` | The dimension to be used. If none is provided, the default is the length of the `path`, or the distance between `from` and `to`. |
-| `measurement`   |          | `number` | The measurement that correlates to this balanceline. This is used to generate indicators where the points would be according to the user's measurement. If the measurement is larger than the distance or path length, the indicators will be drawn at the appropriate distance beyond the end of the balanceline. |
-| `measurementFrom` | 'from' | `string` | if `measurement` is specified, this indicates from where the indicators are draw from. Options are 'from', 'to', or 'center'. |
-| `noStartMarker` | `false`  | Boolean             | Whether to not draw a start marker |
-| `noEndMarker`   | `false`  | Boolean             | Whether to not draw an end marker |
-| `force`         | `false`    | `boolean`  | Set this to `true` to display the macro output even when `complete` is `false` |
+| `type`          | 'Balanceline' | `string`       | The type of balanceline. This is just a specified custom string. If it is specified, it'll be prefaced with 'Approx.' and followed by 'line'. |
+| `addDimension`  | `true`   | `bool`              | Adds the dimension to the balanceline. Specifies this in the units the user has selected. |
+| `dimension`     | see description | `number`     | The dimension to be used. If none is provided, the default is the length of the `path`, or the distance between `from` and `to`. |
+| `measurement`   |          | `number`            | The measurement that correlates to this balanceline. This is used to generate indicators where the points would be according to the user's measurement. If the measurement is larger than the distance or path length, the indicators will be drawn at the appropriate distance beyond the end of the balanceline. |
+| `measurementFrom` | 'from' | `string`            | If `measurement` is specified, this indicates from where the indicators are draw from. Options are 'from', 'to', or 'center'. |
+| `noStartMarker` | `true`   | Boolean             | Whether to not draw a start marker |
+| `noEndMarker`   | `true`   | Boolean             | Whether to not draw an end marker |
+| `force`         | `false`  | `boolean`           | Set this to `true` to display the macro output even when `complete` is `false` |
 
 
 ## Notes
