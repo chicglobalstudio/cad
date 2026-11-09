@@ -1,3 +1,6 @@
+import { Snippet } from '@freesewing/core'
+import { measurements } from '../../../packages/config/src/measurements.mjs'
+
 // Export defs
 export const balancelineDefs = [
   {
@@ -14,6 +17,14 @@ export const balancelineDefs = [
 	<path class="contrast fill-contrast" d="M 0,0 L -12,-4 C -10,-2 -10,2  -12,4 z" transform="scale(${scale})"/>
 </marker>`,
   },
+  {
+    name: 'balancelineMark',
+    def: (scale) => `
+<g id="balancelineMark" transform="scale(${scale})">
+  <path d="M -3.5 0 L -0.8 0 M 0.8 0 L 3.5 0 M 0 -3.5 L 0 -0.8 M 0 0.8 L 0 3.5" class="contrast"></path>
+  <circle cy="0" cx="0" r="2.8" class="contrast"></circle>
+</g>`,
+  },
 ]
 
 /*
@@ -21,9 +32,11 @@ export const balancelineDefs = [
  */
 const macroDefaults = {
   text: false,
-  noStartMarker: false,
-  noEndMarker: false,
-  addMeasurement: true,
+  noStartMarker: true,
+  noEndMarker: true,
+  addDimension: true,
+  measurementFrom: 'from',
+  measurement: 0,
   repeat: 10,
   spaces: 12,
   classes: {
@@ -46,9 +59,13 @@ const addBalanceline = (config, props) => {
     ...config,
     classes: macroDefaults.classes,
   }
-  if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
-  const { Path, complete } = props
+  // TODO
+  // Check parameters
 
+  if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
+  const { Path, complete, snippets, Snippet } = props
+
+  console.log({ mc: JSON.parse(JSON.stringify(mc)) })
   /*
    * Don't add a banner when complete is false, unless force is true
    */
@@ -57,7 +74,7 @@ const addBalanceline = (config, props) => {
   /*
    * Get the list of IDs
    */
-  const ids = props.store.generateMacroIds(['line', 'linemeasurement'], mc.id)
+  const ids = props.store.generateMacroIds(['line', 'linedimension', 'snippet1', 'snippet2'], mc.id)
 
   /*
    * Draw the balanceline
@@ -74,16 +91,16 @@ const addBalanceline = (config, props) => {
     props.paths[ids.line] = mc.path.clone().unhide()
   }
 
-  if (mc.addMeasurement) {
-    if (typeof mc.measurement === 'undefined') {
-      mc.measurement = props.paths[ids.line].length()
+  if (mc.addDimension) {
+    if (typeof mc.dimension === 'undefined') {
+      mc.dimension = props.paths[ids.line].length()
     }
     // mc.text += ' (' + props.units(mc.measurement) + ')'
-    mc.text2 = '(' + props.units(mc.measurement) + ')'
-    props.paths[ids.linemeasurement] = props.paths[ids.line]
+    mc.text2 = '(' + props.units(mc.dimension) + ')'
+    props.paths[ids.linedimension] = props.paths[ids.line]
       .clone()
       .attr('data-text', mc.text2)
-      .attr('class', 'contrast help')
+      .attr('class', 'hidden')
       .attr('data-text-dy', '1.2em')
       .attr('data-text-class', 'fill-contrast center')
       .attr('data-macro-id', mc.id)
@@ -100,6 +117,72 @@ const addBalanceline = (config, props) => {
   if (!mc.noStartMarker)
     props.paths[ids.line].attributes.set('marker-start', 'url(#balancelineFrom)')
   if (!mc.noEndMarker) props.paths[ids.line].attributes.set('marker-end', 'url(#balancelineTo)')
+
+  if (mc.measurement != 0) {
+    let mPoint1, mPoint2
+    if (typeof mc.from !== 'undefined' && typeof mc.to !== 'undefined') {
+      mPoint1 = mc.from
+      mPoint2 = mc.to
+      switch (mc.measurementFrom) {
+        case 'from':
+          mPoint2 = mc.from.shiftTowards(mc.to, mc.measurement)
+          break
+        case 'to':
+          mPoint1 = mc.to.shiftTowards(mc.from, mc.measurement)
+          break
+        case 'center':
+          mPoint1 = mc.to
+            .shiftFractionTowards(mc.from, 0.5)
+            .shiftTowards(mc.from, mc.measurement / 2)
+          mPoint2 = mc.to.shiftFractionTowards(mc.from, 0.5).shiftTowards(mc.to, mc.measurement / 2)
+          break
+      }
+    } else {
+      mPoint1 = mc.path.start()
+      mPoint2 = mc.path.end()
+      if (mc.measurement < mc.path.length()) {
+        switch (mc.measurementFrom) {
+          case 'from':
+            mPoint2 = mc.path.shiftAlong(mc.measurement)
+            break
+          case 'to':
+            mPoint1 = mc.path.shiftAlong(mc.path.length() - mc.measurement)
+            break
+          case 'center':
+            mPoint1 = mc.path.shiftAlong(mc.path.length() / 2 - mc.measurement / 2)
+            mPoint2 = mc.path.shiftAlong(mc.path.length() / 2 + mc.measurement / 2)
+            break
+        }
+      } else {
+        switch (mc.measurementFrom) {
+          case 'from':
+            mPoint2 = mPoint2.shift(
+              mc.path.shiftAlong(mc.path.length() - 0.25).angle(mc.path.end()),
+              mc.measurement - mc.path.length()
+            )
+            break
+          case 'to':
+            mPoint1 = mPoint1.shift(
+              mc.path.shiftAlong(0.25).angle(mc.path.start()),
+              mc.measurement - mc.path.length()
+            )
+            break
+          case 'center':
+            mPoint1 = mPoint1.shift(
+              mc.path.shiftAlong(0.25).angle(mc.path.start()),
+              (mc.measurement - mc.path.length()) / 2
+            )
+            mPoint2 = mPoint2.shift(
+              mc.path.shiftAlong(mc.path.length() - 0.25).angle(mc.path.end()),
+              (mc.measurement - mc.path.length()) / 2
+            )
+            break
+        }
+      }
+    }
+    if (mPoint1) snippets[ids.snippet1] = new Snippet('balancelineMark', mPoint1)
+    if (mPoint2) snippets[ids.snippet2] = new Snippet('balancelineMark', mPoint2)
+  }
 
   /*
    * Store all IDs in the store so we can remove this macro with rm variants
