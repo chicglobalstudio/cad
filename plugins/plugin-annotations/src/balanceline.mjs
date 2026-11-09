@@ -17,6 +17,10 @@ export const balancelineDefs = [
 	<path class="contrast fill-contrast" d="M 0,0 L -12,-4 C -10,-2 -10,2  -12,4 z" transform="scale(${scale})"/>
 </marker>`,
   },
+
+  /*
+   * SVG def for custom Snippet
+   */
   {
     name: 'balancelineMark',
     def: (scale) => `
@@ -77,25 +81,30 @@ const addBalanceline = (config, props) => {
   const ids = props.store.generateMacroIds(['line', 'linedimension', 'snippet1', 'snippet2'], mc.id)
 
   /*
-   * Draw the balanceline
+   * Create the display text
    */
-  if (typeof mc.d === 'undefined') mc.d = 10 * props.scale
-
   mc.text = 'Balance line'
   if (typeof mc.type !== 'undefined') {
     mc.text = 'Approx. ' + mc.type + ' line'
   }
+
+  /*
+   * Create the path for the balanceline
+   */
   if (typeof mc.from !== 'undefined' && typeof mc.to !== 'undefined') {
     props.paths[ids.line] = new Path().move(mc.from).line(mc.to)
   } else {
     props.paths[ids.line] = mc.path.clone().unhide()
   }
 
+  /*
+   * Check and add the dimension if wanted
+   * Dimension is added below the current line, using a hidden path
+   */
   if (mc.addDimension) {
     if (typeof mc.dimension === 'undefined') {
       mc.dimension = props.paths[ids.line].length()
     }
-    // mc.text += ' (' + props.units(mc.measurement) + ')'
     mc.text2 = '(' + props.units(mc.dimension) + ')'
     props.paths[ids.linedimension] = props.paths[ids.line]
       .clone()
@@ -106,27 +115,33 @@ const addBalanceline = (config, props) => {
       .attr('data-macro-id', mc.id)
   }
 
+  /*
+   * Identical to the banner macro
+   */
   const spacer = '&#160;'.repeat(mc.spaces)
   for (let i = 0; i < mc.repeat; i++) props.paths[ids.line].addText(mc.text).addText(spacer)
 
+  /*
+   * Add the text and other attributes
+   */
   props.paths[ids.line]
     .attr('class', 'contrast help')
-    .attr('data-text', mc.text)
+    // .attr('data-text', mc.text)
     .attr('data-text-class', 'fill-contrast center')
     .attr('data-macro-id', mc.id)
   if (!mc.noStartMarker)
     props.paths[ids.line].attributes.set('marker-start', 'url(#balancelineFrom)')
   if (!mc.noEndMarker) props.paths[ids.line].attributes.set('marker-end', 'url(#balancelineTo)')
 
+  /*
+   * Add the measurement Snippets
+   */
   if (mc.measurement != 0) {
     let mPoint1, mPoint2
     if (typeof mc.from !== 'undefined' && typeof mc.to !== 'undefined') {
       mPoint1 = mc.from
       mPoint2 = mc.to
       switch (mc.measurementFrom) {
-        case 'from':
-          mPoint2 = mc.from.shiftTowards(mc.to, mc.measurement)
-          break
         case 'to':
           mPoint1 = mc.to.shiftTowards(mc.from, mc.measurement)
           break
@@ -136,15 +151,15 @@ const addBalanceline = (config, props) => {
             .shiftTowards(mc.from, mc.measurement / 2)
           mPoint2 = mc.to.shiftFractionTowards(mc.from, 0.5).shiftTowards(mc.to, mc.measurement / 2)
           break
+        default:
+          mPoint2 = mc.from.shiftTowards(mc.to, mc.measurement)
+          break
       }
     } else {
       mPoint1 = mc.path.start()
       mPoint2 = mc.path.end()
       if (mc.measurement < mc.path.length()) {
         switch (mc.measurementFrom) {
-          case 'from':
-            mPoint2 = mc.path.shiftAlong(mc.measurement)
-            break
           case 'to':
             mPoint1 = mc.path.shiftAlong(mc.path.length() - mc.measurement)
             break
@@ -152,15 +167,12 @@ const addBalanceline = (config, props) => {
             mPoint1 = mc.path.shiftAlong(mc.path.length() / 2 - mc.measurement / 2)
             mPoint2 = mc.path.shiftAlong(mc.path.length() / 2 + mc.measurement / 2)
             break
+          default:
+            mPoint2 = mc.path.shiftAlong(mc.measurement)
+            break
         }
       } else {
         switch (mc.measurementFrom) {
-          case 'from':
-            mPoint2 = mPoint2.shift(
-              mc.path.shiftAlong(mc.path.length() - 0.25).angle(mc.path.end()),
-              mc.measurement - mc.path.length()
-            )
-            break
           case 'to':
             mPoint1 = mPoint1.shift(
               mc.path.shiftAlong(0.25).angle(mc.path.start()),
@@ -175,6 +187,12 @@ const addBalanceline = (config, props) => {
             mPoint2 = mPoint2.shift(
               mc.path.shiftAlong(mc.path.length() - 0.25).angle(mc.path.end()),
               (mc.measurement - mc.path.length()) / 2
+            )
+            break
+          default:
+            mPoint2 = mPoint2.shift(
+              mc.path.shiftAlong(mc.path.length() - 0.25).angle(mc.path.end()),
+              mc.measurement - mc.path.length()
             )
             break
         }
