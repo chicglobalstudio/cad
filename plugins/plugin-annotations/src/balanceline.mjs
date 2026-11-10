@@ -64,7 +64,7 @@ const addBalanceline = (config, props) => {
     classes: macroDefaults.classes,
   }
   if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
-  const { Path, complete, snippets, Snippet } = props
+  const { Path, complete, snippets, Snippet, log } = props
 
   /*
    * Don't add a banner when complete is false, unless force is true
@@ -74,14 +74,9 @@ const addBalanceline = (config, props) => {
   /*
    * Check required parameters
    */
-  if (
-    !(
-      mc.path instanceof Path === true ||
-      (mc.from instanceof Point === true && mc.to instanceof Point === true)
-    )
-  ) {
+  if (!(mc.path instanceof Path || (mc.from instanceof Object && mc.to instanceof Object))) {
     log.warn(
-      ` macro \`balanceline\` called with \`path\` is not a \`Path\` object, or \`from\` and \`to\` are not  \`Point\` objects`
+      ` macro \`balanceline\` called with \`path\` is not a \`Path\` object, or \`from\` and \`to\` are not \`Point\` objects`
     )
     return null
   }
