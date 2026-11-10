@@ -63,17 +63,28 @@ const addBalanceline = (config, props) => {
     ...config,
     classes: macroDefaults.classes,
   }
-  // TODO
-  // Check parameters
-
   if (config.classes) mc.classes = { ...mc.classes, ...config.classes }
   const { Path, complete, snippets, Snippet } = props
 
-  console.log({ mc: JSON.parse(JSON.stringify(mc)) })
   /*
    * Don't add a banner when complete is false, unless force is true
    */
   if (!complete && !config.force) return
+
+  /*
+   * Check required parameters
+   */
+  if (
+    !(
+      mc.path instanceof Path === true ||
+      (mc.from instanceof Point === true && mc.to instanceof Point === true)
+    )
+  ) {
+    log.warn(
+      ` macro \`balanceline\` called with \`path\` is not a \`Path\` object, or \`from\` and \`to\` are not  \`Point\` objects`
+    )
+    return null
+  }
 
   /*
    * Get the list of IDs
