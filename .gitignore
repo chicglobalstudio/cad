@@ -4,10 +4,17 @@ dump
 local
 oidc-jwks.json
 
+# For now, to avoid committing this. See #871
+sites/eu
+
 # .env
 .env
 *.key
 *.env
+*.private.pem
+*.public.pem
+!ansible/hosts/am02.freesewing.eu/fs/etc/backend/service.env
+
 
 # Plugins
 plugins/plugin-theme/src/bundle.css.js

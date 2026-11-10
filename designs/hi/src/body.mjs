@@ -438,7 +438,7 @@ export const body = {
       to: points.body03,
     })
 
-    store.cutlist.addCut({ cut: 2, material: 'color1UpperBody' })
+    store.cutlist.addCut({ cut: 2, from: 'hi:color1UpperBody' })
 
     points.bodyTailSnippet = new Path()
       .move(points.body13)
@@ -712,6 +712,14 @@ export const body = {
       paths.sa = paths.allButDart.close().offset(sa).attr('class', 'fabric sa')
     }
 
+    store.flag.info({
+      msg: `hi:scale`,
+      replace: {
+        volume: (options.size * options.size * options.size * 30).toFixed(1),
+        minPoly: (options.size * options.size * options.size * 450).toFixed(),
+        maxPoly: (options.size * options.size * options.size * 900).toFixed(),
+      },
+    })
     return part
   },
 }

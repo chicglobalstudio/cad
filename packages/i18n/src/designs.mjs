@@ -449,6 +449,7 @@ export const designs = {
     "p": {
       "back": "Back",
       "frontSideDart": "Front",
+      "sleeve": "Sleeve",
       "bandTie": "Band Tie",
       "cup": "Cup",
       "neckTie": "Neck Tie"
@@ -653,7 +654,8 @@ export const designs = {
     "d": "Bella is a basic body block for people with breasts.",
     "p": {
       "back": "Back",
-      "frontSideDart": "Front"
+      "frontSideDart": "Front",
+      "sleeve": "Sleeve"
     },
     "s": {
       "cbSeamBustBelowWaist.t": "Bust height compromised at center back",
@@ -751,6 +753,10 @@ export const designs = {
       "highBustWidth": {
         "t": "High bust width",
         "d": "Allows you to tweak the high bust width at the front"
+      },
+      "bellaSleeve": {
+        "t": "Sleeve",
+        "d": "Add sleeves to the garment"
       }
     }
   },
@@ -2981,6 +2987,8 @@ export const designs = {
       "pocketflap": "Pocket flap",
       "underCollar": "Under collar",
       "upperCollar": "Upper collar",
+      "topSleeve": "Topsleeve",
+      "underSleeve": "Undersleeve",
       "waistband": "Waistband"
     },
     "o": {
@@ -3900,7 +3908,10 @@ export const designs = {
       "topOfFin": "Top of fin",
       "upperTeeth": "Upper teeth"
     },
-    "s": {},
+    "s": {
+      "scale.t": "Stuffing",
+      "scale.d": "Your shark will need about {{volume}} liters of stuffing. When using polyfill, we estimate you'll need between {{minPoly}} grams (soft and squishy, matching Blåhaj) and {{maxPoly}} grams (rigid and firm)."
+    },
     "o": {
       "hungry": {
         "t": "Hungry",
@@ -7637,7 +7648,9 @@ export const designs = {
       "cutWaistband.t": "The waistband is not shown",
       "cutWaistband.d": "The **waistband** is a rectangular piece of main fabric {{{ w }}} wide and {{{ l }}} long.",
       "badArmpitPosition.t": "Error determining armpit position",
-      "badArmpitPosition.d": "We could not construct the armhole. This draft might fail or result in a bad fit. Please verify your measurements, especially hps-to-waist-front and waist-to-armpit."
+      "badArmpitPosition.d": "We could not construct the armhole. This draft might fail or result in a bad fit. Please verify your measurements, especially hps-to-waist-front and waist-to-armpit.",
+      "frontside": "Front side",
+      "backside": "Back side"
     },
     "o": {
       "length": {
@@ -7904,6 +7917,283 @@ export const designs = {
       }
     }
   },
+  "sasha": {
+    "t": "Sasha skater dress",
+    "d": "Sasha is a skater dress with prince(ess) seams, based on the Noble block",
+    "s": {
+      "backArmholeLength": "The length of the armhole at the back of the garment",
+      "backArmholeToArmholePitch": "The length along the armhole from the bottom of the armhole to the back armhole pitch point",
+      "frontArmholeLength": "The length of the armhole at the front of the garment",
+      "frontArmholeToArmholePitch": "The length along the armhole from the bottom of the armhole to the front armhole pitch point",
+      "sleevecapLength": "The length of the sleevecap",
+      "sleeveLength": "The length of the sleeve",
+      "sleevecapTarget": "The theoretical length of the sleevecap we strive for",
+      "sleevecapEase": "The mount of sleevecap ease",
+      "__sleevecapFactor": "An internal variable that is used to tweak the sleevecap draft",
+      "adjustCuffEase.t": "Adjust cuff ease",
+      "adjustCuffEase.d": "Cuff ease is based on wrist measurement and predicted to result in negative ease at this sleeve length; click the button to set ease to {{{ ease }}}% for a circumference of {{{ circ }}}, which is predicted to result in neutral ease.",
+      "adjustCuffEase": "adjust ease"
+    },
+    "p": {
+      "back": "Back",
+      "backInside": "Back inside",
+      "backOutside": "Back outside",
+      "backPoints": "Back base",
+      "front": "Front",
+      "frontInside": "Front inside",
+      "frontOutside": "Front outside",
+      "frontPoints": "Front base",
+      "sleeve": "Sleeve",
+      "backOutsideTop": "Back outside top",
+      "backOutsideSkirt": "Back outside skirt",
+      "frontOutsideAbove": "Front outside (upper)",
+      "frontOutsideBelow": "Front outside (lower)",
+      "pocket": "Pocket bag",
+      "sleevecap": "Sleeve cap"
+    },
+    "o": {
+      "dartPosition": {
+        "t": "Dart position",
+        "d": "Controls whether to split at the shoulder or armhole"
+      },
+      "chestEase": {
+        "t": "Chest ease",
+        "d": "Controls the amount of ease at the chest"
+      },
+      "waistEase": {
+        "t": "Waist ease",
+        "d": "Controls the amount of ease at the waist"
+      },
+      "bustSpanEase": {
+        "t": "Bust span ease",
+        "d": "Controls the amount of ease along the bust span"
+      },
+      "waistdartposition": {
+        "t": "Waist dart position",
+        "d": "Controls the position of the waist 'dart', moving it to the center (negative) or side (positive)"
+      },
+      "backDartHeight": {
+        "t": "Back dart height",
+        "d": "Controls the height of the back dart"
+      },
+      "waistDartLength": {
+        "t": "Waist dart length",
+        "d": "Controls the length of the waist dart"
+      },
+      "shoulderDartCurvature": {
+        "t": "Shoulder dart curvature",
+        "d": "Controls the curvature of the upper part of the shoulder dart"
+      },
+      "shoulderDartPosition": {
+        "t": "Shoulder dart position",
+        "d": "Controls the position of the shoulder dart"
+      },
+      "upperDartLength": {
+        "t": "Upper dart length",
+        "d": "Controls the length of the upper dart"
+      },
+      "armholeDartPosition": {
+        "t": "Armhole dart position",
+        "d": "Controls the position of the armhole dart"
+      },
+      "armholeDepth": {
+        "t": "Armhole depth",
+        "d": "Controls the depth of the armhole. Higher values make a deeper armhole."
+      },
+      "armholeDartCurved": {
+        "t": "Princess Seam Curviness",
+        "d": "Controls the curvature of the princess seam"
+      },
+      "armholeDartCurvedYes": {
+        "t": "Cruved princess seam",
+        "d": "The princess seam will have the v1 curvature"
+      },
+      "armholeDartCurvedNo": {
+        "t": "Straighter princess seam",
+        "d": "The princess seam will have the v2 curvature"
+      },
+      "armholeDartCurvePoint": {
+        "t": "Armhole princess seam curve point",
+        "d": "This controls where (vertically) the curve of the princess seam starts"
+      },
+      "armholeDartCurveWidth": {
+        "t": "Armhole princess seam curve width",
+        "d": "This controls the radius of the curve of the princess seam"
+      },
+      "backArmholeSlant": {
+        "t": "Back armhole slant",
+        "d": "Controls the slant of the armhole at the back"
+      },
+      "backArmholeCurvature": {
+        "t": "Back armhole curvature",
+        "d": "Controls how deep the armhole is scooped out at the back"
+      },
+      "frontArmholeCurvature": {
+        "t": "Front armhole curvature",
+        "d": "Controls how deep the armhole is scooped out at the front bottom"
+      },
+      "frontArmholePitchDepth": {
+        "t": "Front armhole pitch depth",
+        "d": "Controls how deep the armhole cuts into the front"
+      },
+      "backArmholePitchDepth": {
+        "t": "Back armhole pitch depth",
+        "d": "Controls how deep the armhole cuts into the back"
+      },
+      "backNeckCutout": {
+        "t": "Back neck cutout",
+        "d": "How deep the neck is cut out at the back"
+      },
+      "backHemSlope": {
+        "t": "Back hem slope",
+        "d": "Constrols the slope of the back hem"
+      },
+      "frontShoulderWidth": {
+        "t": "Front shoulder width",
+        "d": "Controls how much width is added to the shoulder in the front"
+      },
+      "highBustWidth": {
+        "t": "High bust width",
+        "d": "Controls the width of the high bust"
+      },
+      "shoulderToShoulderEase": {
+        "t": "Shoulder to shoulder ease",
+        "d": "Controls the amount of ease along the shoulder to shoulder measurement"
+      },
+      "fullChestEaseReduction": {
+        "t": "Full chest ease reduction",
+        "d": "Allows you to independently reduce the ease around the chest to make it fit tight(er) in that area"
+      },
+      "cuffEase": {
+        "t": "Cuff ease",
+        "d": "The amount of ease around the wrist (or arm, for shorter sleeves)"
+      },
+      "sleevecapEase": {
+        "t": "Sleevecap ease",
+        "d": "The amount by which the sleevecap seam is longer than the armhole seam."
+      },
+      "sleevecapTopFactorX": {
+        "t": "Sleevecap top X",
+        "d": "Controls the horizontal location of the sleevecap top."
+      },
+      "sleevecapTopFactorY": {
+        "t": "Sleevecap top Y",
+        "d": "Controls the height of the sleevecap. A higher value results in a higher and more narrow sleevecap."
+      },
+      "sleevecapBackFactorX": {
+        "t": "Sleevecap back X",
+        "d": "Controls the placement of the sleevecap back pitchpoint on the X-axis (horizontal)"
+      },
+      "sleevecapBackFactorY": {
+        "t": "Sleevecap back Y",
+        "d": "Controls the placement of the sleevecap back pitchpoint on the Y-axis (vertical)"
+      },
+      "sleevecapFrontFactorX": {
+        "t": "Sleevecap front X",
+        "d": "Controls the placement of the sleevecap front pitchpoint on the X-axis (horizontal)"
+      },
+      "sleevecapFrontFactorY": {
+        "t": "Sleevecap front Y",
+        "d": "Controls the placement of the sleevecap front pitchpoint on the Y-axis (vertical)"
+      },
+      "sleevecapQ1Offset": {
+        "t": "Sleevecap Q1 offset",
+        "d": "Controls the curvature of the sleevecap in the first quadrant (front armhole)"
+      },
+      "sleevecapQ2Offset": {
+        "t": "Sleevecap Q2 offset",
+        "d": "Controls the curvature of the sleevecap in the second quadrant (front shoulder)"
+      },
+      "sleevecapQ3Offset": {
+        "t": "Sleevecap Q3 offset",
+        "d": "Controls the curvature of the sleevecap in the third quadrant (back shoulder)"
+      },
+      "sleevecapQ4Offset": {
+        "t": "Sleevecap Q4 offset",
+        "d": "Controls the curvature of the sleevecap in the fourth quadrant (back armhole)"
+      },
+      "sleevecapQ1Spread1": {
+        "t": "Sleevecap Q1 downward spread",
+        "d": "Controls the spread of the sleevecap first quadrant curvature towards the armhole"
+      },
+      "sleevecapQ1Spread2": {
+        "t": "Sleevecap Q1 upward spread",
+        "d": "Controls the spread of the sleevecap first quadrant curvature towards the shoulder"
+      },
+      "sleevecapQ2Spread1": {
+        "t": "Sleevecap Q2 downward spread",
+        "d": "Controls the spread of the sleevecap second quadrant curvature towards the armhole"
+      },
+      "sleevecapQ2Spread2": {
+        "t": "Sleevecap Q2 upward spread",
+        "d": "Controls the spread of the sleevecap second quadrant curvature towards the shoulder"
+      },
+      "sleevecapQ3Spread1": {
+        "t": "Sleevecap Q3 upward spread",
+        "d": "Controls the spread of the sleevecap third quadrant curvature towards the shoulder"
+      },
+      "sleevecapQ3Spread2": {
+        "t": "Sleevecap Q3 downward spread",
+        "d": "Controls the spread of the sleevecap third quadrant curvature towards the armhole"
+      },
+      "sleevecapQ4Spread1": {
+        "t": "Sleevecap Q4 upward spread",
+        "d": "Controls the spread of the sleevecap fourth quadrant curvature towards the shoulder"
+      },
+      "sleevecapQ4Spread2": {
+        "t": "Sleevecap Q4 downward spread",
+        "d": "Controls the spread of the sleevecap fourth quadrant curvature towards the armhole"
+      },
+      "sleeveLengthBonus": {
+        "t": "Sleeve length bonus",
+        "d": "The amount to lengthen the sleeve. A negative value will shorten it."
+      },
+      "sleeveWidthGuarantee": {
+        "t": "Sleeve width guarantee",
+        "d": "Controls how much of the sleeve width will be guaranteed. This determines how much we can alter the sleeve width to fit the sleeve in the armhole."
+      },
+      "armholeDartPositionBackOffset": {
+        "t": "Armhole dart position back offset",
+        "d": "Controls the position of the back armhole dart relative to that of the front"
+      },
+      "bicepsEase": {
+        "t": "Biceps ease",
+        "d": "The amount of ease at your upper arm. Note that while we try to respect this, fitting the sleeve to the armhole takes precedence over respecting the exact amount of ease."
+      },
+      "lengthBonus": {
+        "t": "Length bonus",
+        "d": "Increase or decrease the skirt length with respect to knee length"
+      },
+      "necklineDepth": {
+        "t": "Neckline depth",
+        "d": "Control the depth of the neckline"
+      },
+      "necklineWidth": {
+        "t": "Neckline width",
+        "d": "Control the width of the neckline"
+      },
+      "necklineBend": {
+        "t": "Neckline bend",
+        "d": "Change the shape of the neckline from V-neck to rounded to boxy"
+      },
+      "pocketCurve": {
+        "t": "Pocket opening curve",
+        "d": "Controls the curvature of the pocket opening"
+      },
+      "pocketOpeningHeight": {
+        "t": "Pocket opening Height",
+        "d": "Controls the vertical dimension of the pocket opening"
+      },
+      "skirtWidthBonus": {
+        "t": "Skirt width bonus",
+        "d": "Increase or decrease the additional skirt width with respect to hip circumference"
+      },
+      "withPocket": {
+        "t": "With pocket",
+        "d": "Splits the front outside part to add a pocket"
+      }
+    }
+  },
   "shale": {
     "t": "Shale Shorts",
     "d": "A FreeSewing pattern for shorts",
@@ -7926,7 +8216,7 @@ export const designs = {
       "waistbandAngle.t": "Waist angle",
       "waistbandAngle.d": "Based on our (very rough) estimation, your optimal front waistband angle is {{ angle }}°.",
       "waistHipsRatio.t": "Waist larger than hips",
-      "waistHipsRatio.d": "This pattern assumes that your waist is smaller than your hips. If you have a larger waist than hips, the waistband may slip easily and you may need to do manual changes to the pattern to fit your body.",
+      "waistHipsRatio.d": "This pattern assumes that your waist is smaller than your hips. If you have a larger waist than hips, the waistband may slip easily and you may need to either lower the Waist Height option to make the waistband sit on your hips or do other manual changes to the pattern to fit your body.",
       "hipsSeatRatio.t": "Hips are larger than seat",
       "hipsSeatRatio.d": "This pattern assumes that your hips are smaller than your seat. If you have a larger hips than seat, the waistband might not fit over your hips and you may need to do manual changes to the pattern to fit your body.",
       "badWaistbandHeight.t": "Could not fit waistband",
@@ -8032,6 +8322,14 @@ export const designs = {
       "waistbandExtraWidth": {
         "t": "Waistband extra width",
         "d": "Make the waistband tunnel a bit wider than the elastic for easier sewing"
+      },
+      "stretch": {
+        "t": "Fit waist (stretch)",
+        "d": "Whether the waist opening will follow the seat circumference or fit to your body"
+      },
+      "backCoverage": {
+        "t": "Back coverage",
+        "d": "Adjust the side angle of the waistband to increase or reduce how much of your bum is covered"
       }
     }
   },

@@ -24,14 +24,17 @@ export const api = process.env.BACKEND_URL || `http://localhost:${port}`
 /*
  * Generate/Check keys only once.
  *
- * We use three distinct keys so that a compromise of one does not
+ * We use distinct keys so that a compromise of one does not
  * automatically compromise the others:
  *   - BACKEND_ENC_KEY   : AES-256 encryption of data at rest
- *   - BACKEND_JWT_KEY   : HMAC signing of JWTs (falls back to enc key)
+ *   - BACKEND_JWT_KEY   : HMAC signing of JWTs (falls back to enc key) (old symmetric algorithm)
+ *   - BACKEND_JWT_PUBLIC_KEY: Public key for verification of JWTs (new assymetric algorithm)
+ *   - BACKEND_JWT_PRIVATE_KEY: Public key for verification of JWTs (new assymetric algorithm)
  *   - BACKEND_COOKIE_KEY: Signing of OIDC session cookies (falls back to enc key)
  */
 const encryptionKey = process.env.BACKEND_ENC_KEY || ensureKey('encryption', 64)
 const jwtKey = process.env.BACKEND_JWT_KEY || ensureKey('jwt', 64)
+const jwtPrivateKey = (readFileSync('jwt.private.pem', 'utf-8') || '').trim()
 const cookie1Key = process.env.BACKEND_COOKIE_KEY || ensureKey('cookie1', 32)
 const cookie2Key = process.env.BACKEND_COOKIE_KEY || ensureKey('cookie2', 32)
 
@@ -57,6 +60,7 @@ const baseConfig = {
   // Feature flags
   use: {
     codeberg: envToBool(process.env.BACKEND_ENABLE_CODEBERG),
+    jitsi: envToBool(process.env.BACKEND_ENABLE_JITSI),
     oidc: {
       provider: envToBool(process.env.BACKEND_ENABLE_OIDC_PROVIDER),
       clients: {
@@ -65,6 +69,7 @@ const baseConfig = {
         morio: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_MORIO),
         supermorio: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_SUPERMORIO),
         semaphoreui: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_SEMAPHOREUI),
+        matrix: envToBool(process.env.BACKEND_ENABLE_OIDC_CLIENT_MATRIX),
       },
     },
     noCORS: envToBool(process.env.BACKEND_ENABLE_OPEN_API),
@@ -106,7 +111,7 @@ const baseConfig = {
     url: process.env.BACKEND_EXPORTS_URL || 'https://static.freesewing.eu/export/',
   },
   jwt: {
-    secretOrKey: jwtKey,
+    secretOrKey: jwtPrivateKey ? jwtPrivateKey : jwtKey,
     issuer: api,
     expiresIn: process.env.BACKEND_JWT_EXPIRY || '7d',
   },
@@ -149,6 +154,16 @@ if (baseConfig.use.codeberg)
       name: process.env.BACKEND_CODEBERG_USER_NAME || 'Freesewing bot',
       email: process.env.BACKEND_CODEBERG_USER_EMAIL || 'skully@freesewing.eu',
     },
+  }
+
+// Jitsi config
+if (baseConfig.use.jitsi)
+  baseConfig.jitsi = {
+    appId: process.env.BACKEND_JITSI_APP_ID,
+    secret: process.env.BACKEND_JITSI_SECRET,
+    moderators: [
+      '10355124-65c8-4fcf-9290-43b921365583', // joost
+    ],
   }
 
 // OIDC Provider config
@@ -259,6 +274,15 @@ if (baseConfig.use.oidc.provider) {
       response_types: ['code'],
       scope: 'openid email profile',
     })
+  if (baseConfig.use.oidc.clients.matrix)
+    baseConfig.oidc.provider.clients.push({
+      client_id: 'matrix',
+      client_secret: process.env['BACKEND_OIDC_CLIENT_MATRIX_SECRET'],
+      redirect_uris: ['https://matrix.freesewing.eu/_continuwuity/oidc/complete'],
+      grant_types: ['authorization_code'],
+      response_types: ['code'],
+      scope: 'openid email profile',
+    })
 }
 
 // Load local config
@@ -284,6 +308,7 @@ const vars = {
   // Feature flags
   BACKEND_ENABLE_CODEBERG: 'optional',
   BACKEND_ENABLE_OPEN_API: 'optional',
+  BACKEND_ENABLE_JITSI: 'optional',
   // Email
   BACKEND_SCALEWAY_PROJECT_ID: 'required',
   BACKEND_SCALEWAY_EMAIL_TOKEN: 'requiredSecret',
@@ -295,6 +320,11 @@ if (envToBool(process.env.BACKEND_ENABLE_CODEBERG)) {
   vars.BACKEND_CODEBERG_USER = 'optional'
   vars.BACKEND_CODEBERG_USER_NAME = 'optional'
   vars.BACKEND_CODEBERG_USER_EMAIL = 'optional'
+}
+// Vars for Jitsi integration
+if (envToBool(process.env.BACKEND_ENABLE_JITSI)) {
+  vars.BACKEND_JITSI_APP_ID = 'required'
+  vars.BACKEND_JITSI_SECRET = 'requiredSecret'
 }
 
 // Vars for OIDC Provider

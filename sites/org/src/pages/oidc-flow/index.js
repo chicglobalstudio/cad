@@ -37,6 +37,11 @@ const clients = {
     href: 'https://ansible.freesewing.eu/',
     fqdn: 'ansible.freesewing.eu',
   },
+  matrix: {
+    title: 'FreeSewing Chat',
+    href: 'https://matrix.freesewing.eu/',
+    fqdn: 'matrix.freesewing.eu',
+  },
 }
 
 /*

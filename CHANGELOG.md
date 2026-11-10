@@ -4,6 +4,132 @@
 ## Unreleased
 
 
+## 4.10.1 (2026-08-16)
+
+### bella
+
+#### Added
+
+ - Added optional sleeves
+
+### carlton
+
+#### Fixed
+
+ - Get sleevecapEase in topSleeve from library's twoPartSleeve part
+
+### sabrina
+
+#### Changed
+
+ - Improve draft for large busts
+
+### sasha
+
+#### Fixed
+
+ - Fixed incorrect translation order causing the wrong translation to be used
+
+### shale
+
+#### Changed
+
+ - Imrove waistband drafting for large bums
+
+### tina
+
+#### Fixed
+
+ - Set dart height to zero when bust adjustment is disabled
+
+### toni
+
+#### Added
+
+ - Avoid crash when the optional hpsToBust measurement is missing
+
+#### Fixed
+
+ - Fix and modularize chest and line markings
+
+### waralee
+
+#### Fixed
+
+ - Fix front pocket title placement
+
+### plugin-path-utils
+
+#### Changed
+
+ - Improved performance by selective intersecion checking
+
+### config
+
+#### Added
+
+ - Added list of measurements from top to bottom (#904)
+
+### react
+
+#### Added
+
+ - Support sorting measurements from top to bottom (#904)
+
+### backend
+
+#### Added
+
+ - Added OIDC route for chat client (matrix)
+ - Added OIDC route for meet client (jitsi)
+ - Added endpoint for generating Jitsi tokens
+
+#### Changed
+
+ - Switched JWT signing algorithm from (symmetric) RS256 to (assymetric) ES256 to allow verification by third-parties
+
+
+## 4.10.0 (2026-06-19)
+
+### hannah
+
+#### Fixed
+
+ - Fix i18n data
+
+### opal
+
+#### Fixed
+
+ - Fixes in part i18n data
+
+### sasha
+
+#### Added
+
+ - Initial release of Sasha, a skater dress based on Noble
+
+### shale
+
+#### Added
+
+ - Improve waistband diagnostics and flag message
+
+### react
+
+#### Fixed
+
+ - Replace non-existing yaml.parse with yaml.load in Import component
+ - Change bookmark URL parsing RegExp to use new UUID format
+ - Linedrawings of Simon, Simone, Hugo, Shale, Hannah
+
+### backend
+
+#### Added
+
+ - Added authors endpoint
+
+
 ## 4.9.0 (2026-05-25)
 
 ### hannah
