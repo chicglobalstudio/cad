@@ -5,7 +5,6 @@ import about from '../about.json' with { type: 'json' }
  *
  *
  */
-
 const mod = (n, d) => ((n % d) + d) % d
 
 const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth) => {
@@ -17,11 +16,6 @@ const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth
     paths[name + mode] = paths[name + mode].reverse().hide()
     direction = 1
   }
-
-  const angleAdjustment =
-    90 -
-    (mod(paths[name + mode].angleAt(paths[name + mode].end()), 180) -
-      mod(points[name + mode].angle(paths[name + 'Dart' + mode].shiftAlong(1)), 180))
 
   const lengthPath = paths[name + mode].length()
 
@@ -38,9 +32,7 @@ const adjustPath = (mode, Path, paths, points, path, name, curvature, curveDepth
     paths[name + mode].replaceop(ops, newOps)
     ops = newOps
   }
-  const opsCp2Dist =
-    ops.to.dist(ops.cp2) *
-    ((100 - Math.abs(mode === 'Left' ? mod(angleAdjustment, 180) : angleAdjustment) * 2) / 100)
+  const opsCp2Dist = ops.to.dist(ops.cp2) * 0.75
 
   let iter = 0
   let pathDiff = 0
@@ -134,7 +126,6 @@ export const plugin = {
         .move(points[name + 'Right'])
         .curve_(points[name + 'RightCp1'], points[name + 'Bottom'])
         .hide()
-
       paths[name + 'DartLeft'] = new Path()
         .move(points[name + 'Bottom'])
         ._curve(points[name + 'LeftCp2'], points[name + 'Left'])
@@ -207,13 +198,11 @@ export const plugin = {
         .join(paths[name + 'DartLeft'])
         .join(paths[name + 'Left'])
         .hide()
-
       paths[name + 'DartSA'] = new Path()
         .move(points[name + 'Right'])
         .line(points[name + 'Middle'])
         .line(points[name + 'Left'])
         .hide()
-
       paths[name + 'SA'] = new Path()
         .move(path.start())
         .join(paths[name + 'Right'])
