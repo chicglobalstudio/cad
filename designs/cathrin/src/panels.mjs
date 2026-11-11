@@ -106,7 +106,7 @@ function draftCathrinPanels({ measurements, options, store, points, paths, Point
     .split(points.hipsGap4)[0]
     .curve(points.hipsGap4Cp, points.waistGap4LeftCp1, points.waistGap4Left)
     .curve(points.waistGap4LeftCp2, points.underbustGap4LeftCp, points.underbustGap4Left)
-    .join(topBack.split(points.underbustGap4Left)[1])
+    .join(topBack.split(points.underbustGap4Left)[1].split(points.underbustGap3Right)[0])
   if (options.panels === '11') paths.panel4.line(points.underbustGap3Right)
   paths.panel4
     .curve(points.underbustGap3RightCp, points.waistGap3RightCp1, points.waistGap3Right)
