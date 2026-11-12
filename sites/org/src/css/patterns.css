@@ -364,6 +364,14 @@ g#buttonhole-end path.mark {
   fill: none;
   stroke: var(--pattern-mark);
 }
+g#balancelineMark circle.contrast,
+g#balancelineMark path.contrast {
+  fill: none;
+  stroke: var(--pattern-contrast);
+}
+g#balancelineMark circle.fill-contrast {
+  fill: var(--pattern-contrast);
+}
 
 /* Same for paperless grid, also in shadow DOM */
 rect.grid {
