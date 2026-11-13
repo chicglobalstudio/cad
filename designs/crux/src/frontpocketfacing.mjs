@@ -19,27 +19,33 @@ export const frontPocketFacing = {
       let intersects = paths.frontPocketSeam.intersects(paths.frontPocketOpeningFacing)
 
       if (intersects.length > 0) {
-        paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
-          .split(intersects[0])[1]
-          .hide()
+        const fpof = paths.frontPocketOpeningFacing.split(intersects[0])[1]
+        if (fpof) {
+          paths.frontPocketOpeningFacing = fpof.clone().hide()
+        }
       }
       if (intersects.length > 1) {
-        paths.frontPocketOpeningFacing = paths.frontPocketOpeningFacing
-          .split(intersects[intersects.length - 1])[0]
-          .hide()
+        if (paths.frontPocketOpeningFacing) {
+          const fpof = paths.frontPocketOpeningFacing.split(intersects[intersects.length - 1])[0]
+          if (fpof) {
+            paths.frontPocketOpeningFacing = fpof.clone().hide()
+          }
+        }
       }
 
-      points.fpof0 = paths.frontPocketOpeningFacing.start().clone()
-      points.fpof1 = paths.frontPocketOpeningFacing.end().clone()
+      if (paths.frontPocketOpeningFacing) {
+        points.fpof0 = paths.frontPocketOpeningFacing.start().clone()
+        points.fpof1 = paths.frontPocketOpeningFacing.end().clone()
 
-      paths.frontPocketOpeningFacing.unhide().addText('Finish', 'center text-sm')
-      paths.frontPocketFacing = new Path()
-        .move(points.fpof0)
-        .join(paths.frontPocketOpeningFacing)
-        .line(points.frontPocketOpeningSideSeam)
-        .join(paths.frontPocketOpening.reverse())
-        .line(points.fpof0)
-        .close()
+        paths.frontPocketOpeningFacing.unhide().addText('Finish', 'center text-sm')
+        paths.frontPocketFacing = new Path()
+          .move(points.fpof0)
+          .join(paths.frontPocketOpeningFacing)
+          .line(points.frontPocketOpeningSideSeam)
+          .join(paths.frontPocketOpening.reverse())
+          .line(points.fpof0)
+          .close()
+      }
     } else {
       paths.frontPocketFacing = paths.frontPocketOpening
         .reverse()
