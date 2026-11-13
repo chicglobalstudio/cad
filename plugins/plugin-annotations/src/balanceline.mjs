@@ -74,7 +74,7 @@ const addBalanceline = (config, props) => {
   /*
    * Check required parameters
    */
-  if (!(mc.path instanceof Path || (mc.from instanceof Object && mc.to instanceof Object))) {
+  if (!(mc.path instanceof Object || (mc.from instanceof Object && mc.to instanceof Object))) {
     log.warn(
       ` macro \`balanceline\` called with \`path\` is not a \`Path\` object, or \`from\` and \`to\` are not \`Point\` objects`
     )
@@ -227,9 +227,19 @@ const removeBalanceline = function (id, { store, part }, type) {
 }
 
 /*
+ * This method removes all balancelines
+ */
+const removeAllBalancelines = function ({ store, part }) {
+  // Get all macro IDs of the given type
+  const ids = store.get(['parts', part.name, 'macros', 'balanceline', 'ids'], {})
+  for (const id in ids) store.removeMacroNodes(id, 'balanceline', part)
+}
+
+/*
  * Export macros
  */
 export const balancelinesMacros = {
   balanceline: (config, props) => addBalanceline(config, props),
   rmBalanceline: (id, props) => removeBalanceline(id, props, 'balanceline'),
+  rmaBalanceline: (config, props) => removeAllBalancelines(props),
 }
