@@ -85,6 +85,7 @@ const addBalanceline = (config, props) => {
    * Get the list of IDs
    */
   const ids = props.store.generateMacroIds(['line', 'linedimension', 'snippet1', 'snippet2'], mc.id)
+  const sids = props.store.generateMacroIds(['snippet1', 'snippet2'], mc.id)
 
   /*
    * Create the display text
@@ -204,14 +205,14 @@ const addBalanceline = (config, props) => {
         }
       }
     }
-    if (mPoint1) snippets[ids.snippet1] = new Snippet('balancelineMark', mPoint1)
-    if (mPoint2) snippets[ids.snippet2] = new Snippet('balancelineMark', mPoint2)
+    if (mPoint1) snippets[sids.snippet1] = new Snippet('balancelineMark', mPoint1)
+    if (mPoint2) snippets[sids.snippet2] = new Snippet('balancelineMark', mPoint2)
   }
 
   /*
    * Store all IDs in the store so we can remove this macro with rm variants
    */
-  props.store.storeMacroIds(mc.id, { paths: ids })
+  props.store.storeMacroIds(mc.id, { paths: ids, snippets: sids })
 
   /*
    * Returning ids is a best practice for FreeSewing macros
@@ -232,7 +233,7 @@ const removeBalanceline = function (id, { store, part }, type) {
 const removeAllBalancelines = function ({ store, part }) {
   // Get all macro IDs of the given type
   const ids = store.get(['parts', part.name, 'macros', 'balanceline', 'ids'], {})
-  for (const id in ids) store.removeMacroNodes(id, 'balanceline', part)
+  for (const id in ids) {store.removeMacroNodes(id, 'balanceline', part)}
 }
 
 /*
