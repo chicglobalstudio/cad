@@ -96,6 +96,9 @@ export function Store(methods = []) {
       if (toRemove.paths) {
         for (const nodeId of Object.values(toRemove.paths)) delete part.paths[nodeId]
       }
+      if (toRemove.snippets) {
+        for (const nodeId of Object.values(toRemove.snippets)) delete part.snippets[nodeId]
+      }
     }
 
     return this.getMacroIds(id, macro)
