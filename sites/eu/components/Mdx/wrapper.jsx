@@ -48,10 +48,13 @@ const mdxComponents = {
 
 // Export the Mdx wrapper
 export const MdxWrapper = ({ children, prose = true }) => {
+  // Avoid calling window in SSR static render
+  const hash = typeof window === 'undefined' ? '' : window.location.hash
+
   return (
     <MdxProvider components={mdxComponents}>
       <div className={prose ? 'prose' : ''}>
-        <MdxInner hash={window.location.hash}>{children}</MdxInner>
+        <MdxInner hash={hash}>{children}</MdxInner>
       </div>
     </MdxProvider>
   )

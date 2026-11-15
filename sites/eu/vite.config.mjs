@@ -85,8 +85,8 @@ const config = {
         providerImportSource: '@mdx-js/react',
       }),
     },
-    // React for various extentions
-    react({ include: /\.(jsx|js|mjs|mdx|md|tsx|ts)$/ }),
+    // React for JSX/MDX content
+    react({ include: /\.(jsx|mdx)$/ }),
     tailwindcss(),
   ],
   resolve: {
@@ -106,20 +106,6 @@ const config = {
     },
     // Follow symlinks
     preserveSymlinks: false,
-  },
-  esbuild: {
-    // Transform .mjs files with JSX support (needed for @freesewing/react packages)
-    include: /\.(js|jsx|ts|tsx|mjs)$/,
-    loader: 'jsx',
-  },
-  optimizeDeps: {
-    esbuildOptions: {
-      loader: {
-        '.mjs': 'jsx',
-        '.js': 'jsx',
-      },
-      //include: ['react', 'react-dom', 'react-router'],
-    },
   },
   server: {
     port: 3000,
@@ -193,4 +179,20 @@ for (const [type, list] of Object.entries(site)) {
 }
 
 // Default export is the Vite config
-export default defineConfig(config)
+export default defineConfig(({ isSsrBuild }) => {
+  // Default config is for the client build
+  if (!isSsrBuild) return config
+
+  // Server build (aka SSR build) needs some tweaks
+  return {
+    ...config,
+    ssr: {
+      // Node cannot load JSX
+      noExternal: [/^@freesewing\//],
+    },
+    build: {
+      outdir: 'build-ssr',
+      rollupOptions: {},
+    },
+  }
+})

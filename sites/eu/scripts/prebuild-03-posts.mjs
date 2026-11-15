@@ -2,7 +2,7 @@ import fs from 'fs'
 import { glob } from 'glob'
 import matter from 'gray-matter'
 import { capitalize, orderBy } from '../../../packages/utils/src/index.mjs'
-import { header } from './01-designs.mjs'
+import { header } from './prebuild-01-designs.mjs'
 
 /*
  * We need an authenticated session to pull author info from the backend
