@@ -11,28 +11,30 @@
   "homepage": "https://freesewing.org/",
   "license": "MIT",
   "scripts": {
-    "add": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
-    "new": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
+        "add": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
     "build": "lerna run build",
-    "?": "node scripts/help.mjs",
-    "tips": "node scripts/help.mjs",
-    "eu": "cd sites/org && npm run start",
-    "dev": "cd sites/dev && npm run start",
-    "studio": "cd sites/studio && npm run start",
-    "kickstart": "npm install && husky && npm run reconfigure && npm run tips",
+    "bump": "git add . && git commit -m 'chore: Reconfigure packages'",
+    "checkdeps": "node scripts/check-dependencies.mjs",
     "cleanall": "npx nx run-many --target=clean",
-    "test": "npx nx run-many --target=test",
-    "prettier": "npx prettier --write 'config/*' 'config/**/*' 'packages/**/src/*.mjs' 'packages/i18n/src/locales/**/*.*' 'packages/**/tests/*.mjs' 'packages/react-components/src/**/*.mjs'",
-    "reconfigure": "node --experimental-json-modules --no-warnings scripts/reconfigure.mjs",
-    "sitebuildconfigure": "SITEBUILD=1 node --experimental-json-modules --no-warnings scripts/reconfigure.mjs",
-    "testall": "node scripts/testall.js",
+    "dev": "cd sites/dev && npm run start",
+    "eu": "cd sites/org && npm run start",
+    "kickstart": "npm install && husky && npm run reconfigure && npm run tips",
     "lint": "LINTER=1 nx run-many --target=lint -- ",
+    "new": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
+    "?": "node scripts/help.mjs",
+    "prettier": "npx prettier --write 'config/*' 'config/**/*' 'packages/**/src/*.mjs' 'packages/i18n/src/locales/**/*.*' 'packages/**/tests/*.mjs' 'packages/react-components/src/**/*.mjs'",
+    "qa:lint": "npx eslint",
     "qa": "npm run qa:prettier && npm run qa:lint",
     "qa:prettier": "npx prettier",
-    "qa:lint": "npx eslint",
+    "reconfigure": "node --experimental-json-modules --no-warnings scripts/reconfigure.mjs",
+    "reversion": "node --no-warnings scripts/reversion.mjs && npm run reconfigure",
     "ship": "lerna exec --no-bail -- npm publish",
-    "bump": "git add . && git commit -m 'chore: Reconfigure packages'",
-    "reversion": "node --no-warnings scripts/reversion.mjs && npm run reconfigure"
+    "sitebuildconfigure": "SITEBUILD=1 node --experimental-json-modules --no-warnings scripts/reconfigure.mjs",
+    "studio": "cd sites/studio && npm run start",
+    "testall": "node scripts/testall.js",
+    "test": "npx nx run-many --target=test",
+    "tips": "node scripts/help.mjs",
+    "updeps": "node scripts/check-dependencies.mjs --update && npm run reconfigure"
   },
   "repository": {
     "type": "git",
@@ -55,8 +57,10 @@
     "scripts"
   ],
   "version": "0.0.0",
-  "dependencies": { },
   "engines": {
     "node": ">=24.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
   }
 }

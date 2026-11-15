@@ -16,6 +16,7 @@ import mustache from 'mustache'
 import conf from '../lerna.json' with { type: 'json' }
 const { version } = conf
 import { getSoftware } from './software.mjs'
+import { capitalize } from './utils.mjs'
 
 /*
  * When we're building a site (on statichost.eu for example) SITEBUILD
@@ -540,20 +541,4 @@ function validate() {
   // Nothing to validate, perhaps we should change that
 
   return true
-}
-
-/**
- * A method to capitalize a string
- *
- * Copied from packages/utils/src/index.mjs
- * This is not very DRY, but importing from the package means we need to have
- * all dependencies ready to even run the reconfigure scripts.
- *
- * So inlining this one-liner function here is the better option IMHO.
- *
- * @param {string} string - The input string
- * @return {string} String - The input string capitalized (first letter only)
- */
-export function capitalize(string) {
-  return typeof string === 'string' ? string.charAt(0).toUpperCase() + string.slice(1) : ''
 }

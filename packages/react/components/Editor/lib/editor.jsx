@@ -368,9 +368,9 @@ export function menuValueWasChanged(current, config) {
 
   return true
 }
-import get from 'lodash.get'
-import set from 'lodash.set'
-import unset from 'lodash.unset'
+import get from 'lodash/get.js'
+import set from 'lodash/set.js'
+import unset from 'lodash/unset.js'
 
 const UNSET = '__UNSET__'
 /*

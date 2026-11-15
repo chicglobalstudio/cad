@@ -1,4 +1,4 @@
-import PDFDocument from 'pdfkit/js/pdfkit.standalone.js'
+import { PDFDocument } from 'pdfkit'
 
 /**
  * PdfKit, the library we're using for pdf generation, uses points as a unit,

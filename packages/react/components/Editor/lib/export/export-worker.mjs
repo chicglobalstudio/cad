@@ -1,7 +1,7 @@
 /**
  * A web worker to handle the business of exporting pattern files
  * */
-import yaml from 'js-yaml'
+import { dump as dumpYaml } from 'js-yaml'
 import { PdfMaker } from './pdf-maker.mjs'
 import { SinglePdfMaker } from './single-pdf-maker.mjs'
 
@@ -44,7 +44,7 @@ const exportBlob = (blobContent, type) => {
 
 const exportJson = (settings) => exportBlob(JSON.stringify(settings, null, 2), 'application/json')
 
-const exportYaml = (settings) => exportBlob(yaml.dump(settings), 'application/x-yaml')
+const exportYaml = (settings) => exportBlob(dumpYaml(settings), 'application/x-yaml')
 
 const exportSvg = (svg) => exportBlob(svg, 'image/svg+xml')
 

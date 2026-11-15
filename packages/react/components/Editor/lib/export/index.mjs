@@ -6,7 +6,7 @@ import { tilerPlugin } from './plugin-tiler.mjs'
 import { capitalize, escapeSvgText, get } from '@freesewing/utils'
 import mustache from 'mustache'
 import he from 'he'
-import yaml from 'js-yaml'
+import { dump as dumpYaml } from 'js-yaml'
 
 export const exportTypes = {
   exportForPrinting: [
@@ -171,7 +171,7 @@ export const handleExport = async ({
         : 'ephemeral'
       const settingsWithoutLayout = structuredClone(settings)
       delete settingsWithoutLayout.layout
-      workerArgs.strings.yaml = yaml.dump(settingsWithoutLayout)
+      workerArgs.strings.yaml = dumpYaml(settingsWithoutLayout)
       workerArgs.strings.version = store?.data?.version ? store.data.version : ''
       const flags = store?.plugins?.['plugin-annotations']?.flags || {}
       for (const type of ['note', 'warn', 'error', 'tip', 'fixme', 'info']) {
