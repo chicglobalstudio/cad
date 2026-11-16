@@ -548,15 +548,11 @@ export const patternUrlFromState = (state = {}, includeMeasurements = false, vie
   const measurements = includeMeasurements ? { ...(newState.settings?.measurements || {}) } : {}
   const settings = { ...(newState.settings || {}) }
   settings.measurements = measurements
-  const obj = {
-    design: newState.design,
-    settings,
-    view,
-  }
+  const obj = { settings }
   // When restoring a stored pattern, it will have a UUID that we should re-use for saving.
   if (state.uuid) obj.pid = state.uuid
 
-  return `/editor/#s=${encodeURIComponent(JSON.stringify(obj))}`
+  return `/editor/${design}/${view}#s=${encodeURIComponent(JSON.stringify(obj))}`
 }
 
 /*
