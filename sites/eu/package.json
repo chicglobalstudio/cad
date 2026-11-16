@@ -13,6 +13,7 @@
     "postbuild": "cp -R static/* build/",
     "postfssrbuild": "node scripts/postbuild-02* ** cp -R static/* build/",
     "postssrbuild": "node scripts/postbuild-01* && node scripts/postbuild-02* ** cp -R static/* build/",
+    "publish": "curl -d '{}'  https://builder.statichost.eu/freesewing-preview",
     "vbuild": "vite build",
     "lint": "npx eslint 'src/**.jsx'",
     "prettier": "npx prettier --write .",
