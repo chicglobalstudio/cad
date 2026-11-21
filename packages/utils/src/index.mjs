@@ -516,7 +516,7 @@ export const mutateObject = (obj = {}, path, val = 'unset') => {
 }
 
 /**
- * This calculates teh length of a path that is obtained from renderprops
+ * This calculates the length of a path that is obtained from renderprops
  *
  * In other words, a plain POJO with the path data, and not an instantiated Path object from core.
  * This is useful if you want to know the path length after rendering.
@@ -541,18 +541,52 @@ export function pathLength(path) {
   return p.length()
 }
 
-/** Generate a URL to create a new pattern with a given design, settings, and view */
-export const patternUrlFromState = (state = {}, includeMeasurements = false, view = 'draft') => {
-  // Avoid changing state by accident
-  const newState = clone(state)
-  const measurements = includeMeasurements ? { ...(newState.settings?.measurements || {}) } : {}
-  const settings = { ...(newState.settings || {}) }
-  settings.measurements = measurements
-  const obj = { settings }
-  // When restoring a stored pattern, it will have a UUID that we should re-use for saving.
-  if (state.uuid) obj.pid = state.uuid
+/**
+ * Generates an editor URL based on the parameters you pass it
+ *
+ * This handles both editor state and patterns stored in the backend
+ *
+ * @param {object} props - All parameters are passed as an object
+ * @param {string} [props.design] - The design name
+ * @param {string} [props.view] - The editor view
+ * @param {object} [props.state] - The editor state object
+ * @param {object} [props.pattern] - The pattern object as retrieved from the backend
+ *
+ * @return {string} URL - The (relative) URL to the editor
+ */
+export const editorUrl = ({
+  design = false,
+  view = '',
+  state = {},
+  pattern = {},
+  includeMeasurements = false,
+}) => {
+  // We cannot do much without a design but return the URL to the bare editor
+  if (!design && !pattern.design) return '/editor'
 
-  return `/editor/${design}/${view}#s=${encodeURIComponent(JSON.stringify(obj))}`
+  // State and pattern are the same, but use slightly different nesting
+  let newState = false
+  if (Object.keys(state).length > 0) newState = clone(state)
+  else if (Object.keys(pattern).length > 0) newState = { settings: clone(pattern) }
+  // Handle editor/pattern state
+  if (newState) {
+    const measurements = includeMeasurements ? { ...(newState.settings?.measurements || {}) } : {}
+    const settings = { ...(newState.settings || {}) }
+    settings.measurements = measurements
+    const obj = { settings }
+    // When restoring a stored pattern, it will have a UUID that we should re-use for saving.
+    if (state.uuid) obj.pid = state.uuid
+
+    return `/editor/${design}/${view}#s=${encodeURIComponent(JSON.stringify(obj))}`
+  }
+
+  // With a design and view, we know what to do
+  if (design && view) return `/editor/${design}/${view}`
+  // Without a view, send people to the bare design
+  if (!view) return `/editor/${design}`
+
+  // Fallthrough
+  return '/editor'
 }
 
 /*

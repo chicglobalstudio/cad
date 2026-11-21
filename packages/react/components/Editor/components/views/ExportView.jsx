@@ -1,5 +1,5 @@
 // Dependencies
-import { linkClasses, horFlexClasses, patternUrlFromState } from '@freesewing/utils'
+import { linkClasses, horFlexClasses, editorUrl } from '@freesewing/utils'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.jsx'
 import { handleExport } from '../../lib/export/index.mjs'
 import { translateStrings } from '../../../Pattern/index.jsx'
@@ -32,8 +32,8 @@ export const ExportView = (props) => {
       ? `${window.location.protocol}//${window.location.hostname}`
       : `${window.location.protocol}//${window.location.hostname}:${window.location.port}`
   const urls = {
-    a: `${site}${patternUrlFromState(state, true)}`,
-    b: `${site}${patternUrlFromState(state, false)}`,
+    a: `${site}${editorUrl({ state, includeMeasurements: true })}`,
+    b: `${site}${editorUrl({ state, includeMeasurements: false })}`,
   }
 
   const translations = useDesignTranslation(props.design)

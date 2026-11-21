@@ -493,10 +493,13 @@ export function getLocationParams(config) {
  * Helper method to get the design from the URL with fallback to hash state
  *
  * @param {object} config - The editor config
- * @param {object} hashState - The hashstate object
+ * @param {object} [urlParams] - The URL parameters object when using dynamic routing
+ * @param {object} [hashState] - The hashstate object
  * @return {array} params - The URL parameters when using dynamic routing
  */
-export function getDesignFromUrl(config, hashState) {
+export function getDesignFromUrl(config, urlParams = {}, hashState = {}) {
+  // Dynamic routing makes this easy
+  if (urlParams?.design) return urlParams.design
   let design = '-'
   if (config.urlPrefix && location?.pathname) {
     design = getLocationParams(config).shift()
@@ -509,10 +512,14 @@ export function getDesignFromUrl(config, hashState) {
  * Helper method to get the view from the URL with fallback to hash state
  *
  * @param {object} config - The editor config
- * @param {object} hashState - The hashstate object
+ * @param {object} [urlParams] - The URL parameters object when using dynamic routing
+ * @param {object} [hashState] - The hashstate object
  * @return {array} params - The URL parameters when using dynamic routing
  */
-export function getViewFromUrl(config, hashState) {
+export function getViewFromUrl(config, urlParams = {}, hashState = {}) {
+  // Dynamic routing makes this easy
+  if (urlParams?.view) return urlParams.view
+  // Figure it out somehow
   let view = 'draft'
   if (config.urlPrefix && location?.pathname) {
     view = getLocationParams(config).pop()
@@ -531,23 +538,29 @@ export function stateUpdateFactory({
   setLocationState,
   setEphemeralState,
   config,
+  urlParams,
 }) {
-  function mergedState(hashState = {}, locationState = {}) {
-    if (config.urlPrefix && location?.pathname) {
-      const { design = false, view = false } = locationState
-      const newState = { ...hashState }
-      if (design) {
-        if (design === null) delete newState.design
-        else newState.design = design
-      }
-      if (view) {
-        if (view === null) delete newState.view
-        else newState.view = view
-      }
-
-      return newState
+  function mergedState(hashState = {}, dv = {}) {
+    const { design = currentDesign(), view = currentView() } = dv
+    const newState = { ...hashState }
+    if (design !== false) {
+      if (design === null) delete newState.design
+      else newState.design = design
     }
-    return hashState
+    if (view !== false) {
+      if (view === null) delete newState.view
+      else newState.view = view
+    }
+
+    return newState
+  }
+
+  function currentDesign() {
+    return getDesignFromUrl(config, hashState, urlParams)
+  }
+
+  function currentView() {
+    return getViewFromUrl(config, hashState, urlParams)
   }
 
   return {
@@ -631,12 +644,13 @@ export function stateUpdateFactory({
      * These only hold a string, so we only take a value
      */
     design: (val) => {
+      const view = currentView()
       if (config.urlPrefix) {
         setLocationState((cur) => ({
           ...cur,
-          pathname: `/editor/${val}/${getViewFromUrl(config, hashState)}`,
+          pathname: `/editor/${val}/${view}`,
         }))
-        return mergedState(hashState, { view: getViewFromUrl(config, hashState), design: val })
+        return mergedState(setHashState(hashState))
       } else return mergedState(setHashState((cur) => objUpdate({ ...cur }, 'design', val)))
     },
     view: (val) => {
@@ -653,9 +667,9 @@ export function stateUpdateFactory({
       if (config.urlPrefix) {
         setLocationState((cur) => ({
           ...cur,
-          pathname: `/editor/${getDesignFromUrl(config, hashState)}/${val}`,
+          pathname: `/editor/${currentDesign()}/${val}`,
         }))
-        return mergedState(hashState)
+        return mergedState(setHashState(hashState))
       } else return mergedState(setHashState((cur) => ({ ...cur, view: val })))
     },
     viewBack: () => {

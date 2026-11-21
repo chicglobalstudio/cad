@@ -8,7 +8,7 @@ import { useMemo, useEffect } from 'react'
 /*
  * Set up the atom
  */
-const hashAtom = atomWithHash('s', { setHash: 'replaceState' })
+const hashAtom = atomWithHash('s', {})
 const locationAtom = atomWithLocation({
   replace: true,
 })
@@ -47,6 +47,7 @@ export const useEditorState = ({ init = {}, setEphemeralState, config, urlParams
         setLocationState,
         setEphemeralState,
         config,
+        urlParams,
       }),
     [setHashState, setLocationState]
   )
