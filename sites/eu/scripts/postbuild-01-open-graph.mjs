@@ -100,8 +100,6 @@ async function generateOpenGraphImages() {
   )
 }
 
-await generateOpenGraphImages()
-
 /*
  * Logic to actually generate the images starts here
  */
@@ -237,3 +235,19 @@ async function generateOgImages(pages, outputFolder = 'build/og') {
     await writeFile(file, await renderOgImage(page))
   }
 }
+
+/*
+ * We have disabled the generation of Open Graph images for all pages
+ * and currently just always send the static image at static/img/og.png
+ *
+ * Generating OG images for all pages takes a long time, so long that it
+ * tends to timeout the build on our hosting provider.
+ * Furthermore, there's perhaps not that much value in having an OG image
+ * for every little documentation page.
+ *
+ * In the future, we may want to add some OG images for perhaps design
+ * pages and so on. For this reason, I have not removed this logic,
+ * but instead merely commented out the line below.
+ *
+await generateOpenGraphImages()
+ */

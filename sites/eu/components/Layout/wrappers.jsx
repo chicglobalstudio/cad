@@ -128,7 +128,7 @@ export const PageWrapper = ({
         <meta property="og:site_name" content="FreeSewing.eu" />
         <meta property="og:title" content="FreeSewing.eu" />
         <meta property="og:description" content={props.title || 'FreeSewing'} />
-        <meta property="og:image" content={`https://preview.freesewing.eu/og${path}.png`} />
+        <meta property="og:image" content={`https://preview.freesewing.eu/img/og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
@@ -139,7 +139,7 @@ export const PageWrapper = ({
           property="twitter:description"
           content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
         />
-        <meta name="twitter:image" content={`https://preview.freesewing.eu/og${path}.png`} />
+        <meta name="twitter:image" content={`https://preview.freesewing.eu/img/og.png`} />
         <meta
           property="description"
           content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
