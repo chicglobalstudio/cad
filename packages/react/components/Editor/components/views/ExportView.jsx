@@ -1,5 +1,5 @@
 // Dependencies
-import { linkClasses, horFlexClasses, editorUrl } from '@freesewing/utils'
+import { linkClasses, horFlexClasses, buildEditorUrl, clone } from '@freesewing/utils'
 import { useDesignTranslation } from '../../../../hooks/useDesignTranslation/index.jsx'
 import { handleExport } from '../../lib/export/index.mjs'
 import { translateStrings } from '../../../Pattern/index.jsx'
@@ -31,9 +31,17 @@ export const ExportView = (props) => {
     (protocol === 'https:' && port === 443) || (protocol === 'http:' && port === 80)
       ? `${window.location.protocol}//${window.location.hostname}`
       : `${window.location.protocol}//${window.location.hostname}:${window.location.port}`
+  const noMeasurementsState = clone(state)
+  delete noMeasurements.settings.measurements
   const urls = {
-    a: `${site}${editorUrl({ state, includeMeasurements: true })}`,
-    b: `${site}${editorUrl({ state, includeMeasurements: false })}`,
+    a: `${site}${buildEditorUrl(state)}`,
+    b: `${site}${buildEditorUrl({
+      ...state,
+      settings: {
+        ...state.settings,
+        measurements: {},
+      },
+    })}`,
   }
 
   const translations = useDesignTranslation(props.design)

@@ -1,7 +1,7 @@
 // Dependencies
 import { atomWithHash } from 'jotai-location'
 import { about, collection, tags, techniques, examples } from '@freesewing/collection'
-import { capitalize, linkClasses, mutateObject, editorUrl } from '@freesewing/utils'
+import { capitalize, linkClasses, mutateObject } from '@freesewing/utils'
 import { measurements as measurementsTranslations } from '@freesewing/i18n'
 // Hooks
 import React, { useState, Fragment } from 'react'
@@ -296,7 +296,7 @@ const Difficulty = ({ score = 0, className = '' }) => (
 )
 
 const linkBuilders = {
-  new: (design) => editorUrl({ design: design.toLowerCase(), view: 'draft' }),
+  new: (design) => `/editor/${design.toLowerCase()}/draft`,
   docs: (design) => `/docs/designs/${design.toLowerCase()}/`,
   about: (design) => `/designs/${design.toLowerCase()}/`,
 }
@@ -354,7 +354,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
 
           {/* create pattern button */}
           <div className="flex flex-row justify-start my-4">
-            <Link className="btn btn-primary xl:btn-lg" href={editorUrl({ design, view: 'draft' })}>
+            <Link className="btn btn-primary xl:btn-lg" href={`/editor/${design}/draft`}>
               Create a bespoke {capitalize(design)} pattern
             </Link>
           </div>
