@@ -1,7 +1,6 @@
 // Dependencies
 import { designs as collectionDesigns } from '@freesewing/collection'
 import { capitalize, clone, hasRequiredMeasurements } from '@freesewing/utils'
-import { initialEditorState } from './lib/index.jsx'
 import { mergeConfig } from './config/index.jsx'
 import set from 'lodash/set.js'
 import unset from 'lodash/unset.js'
