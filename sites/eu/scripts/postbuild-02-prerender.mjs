@@ -13,7 +13,6 @@ import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { render } from '../dist/entry-server.js'
 import { pagesToPrerender } from '../prebuild/prerender.mjs'
-import { ogImageList } from '../prebuild/og-images.mjs'
 
 const OUT = 'build'
 const SITE = 'https://freesewing.eu'
