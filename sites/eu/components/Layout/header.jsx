@@ -136,7 +136,7 @@ export const Header = () => {
   return (
     <header className="w-full" id="top">
       {/* Mobile Header */}
-      <div className="m-auto pb-2 p-4 md:px-8 lg:hidden">
+      <div className="m-auto pb-2 pt-0 p-4 md:px-8 lg:hidden">
         <div className="p-0 flex flex-row gap-4 justify-between items-center">
           <button
             className="hover:cursor-pointer hover:text-secondary"
@@ -159,11 +159,7 @@ export const Header = () => {
           >
             <span className="font-black text-xl tracking-tighter">FreeSewing</span>
           </Link>
-          <div className="grow items-center justify-center flex flex-row">
-            <Link href="/" label="Home" title="Home" className="text-base-content">
-              <FreeSewingIcon className="h-8" />
-            </Link>
-          </div>
+          <div className="grow items-center justify-center flex flex-row" />
           <Link
             href="/sitemap"
             label="Search"
