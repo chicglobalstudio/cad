@@ -1,4 +1,5 @@
 import set from 'lodash/set.js'
+import unset from 'lodash/unset.js'
 import { useCallback, useMemo, useRef, useSyncExternalStore } from 'react'
 import { clone, buildEditorUrl, parseEditorUrl } from '@freesewing/utils'
 
@@ -99,10 +100,25 @@ function editorStateUpdateMethods({ state, setState, config }) {
       return newState
     })
   }
+  // Same, but to clear values under path (so the default is used)
+  function stateUnset(path, prefix = false) {
+    const realPath = prefix ? statePrefixPath(prefix, path) : path
+    // Do not mutate the state object directly
+    setState((cur) => {
+      const newState = clone(cur)
+      // Update using lodash set
+      unset(newState, realPath)
+      // And return the new state
+      return newState
+    })
+  }
 
   return {
     // Settings hold an object, so we take a path
-    settings: (path = null, val = null) => stateSet(path, val, 'settings'),
+    settings: (path = null, val = null) => {
+      if (val === '__UNSET__') stateUnset(path, 'settings')
+      else stateSet(path, val, 'settings')
+    },
     // Helper to toggle SA on or off as that requires managing sa, samm, and sabool
     toggleSa: () => {
       const sa = state.settings?.samm || (state.settings?.units === 'imperial' ? 15.3125 : 10)
@@ -113,17 +129,30 @@ function editorStateUpdateMethods({ state, setState, config }) {
       stateSet('settings.samm', sa)
     },
     // UI hold an object, so we take a path
-    ui: (path = null, val = null) => stateSet(path, val, 'ui'),
+    ui: (path = null, val = null) => {
+      if (val === '__UNSET__') stateUnset(path, 'ui')
+      else stateSet(path, val, 'ui')
+    },
     // Design holds a string only, so we only take its value only
-    design: (val) => stateSet('design', val),
+    design: (val) => {
+      if (val === '__UNSET__') stateUnset('design')
+      else stateSet('design', val)
+    },
     // Only take valid view names into account
     view: (val) => {
-      if (config.views.includes(val)) stateSet('view', val)
+      if (val === '__UNSET__') stateUnset('view')
+      else if (config.views.includes(val)) stateSet('view', val)
     },
     // Pattern ID (pid)
-    pid: (val) => stateSet('pid', val),
+    pid: (val) => {
+      if (val === '__UNSET__') stateUnset('pid')
+      else stateSet('pid', val)
+    },
     // Control/UX setting
-    ux: (val) => stateSet('ux', val),
+    ux: (val) => {
+      if (val === '__UNSET__') stateUnset('ux')
+      else stateSet('ux', val)
+    },
     // Clear pattern settings, but keep measurements
     clearPattern: () =>
       stateSet('settings', {

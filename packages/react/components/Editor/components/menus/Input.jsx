@@ -148,7 +148,6 @@ export const MenuMmInput = (props) => {
   const imperial = units === 'imperial'
   const mmUpdateHandler = useCallback(
     (path, newCurrent) => {
-      console.log('mmUpdateHandler', { path, newCurrent })
       const calcCurrent =
         typeof newCurrent === 'undefined' ? undefined : measurementAsMm(newCurrent, units)
       updateHandler(path, calcCurrent)
