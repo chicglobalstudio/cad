@@ -138,7 +138,7 @@ export const Editor = ({
 
   return (
     <div className="flex flex-row items-top">
-      <div className="z-30 w-screen bg-base-100 lg:block lg:grow lg:w-full lg:h-auto lg:z-10 lg:relative lg:top-4">
+      <div className="w-screen bg-base-100 lg:block lg:grow lg:w-full lg:h-auto lg:relative lg:top-4">
         <LoadingStatus state={passDownState} update={update} />
         <ModalContextProvider>
           <LoadingStatusContextProvider>
