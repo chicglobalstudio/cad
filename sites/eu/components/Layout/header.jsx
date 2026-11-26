@@ -48,7 +48,7 @@ export const ThemePicker = () => {
         </div>
         <ul
           tabIndex="-1"
-          className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl flex flex-col gap-1"
+          className="dropdown-content bg-base-200 rounded-box z-1 w-36 p-2 shadow-2xl space-y-1"
         >
           {themes.map((themeName) => (
             <li key={themeName}>
