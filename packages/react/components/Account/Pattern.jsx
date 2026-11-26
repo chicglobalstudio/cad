@@ -1,5 +1,5 @@
 // Dependencies
-import { imageCdnUrl, horFlexClasses, patternUrlFromState } from '@freesewing/utils'
+import { imageCdnUrl, horFlexClasses, buildEditorUrl } from '@freesewing/utils'
 import { urls, control as controlConfig } from '@freesewing/config'
 // Context
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
@@ -373,7 +373,7 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
         {pattern.userId === account.id && (
           <>
             <Link
-              href={patternUrlFromState(pattern, true)}
+              href={buildEditorUrl({ settings: pattern.settings, design: pattern.design })}
               className={`btn btn-primary ${horFlexClasses}`}
             >
               <FreeSewingIcon /> View Pattern

@@ -45,17 +45,14 @@
     "@freesewing/core-plugins": "4.10.2",
     "bezier-js": "6.1.4",
     "hooks": "0.3.2",
-    "lodash.get": "4.4.2",
-    "lodash.set": "4.3.2",
-    "lodash.unset": "4.5.2",
-    "lodash.clonedeep": "^4.5.0"
+    "lodash": "4.18.1"
   },
   "devDependencies": {
-    "eslint": "8.57.0",
-    "nyc": "17.1.0",
-    "mocha": "10.4.0",
-    "chai": "5.1.1",
-    "sinon": "^18.0.0"
+    "eslint": "10.14.0",
+    "nyc": "18.0.0",
+    "mocha": "12.0.3",
+    "chai": "6.3.0",
+    "sinon": "22.1.0"
   },
   "files": [
     "src/",
@@ -68,6 +65,6 @@
     "tag": "latest"
   },
   "engines": {
-    "node": ">= 20"
+    "node": ">= 24"
   }
 }

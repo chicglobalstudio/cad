@@ -15,7 +15,7 @@ export const BaseAccordion = ({
       .filter((item) => item[0])
       .map((item, i) => {
         return (
-          <details key={i} name={name} onClick={(evt) => evt.stopImmediatePropagation()}>
+          <details key={i} name={name} onClick={stopBubbling}>
             <summary className="flex flex-row w-full content-start p-2 hover:bg-base-300 rounded-lg hover:cursor-pointer">
               {item[0]}
             </summary>
@@ -28,3 +28,9 @@ export const BaseAccordion = ({
 
 export const SubAccordion = BaseAccordion
 export const Accordion = BaseAccordion
+
+function stopBubbling(evt) {
+  if (typeof evt?.stopImmediatePropagation === 'function') {
+    evt.stopImmediatePropagation()
+  }
+}

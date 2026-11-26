@@ -3,8 +3,7 @@ import { basename, dirname } from 'path'
 import { glob } from 'glob'
 import matter from 'gray-matter'
 import { capitalize, orderBy } from '../../../packages/utils/src/index.mjs'
-import { header } from './01-designs.mjs'
-//import { i18n } from '@freesewing/collection'
+import { header } from './prebuild-01-designs.mjs'
 
 function mdxProsePage(urlPath) {
   if (urlPath.slice(0, 5) === '/docs') return true

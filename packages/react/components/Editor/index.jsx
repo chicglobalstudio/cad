@@ -1,11 +1,12 @@
 // Dependencies
 import { designs as collectionDesigns } from '@freesewing/collection'
-import { capitalize, hasRequiredMeasurements } from '@freesewing/utils'
-import { initialEditorState } from './lib/index.jsx'
+import { capitalize, clone, hasRequiredMeasurements } from '@freesewing/utils'
 import { mergeConfig } from './config/index.jsx'
+import set from 'lodash/set.js'
+import unset from 'lodash/unset.js'
 // Hooks
 import React, { useState, useEffect } from 'react'
-import { useEditorState } from './hooks/useEditorState.jsx'
+import { useEditorState, statePrefixPath } from './hooks/useEditorState.jsx'
 // Components
 import { View, viewLabels } from './components/views/index.jsx'
 import { Spinner } from '@freesewing/react/components/Spinner'
@@ -25,21 +26,15 @@ import { useAccount } from '../../hooks/useAccount/index.jsx'
  * @component
  * @param {object} props - All React props
  * @param {object} [props.config = {}] - A configuration object for the editor
- * @param {object} [props.design = false] - A design name to preset the editor to use this design
- * @param {object} [props.preload = {}] - Any state to preload
  * @param {function} [props.setTitle = false] - A way to set the page title
  * @param {object} [props.localDesigns = {}] - A way to add local designs to the editor
  * @param {function} [props.measurementsHelpProvider = false] - A function that should return to a URL for measurements help
- * @param {object} [props.urlParams = false] - An object with current URL parameters, used when using dynamic routing with urlPrefix
  */
 export const Editor = ({
   config = {},
-  design = false,
-  preload = {},
   setTitle = false,
   localDesigns = {},
   measurementHelpProvider = false,
-  urlParams = false,
 }) => {
   /*
    * Bundle all designs
@@ -51,6 +46,11 @@ export const Editor = ({
    * It is used for things like loading state and so on
    */
   const [ephemeralState, setEphemeralState] = useState({})
+  const ephemeralStateUpdate = ephemeralStateUpdateMethods({
+    state: ephemeralState,
+    setState: setEphemeralState,
+    config,
+  })
 
   /*
    * Merge custom and default configuration
@@ -60,12 +60,12 @@ export const Editor = ({
   /*
    * The Editor state is kept in a state backend (URL)
    */
-  const { state, update } = useEditorState({
-    init: initialEditorState(preload, config),
-    setEphemeralState,
-    config: editorConfig,
-    urlParams,
-  })
+  const [state, editorStateUpdate] = useEditorState({ config: editorConfig })
+
+  /*
+   * Merge URL and ephemeral state update handlers
+   */
+  const update = { ...editorStateUpdate, ...ephemeralStateUpdate }
 
   /*
    * If state is not loaded, we return early
@@ -75,7 +75,7 @@ export const Editor = ({
    * then return right after the useEffect code
    */
   const [view, extraProps] = state
-    ? viewfinder({ design, designs, preload, state, config: editorConfig })
+    ? viewfinder({ designs, state, config: editorConfig })
     : [false, {}]
 
   /*
@@ -138,7 +138,7 @@ export const Editor = ({
 
   return (
     <div className="flex flex-row items-top">
-      <div className="z-30 w-screen bg-base-100 lg:block lg:grow lg:w-full lg:h-auto lg:z-10 lg:relative lg:top-4">
+      <div className="w-screen bg-base-100 lg:block lg:grow lg:w-full lg:h-auto lg:relative lg:top-4">
         <LoadingStatus state={passDownState} update={update} />
         <ModalContextProvider>
           <LoadingStatusContextProvider>
@@ -161,17 +161,16 @@ export const Editor = ({
  * the props we need for it.
  *
  * @param (object) props - All the props
- * @param {object} props.design - The (name of the) current design
  * @param {object} props.designs - An object holding all designs
  * @param (object) props.state - React state passed down from the wrapper view
  * @param (object) props.config - The editor config
  */
-const viewfinder = ({ design, designs, state, config }) => {
+const viewfinder = ({ designs, state, config }) => {
   const { settings = {} } = state // Guard against undefined settings
   /*
-   * Grab Design from props or state and make them extra props
+   * Grab Design from state and create the extra props
    */
-  if (!design && state?.design) design = state.design
+  const { design } = state
   const Design = designs[design] || false
   const extraProps = { design, Design }
 
@@ -210,4 +209,115 @@ const viewfinder = ({ design, designs, state, config }) => {
    * If no obvious view was found, return the view picker
    */
   return ['picker', extraProps]
+}
+
+/*
+ * This creates the helper object for ephemeral state updates
+ */
+function ephemeralStateUpdateMethods({ state, setState, config }) {
+  // A helper to keep state updates DRY
+  function stateSet(path, value, prefix = false) {
+    const realPath = prefix ? statePrefixPath(prefix, path) : path
+    // Do not mutate the state object directly
+    const newState = clone(state)
+    // Update using lodash set
+    set(newState, realPath, value)
+    // And return the new state
+    return newState
+  }
+
+  // A helper to unset state
+  function stateUnset(path, prefix = false) {
+    const realPath = prefix ? statePrefixPath(prefix, path) : path
+    // Do not mutate the state object directly
+    const newState = clone(state)
+    // Update using lodash unset
+    unset(newState, realPath)
+    // And return the new state
+    return newState
+  }
+
+  return {
+    // Start loading animation
+    startLoading: (id, conf = {}) =>
+      stateSet(
+        id,
+        {
+          color: 'info',
+          msg: randomLoadingMessage(),
+          icon: 'spinner',
+          ...conf,
+        },
+        'loading'
+      ),
+    // Stop loading animation
+    stopLoading: (id) => stateUnset(id, 'loading'),
+    // Clear all loading
+    clearLoading: () => stateSet('loading', {}),
+    // Show notification
+    notify: (conf, id = false) => {
+      /*
+       * Passing in an id allows making sure the same notification is not repeated
+       * So if the id is set, and we have a loading state with that id, we just return
+       */
+      if (id && state.loading?.[id]) return state
+      // Update state
+      return stateSet(
+        id ? id : Date.now(),
+        {
+          ...conf,
+          fadeTimer: config.notifyTimeout,
+        },
+        'loading'
+      )
+    },
+    // Show success notification
+    notifySuccess: (msg, id = false) => {
+      /*
+       * Passing in an id allows making sure the same notification is not repeated
+       * So if the id is set, and we have a loading state with that id, we just return
+       */
+      if (id && state.loading?.[id]) return state
+      // Update state
+      return stateSet(
+        id ? id : Date.now(),
+        {
+          msg,
+          icon: 'success',
+          color: 'success',
+          fadeTimer: config.notifyTimeout,
+        },
+        'loading'
+      )
+    },
+    // Show failure notification
+    notifyFailure: (msg, id = false) => {
+      /*
+       * Passing in an id allows making sure the same notification is not repeated
+       * So if the id is set, and we have a loading state with that id, we just return
+       */
+      if (id && state.loading?.[id]) return state
+      // Update state
+      return stateSet(
+        id ? id : Date.now(),
+        {
+          ...conf,
+          icon: 'failure',
+          color: 'error',
+          fadeTimer: config.notifyTimeout,
+        },
+        'loading'
+      )
+    },
+    // Fade out notification
+    fadeNotify: (id) => {
+      const newState = clone(state)
+      newState.set(['loading', id, 'clearTimer'], 600)
+      newState.set(['loading', id, 'fading'], true)
+      newState.unset(['loading', id, 'fadeTimer'])
+      return newState
+    },
+    // Clear notification
+    clearNotify: (id) => stateUnset(['loading', id]),
+  }
 }

@@ -35,7 +35,6 @@ import {
   SettingsIcon,
   TrashIcon,
   UiIcon,
-  UndoIcon,
   UnitsIcon,
   ZoomInIcon,
   ZoomOutIcon,
@@ -47,7 +46,6 @@ import { UiPreferencesMenu } from './menus/UiPreferencesMenu.jsx'
 import { LayoutSettingsMenu } from './menus/LayoutMenu.jsx'
 import { TestOptionsMenu, TestMeasurementsMenu } from './menus/TestMenu.jsx'
 import { FlagsAccordionEntries } from './Flag.jsx'
-import { UndoStep } from './views/UndosView.jsx'
 
 /*
  * Lookup object for header menu icons
@@ -87,7 +85,7 @@ export const MobileMenuDraftView = (props) => {
         <MobileMenuDraftViewZoom {...props} i18n={i18n} />
       </div>
       <MobileMenuDraftViewIcons {...props} />
-      <MobileMenuUndoIcons {...props} />
+      <MobileMenuResetIcons {...props} />
       <MobileMenuSaveIcons {...props} />
     </>
   )
@@ -424,64 +422,13 @@ export const MobileMenuDraftViewIcons = (props) => {
   )
 }
 
-export const MobileMenuUndoIcons = (props) => {
+export const MobileMenuResetIcons = (props) => {
   const { update, state, Design } = props
   const Button = MobileMenuButton
   const size = 'w-5 h-5'
-  const undos = state._?.undos && state._.undos.length > 0 ? state._.undos : false
 
   return (
     <div className="hidden lg:flex flex-row items-center flex-wrap items-center justify-center px-0.5 lg:px-1">
-      <Button
-        lgOnly
-        updateHandler={() => update.restore(0, state._)}
-        tooltip="Undo the most recent change"
-        disabled={undos ? false : true}
-      >
-        <UndoIcon className={`${size} ${undos ? 'text-secondary' : ''}`} text="1" />
-      </Button>
-      <Button
-        lgOnly
-        updateHandler={() => update.restore(undos.length - 1, state._)}
-        tooltip="Undo all changes since the last save point"
-        disabled={undos ? false : true}
-      >
-        <UndoIcon className={`${size} ${undos ? 'text-secondary' : ''}`} text="A" />
-      </Button>
-      <MobileMenuDropdown
-        end
-        {...props}
-        tooltip={viewLabels.undos.t}
-        id="undos"
-        disabled={undos ? false : true}
-        toggle={
-          <>
-            <UndoIcon className="w-4 h-4" stroke={3} />
-            <span className="hidden lg:inline">Undo</span>
-          </>
-        }
-      >
-        {undos ? (
-          <>
-            {undos.slice(0, 9).map((step, index) => (
-              <li key={index}>
-                <UndoStep {...{ step, update, state, Design, index }} compact />
-              </li>
-            ))}
-            <li key="view">
-              <ButtonFrame dense onClick={() => update.view('undos')}>
-                <div className="flex flex-row items-center align-center justify-between gap-2 w-full">
-                  <div className="flex flex-row items-center align-start gap-2 grow">
-                    <UndoIcon className="w-5 h-5 text-secondary" />
-                    {viewLabels.undos.t}
-                  </div>
-                  {undos.length}
-                </div>
-              </ButtonFrame>
-            </li>
-          </>
-        ) : null}
-      </MobileMenuDropdown>
       <div className="hidden lg:block">
         <Button
           updateHandler={update.clearPattern}
@@ -517,7 +464,6 @@ export const MobileMenuSaveIcons = (props) => {
   const backend = useBackend()
   const Button = MobileMenuButton
   const size = 'w-5 h-5'
-  const saveable = state._?.undos && state._.undos.length > 0
 
   /*
    * Save or Save As, depending on state.pattern
@@ -539,8 +485,8 @@ export const MobileMenuSaveIcons = (props) => {
 
   return (
     <div className="hidden lg:flex flex-row items-center flex-wrap items-center justify-center px-2">
-      <Button updateHandler={savePattern} tooltip="Save pattern" disabled={saveable ? false : true}>
-        <SaveIcon className={`${size} ${saveable ? 'text-success' : ''}`} />
+      <Button updateHandler={savePattern} tooltip="Save pattern">
+        <SaveIcon className={`${size} text-success`} />
       </Button>
       <Button updateHandler={() => update.view('save')} tooltip="Save pattern as...">
         <SaveAsIcon className={`${size} text-secondary`} />

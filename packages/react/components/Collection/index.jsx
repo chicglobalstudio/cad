@@ -296,8 +296,7 @@ const Difficulty = ({ score = 0, className = '' }) => (
 )
 
 const linkBuilders = {
-  new: (design) =>
-    `/editor/#s={%22design%22%3A%22${design.toLowerCase()}%22%2C%22view%22%3A%22draft%22}`,
+  new: (design) => `/editor/${design.toLowerCase()}/draft`,
   docs: (design) => `/docs/designs/${design.toLowerCase()}/`,
   about: (design) => `/designs/${design.toLowerCase()}/`,
 }
@@ -355,10 +354,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
 
           {/* create pattern button */}
           <div className="flex flex-row justify-start my-4">
-            <Link
-              className="btn btn-primary xl:btn-lg"
-              href={`/editor/#s={"design"%3A"${design}"%2C"view"%3A"draft"}`}
-            >
+            <Link className="btn btn-primary xl:btn-lg" href={`/editor/${design}/draft`}>
               Create a bespoke {capitalize(design)} pattern
             </Link>
           </div>

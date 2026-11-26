@@ -1,0 +1,5 @@
+{
+  "id": "scripts",
+  "description": "Scripts to facilitate managing the FreeSewing monorepo",
+  "version": "4.10.2"
+}

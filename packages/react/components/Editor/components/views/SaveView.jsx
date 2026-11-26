@@ -1,5 +1,5 @@
 // Dependencies
-import yaml from 'js-yaml'
+import { dump as dumpYaml } from 'js-yaml'
 import { capitalize, shortDate, notEmpty } from '@freesewing/utils'
 import { linkClasses } from '@freesewing/utils'
 // Hooks
@@ -36,7 +36,7 @@ export const SaveView = ({ config, state, update }) => {
   const [saveAs] = useState(false) // FIXME
 
   const addSettingsToNotes = () => {
-    setNotes(notes + '\n\n#### Settings\n\n```yaml\n' + yaml.dump(settings) + '\n````')
+    setNotes(notes + '\n\n#### Settings\n\n```yaml\n' + dumpYaml(settings) + '\n````')
   }
 
   const saveAsNewPattern = async () => {

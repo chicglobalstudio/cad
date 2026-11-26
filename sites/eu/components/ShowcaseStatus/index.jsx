@@ -329,7 +329,7 @@ export const ShowcaseComments = ({ comments = {} }) =>
       </div>
     ))
   ) : (
-    <div key={td} className="m-4 my-2 p-2">
+    <div className="m-4 my-2 p-2">
       <span className="badge badge-success font-bold">none</span>
     </div>
   )

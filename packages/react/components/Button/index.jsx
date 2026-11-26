@@ -92,10 +92,13 @@ export const IconButton = ({
   const allProps = {
     className,
     title: title,
-    ...btnProps,
   }
-  if (onClick) allProps.onClick = onClick
-  else if (href) allProps.href = href
+  if (onClick) {
+    allProps.onClick = onClick
+    for (const [key, val] of Object.entries(btnProps)) {
+      allProps[key] = val
+    }
+  } else if (href) allProps.href = href
   const inner = (
     <div className="flex flex-row flex-wrap gap-2 lg:gap-6 items-center grow justify-between w-full md:w-auto">
       {children}

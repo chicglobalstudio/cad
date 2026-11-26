@@ -6,7 +6,6 @@ import { DraftView } from './DraftView.jsx'
 import { InspectView } from './InspectView.jsx'
 import { SaveView } from './SaveView.jsx'
 import { ExportView } from './ExportView.jsx'
-import { UndosView } from './UndosView.jsx'
 import { LayoutView } from './LayoutView.jsx'
 import { DocsView } from './DocsView.jsx'
 import { LogView } from './TheLogView.jsx'
@@ -48,7 +47,6 @@ export const viewIcons = {
   docs: DocsIcon,
   designs: DesignIcon,
   picker: UiIcon,
-  undos: BackIcon,
 }
 
 /*
@@ -62,7 +60,6 @@ export const View = (props) => {
   if (view === 'draft') return <DraftView {...props} />
   if (view === 'save') return <SaveView {...props} />
   if (view === 'export') return <ExportView {...props} />
-  if (view === 'undos') return <UndosView {...props} />
   if (view === 'layout') return <LayoutView {...props} />
   if (view === 'docs') return <DocsView {...props} />
   if (view === 'editSettings') return <EditSettingsView {...props} />
@@ -136,9 +133,5 @@ export const viewLabels = {
   picker: {
     t: 'Choose a different view',
     d: 'fixme',
-  },
-  undos: {
-    t: 'Undo History',
-    d: 'Time-travel through your recent pattern changes',
   },
 }

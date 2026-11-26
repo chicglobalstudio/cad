@@ -1,29 +1,18 @@
 import tlds from 'tlds/index.json' with { type: 'json' }
 import { urls } from '@freesewing/config'
-import _get from 'lodash/get.js'
-import _set from 'lodash/set.js'
-import _unset from 'lodash/unset.js'
-import _orderBy from 'lodash/orderBy.js'
+import get from 'lodash/get.js'
+import set from 'lodash/set.js'
+import unset from 'lodash/unset.js'
+import orderBy from 'lodash/orderBy.js'
 import _slugify from 'slugify'
 import { loadingMessages } from './loading-messages.mjs'
 import { Path, Point } from '@freesewing/core'
-
-const slugifyConfig = {
-  replacement: '-', // replace spaces with replacement character, defaults to `-`
-  remove: undefined, // remove characters that match regex, defaults to `undefined`
-  lower: true, // convert to lower case, defaults to `false`
-  strict: true, // strip special characters except replacement, defaults to `false`
-  locale: 'en', // language code of the locale to use
-  trim: true, // trim leading and trailing replacement chars, defaults to `true`
-}
+import { buildEditorUrl, parseEditorUrl } from './editor-state.mjs'
 
 /*
- * Re-export lodash utils
+ * Re-export imports that we want to expose
  */
-export const get = _get
-export const set = _set
-export const unset = _unset
-export const orderBy = _orderBy
+export { get, set, orderBy, buildEditorUrl, parseEditorUrl }
 
 /*
  * VARIABLES
@@ -48,6 +37,16 @@ export const linkClasses = 'text-primary hover:underline hover:cursor-pointer'
 /*
  * FUNCTIONS
  */
+
+// We'll use this below
+const slugifyConfig = {
+  replacement: '-', // replace spaces with replacement character, defaults to `-`
+  remove: undefined, // remove characters that match regex, defaults to `undefined`
+  lower: true, // convert to lower case, defaults to `false`
+  strict: true, // strip special characters except replacement, defaults to `false`
+  locale: 'en', // language code of the locale to use
+  trim: true, // trim leading and trailing replacement chars, defaults to `true`
+}
 
 /*
  * Slugify a string
@@ -516,7 +515,7 @@ export const mutateObject = (obj = {}, path, val = 'unset') => {
 }
 
 /**
- * This calculates teh length of a path that is obtained from renderprops
+ * This calculates the length of a path that is obtained from renderprops
  *
  * In other words, a plain POJO with the path data, and not an instantiated Path object from core.
  * This is useful if you want to know the path length after rendering.
@@ -539,24 +538,6 @@ export function pathLength(path) {
   }
 
   return p.length()
-}
-
-/** Generate a URL to create a new pattern with a given design, settings, and view */
-export const patternUrlFromState = (state = {}, includeMeasurements = false, view = 'draft') => {
-  // Avoid changing state by accident
-  const newState = clone(state)
-  const measurements = includeMeasurements ? { ...(newState.settings?.measurements || {}) } : {}
-  const settings = { ...(newState.settings || {}) }
-  settings.measurements = measurements
-  const obj = {
-    design: newState.design,
-    settings,
-    view,
-  }
-  // When restoring a stored pattern, it will have a UUID that we should re-use for saving.
-  if (state.uuid) obj.pid = state.uuid
-
-  return `/editor/#s=${encodeURIComponent(JSON.stringify(obj))}`
 }
 
 /*

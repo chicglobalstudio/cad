@@ -1,30 +1,65 @@
 {
   "name": "@freesewing/scripts",
-  "version": "1.0.0",
-  "description": "Scripts to run various business tasks for the @freesewing monorepo",
-  "repository": {
-    "type": "git",
-    "url": "github:freesewing/freesewing"
-  },
-  "author": "Joost De Cock <joost@joost.at> (https://github.com/joostdecock)",
+  "version": "4.10.2",
+  "description": "Scripts to facilitate managing the FreeSewing monorepo",
+  "author": "Joost De Cock <joost@joost.at> (https://codeberg.org/joostdecock)",
+  "homepage": "https://freesewing.eu/",
+  "repository": "codeberg:freesewing/freesewing",
   "license": "MIT",
+  "bugs": {
+    "url": "https://codeberg.org/freesewing/freesewing/issues"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://freesewing.eu/patrons/join"
+  },
+  "keywords": [
+    "freesewing",
+    "design",
+    "diy",
+    "fashion",
+    "made to measure",
+    "parametric design",
+    "sewing"
+  ],
+  "type": "module",
+  "module": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "symlink": "mkdir -p ./node_modules/@freesewing && cd ./node_modules/@freesewing && ln -s -f ../../../* . && cd -",
+    "test": "echo \"scripts: No tests configured. Perhaps you could write some?\" && exit 0",
+    "tips": "node ../../scripts/help.mjs",
+    "lint": "npx eslint 'src/**' 'tests/*.mjs'"
+  },
+  "peerDependencies": {},
   "dependencies": {
-    "axios": "^1.7.4",
-    "chalk": "^5.2.0",
-    "glob": "^8.0.3",
-    "i18n": "^0.15.1",
-    "js-yaml": "^4.1.0",
-    "lodash.get": "^4.4.2",
-    "lodash.orderby": "^4.6.0",
-    "lodash.set": "^4.3.2",
-    "mustache": "^4.2.0",
-    "nodemailer": "^6.9.9",
-    "prompts": "^2.4.2",
-    "rehype-format": "^4.0.1",
-    "rehype-stringify": "^9.0.3",
-    "remark-parse": "^10.0.1",
-    "remark-rehype": "^10.1.0",
-    "tlds": "^1.236.0",
-    "unified": "^10.1.2"
+    "chalk": "6.0.1",
+    "glob": "14.0.4",
+    "js-yaml": "5.5.0",
+    "lodash": "4.18.1",
+    "mustache": "4.2.0",
+    "prompts": "2.4.2",
+    "rehype-format": "5.0.1",
+    "rehype-stringify": "10.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "tlds": "1.261.0",
+    "unified": "11.0.5"
+  },
+  "devDependencies": {},
+  "files": [
+    "src/",
+    "i18n/",
+    "about.json",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "engines": {
+    "node": ">= 24"
   }
 }

@@ -48,6 +48,10 @@ export const getSoftware = async () => ({
   designs: await getDesigns(),
   packages: await getPackages(),
   plugins: await getPlugins(),
+  // Top level scripts folder is a bit different as it's not published
+  _: {
+    scripts: await readJsonFile(['scripts', 'about.json']),
+  },
 })
 
 // Helper

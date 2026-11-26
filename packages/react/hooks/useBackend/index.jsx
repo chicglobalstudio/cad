@@ -26,7 +26,7 @@ export function useBackend() {
    * We could grab this from the useAccount hook
    * but that leads to circular dependencies.
    */
-  const token = localStorage.getItem('fs-token')
+  const token = typeof localStorage === 'undefined' ? '' : localStorage.getItem('fs-token')
 
   /*
    * Memoize this call for efficiency

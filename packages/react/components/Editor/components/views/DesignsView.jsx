@@ -9,7 +9,7 @@ import { Collection } from '@freesewing/react/components/Collection'
  */
 export const DesignsView = ({ update }) => (
   <div className="text-center mt-8 mb-24 p-2 lg: p-8">
-    <h1>Choose a design from the FreeSewing collection</h1>
+    <h1 className="prose">Choose a design from the FreeSewing collection</h1>
     <Collection
       editor
       onClick={(design) => {
