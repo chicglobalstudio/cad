@@ -1,0 +1,144 @@
+---
+title: 'Tiberius Tunica: Design Options'
+menuTitle: Design Options
+---
+
+import Armholedrop from 'pages/docs/designs/tiberius/options/armholedrop/index.mdx'
+import Clavi from 'pages/docs/designs/tiberius/options/clavi/index.mdx'
+import Clavuslocation from 'pages/docs/designs/tiberius/options/clavuslocation/index.mdx'
+import Clavuswidth from 'pages/docs/designs/tiberius/options/clavuswidth/index.mdx'
+import Forcewidth from 'pages/docs/designs/tiberius/options/forcewidth/index.mdx'
+import Headratio from 'pages/docs/designs/tiberius/options/headratio/index.mdx'
+import Length from 'pages/docs/designs/tiberius/options/length/index.mdx'
+import Lengthbonus from 'pages/docs/designs/tiberius/options/lengthbonus/index.mdx'
+import Width from 'pages/docs/designs/tiberius/options/width/index.mdx'
+import Widthbonus from 'pages/docs/designs/tiberius/options/widthbonus/index.mdx'
+
+- [**Fit**](#fit)
+  - [Armhole drop](#armholedrop)
+  - [Head ratio](#headratio)
+- [**Style**](#style)
+  - [Length](#length)
+  - [Length bonus](#lengthbonus)
+  - [Width](#width)
+  - [Width bonus](#widthbonus)
+- [**Advanced**](#advanced)
+  - [Force width](#forcewidth)
+
+## Fit {#fit}
+
+### Armhole drop {#armholedrop}
+
+**Controls the depth of the armhole**
+
+- Type: **Percentage**
+- Default: **110%**
+- Minimum: **100%**
+- Maximum: **150%**
+
+<Armholedrop />
+
+### Head ratio {#headratio}
+
+**Controls the size of the head opening**
+
+- Type: **Percentage**
+- Default: **100%**
+- Minimum: **80%**
+- Maximum: **120%**
+
+<Headratio />
+
+## Style {#style}
+
+### Length {#length}
+
+**Controls the length of the garment**
+
+- Type: **List**
+- Default: **toKnee**
+- options:
+  - toKnee
+  - toMidLeg
+  - toFloor
+
+<Length />
+
+### Length bonus {#lengthbonus}
+
+**Allows variation of the length of the garment**
+
+- Type: **Percentage**
+- Default: **90%**
+- Minimum: **60%**
+- Maximum: **130%**
+
+<Lengthbonus />
+
+### Width {#width}
+
+**Controls the width of the garment**
+
+- Type: **List**
+- Default: **toMidArm**
+- options:
+  - toElbow
+  - toShoulder
+  - toMidArm
+
+<Width />
+
+### Width bonus {#widthbonus}
+
+**Allows variation of the width of the garment**
+
+- Type: **Percentage**
+- Default: **100%**
+- Minimum: **50%**
+- Maximum: **130%**
+
+<Widthbonus />
+
+### Clavi {#clavi}
+
+#### Clavi {#clavi}
+
+**Whether or not to include guides for clavi**
+
+- Type: **Boolean**
+- Default: **false**
+
+<Clavi />
+
+#### Clavus location {#clavuslocation}
+
+**Controls the location of the clavi**
+
+- Type: **Percentage**
+- Default: **65%**
+- Minimum: **50%**
+- Maximum: **80%**
+
+<Clavuslocation />
+
+#### Clavus width {#clavuswidth}
+
+**Controls the width of the clavi**
+
+- Type: **Percentage**
+- Default: **100%**
+- Minimum: **50%**
+- Maximum: **150%**
+
+<Clavuswidth />
+
+## Advanced {#advanced}
+
+### Force width {#forcewidth}
+
+**Apply width settings regardless of constraints**
+
+- Type: **Boolean**
+- Default: **false**
+
+<Forcewidth />

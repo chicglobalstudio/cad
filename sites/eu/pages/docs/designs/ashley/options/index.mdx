@@ -1,0 +1,486 @@
+---
+title: 'Ashley: Design Options'
+menuTitle: Design Options
+---
+
+import Backpocketdepth from 'pages/docs/designs/ashley/options/backpocketdepth/index.mdx'
+import Backpockettophemallowance from 'pages/docs/designs/ashley/options/backpockettophemallowance/index.mdx'
+import Backpocketwidth from 'pages/docs/designs/ashley/options/backpocketwidth/index.mdx'
+import Beltloops from 'pages/docs/designs/ashley/options/beltloops/index.mdx'
+import Crossseamcurveangle from 'pages/docs/designs/titan/options/crossseamcurveangle/index.mdx'
+import Crossseamcurvebend from 'pages/docs/designs/titan/options/crossseamcurvebend/index.mdx'
+import Crossseamcurvestart from 'pages/docs/designs/titan/options/crossseamcurvestart/index.mdx'
+import Crotchdrop from 'pages/docs/designs/titan/options/crotchdrop/index.mdx'
+import Crotchseamcurveangle from 'pages/docs/designs/titan/options/crotchseamcurveangle/index.mdx'
+import Crotchseamcurvebend from 'pages/docs/designs/titan/options/crotchseamcurvebend/index.mdx'
+import Crotchseamcurvestart from 'pages/docs/designs/titan/options/crotchseamcurvestart/index.mdx'
+import Flycurve from 'pages/docs/designs/ashley/options/flycurve/index.mdx'
+import Flylength from 'pages/docs/designs/ashley/options/flylength/index.mdx'
+import Flywidth from 'pages/docs/designs/ashley/options/flywidth/index.mdx'
+import Frontpanelpercentage from 'pages/docs/designs/ashley/options/frontpanelpercentage/index.mdx'
+import Grainlineposition from 'pages/docs/designs/titan/options/grainlineposition/index.mdx'
+import Hemextraseamallowance from 'pages/docs/designs/ashley/options/hemextraseamallowance/index.mdx'
+import Inseamangle from 'pages/docs/designs/ashley/options/inseamangle/index.mdx'
+import Legbalance from 'pages/docs/designs/titan/options/legbalance/index.mdx'
+import Lengthinseam from 'pages/docs/designs/ashley/options/lengthinseam/index.mdx'
+import Outseamangle from 'pages/docs/designs/ashley/options/outseamangle/index.mdx'
+import Outseamshorter from 'pages/docs/designs/ashley/options/outseamshorter/index.mdx'
+import Pocketbottomcurve from 'pages/docs/designs/ashley/options/pocketbottomcurve/index.mdx'
+import Pocketcurvecontrol from 'pages/docs/designs/ashley/options/pocketcurvecontrol/index.mdx'
+import Pocketdepth from 'pages/docs/designs/ashley/options/pocketdepth/index.mdx'
+import Pocketfacingunderlap from 'pages/docs/designs/ashley/options/pocketfacingunderlap/index.mdx'
+import Pocketopeningdepth from 'pages/docs/designs/ashley/options/pocketopeningdepth/index.mdx'
+import Seatease from 'pages/docs/designs/titan/options/seatease/index.mdx'
+import Usewaistanglefor from 'pages/docs/designs/titan/options/usewaistanglefor/index.mdx'
+import Waistangle from 'pages/docs/designs/titan/options/waistangle/index.mdx'
+import Waistbalance from 'pages/docs/designs/titan/options/waistbalance/index.mdx'
+import Waistease from 'pages/docs/designs/titan/options/waistease/index.mdx'
+import Waistheight from 'pages/docs/designs/titan/options/waistheight/index.mdx'
+import Waistbandangleautomatic from 'pages/docs/designs/ashley/options/waistbandangleautomatic/index.mdx'
+import Waistbandcurve from 'pages/docs/designs/ashley/options/waistbandcurve/index.mdx'
+import Waistbandwidth from 'pages/docs/designs/titan/options/waistbandwidth/index.mdx'
+import Yokeangle from 'pages/docs/designs/ashley/options/yokeangle/index.mdx'
+import Yokedepth from 'pages/docs/designs/ashley/options/yokedepth/index.mdx'
+import Yokerecoveryshift from 'pages/docs/designs/ashley/options/yokerecoveryshift/index.mdx'
+
+- [**Conditional Options**](#conditional)
+  - [Waistband Curve](#waistbandcurve)
+- [**Fit**](#fit)
+  - [Seat ease](#seatease)
+  - [Waist ease](#waistease)
+  - [Automatic Waistband Angle](#waistbandangleautomatic)
+- [**Style**](#style)
+  - [Belt loops](#beltloops)
+  - [Crotch drop](#crotchdrop)
+  - [Angle Inseam](#inseamangle)
+  - [Length at Inseam](#lengthinseam)
+  - [Angle Outseam](#outseamangle)
+  - [Shorten the Outseam](#outseamshorter)
+  - [Use waistband angle for](#usewaistanglefor)
+  - [Waistband angle](#waistangle)
+  - [Waist height](#waistheight)
+  - [Waistband width](#waistbandwidth)
+- [**Advanced**](#advanced)
+  - [Cross seam angle](#crossseamcurveangle)
+  - [Cross seam bend](#crossseamcurvebend)
+  - [Start of the cross seam curve](#crossseamcurvestart)
+  - [Crotch seam angle](#crotchseamcurveangle)
+  - [Crotch seam bend](#crotchseamcurvebend)
+  - [Start of the crotch seam curve](#crotchseamcurvestart)
+  - [Grainline position](#grainlineposition)
+  - [Hem allowance](#hemextraseamallowance)
+  - [Leg balance](#legbalance)
+  - [Waist balance](#waistbalance)
+  - [Yoke Recovery Shift](#yokerecoveryshift)
+
+## Conditional Options {#conditional}
+
+### Waistband Curve {#waistbandcurve}
+
+**Controls how curved the waistband is, if it's not determined automatically**
+
+- Type: **Degrees**
+- Default: **60°**
+- Minimum: **5°**
+- Maximum: **180°**
+
+<Waistbandcurve />
+
+## Fit {#fit}
+
+### Seat ease {#seatease}
+
+**Controls the amount of ease at your seat**
+
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **2%**
+- Maximum: **15%**
+
+<Seatease />
+
+### Waist ease {#waistease}
+
+**Controls the amount of ease at your waist**
+
+- Type: **Percentage**
+- Default: **2%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<Waistease />
+
+### Automatic Waistband Angle {#waistbandangleautomatic}
+
+**How to determine the waistband angle**
+
+- Type: **Boolean**
+- Default: **true**
+
+<Waistbandangleautomatic />
+
+## Style {#style}
+
+### Belt loops {#beltloops}
+
+**Controls the amount of belt loops**
+
+- Type: **Percentage**
+- Default: **undefined**
+- Minimum: **6**
+- Maximum: **12**
+
+<Beltloops />
+
+### Crotch drop {#crotchdrop}
+
+**Lowers the crotch for a more relaxed fit**
+
+- Type: **Percentage**
+- Default: **2%**
+- Minimum: **0%**
+- Maximum: **15%**
+
+<Crotchdrop />
+
+### Angle Inseam {#inseamangle}
+
+**How far to rotate the inseam**
+
+- Type: **Degrees**
+- Default: **3°**
+- Minimum: **0°**
+- Maximum: **45°**
+
+<Inseamangle />
+
+### Length at Inseam {#lengthinseam}
+
+**Controls the total length of the shorts at the inseam, relative to the total inseam measurement**
+
+- Type: **Percentage**
+- Default: **25%**
+- Minimum: **5%**
+- Maximum: **100%**
+
+<Lengthinseam />
+
+### Angle Outseam {#outseamangle}
+
+**How far to rotate the outseam**
+
+- Type: **Degrees**
+- Default: **9°**
+- Minimum: **0°**
+- Maximum: **45°**
+
+<Outseamangle />
+
+### Shorten the Outseam {#outseamshorter}
+
+**Cuts the outseam shorter to create an angle at the hem**
+
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<Outseamshorter />
+
+### Use waistband angle for {#usewaistanglefor}
+
+**Apply the waistband angle to the front, back or both**
+
+- Type: **List**
+- Default: **frontOnly**
+- options:
+  - frontOnly
+  - backOnly
+  - both
+
+<Usewaistanglefor />
+
+### Waistband angle {#waistangle}
+
+**Change the angle of the waistband when viewed from the side**
+
+- Type: **Degrees**
+- Default: **12°**
+- Minimum: **-20°**
+- Maximum: **20°**
+
+<Waistangle />
+
+### Waist height {#waistheight}
+
+**Controls the height of the waist, 100% = waist height, 0% = hip height**
+
+- Type: **Percentage**
+- Default: **25%**
+- Minimum: **-5%**
+- Maximum: **100%**
+
+<Waistheight />
+
+### Waistband width {#waistbandwidth}
+
+**The width of the waistband**
+
+- Type: **Percentage**
+- Default: **4%**
+- Minimum: **1%**
+- Maximum: **10%**
+
+<Waistbandwidth />
+
+### Backpocket {#backpocket}
+
+#### Back Pocket Depth {#backpocketdepth}
+
+**The depth (vertical) of the back pocket**
+
+- Type: **Percentage**
+- Default: **45%**
+- Minimum: **20%**
+- Maximum: **60%**
+
+<Backpocketdepth />
+
+#### Back Pocket Hem Allowance {#backpockettophemallowance}
+
+**How much extra fabric to fold over at the top of the back pocket**
+
+- Type: **Percentage**
+- Default: **6%**
+- Minimum: **0%**
+- Maximum: **15%**
+
+<Backpockettophemallowance />
+
+#### Back Pocket Width {#backpocketwidth}
+
+**The width of the back pocket**
+
+- Type: **Percentage**
+- Default: **35%**
+- Minimum: **15%**
+- Maximum: **40%**
+
+<Backpocketwidth />
+
+### Pocket {#pocket}
+
+#### Pocket opening width {#frontpanelpercentage}
+
+**How wide to draft the opening of the front pocket**
+
+- Type: **Percentage**
+- Default: **50%**
+- Minimum: **33%**
+- Maximum: **75%**
+
+<Frontpanelpercentage />
+
+#### Pocket Depth {#pocketdepth}
+
+**How far below the waist the pockets should end. Measure from your waist to where your fingertips fall on your side.**
+
+- Type: **Percentage**
+- Default: **60%**
+- Minimum: **40%**
+- Maximum: **80%**
+
+<Pocketdepth />
+
+#### Pocket Opening Depth {#pocketopeningdepth}
+
+**How deep the pocket openings should be. They can't be shallower than the necessary front opening.**
+
+- Type: **Percentage**
+- Default: **7%**
+- Minimum: **3%**
+- Maximum: **25%**
+
+<Pocketopeningdepth />
+
+### Yoke {#yoke}
+
+#### Yoke Angle {#yokeangle}
+
+**How far the yoke should be curved to create butt shaping**
+
+- Type: **Degrees**
+- Default: **8°**
+- Minimum: **0°**
+- Maximum: **15°**
+
+<Yokeangle />
+
+#### Yoke Depth {#yokedepth}
+
+**How deep the yoke should be at the center back**
+
+- Type: **Percentage**
+- Default: **25%**
+- Minimum: **15%**
+- Maximum: **50%**
+
+<Yokedepth />
+
+## Advanced {#advanced}
+
+### Cross seam angle {#crossseamcurveangle}
+
+**Controls the angle of the cross seam**
+
+- Type: **Degrees**
+- Default: **12°**
+- Minimum: **0°**
+- Maximum: **20°**
+
+<Crossseamcurveangle />
+
+### Cross seam bend {#crossseamcurvebend}
+
+**Controls the curvature of the cross seam**
+
+- Type: **Percentage**
+- Default: **65%**
+- Minimum: **45%**
+- Maximum: **85%**
+
+<Crossseamcurvebend />
+
+### Start of the cross seam curve {#crossseamcurvestart}
+
+**Controls how far into the cross seam we start to curve**
+
+- Type: **Percentage**
+- Default: **85%**
+- Minimum: **60%**
+- Maximum: **100%**
+
+<Crossseamcurvestart />
+
+### Crotch seam angle {#crotchseamcurveangle}
+
+**Controls the angle of the crotch seam**
+
+- Type: **Degrees**
+- Default: **25°**
+- Minimum: **0°**
+- Maximum: **35°**
+
+<Crotchseamcurveangle />
+
+### Crotch seam bend {#crotchseamcurvebend}
+
+**Controls the curvature of the crotch seam**
+
+- Type: **Percentage**
+- Default: **80%**
+- Minimum: **45%**
+- Maximum: **100%**
+
+<Crotchseamcurvebend />
+
+### Start of the crotch seam curve {#crotchseamcurvestart}
+
+**Controls how far into the crotch seam we start to curve**
+
+- Type: **Percentage**
+- Default: **80%**
+- Minimum: **60%**
+- Maximum: **95%**
+
+<Crotchseamcurvestart />
+
+### Grainline position {#grainlineposition}
+
+**Controls the horizontal position of the leg relative to the seat**
+
+- Type: **Percentage**
+- Default: **45%**
+- Minimum: **30%**
+- Maximum: **60%**
+
+<Grainlineposition />
+
+### Hem allowance {#hemextraseamallowance}
+
+**How much space to leave at the bottoms of the legs for the hem, as a percentage of the seam allowance elsewhere**
+
+- Type: **Percentage**
+- Default: **600%**
+- Minimum: **100%**
+- Maximum: **800%**
+
+<Hemextraseamallowance />
+
+### Leg balance {#legbalance}
+
+**Controls the ratio between front and back panel of the leg**
+
+- Type: **Percentage**
+- Default: **57.5%**
+- Minimum: **52.5%**
+- Maximum: **62.5%**
+
+<Legbalance />
+
+### Waist balance {#waistbalance}
+
+**Controls the horizontal position of the waist relative to the seat**
+
+- Type: **Percentage**
+- Default: **60%**
+- Minimum: **30%**
+- Maximum: **90%**
+
+<Waistbalance />
+
+### Yoke Recovery Shift {#yokerecoveryshift}
+
+**Tweak this if the corners at the top of the yoke are too far from right angles**
+
+- Type: **Percentage**
+- Default: **0.5%**
+- Minimum: **0%**
+- Maximum: **2%**
+
+<Yokerecoveryshift />
+
+### Fly {#fly}
+
+#### Fly curve {#flycurve}
+
+**Controls the curvature of the fly J-seam**
+
+- Type: **Percentage**
+- Default: **72%**
+- Minimum: **50%**
+- Maximum: **100%**
+
+<Flycurve />
+
+#### Fly length {#flylength}
+
+**Controls the length of the fly**
+
+- Type: **Percentage**
+- Default: **45%**
+- Minimum: **30%**
+- Maximum: **60%**
+
+<Flylength />
+
+#### Fly width {#flywidth}
+
+**Controls how far the J-seam of offset from the fly edge**
+
+- Type: **Percentage**
+- Default: **15%**
+- Minimum: **10%**
+- Maximum: **20%**
+
+<Flywidth />

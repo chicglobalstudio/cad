@@ -1,0 +1,366 @@
+---
+title: 'Wahid waistcoat: Design Options'
+menuTitle: Design Options
+---
+
+import Armholedepth from 'pages/docs/designs/wahid/options/armholedepth/index.mdx'
+import Armholedepthfactor from 'pages/docs/designs/wahid/options/armholedepthfactor/index.mdx'
+import Backinset from 'pages/docs/designs/wahid/options/backinset/index.mdx'
+import Backneckcutout from 'pages/docs/designs/wahid/options/backneckcutout/index.mdx'
+import Backscyedart from 'pages/docs/designs/wahid/options/backscyedart/index.mdx'
+import Buttons from 'pages/docs/designs/wahid/options/buttons/index.mdx'
+import Centerbackdart from 'pages/docs/designs/wahid/options/centerbackdart/index.mdx'
+import Chestease from 'pages/docs/designs/wahid/options/chestease/index.mdx'
+import Draftforhighbust from 'pages/docs/designs/wahid/options/draftforhighbust/index.mdx'
+import Frontinset from 'pages/docs/designs/wahid/options/frontinset/index.mdx'
+import Frontscyedart from 'pages/docs/designs/wahid/options/frontscyedart/index.mdx'
+import Frontstyle from 'pages/docs/designs/wahid/options/frontstyle/index.mdx'
+import Hemradius from 'pages/docs/designs/wahid/options/hemradius/index.mdx'
+import Hemstyle from 'pages/docs/designs/wahid/options/hemstyle/index.mdx'
+import Hipsease from 'pages/docs/designs/wahid/options/hipsease/index.mdx'
+import Legacyarmholedepth from 'pages/docs/designs/wahid/options/legacyarmholedepth/index.mdx'
+import Legacywaisthips from 'pages/docs/designs/wahid/options/legacywaisthips/index.mdx'
+import Lengthbonus from 'pages/docs/designs/wahid/options/lengthbonus/index.mdx'
+import Neckinset from 'pages/docs/designs/wahid/options/neckinset/index.mdx'
+import Necklinedrop from 'pages/docs/designs/wahid/options/necklinedrop/index.mdx'
+import Pocketangle from 'pages/docs/designs/wahid/options/pocketangle/index.mdx'
+import Pocketlocation from 'pages/docs/designs/wahid/options/pocketlocation/index.mdx'
+import Pocketwidth from 'pages/docs/designs/wahid/options/pocketwidth/index.mdx'
+import Shoulderinset from 'pages/docs/designs/wahid/options/shoulderinset/index.mdx'
+import Shoulderslopereduction from 'pages/docs/designs/wahid/options/shoulderslopereduction/index.mdx'
+import Waistease from 'pages/docs/designs/wahid/options/waistease/index.mdx'
+import Weltheight from 'pages/docs/designs/wahid/options/weltheight/index.mdx'
+
+- [**Conditional Options**](#conditional)
+  - [Draft for high bust](#draftforhighbust)
+  - [Armhole depth](#armholedepth)
+- [**Fit**](#fit)
+  - [Armhole depth factor (legacy)](#armholedepthfactor)
+  - [Back scye dart](#backscyedart)
+  - [Center back dart](#centerbackdart)
+  - [Chest ease](#chestease)
+  - [Front scye dart](#frontscyedart)
+  - [Hips ease](#hipsease)
+  - [Length bonus](#lengthbonus)
+  - [Waist ease](#waistease)
+- [**Style**](#style)
+  - [Buttons](#buttons)
+  - [Neck opening style](#frontstyle)
+  - [Hem radius](#hemradius)
+  - [Hem style](#hemstyle)
+  - [Neckline drop](#necklinedrop)
+  - [Pocket location](#pocketlocation)
+  - [Pocket width](#pocketwidth)
+  - [Welt height](#weltheight)
+- [**Advanced**](#advanced)
+  - [Back inset](#backinset)
+  - [Back neck cutout](#backneckcutout)
+  - [Front inset](#frontinset)
+  - [Legacy armhole depth](#legacyarmholedepth)
+  - [Legacy waist and hips widths](#legacywaisthips)
+  - [Neck inset](#neckinset)
+  - [Pocket angle](#pocketangle)
+  - [Shoulder inset](#shoulderinset)
+  - [Shoulder slope reduction](#shoulderslopereduction)
+
+## Conditional Options {#conditional}
+
+### Draft for high bust {#draftforhighbust}
+
+**Draft the pattern using the high bust measurement if it is available, instead of using the chest measurement. This can result in a more fitted garment for people with breasts. (Please note that no additional adjustments or shaping is performed. Further manual adjustments may be needed for those with a larger difference between high bust and chest measurements.)**
+
+- Type: **Boolean**
+- Default: **false**
+
+<Draftforhighbust />
+
+### Armhole depth {#armholedepth}
+
+**Controls the depth of the armhole. Higher values make a deeper armhole.**
+
+- Type: **Percentage**
+- Default: **2%**
+- Minimum: **-10%**
+- Maximum: **50%**
+
+<Armholedepth />
+
+## Fit {#fit}
+
+### Armhole depth factor (legacy) {#armholedepthfactor}
+
+**Controls the depth of the armhole. Higher values make a deeper armhole. This option only applies to the legacy (v2) way of calculating the armhole depth.**
+
+- Type: **Percentage**
+- Default: **70%**
+- Minimum: **60%**
+- Maximum: **80%**
+
+<Armholedepthfactor />
+
+### Back scye dart {#backscyedart}
+
+**The amount to take out in a dart at the back of the armhole.**
+
+- Type: **Degrees**
+- Default: **2°**
+- Minimum: **0°**
+- Maximum: **6°**
+
+<Backscyedart />
+
+### Center back dart {#centerbackdart}
+
+**Whether or not to include a center back dart to fit a rounded back.**
+
+- Type: **Percentage**
+- Default: **2%**
+- Minimum: **0%**
+- Maximum: **5%**
+
+<Centerbackdart />
+
+### Chest ease {#chestease}
+
+**The amount of ease at your chest.**
+
+- Type: **Percentage**
+- Default: **2%**
+- Minimum: **1%**
+- Maximum: **10%**
+
+<Chestease />
+
+### Front scye dart {#frontscyedart}
+
+**The amount to take out in a dart at the front of the armhole.**
+
+- Type: **Degrees**
+- Default: **6°**
+- Minimum: **0°**
+- Maximum: **12°**
+
+<Frontscyedart />
+
+### Hips ease {#hipsease}
+
+**Controls the amount of ease at the hips.**
+
+- Type: **Percentage**
+- Default: **8%**
+- Minimum: **2%**
+- Maximum: **15%**
+
+<Hipsease />
+
+### Length bonus {#lengthbonus}
+
+**The amount to lengthen the garment. A negative value will shorten it.**
+
+- Type: **Percentage**
+- Default: **1%**
+- Minimum: **0%**
+- Maximum: **8%**
+
+<Lengthbonus />
+
+### Waist ease {#waistease}
+
+**Controls the amount of ease at the waist.**
+
+- Type: **Percentage**
+- Default: **8%**
+- Minimum: **2%**
+- Maximum: **15%**
+
+<Waistease />
+
+## Style {#style}
+
+### Buttons {#buttons}
+
+**The amount of buttons to use.**
+
+- Type: **Percentage**
+- Default: **undefined**
+- Minimum: **4**
+- Maximum: **12**
+
+<Buttons />
+
+### Neck opening style {#frontstyle}
+
+**Style of the neck opening**
+
+- Type: **List**
+- Default: **classic**
+- options:
+  - classic
+  - rounded
+
+<Frontstyle />
+
+### Hem radius {#hemradius}
+
+**Radius by which the hem is rounded**
+
+- Type: **Percentage**
+- Default: **6%**
+- Minimum: **2%**
+- Maximum: **12%**
+
+<Hemradius />
+
+### Hem style {#hemstyle}
+
+**Style of the front hem**
+
+- Type: **List**
+- Default: **classic**
+- options:
+  - classic
+  - rounded
+  - square
+
+<Hemstyle />
+
+### Neckline drop {#necklinedrop}
+
+**Determines how low the neckline drops at the front**
+
+- Type: **Percentage**
+- Default: **50%**
+- Minimum: **35%**
+- Maximum: **85%**
+
+<Necklinedrop />
+
+### Pocket location {#pocketlocation}
+
+**Determines the placement of the pocket**
+
+- Type: **Percentage**
+- Default: **35%**
+- Minimum: **25%**
+- Maximum: **55%**
+
+<Pocketlocation />
+
+### Pocket width {#pocketwidth}
+
+**Determines the width of the pocket**
+
+- Type: **Percentage**
+- Default: **10%**
+- Minimum: **8%**
+- Maximum: **15%**
+
+<Pocketwidth />
+
+### Welt height {#weltheight}
+
+**Determines the height of the welt**
+
+- Type: **Percentage**
+- Default: **12.5%**
+- Minimum: **10%**
+- Maximum: **20%**
+
+<Weltheight />
+
+## Advanced {#advanced}
+
+### Back inset {#backinset}
+
+**How much the back of the armhole is cut inwards**
+
+- Type: **Percentage**
+- Default: **15%**
+- Minimum: **10%**
+- Maximum: **20%**
+
+<Backinset />
+
+### Back neck cutout {#backneckcutout}
+
+**How deep the neck is cut out at the back**
+
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **-2%**
+- Maximum: **8%**
+
+<Backneckcutout />
+
+### Front inset {#frontinset}
+
+**How much the front of the armhole is cut inwards**
+
+- Type: **Percentage**
+- Default: **15%**
+- Minimum: **10%**
+- Maximum: **20%**
+
+<Frontinset />
+
+### Legacy armhole depth {#legacyarmholedepth}
+
+**Enable this option to use the legacy way to calculate the armhole depth (using biceps circumference) rather than the v3 way (using the waist to armpit measurement)**
+
+- Type: **Boolean**
+- Default: **false**
+
+<Legacyarmholedepth />
+
+### Legacy waist and hips widths {#legacywaisthips}
+
+**Enable this option to use the legacy (v3) way to calculate the waist and hips widths (using chest circumference) rather than the new way (using the waist and hips measurements).**
+
+- Type: **Boolean**
+- Default: **false**
+
+<Legacywaisthips />
+
+### Neck inset {#neckinset}
+
+**How much the shoulder seam is cut inwards at the neck**
+
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<Neckinset />
+
+### Pocket angle {#pocketangle}
+
+**Angle of the pocket slant**
+
+- Type: **Degrees**
+- Default: **5°**
+- Minimum: **0°**
+- Maximum: **5°**
+
+<Pocketangle />
+
+### Shoulder inset {#shoulderinset}
+
+**How much the shoulder seam is cut inwards at the shoulder**
+
+- Type: **Percentage**
+- Default: **10%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<Shoulderinset />
+
+### Shoulder slope reduction {#shoulderslopereduction}
+
+**The amount by which the shoulder slope is reduced to allow for shoulder padding.**
+
+- Type: **Percentage**
+- Default: **0%**
+- Minimum: **0%**
+- Maximum: **80%**
+
+<Shoulderslopereduction />

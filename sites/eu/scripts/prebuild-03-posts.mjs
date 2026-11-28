@@ -13,9 +13,9 @@ const CREDENTIALS = Buffer.from(`${API_KEY}:${API_SECRET}`).toString('base64')
 
 const parsePostsOnDisk = async () => {
   const lists = {
-    blog: await glob('./blog/*/index.mdx'),
-    newsletter: await glob('./newsletter/2*/index.mdx'),
-    showcase: await glob('./showcase/*/index.mdx'),
+    blog: await glob('./pages/blog/*/index.mdx'),
+    newsletter: await glob('./pages/newsletter/2*/index.mdx'),
+    showcase: await glob('./pages/showcase/*/index.mdx'),
   }
   const routing = {
     blog: { pages: {}, routes: {}, frontmatter: {} },
@@ -62,7 +62,7 @@ const parsePostsOnDisk = async () => {
       else if (type === 'blog') {
         recentBlogPosts.push({
           title: data.data.title,
-          slug: file.split('/')[1],
+          slug: file.split('/')[2],
           date: new Date(data.data.date).getTime(),
           intro: data.data.intro,
           authors: data.data.authors,

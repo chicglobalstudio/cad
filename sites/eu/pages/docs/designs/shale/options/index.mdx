@@ -1,0 +1,240 @@
+---
+title: 'Shale Shorts: Design Options'
+menuTitle: Design Options
+---
+
+import Backcoverage from 'pages/docs/designs/shale/options/backcoverage/index.mdx'
+import Crossseamease from 'pages/docs/designs/shale/options/crossseamease/index.mdx'
+import Crotchlower from 'pages/docs/designs/shale/options/crotchlower/index.mdx'
+import Ease from 'pages/docs/designs/shale/options/ease/index.mdx'
+import Elasticheight from 'pages/docs/designs/shale/options/elasticheight/index.mdx'
+import Elasticonlyonback from 'pages/docs/designs/shale/options/elasticonlyonback/index.mdx'
+import Fitlegs from 'pages/docs/designs/shale/options/fitlegs/index.mdx'
+import Inseam from 'pages/docs/designs/shale/options/inseam/index.mdx'
+import Legbalance from 'pages/docs/designs/shale/options/legbalance/index.mdx'
+import Pocket from 'pages/docs/designs/shale/options/pocket/index.mdx'
+import Sidesplitoffset from 'pages/docs/designs/shale/options/sidesplitoffset/index.mdx'
+import Splitparts from 'pages/docs/designs/shale/options/splitparts/index.mdx'
+import Stretch from 'pages/docs/designs/shale/options/stretch/index.mdx'
+import Waistheight from 'pages/docs/designs/shale/options/waistheight/index.mdx'
+import Waistreduction from 'pages/docs/designs/shale/options/waistreduction/index.mdx'
+import Waistbandextrawidth from 'pages/docs/designs/shale/options/waistbandextrawidth/index.mdx'
+import Waistbandfrontangle from 'pages/docs/designs/shale/options/waistbandfrontangle/index.mdx'
+
+- [**Conditional Options**](#conditional)
+  - [Side split offset](#sidesplitoffset)
+  - [Pocket](#pocket)
+- [**Construction**](#construction)
+  - [Elastic only on back](#elasticonlyonback)
+  - [Split parts](#splitparts)
+- [**Fit**](#fit)
+  - [Back coverage](#backcoverage)
+  - [Cross seam ease](#crossseamease)
+  - [Crotch lower](#crotchlower)
+  - [Ease](#ease)
+  - [Fit legs](#fitlegs)
+  - [Fit waist (stretch)](#stretch)
+  - [Waist reduction](#waistreduction)
+  - [Waistband front angle](#waistbandfrontangle)
+- [**Style**](#style)
+  - [Elastic height](#elasticheight)
+  - [Inseam](#inseam)
+  - [Leg balance](#legbalance)
+  - [Waist height](#waistheight)
+- [**Advanced**](#advanced)
+  - [Waistband extra width](#waistbandextrawidth)
+
+## Conditional Options {#conditional}
+
+### Side split offset {#sidesplitoffset}
+
+**Determines the height at which the split starts**
+
+- Type: **Percentage**
+- Default: **50%**
+- Minimum: **0%**
+- Maximum: **75%**
+
+<Sidesplitoffset />
+
+### Pocket {#pocket}
+
+**Which type of front pockets you want**
+
+- Type: **List**
+- Default: **patch**
+- options:
+  - none
+  - patch
+  - inset
+
+<Pocket />
+
+## Construction {#construction}
+
+### Elastic only on back {#elasticonlyonback}
+
+**Keep the front free of elastic, only use elastic on the back**
+
+- Type: **Boolean**
+- Default: **true**
+
+<Elasticonlyonback />
+
+### Split parts {#splitparts}
+
+**Split the front and back parts into separate pattern pieces**
+
+- Type: **Boolean**
+- Default: **true**
+
+<Splitparts />
+
+## Fit {#fit}
+
+### Back coverage {#backcoverage}
+
+**Adjust the side angle of the waistband to increase or reduce how much of your bum is covered**
+
+- Type: **Degrees**
+- Default: **0°**
+- Minimum: **-5°**
+- Maximum: **10°**
+
+<Backcoverage />
+
+### Cross seam ease {#crossseamease}
+
+**Amount of ease added to the cross seam for comfort**
+
+- Type: **Percentage**
+- Default: **2.5%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<Crossseamease />
+
+### Crotch lower {#crotchlower}
+
+**Lower the crotch depth for a more relaxed fit**
+
+- Type: **Percentage**
+- Default: **2.5%**
+- Minimum: **0%**
+- Maximum: **10%**
+
+<Crotchlower />
+
+### Ease {#ease}
+
+**Amount of ease added to the waist and hips**
+
+- Type: **Percentage**
+- Default: **5%**
+- Minimum: **0%**
+- Maximum: **20%**
+
+<Ease />
+
+### Fit legs {#fitlegs}
+
+**Adjust the fit of the legs from loose to tight**
+
+- Type: **Percentage**
+- Default: **90%**
+- Minimum: **0%**
+- Maximum: **100%**
+
+<Fitlegs />
+
+### Fit waist (stretch) {#stretch}
+
+**Whether the waist opening will follow the seat circumference or fit to your body**
+
+- Type: **Percentage**
+- Default: **0%**
+- Minimum: **0%**
+- Maximum: **115%**
+
+<Stretch />
+
+### Waist reduction {#waistreduction}
+
+**Reduction of the ease around the waist**
+
+- Type: **Percentage**
+- Default: **80%**
+- Minimum: **0%**
+- Maximum: **100%**
+
+<Waistreduction />
+
+### Waistband front angle {#waistbandfrontangle}
+
+**How curved the waistband is at the front**
+
+- Type: **Degrees**
+- Default: **25°**
+- Minimum: **1°**
+- Maximum: **60°**
+
+<Waistbandfrontangle />
+
+## Style {#style}
+
+### Elastic height {#elasticheight}
+
+**Height of the elastic used in the waistband**
+
+- Type: **Percentage**
+- Default: **4%**
+- Minimum: **2%**
+- Maximum: **10%**
+
+<Elasticheight />
+
+### Inseam {#inseam}
+
+**Length of the inseam from crotch to hem**
+
+- Type: **Percentage**
+- Default: **33%**
+- Minimum: **10%**
+- Maximum: **75%**
+
+<Inseam />
+
+### Leg balance {#legbalance}
+
+**Balance between front and back leg width**
+
+- Type: **Percentage**
+- Default: **40%**
+- Minimum: **25%**
+- Maximum: **50%**
+
+<Legbalance />
+
+### Waist height {#waistheight}
+
+**Height of the waistband relative to natural waist**
+
+- Type: **Percentage**
+- Default: **15%**
+- Minimum: **0%**
+- Maximum: **100%**
+
+<Waistheight />
+
+## Advanced {#advanced}
+
+### Waistband extra width {#waistbandextrawidth}
+
+**Make the waistband tunnel a bit wider than the elastic for easier sewing**
+
+- Type: **Percentage**
+- Default: **20%**
+- Minimum: **0%**
+- Maximum: **100%**
+
+<Waistbandextrawidth />

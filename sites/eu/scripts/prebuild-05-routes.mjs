@@ -44,10 +44,10 @@ const pages = [
   `const BlogPage = page(() => import('pages/blog.jsx'))`,
   `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
   `const ShowcaseTagPage = page(() => import('pages/showcasetag.jsx'))`,
-  `const NewsletterPage = page(() => import('pages/newsletter.jsx'))`,
+  `const NewsletterPage = page(() => import('pages/newsletter/index.jsx'))`,
 
   `// Designs`,
-  `const DesignsPage = page(() => import('mdx/designs/index.mdx'))`,
+  `const DesignsPage = page(() => import('pages/designs/index.mdx'))`,
 
   `// Dynamic URL pages`,
   `const AccountMsetPage = page(() => import('pages/account/data/sets/__uuid.jsx'))`,

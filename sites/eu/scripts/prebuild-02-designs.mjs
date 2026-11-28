@@ -147,7 +147,7 @@ async function generateDesignsDocs() {
         .sort()
         .map(
           (opt) =>
-            `import ${capitalize(opt.toLowerCase())} from 'mdx/docs/designs/${
+            `import ${capitalize(opt.toLowerCase())} from 'pages/docs/designs/${
               [
                 ...new Set([
                   name,
@@ -157,7 +157,7 @@ async function generateDesignsDocs() {
                 ]),
               ].find((n) =>
                 fs.existsSync(
-                  path.resolve(`./mdx/docs/designs/${n}/options/${opt.toLowerCase()}/index.mdx`)
+                  path.resolve(`./pages/docs/designs/${n}/options/${opt.toLowerCase()}/index.mdx`)
                 )
               ) || name
             }/options/${opt.toLowerCase()}/index.mdx'`
@@ -210,11 +210,11 @@ async function generateDesignsDocs() {
             }
           }
         }
-        const dir = `./mdx/docs/designs/${name}/options`
+        const dir = `./pages/docs/designs/${name}/options`
         await ensuredir(dir)
         fs.writeFileSync(`${dir}/index.mdx`, [...start, '', ...toc, '', ...content].join('\n'))
       }
-      fs.writeFileSync(`./mdx/designs/${name}.mdx`, designPageTemplate(name))
+      fs.writeFileSync(`./pages/designs/${name}.mdx`, designPageTemplate(name))
       // Handled by the MDX script
       //fs.writeFileSync(`./prebuild/design-routes.json`, JSON.stringify(routing, null, 2))
     }

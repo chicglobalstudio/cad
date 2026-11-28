@@ -18,7 +18,9 @@ export default function AccountMeasurementssetPage() {
   return (
     <PageWrapper title="Pattern" Icon={PatternIcon}>
       <RoleBlock role="user">
-        <Pattern Link={Link} uuid={uuid ? uuid : altId} />
+        <div className="prose">
+          <Pattern Link={Link} uuid={uuid ? uuid : altId} />
+        </div>
       </RoleBlock>
     </PageWrapper>
   )
