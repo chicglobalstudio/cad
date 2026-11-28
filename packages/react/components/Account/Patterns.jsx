@@ -40,7 +40,13 @@ export const Patterns = ({ Link = false }) => {
   // Hooks
   const backend = useBackend()
   const { setLoadingStatus, LoadingProgress } = useContext(LoadingStatusContext)
-  const { count, selection, setSelection, toggle, toggleAll } = useSelection(patterns)
+  const { count, selection, setSelection, toggle, toggleAll } = useSelection(
+    patterns.map((pattern) => ({
+      ...pattern,
+      _id: pattern.id,
+      id: pattern.uuid,
+    }))
+  )
 
   // Effects
   useEffect(() => {
