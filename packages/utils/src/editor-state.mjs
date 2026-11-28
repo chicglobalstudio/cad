@@ -28,18 +28,27 @@ export function parseEditorUrl(pathname, hash, prefix = '/editor') {
 }
 
 /*
- * This takes the editor state and turns it into a URL
+ * This takes the editor state or stored pattern data and turns it into a URL
  *
- * @params {object} state - The editor state
+ * @params {object} data - The editor state or stored pattern data
  * @params {string} prefix - The editor's URL prefix from the editor config
- * @return {object} state - The complete editor state
+ * @params {boolean} asUrl - Merge the pathname and hash into a relative URL
+ * @return {object|string} url - The editor URL
  */
-export function buildEditorUrl(state = {}, prefix = '/editor') {
-  const { design, view, ...rest } = state
+export function buildEditorUrl(data = {}, prefix = '/editor', asUrl = false) {
+  let { design, view, ...rest } = data
+
+  if (typeof rest?.settings === 'string') {
+    try {
+      rest.settings = JSON.parse(rest.settings)
+    } catch (err) {
+      console.log(err)
+    }
+  }
   const base = trimSlashes(prefix)
   const pathname = `${base ? '/' + base : ''}/${encodeSegment(design)}/${encodeSegment(view)}`
   const hash = encodeHash(rest)
-  return { pathname, hash: hash ? `#${hash}` : '' }
+  return asUrl ? `${pathname}#${hash}` : { pathname, hash: hash ? `#${hash}` : '' }
 }
 
 /*
