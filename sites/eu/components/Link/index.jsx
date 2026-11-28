@@ -13,7 +13,7 @@ import { Link as ClientSideLink } from 'react-router'
  */
 export const Link = ({ href, to, styled = true, children, ...props }) => {
   // We support both href and to because people used to react-router will use to
-  const destination = href || to || '/'
+  const destination = String(href || to || '/')
 
   // Use a native a tag for external links
   return destination.startsWith('http') ||
