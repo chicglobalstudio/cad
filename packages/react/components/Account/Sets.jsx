@@ -145,6 +145,7 @@ export const Sets = ({ Link = false }) => {
                 href={`/account/data/sets/${set.uuid}`}
                 set={set}
                 size="md"
+                Link={Link}
               />
             </div>
           </div>
