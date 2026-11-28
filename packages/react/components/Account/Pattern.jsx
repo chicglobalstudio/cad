@@ -373,7 +373,11 @@ const PatternHeader = ({ pattern, Link, account, setModal, setEdit, togglePublic
         {pattern.userId === account.id && (
           <>
             <Link
-              href={buildEditorUrl({ settings: pattern.settings, design: pattern.design })}
+              href={buildEditorUrl(
+                { settings: pattern.settings, design: pattern.design, view: 'draft' },
+                '/editor',
+                true
+              )}
               className={`btn btn-primary ${horFlexClasses}`}
             >
               <FreeSewingIcon /> View Pattern
