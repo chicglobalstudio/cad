@@ -17,7 +17,7 @@ export const Uuid = ({ uuid, href = false, label = 'UUID', Link = false }) => (
   <KeyVal
     k="#"
     val={shortUuid(uuid)}
-    color="neutral"
+    color="secondary"
     copyVal={uuid}
     copyKey="UUID"
     href={href}
