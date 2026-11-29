@@ -130,7 +130,7 @@ function titanBack({
 
   // Figure out width at the knee
   let kneeTotal = measurements.knee * (1 + options.kneeEase)
-  if (!options.fitKnee) {
+  if (!options.fitKnee && options.minimumKnee) {
     // Based the knee width on the seat, unless that ends up being less
     let altKneeTotal = measurements.seatFront
     if (altKneeTotal > kneeTotal) kneeTotal = altKneeTotal
@@ -460,6 +460,7 @@ export const back = {
     },
 
     // Advanced
+    minimumKnee: { bool: true, menu: 'advanced' },
     legBalance: { pct: 57.5, min: 52.5, max: 62.5, menu: 'advanced' },
     crossSeamCurveStart: { pct: 85, min: 60, max: 100, menu: 'advanced' },
     crossSeamCurveBend: { pct: 65, min: 45, max: 85, menu: 'advanced' },

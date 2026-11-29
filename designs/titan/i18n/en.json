@@ -44,6 +44,18 @@
       "t": "Do fit the knee",
       "d": "Use the knee measurement to draft a pattern that tapers from upper leg to knee, to then continue straight down below the knee."
     },
+    "minimumKnee": {
+      "t": "Minimum Unfitted Knee",
+      "d": "When the Fit The Knee option is turned off, this limits how thin the leg can taper."
+    },
+    "minimumKneeNo": {
+      "t": "No knee minimum",
+      "d": "Knee Circumference and Knee Ease freely affect the leg taper."
+    },
+    "minimumKneeYes": {
+      "t": "Apply knee minimum",
+      "d": "Knee Circumference and Knee Ease are limited in affecting leg taper."
+    },
     "legBalance": {
       "t": "Leg balance",
       "d": "Controls the ratio between front and back panel of the leg"
