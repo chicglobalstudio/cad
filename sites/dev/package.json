@@ -1,58 +1,71 @@
 {
-  "name": "dev",
+  "name": "freesewing.dev",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "prebuild": "./scripts/prebuild.sh",
-    "predev": "npm run prebuild",
-    "prestart": "npm run prebuild",
-    "deploy": "./scripts/deploy.sh",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "bdev": "npm run prebuild && VITE_BACKEND_URL=http://localhost:3001 vite",
+    "dev": "npm run prebuild && vite",
+    "build": "npm run prebuild && vite build",
+    "fssrbuild": "vite build && vite build --ssr src/entry-server.jsx",
+    "ssrbuild": "npm run prebuild && vite build && vite build --ssr src/entry-server.jsx",
+    "prebuild": "mkdir -p ./prebuild && node scripts/prebuild-01* && node scripts/prebuild-02* && node scripts/prebuild-03*",
+    "postbuild": "cp -R static/* build/",
+    "postfssrbuild": "node scripts/postbuild-02* ** cp -R static/* build/",
+    "postssrbuild": "node scripts/postbuild-01* && node scripts/postbuild-02* ** cp -R static/* build/",
+    "publish": "curl -d '{}'  https://builder.statichost.eu/freesewing-preview",
+    "vbuild": "vite build",
+    "lint": "npx eslint 'src/**.jsx'",
+    "prettier": "npx prettier --write .",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.9.2",
-    "@docusaurus/plugin-content-blog": "^3.9.2",
-    "@docusaurus/preset-classic": "^3.9.2",
-    "@mdx-js/react": "^3.0.0",
+    "@freesewing/collection": "file:../../packages/collection",
+    "@freesewing/config": "file:../../packages/config",
+    "@freesewing/core": "file:../../packages/core",
+    "@freesewing/core-plugins": "file:../../plugins/core-plugins",
+    "@freesewing/i18n": "file:../../packages/i18n",
+    "@freesewing/legend": "file:../../designs/legend",
+    "@freesewing/plugin-flip": "file:../../plugins/plugin-flip",
+    "@freesewing/plugin-gore": "file:../../plugins/plugin-gore",
+    "@freesewing/plugin-ringsector": "file:../../plugins/plugin-ringsector",
+    "@freesewing/react": "file:../../packages/react",
+    "@freesewing/utils": "file:../../packages/utils",
+    "@mdx-js/react": "^3.1.1",
+    "@n8tb1t/use-scroll-position": "^4.0.0",
     "clsx": "^2.0.0",
-    "prism-react-renderer": "^2.3.0",
+    "js-yaml": "^4.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-markdown": "^9.0.1"
+    "react-helmet": "^6.1.0",
+    "react-markdown": "^9.0.1",
+    "react-router": "^7.0.0",
+    "recma-export-filepath": "^1.2.0",
+    "recma-mdx-is-mdx-component": "^2.0.0",
+    "rehype-mdx-import-media": "^1.4.0",
+    "rehype-raw": "^7.0.0",
+    "remark-custom-heading-id": "^2.0.0",
+    "remark-directive": "^4.0.0",
+    "remark-heading-id": "^1.0.1",
+    "remark-smartypants": "^3.0.2"
   },
   "devDependencies": {
-    "@babel/preset-react": "^7.26.3",
-    "@docusaurus/module-type-aliases": "^3.9.2",
-    "@docusaurus/types": "^3.9.2",
-    "@tailwindcss/postcss": "^4.1.3",
-    "autoprefixer": "^10.4.20",
-    "css-minimizer-webpack-plugin": "^5.0.1",
+    "@fontsource/outfit": "^5.3.0",
+    "@mdx-js/rollup": "^3.0.0",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "@tailwindcss/vite": "^4.1.3",
+    "@vitejs/plugin-react": "^4.0.0",
     "daisyui": "^5.0.19",
-    "jsdoc": "^4.0.4",
-    "lightningcss": "^1.30.1",
-    "postcss": "^8.4.47",
-    "tailwindcss": "^4.1.3"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
+    "glob": "^11.0.0",
+    "gray-matter": "^4.0.3",
+    "remark-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^4.0.0",
+    "satori": "^0.63.2",
+    "tailwindcss": "^4.1.3",
+    "vite": "^6.0.0",
+    "wrangler": "^4.0.0"
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=24.0"
   }
 }

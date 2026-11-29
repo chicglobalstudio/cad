@@ -1,5 +1,5 @@
 // Dependencies
-import { getBreadcrumbsAndTitle } from 'lib/sitetree.mjs'
+import { siteTree, getBreadcrumbsAndTitle } from 'lib/sitetree.mjs'
 // Hooks
 import { usePath } from 'hooks/usePath'
 // Components
@@ -8,7 +8,7 @@ import { Link } from 'components/Link'
 
 export const Breadcrumbs = (props) => {
   const { path } = usePath()
-  const [crumbs, title] = getBreadcrumbsAndTitle(path)
+  const [crumbs, title] = getBreadcrumbsAndTitle(path, siteTree)
 
   return <PkgBreadcrumbs {...{ crumbs, title, Link }} />
 }

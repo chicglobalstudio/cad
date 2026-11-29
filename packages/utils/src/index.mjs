@@ -38,6 +38,14 @@ export const linkClasses = 'text-primary hover:underline hover:cursor-pointer'
  * FUNCTIONS
  */
 
+/**
+ * A helper method to verify that something is an error
+ *
+ * @param {mixed} input - The 'something' to check
+ * @return {bool} result - Either true or false
+ */
+export const isError = (input) => input instanceof Error
+
 // We'll use this below
 const slugifyConfig = {
   replacement: '-', // replace spaces with replacement character, defaults to `-`

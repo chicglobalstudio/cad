@@ -370,6 +370,9 @@ export const CompactIcon = (props) => (
   </IconWrapper>
 )
 
+// A perhaps more intuitive name
+export const CollapseIcon = CompactIcon
+
 /**
  * An SVG icon that looks like FIXME
  *
@@ -1256,6 +1259,25 @@ export const NoIcon = (props) => (
 )
 
 /**
+ * An SVG icon that looks like non-wrapped lines of text
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
+ * @param {number} [props.stroke = 2] - The stroke width
+ * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
+ * @param {boolean} [props.fill = false] - Whether or not to fill the icon
+ * @param {number} [props.fillOpacity = 1] - The fillOpacity to apply
+ * @param {string} [props.dashArray = null] - An optional stroke dashArray to apply to the stroke
+ * @returns {JSX.Element}
+ */
+export const NowrapIcon = (props) => (
+  <IconWrapper {...props}>
+    <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+  </IconWrapper>
+)
+
+/**
  * An SVG icon that looks like a checkmark
  *
  * @component
@@ -2059,6 +2081,25 @@ export const WarningIcon = (props) => (
 export const WideIcon = (props) => (
   <IconWrapper {...props}>
     <path d="M3 12 h 7 M 14 12 h 7 M 5.5 8 l -4 4 l 4 4 M 18.5 8 l 4 4 l -4 4" />
+  </IconWrapper>
+)
+
+/**
+ * An SVG icon that looks like a wrapped lines of text
+ *
+ * @component
+ * @param {object} props - All component props
+ * @param {boolean} [props.className = 'm-6 h-6'] - The CSS classes to apply to the SVG element
+ * @param {number} [props.stroke = 2] - The stroke width
+ * @param {JSX.Element} props.children - The component childer, the inner content of the SVG tag
+ * @param {boolean} [props.fill = false] - Whether or not to fill the icon
+ * @param {number} [props.fillOpacity = 1] - The fillOpacity to apply
+ * @param {string} [props.dashArray = null] - An optional stroke dashArray to apply to the stroke
+ * @returns {JSX.Element}
+ */
+export const WrapIcon = (props) => (
+  <IconWrapper {...props}>
+    <path d="M3.75 6.75h16.5M3.75 12H12m-8.25 5.25h16.5" />
   </IconWrapper>
 )
 

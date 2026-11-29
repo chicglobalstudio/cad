@@ -1,64 +1,143 @@
-import React from 'react'
+// Dependencies
+import { dump } from 'js-yaml'
+import { isError } from '@freesewing/utils'
+// Hooks
+import { useState } from 'react'
+// Components
+import HighlightComponent from 'react-highlight'
 import { CopyToClipboardButton } from '@freesewing/react/components/Button'
+import { ExpandIcon, CollapseIcon, NowrapIcon, WrapIcon } from '@freesewing/react/components/Icon'
 
-const defaultTitles = {
+const names = {
   js: 'Javascript',
-  bash: 'Bash commands',
-  sh: 'Shell commands',
+  bash: 'Bash prompt',
+  sh: 'Shell prompt',
   json: 'JSON',
   yaml: 'YAML',
 }
 
-/**
- * A React component to highlight code
- *
- * @component
- * @param {object} props - All React props
- * @param {string} [props.language = 'txt'] - The language to highlight
- * @param {JSX.Element} props.children - The React children (this is the code to highlight)
- * @param {bool} [props.raw = false] - Set this to true to not escape tags
- * @param {string} [props.title = false] - Title for the highlight. When
- * language is js, bash, sh, json, or yaml the title will be set accordingly
- * (but you can still pass in a custom one)
- * @param {string} [props.copy = props.children] - Content for the copy to clipboard button, by default this will use props.children
- * @param {bool} [props.noCopy = false]  - Set this to true to not add the copy to clipboard button
- * @returns {JSX.Element}
- */
-export const Highlight = ({
-  language = 'txt',
-  children,
-  raw = false,
-  title = false,
-  copy = false,
-  noCopy = false,
-}) => {
-  if (children?.props?.className) {
-    language = children.props.className.split('-').pop()
+export const Highlight = (props) => {
+  const [kiosk, setKiosk] = useState(false)
+  const [wrapLines, setWrapLines] = useState(true)
+
+  let language = 'txt'
+  if (props.language) {
+    language = props.language
+  }
+  if (props.children?.props?.className) {
+    language = props.children.props.className.split('-').pop()
+    if (language.indexOf('.') !== -1) {
+      language = language.split('.')[0]
+    }
   }
 
-  const preProps = {
-    className: `language-${language} hljs text-base lg:text-lg whitespace-break-spaces overflow-scroll pr-4`,
-    // We have to force the background to override the ifm-pre-backround var
-    style: {
-      backgroundColor: 'var(--code-background-color)',
-    },
+  const preProps = { language, className: `${language} whitespace-pre-wrap` }
+  if (props.raw) {
+    preProps.dangerouslySetInnerHTML = { __html: props.raw }
   }
-  if (raw) preProps.dangerouslySetInnerHTML = { __html: raw }
 
-  const label = title ? title : defaultTitles[language] ? defaultTitles[language] : language
+  const content = props.js
+    ? isError(props.js)
+      ? JSON.stringify('' + props.js, null, 2)
+      : language === 'yaml'
+        ? dump(props.js)
+        : JSON.stringify(props.js, null, 2)
+    : props.children
 
-  return (
-    <div className="hljs my-4">
-      <div
-        className={`
-        flex flex-row justify-between items-center text-xs font-medium text-warning
-        mt-1 border-b border-neutral-content border-opacity-25 px-4 py-1 mb-2 lg:text-sm
-      `}
-      >
-        <span>{label}</span>
-        {noCopy ? null : <CopyToClipboardButton content={copy ? copy : children} label={label} />}
-      </div>
-      <pre {...preProps}>{children}</pre>
-    </div>
+  const wrapperProps = {
+    title: props.title,
+    language,
+    kiosk,
+    setKiosk,
+    content,
+    wrapLines,
+    setWrapLines,
+  }
+
+  return kiosk ? (
+    <KioskWrapper {...wrapperProps}>
+      {props.noReact ? (
+        <pre {...preProps}>{content}</pre>
+      ) : (
+        <HighlightComponent {...preProps}>{content}</HighlightComponent>
+      )}
+    </KioskWrapper>
+  ) : (
+    <InnerWrapper {...wrapperProps}>
+      {props.noReact ? (
+        <pre {...preProps}>{content}</pre>
+      ) : (
+        <HighlightComponent {...preProps}>{content}</HighlightComponent>
+      )}
+    </InnerWrapper>
   )
 }
+
+const InnerWrapper = ({
+  title,
+  language,
+  kiosk,
+  setKiosk,
+  content,
+  wrapLines,
+  setWrapLines,
+  children,
+}) => (
+  <div
+    className={`code-block-inner-wrapper bg-hljs ${!kiosk || wrapLines ? 'hljs-wrap' : ''} rounded my-4 shadow-lg
+  ${kiosk ? '' : 'rounded-lg p-4'}
+    `}
+  >
+    <div
+      className={`
+      flex flex-row justify-between items-center
+      text-xs font-medium text-warning
+      border-b border-neutral-content border-opacity-25
+      px-4 py-2 pt-3 m-0 lg:text-sm
+    `}
+    >
+      <span>{title ? title : names[language] ? names[language] : language}</span>
+      <div className="flex flex-row items-center">
+        {kiosk ? (
+          <button
+            className="btn btn-ghost btn-xs hover:bg-transparent"
+            onClick={() => setWrapLines(!wrapLines)}
+            title={wrapLines ? 'Do not wrap lines' : 'Wrap lines'}
+          >
+            {wrapLines ? (
+              <NowrapIcon className="w-5 h-5 hover:text-success" />
+            ) : (
+              <WrapIcon className="w-5 h-5 hover:text-success" />
+            )}
+          </button>
+        ) : null}
+        <button
+          className="btn btn-ghost btn-xs hover:bg-transparent"
+          onClick={() => setKiosk(!kiosk)}
+          title={kiosk ? 'Collapse' : 'Expand to full screen'}
+        >
+          {kiosk ? (
+            <CollapseIcon className="w-5 h-5 hover:text-success" />
+          ) : (
+            <ExpandIcon className="w-5 h-5 hover:text-success" />
+          )}
+        </button>
+        <CopyToClipboardButton
+          content={content}
+          btnClasses="btn btn-ghost btn-xs hover:bg-transparent"
+        />
+      </div>
+    </div>
+    <div className="code-block-code p-4 py-2">{children}</div>
+  </div>
+)
+
+const KioskWrapper = (props) => (
+  <div
+    className={`fixed top-0 left-0 m-0 p-0 shadow w-full h-screen backdrop-blur-sm
+      bg-neutral z-40 overflow-scroll`}
+    onClick={close}
+  >
+    <InnerWrapper {...props} />
+  </div>
+)

@@ -1,0 +1,147 @@
+import fs from 'fs'
+import { basename, dirname } from 'path'
+import { glob } from 'glob'
+import matter from 'gray-matter'
+import { capitalize, orderBy } from '../../../packages/utils/src/index.mjs'
+
+/*
+ * Header to include in auto-generated files
+ */
+export const header = `/*
+ * This file is auto-generated.
+ * Any changes you make will be overwritten by the prebuild step.
+ */`
+
+/*
+ * Ensure key can be used in an import statement
+ */
+const toImportKey = (key) =>
+  key
+    .split('-')
+    .join('')
+    .split(' ')
+    .join('')
+    .split('(')
+    .join('')
+    .split(')')
+    .join('')
+    .split(':')
+    .join('__')
+    .split('.')
+    .join('_')
+
+const parseMdxOnDisk = async () => {
+  const mdx = await glob('./pages/**/*.mdx')
+  const all = { pages: {}, routes: {}, frontmatter: {}, jargon: {}, terminology: {} }
+  let i = 0
+  for (const file of mdx) {
+    // Extract content
+    const content = await fs.readFileSync(file, 'utf-8')
+    // Extract fontmatter
+    const data = matter(content)
+    // Store routing data
+    i++
+    const filePath = `${dirname(file)}/${basename(file)}`
+    const urlPath =
+      filePath.slice(-10) === '/index.mdx' ? filePath.slice(5, -10) : filePath.slice(5, -4)
+    const Component = toImportKey(
+      urlPath
+        .split('/')
+        .map((chunk) => capitalize(chunk))
+        .join('')
+    )
+    // We add the date so we can sort by date
+    all.frontmatter[urlPath] = data.data
+    all.pages[Component] = file
+    all.routes[urlPath] = `<Route path="${urlPath}" element={(
+          <PageWrapper title={\`${data.data.title}\`}>
+            <MdxWrapper prose={true}>
+              <${Component} />
+            </MdxWrapper>
+          </PageWrapper>
+        )} />`
+    // Check for jargon entries
+    if (data.data.jargon) all.jargon[file] = { filePath, urlPath, frontmatter: data.data }
+    // Check for terminology entries
+    if (data.data.terminology) all.terminology[file] = { filePath, urlPath, frontmatter: data.data }
+  }
+
+  return all
+}
+
+/*
+ * Write post type sitetree and frontmatter
+ */
+function writeMdxFrontmatter(frontmatter) {
+  const tree = {}
+  for (const [path, data] of Object.entries(frontmatter)) {
+    tree[path] = data.menuTitle || data.title
+  }
+  const content = [header, `export const mdxTree = ${JSON.stringify(tree)}`, '']
+  fs.promises.writeFile(`./prebuild/sitetree-mdx.mjs`, content.join('\n'))
+  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter))
+}
+
+/*
+ * Helper method to generate the imports umbrella file for jargon/terminology
+ */
+const ensureKeywordImports = async (type, entries) => {
+  const data = []
+  const imports = []
+  const lut = []
+  for (const [file, entry] of Object.entries(entries)) {
+    const key = entry.urlPath.split('/').pop()
+    const ikey = key.split('-').join('_')
+    data.push(
+      `  "${key.split('-').join(' ').toLowerCase()}": { ` +
+        `title: "${entry.frontmatter.title}", ` +
+        `aliases: ${entry.frontmatter.aliases ? JSON.stringify(entry.frontmatter.aliases) : '[]'}, ` +
+        `url: "${entry.urlPath}", ` +
+        `key: "${ikey}" }`
+    )
+    imports.push(`import ${ikey} from "${file}"`)
+    lut.push(`  "${ikey}": ${ikey},`)
+  }
+
+  fs.writeFileSync(
+    `./prebuild/${type}.mjs`,
+    header + '\n' + `export const ${type} = {` + '\n' + data.join(',\n') + '\n}\n'
+  )
+  fs.writeFileSync(
+    `./prebuild/${capitalize(type)}.jsx`,
+    header +
+      '\n' +
+      imports.join('\n') +
+      `
+
+const jargonLut = {
+${lut.join('\n')}
+}
+
+const Null = () => null
+
+export const Jargon = ({ term }) => {
+  const Component = jargonLut[term.toLowerCase()] || Null
+
+  return <Component />
+}
+`
+  )
+}
+
+async function prebuild() {
+  // Load data
+  const { pages, routes, frontmatter, jargon, terminology } = await parseMdxOnDisk()
+
+  // Write routing data to disk
+  fs.writeFileSync(`./prebuild/mdx-routes.json`, JSON.stringify({ pages, routes }, null, 2))
+
+  // Write frontmatter to disk
+  writeMdxFrontmatter(frontmatter)
+
+  // Write jargon & terminology to disk
+  await ensureKeywordImports('jargon', jargon)
+  await ensureKeywordImports('terminology', terminology)
+}
+
+prebuild()

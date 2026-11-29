@@ -1,12 +1,11 @@
 // Dependencies
 import { linkClasses } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
-import { orderBy } from '@freesewing/utils'
+import orderBy from 'lodash/orderBy.js'
 // Hooks
 import { useState } from 'react'
 import { usePath } from 'hooks/usePath'
 // Components
-import { Fragment } from 'react'
 import { Link } from 'components/Link'
 import { RightIcon } from '@freesewing/react/components/Icon'
 import { FilterInput } from '@freesewing/react/components/Input'
@@ -135,33 +134,39 @@ export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = 
   const ordered = depth === 0 && !from ? Object.values(tree) : orderBy(tree, 'title')
 
   return (
-    <ul className={depth === 0 ? 'list-none sitetreenav' : 'list-none ml-4'}>
+    <ul
+      className={
+        depth === 0
+          ? 'list-none sitetreenav ml-0 w-full overflow-scroll'
+          : 'list-none ml-0 w-full overflow-auto'
+      }
+    >
       {ordered.map((data) => {
         const hasChildren = Object.keys(data.children).length > 0
 
         return (
-          <li key={data.id}>
+          <li key={data.id} className="ml-2">
             {hasChildren ? (
               <details
-                className="[&[open]>summary_.icon]:rotate-90 [&>summary:hover_.icon]:rotate-15"
+                className="[&[open]>summary_.doggle]:rotate-90 [&>summary:hover_.doggle]:rotate-15"
                 open={isActive(path, data.path)}
               >
                 <summary
-                  className={`flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary px-0 -ml-1 border-l-4 border-base-200 hover:border-secondary
+                  className={`flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary px-0 -ml-1 border-l-4 border-primary/20 hover:border-secondary
                   ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
                 `}
                 >
-                  <RightIcon className="w-4 h-4 shrink-0 transition-transform duration-200" />
+                  <RightIcon className="w-4 h-4 shrink-0 doggle transition-transform duration-200" />
                   {/* We stop propagation here so clicking the link does not toggle the details tag */}
                   <Link
                     href={data.path}
                     onClick={(e) => e.stopPropagation()}
-                    className={`${mainMenu ? '' : linkClasses} font-medium`}
+                    className="text-base-content hover:text-secondary hover:underline"
                   >
                     {data.title}
                   </Link>
                 </summary>
-                <SiteTreeNav from={data.path} depth={depth + 1} mainMenu={mainMenu} />
+                <SiteTreeNav altTree={data.children} depth={depth + 1} mainMenu={mainMenu} />
               </details>
             ) : (
               <Link
@@ -169,10 +174,10 @@ export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = 
                   border-base-200 hover:border-secondary
                     ${mainMenu ? 'hover:text-secondary hover:underline' : linkClasses}
                     ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
-                    block w-full py-0.5 font-medium border-l-4`}
+                    block w-full py-0.5 font-medium border-l-4 border-primary/20`}
                 href={data.path}
               >
-                <RightIcon className="w-4 h-4 shrink-0 opacity-0" />
+                <RightIcon className="w-4 h-4 doggle shrink-0 opacity-0" />
                 {data.title}
               </Link>
             )}
@@ -193,4 +198,4 @@ const pruneSiteTree = (from) => {
 }
 
 // Helper method to determine whether a path is active (parent of the current page)
-const isActive = (current, path) => current.slice(0, path.length) === path
+export const isActive = (current, path) => current.slice(0, path.length) === path

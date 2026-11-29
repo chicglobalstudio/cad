@@ -38,6 +38,3 @@
 @source '../../../packages/react/hooks/**/*.jsx';
 @source '../../../packages/utils/src/*.mjs';
 @source '../node_modules/daisyui/**/*.{js,mjs,ts,tsx}';
-
-/* Force picking up classes in this file */
-@source './lib/force-tailwind.html';

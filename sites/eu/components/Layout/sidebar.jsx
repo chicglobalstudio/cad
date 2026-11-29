@@ -1,3 +1,5 @@
+// Dependencies
+import { siteTree } from 'lib/sitetree.mjs'
 // Hooks
 import { useState } from 'react'
 // Components
@@ -26,7 +28,19 @@ export const Sidebar = ({ page, role }) => {
               {dense ? <RightIcon stroke={4} /> : <LeftIcon stroke={4} />}
             </div>
           </button>
-          <MainDesktopMenu current={page} dense={dense} role={role} />
+          {/* We show only some top-level keys here */}
+          <MainDesktopMenu
+            current={page}
+            dense={dense}
+            role={role}
+            tree={{
+              blog: siteTree.blog,
+              designs: siteTree.designs,
+              docs: siteTree.docs,
+              editor: siteTree.editor,
+              showcase: siteTree.showcase,
+            }}
+          />
         </div>
       </aside>
     </div>

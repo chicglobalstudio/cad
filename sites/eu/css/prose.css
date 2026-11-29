@@ -15,7 +15,7 @@ h1.prose {
 
 .prose h2,
 h2.prose {
-  @apply text-3xl pt-4 pb-3 font-black m-0 tracking-tight lg:text-4xl;
+  @apply text-3xl pt-4 pb-2 font-light m-0 tracking-tight lg:text-4xl border border-b border-base-content/40 border-x-0 border-t-0 mb-4;
 }
 
 .prose h3,
