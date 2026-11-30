@@ -39,9 +39,9 @@ const page = (loader) => lazy(loader)
 const HomePage = page(() => import('pages/index.jsx'))
 const SitemapPage = page(() => import('pages/sitemap.jsx'))
 const Tutorials = page(() => import('pages/tutorials/index.mdx'))
+const Howtos = page(() => import('pages/howtos/index.mdx'))
 const Reference = page(() => import('pages/reference/index.mdx'))
 const Guides = page(() => import('pages/guides/index.mdx'))
-const Howtos = page(() => import('pages/howtos/index.mdx'))
 const TutorialsPatterndesign = page(() => import('pages/tutorials/pattern-design/index.mdx'))
 const TutorialsGit = page(() => import('pages/tutorials/git/index.mdx'))
 const TutorialsGettingstartedwindows = page(
@@ -53,29 +53,29 @@ const TutorialsGettingstartedmac = page(
 const TutorialsGettingstartedlinux = page(
   () => import('pages/tutorials/getting-started-linux/index.mdx')
 )
-const ReferenceStoremethods = page(() => import('pages/reference/store-methods/index.mdx'))
-const ReferenceSnippets = page(() => import('pages/reference/snippets/index.mdx'))
-const ReferenceSettings = page(() => import('pages/reference/settings/index.mdx'))
-const ReferencePlugins = page(() => import('pages/reference/plugins/index.mdx'))
-const ReferencePackages = page(() => import('pages/reference/packages/index.mdx'))
-const ReferenceMeasurements = page(() => import('pages/reference/measurements/index.mdx'))
-const ReferenceMacros = page(() => import('pages/reference/macros/index.mdx'))
-const ReferenceHooks = page(() => import('pages/reference/hooks/index.mdx'))
-const ReferenceCss = page(() => import('pages/reference/css/index.mdx'))
-const ReferenceBackend = page(() => import('pages/reference/backend/index.mdx'))
-const ReferenceApi = page(() => import('pages/reference/api/index.mdx'))
-const GuidesPrerequisites = page(() => import('pages/guides/prerequisites/index.mdx'))
-const GuidesPlugins = page(() => import('pages/guides/plugins/index.mdx'))
-const GuidesFaq = page(() => import('pages/guides/faq/index.mdx'))
-const GuidesDesigns = page(() => import('pages/guides/designs/index.mdx'))
-const GuidesCodeofconduct = page(() => import('pages/guides/code-of-conduct/index.mdx'))
-const GuidesBestpractices = page(() => import('pages/guides/best-practices/index.mdx'))
 const HowtosHelp = page(() => import('pages/howtos/help/index.mdx'))
 const HowtosGit = page(() => import('pages/howtos/git/index.mdx'))
 const HowtosEnvironments = page(() => import('pages/howtos/environments/index.mdx'))
 const HowtosEditors = page(() => import('pages/howtos/editors/index.mdx'))
 const HowtosDesign = page(() => import('pages/howtos/design/index.mdx'))
 const HowtosCode = page(() => import('pages/howtos/code/index.mdx'))
+const ReferenceStoremethods = page(() => import('pages/reference/store-methods/index.mdx'))
+const ReferenceSnippets = page(() => import('pages/reference/snippets/index.mdx'))
+const ReferenceSettings = page(() => import('pages/reference/settings/index.mdx'))
+const ReferencePlugins = page(() => import('pages/reference/plugins/index.mdx'))
+const ReferencePackages = page(() => import('pages/reference/packages/index.mdx'))
+const ReferenceHooks = page(() => import('pages/reference/hooks/index.mdx'))
+const ReferenceCss = page(() => import('pages/reference/css/index.mdx'))
+const ReferenceMacros = page(() => import('pages/reference/macros/index.mdx'))
+const ReferenceBackend = page(() => import('pages/reference/backend/index.mdx'))
+const ReferenceApi = page(() => import('pages/reference/api/index.mdx'))
+const ReferenceMeasurements = page(() => import('pages/reference/measurements/index.mdx'))
+const GuidesPrerequisites = page(() => import('pages/guides/prerequisites/index.mdx'))
+const GuidesPlugins = page(() => import('pages/guides/plugins/index.mdx'))
+const GuidesFaq = page(() => import('pages/guides/faq/index.mdx'))
+const GuidesDesigns = page(() => import('pages/guides/designs/index.mdx'))
+const GuidesCodeofconduct = page(() => import('pages/guides/code-of-conduct/index.mdx'))
+const GuidesBestpractices = page(() => import('pages/guides/best-practices/index.mdx'))
 const TutorialsPatterndesignPart3 = page(
   () => import('pages/tutorials/pattern-design/part3/index.mdx')
 )
@@ -119,6 +119,56 @@ const TutorialsGettingstartedlinuxDevstart = page(
 )
 const TutorialsGettingstartedlinuxDevsetup = page(
   () => import('pages/tutorials/getting-started-linux/dev-setup/index.mdx')
+)
+const HowtosGitSaveoften = page(() => import('pages/howtos/git/save-often/index.mdx'))
+const HowtosGitEditingcontentongithub = page(
+  () => import('pages/howtos/git/editing-content-on-github/index.mdx')
+)
+const HowtosGitAmmend = page(() => import('pages/howtos/git/ammend/index.mdx'))
+const HowtosEnvironmentsNodejs = page(() => import('pages/howtos/environments/nodejs/index.mdx'))
+const HowtosEnvironmentsBrowser = page(() => import('pages/howtos/environments/browser/index.mdx'))
+const HowtosEditorsShowcase = page(() => import('pages/howtos/editors/showcase/index.mdx'))
+const HowtosEditorsFrontmatter = page(() => import('pages/howtos/editors/frontmatter/index.mdx'))
+const HowtosEditorsBlogpost = page(() => import('pages/howtos/editors/blogpost/index.mdx'))
+const HowtosDesignTrace = page(() => import('pages/howtos/design/trace/index.mdx'))
+const HowtosDesignSprinklesnippets = page(
+  () => import('pages/howtos/design/sprinkle-snippets/index.mdx')
+)
+const HowtosDesignSlashspread = page(() => import('pages/howtos/design/slash-spread/index.mdx'))
+const HowtosDesignSeamallowance = page(() => import('pages/howtos/design/seam-allowance/index.mdx'))
+const HowtosDesignFitsleeve = page(() => import('pages/howtos/design/fit-sleeve/index.mdx'))
+const HowtosDesignCutlist = page(() => import('pages/howtos/design/cutlist/index.mdx'))
+const HowtosCodeTextwhitespace = page(() => import('pages/howtos/code/text-whitespace/index.mdx'))
+const HowtosCodeStoringpathlength = page(
+  () => import('pages/howtos/code/storing-path-length/index.mdx')
+)
+const HowtosCodeStore = page(() => import('pages/howtos/code/store/index.mdx'))
+const HowtosCodeShareddimensions = page(
+  () => import('pages/howtos/code/shared-dimensions/index.mdx')
+)
+const HowtosCodeMacros = page(() => import('pages/howtos/code/macros/index.mdx'))
+const HowtosCodeHidepathsshowtext = page(
+  () => import('pages/howtos/code/hide-paths-show-text/index.mdx')
+)
+const HowtosCodeHidepaths = page(() => import('pages/howtos/code/hide-paths/index.mdx'))
+const HowtosCodeFrom = page(() => import('pages/howtos/code/from/index.mdx'))
+const HowtosCodeDrawingcircles = page(() => import('pages/howtos/code/drawing-circles/index.mdx'))
+const HowtosCodeCreatesnippet = page(() => import('pages/howtos/code/create-snippet/index.mdx'))
+const HowtosCodeCreatenewdesign = page(
+  () => import('pages/howtos/code/create-new-design/index.mdx')
+)
+const HowtosCodeAttributes = page(() => import('pages/howtos/code/attributes/index.mdx'))
+const HowtosCodeAfter = page(() => import('pages/howtos/code/after/index.mdx'))
+const HowtosCodeAddingtext = page(() => import('pages/howtos/code/adding-text/index.mdx'))
+const HowtosCodeAddingsnippets = page(() => import('pages/howtos/code/adding-snippets/index.mdx'))
+const HowtosCodeAddingpoints = page(() => import('pages/howtos/code/adding-points/index.mdx'))
+const HowtosCodeAddingpaths = page(() => import('pages/howtos/code/adding-paths/index.mdx'))
+const HowtosCodeAddingparts = page(() => import('pages/howtos/code/adding-parts/index.mdx'))
+const HowtosCodeAccessingoptions = page(
+  () => import('pages/howtos/code/accessing-options/index.mdx')
+)
+const HowtosCodeAccessingmeasurements = page(
+  () => import('pages/howtos/code/accessing-measurements/index.mdx')
 )
 const ReferenceStoremethodsUnflag_warn = page(
   () => import('pages/reference/store-methods/unflag.warn/index.mdx')
@@ -227,10 +277,10 @@ const ReferenceSnippetsButtonholestart = page(
 const ReferenceSnippetsButtonholeend = page(
   () => import('pages/reference/snippets/buttonhole-end/index.mdx')
 )
+const ReferenceSnippetsButton = page(() => import('pages/reference/snippets/button/index.mdx'))
 const ReferenceSnippetsButtonhole = page(
   () => import('pages/reference/snippets/buttonhole/index.mdx')
 )
-const ReferenceSnippetsButton = page(() => import('pages/reference/snippets/button/index.mdx'))
 const ReferenceSnippetsBnotch = page(() => import('pages/reference/snippets/bnotch/index.mdx'))
 const ReferenceSettingsUnits = page(() => import('pages/reference/settings/units/index.mdx'))
 const ReferenceSettingsStackprefix = page(
@@ -299,6 +349,27 @@ const ReferencePackagesConfig = page(() => import('pages/reference/packages/conf
 const ReferencePackagesCollection = page(
   () => import('pages/reference/packages/collection/index.mdx')
 )
+const ReferenceHooksPresetdraft = page(() => import('pages/reference/hooks/presetdraft/index.mdx'))
+const ReferenceHooksPresample = page(() => import('pages/reference/hooks/presample/index.mdx'))
+const ReferenceHooksPrerender = page(() => import('pages/reference/hooks/prerender/index.mdx'))
+const ReferenceHooksPrepartdraft = page(
+  () => import('pages/reference/hooks/prepartdraft/index.mdx')
+)
+const ReferenceHooksPrelayout = page(() => import('pages/reference/hooks/prelayout/index.mdx'))
+const ReferenceHooksPreinit = page(() => import('pages/reference/hooks/preinit/index.mdx'))
+const ReferenceHooksPredraft = page(() => import('pages/reference/hooks/predraft/index.mdx'))
+const ReferenceHooksPostsetdraft = page(
+  () => import('pages/reference/hooks/postsetdraft/index.mdx')
+)
+const ReferenceHooksPostsample = page(() => import('pages/reference/hooks/postsample/index.mdx'))
+const ReferenceHooksPostrender = page(() => import('pages/reference/hooks/postrender/index.mdx'))
+const ReferenceHooksPostpartdraft = page(
+  () => import('pages/reference/hooks/postpartdraft/index.mdx')
+)
+const ReferenceHooksPostlayout = page(() => import('pages/reference/hooks/postlayout/index.mdx'))
+const ReferenceHooksPostinit = page(() => import('pages/reference/hooks/postinit/index.mdx'))
+const ReferenceHooksPostdraft = page(() => import('pages/reference/hooks/postdraft/index.mdx'))
+const ReferenceHooksInserttext = page(() => import('pages/reference/hooks/inserttext/index.mdx'))
 const ReferenceMacrosVd = page(() => import('pages/reference/macros/vd/index.mdx'))
 const ReferenceMacrosTransform = page(() => import('pages/reference/macros/transform/index.mdx'))
 const ReferenceMacrosTitle = page(() => import('pages/reference/macros/title/index.mdx'))
@@ -372,27 +443,6 @@ const ReferenceMacrosBartackalong = page(
 const ReferenceMacrosBartack = page(() => import('pages/reference/macros/bartack/index.mdx'))
 const ReferenceMacrosBannerbox = page(() => import('pages/reference/macros/bannerbox/index.mdx'))
 const ReferenceMacrosBanner = page(() => import('pages/reference/macros/banner/index.mdx'))
-const ReferenceHooksPresetdraft = page(() => import('pages/reference/hooks/presetdraft/index.mdx'))
-const ReferenceHooksPresample = page(() => import('pages/reference/hooks/presample/index.mdx'))
-const ReferenceHooksPrerender = page(() => import('pages/reference/hooks/prerender/index.mdx'))
-const ReferenceHooksPrepartdraft = page(
-  () => import('pages/reference/hooks/prepartdraft/index.mdx')
-)
-const ReferenceHooksPrelayout = page(() => import('pages/reference/hooks/prelayout/index.mdx'))
-const ReferenceHooksPreinit = page(() => import('pages/reference/hooks/preinit/index.mdx'))
-const ReferenceHooksPredraft = page(() => import('pages/reference/hooks/predraft/index.mdx'))
-const ReferenceHooksPostsetdraft = page(
-  () => import('pages/reference/hooks/postsetdraft/index.mdx')
-)
-const ReferenceHooksPostsample = page(() => import('pages/reference/hooks/postsample/index.mdx'))
-const ReferenceHooksPostrender = page(() => import('pages/reference/hooks/postrender/index.mdx'))
-const ReferenceHooksPostpartdraft = page(
-  () => import('pages/reference/hooks/postpartdraft/index.mdx')
-)
-const ReferenceHooksPostlayout = page(() => import('pages/reference/hooks/postlayout/index.mdx'))
-const ReferenceHooksPostinit = page(() => import('pages/reference/hooks/postinit/index.mdx'))
-const ReferenceHooksPostdraft = page(() => import('pages/reference/hooks/postdraft/index.mdx'))
-const ReferenceHooksInserttext = page(() => import('pages/reference/hooks/inserttext/index.mdx'))
 const ReferenceApiSvg = page(() => import('pages/reference/api/svg/index.mdx'))
 const ReferenceApiUtils = page(() => import('pages/reference/api/utils/index.mdx'))
 const ReferenceApiStore = page(() => import('pages/reference/api/store/index.mdx'))
@@ -414,56 +464,6 @@ const GuidesDesignsPoints = page(() => import('pages/guides/designs/points/index
 const GuidesDesignsPattern = page(() => import('pages/guides/designs/pattern/index.mdx'))
 const GuidesDesignsPaths = page(() => import('pages/guides/designs/paths/index.mdx'))
 const GuidesDesignsParts = page(() => import('pages/guides/designs/parts/index.mdx'))
-const HowtosGitSaveoften = page(() => import('pages/howtos/git/save-often/index.mdx'))
-const HowtosGitEditingcontentongithub = page(
-  () => import('pages/howtos/git/editing-content-on-github/index.mdx')
-)
-const HowtosGitAmmend = page(() => import('pages/howtos/git/ammend/index.mdx'))
-const HowtosEnvironmentsNodejs = page(() => import('pages/howtos/environments/nodejs/index.mdx'))
-const HowtosEnvironmentsBrowser = page(() => import('pages/howtos/environments/browser/index.mdx'))
-const HowtosEditorsShowcase = page(() => import('pages/howtos/editors/showcase/index.mdx'))
-const HowtosEditorsFrontmatter = page(() => import('pages/howtos/editors/frontmatter/index.mdx'))
-const HowtosEditorsBlogpost = page(() => import('pages/howtos/editors/blogpost/index.mdx'))
-const HowtosDesignTrace = page(() => import('pages/howtos/design/trace/index.mdx'))
-const HowtosDesignSprinklesnippets = page(
-  () => import('pages/howtos/design/sprinkle-snippets/index.mdx')
-)
-const HowtosDesignSlashspread = page(() => import('pages/howtos/design/slash-spread/index.mdx'))
-const HowtosDesignSeamallowance = page(() => import('pages/howtos/design/seam-allowance/index.mdx'))
-const HowtosDesignFitsleeve = page(() => import('pages/howtos/design/fit-sleeve/index.mdx'))
-const HowtosDesignCutlist = page(() => import('pages/howtos/design/cutlist/index.mdx'))
-const HowtosCodeTextwhitespace = page(() => import('pages/howtos/code/text-whitespace/index.mdx'))
-const HowtosCodeStoringpathlength = page(
-  () => import('pages/howtos/code/storing-path-length/index.mdx')
-)
-const HowtosCodeStore = page(() => import('pages/howtos/code/store/index.mdx'))
-const HowtosCodeShareddimensions = page(
-  () => import('pages/howtos/code/shared-dimensions/index.mdx')
-)
-const HowtosCodeMacros = page(() => import('pages/howtos/code/macros/index.mdx'))
-const HowtosCodeHidepathsshowtext = page(
-  () => import('pages/howtos/code/hide-paths-show-text/index.mdx')
-)
-const HowtosCodeHidepaths = page(() => import('pages/howtos/code/hide-paths/index.mdx'))
-const HowtosCodeFrom = page(() => import('pages/howtos/code/from/index.mdx'))
-const HowtosCodeDrawingcircles = page(() => import('pages/howtos/code/drawing-circles/index.mdx'))
-const HowtosCodeCreatesnippet = page(() => import('pages/howtos/code/create-snippet/index.mdx'))
-const HowtosCodeCreatenewdesign = page(
-  () => import('pages/howtos/code/create-new-design/index.mdx')
-)
-const HowtosCodeAttributes = page(() => import('pages/howtos/code/attributes/index.mdx'))
-const HowtosCodeAfter = page(() => import('pages/howtos/code/after/index.mdx'))
-const HowtosCodeAddingtext = page(() => import('pages/howtos/code/adding-text/index.mdx'))
-const HowtosCodeAddingsnippets = page(() => import('pages/howtos/code/adding-snippets/index.mdx'))
-const HowtosCodeAddingpoints = page(() => import('pages/howtos/code/adding-points/index.mdx'))
-const HowtosCodeAddingpaths = page(() => import('pages/howtos/code/adding-paths/index.mdx'))
-const HowtosCodeAddingparts = page(() => import('pages/howtos/code/adding-parts/index.mdx'))
-const HowtosCodeAccessingoptions = page(
-  () => import('pages/howtos/code/accessing-options/index.mdx')
-)
-const HowtosCodeAccessingmeasurements = page(
-  () => import('pages/howtos/code/accessing-measurements/index.mdx')
-)
 const TutorialsPatterndesignPart3Tests = page(
   () => import('pages/tutorials/pattern-design/part3/tests/index.mdx')
 )
@@ -551,6 +551,18 @@ const TutorialsPatterndesignPart1Nodejs = page(
 const TutorialsPatterndesignPart1Newdesign = page(
   () => import('pages/tutorials/pattern-design/part1/new-design/index.mdx')
 )
+const HowtosEditorsFrontmatterStructure = page(
+  () => import('pages/howtos/editors/frontmatter/structure/index.mdx')
+)
+const HowtosEditorsFrontmatterMultiline = page(
+  () => import('pages/howtos/editors/frontmatter/multi-line/index.mdx')
+)
+const HowtosEditorsFrontmatterLists = page(
+  () => import('pages/howtos/editors/frontmatter/lists/index.mdx')
+)
+const HowtosEditorsFrontmatterAbout = page(
+  () => import('pages/howtos/editors/frontmatter/about/index.mdx')
+)
 const ReferencePackagesReactHooks = page(
   () => import('pages/reference/packages/react/hooks/index.mdx')
 )
@@ -560,15 +572,15 @@ const ReferencePackagesReactContext = page(
 const ReferencePackagesReactComponents = page(
   () => import('pages/reference/packages/react/components/index.mdx')
 )
-const ReferenceApiSvgRender = page(() => import('pages/reference/api/svg/render/index.mdx'))
 const ReferenceApiSvgStyle = page(() => import('pages/reference/api/svg/style/index.mdx'))
-const ReferenceApiSvgPattern = page(() => import('pages/reference/api/svg/pattern/index.mdx'))
-const ReferenceApiSvgDefs = page(() => import('pages/reference/api/svg/defs/index.mdx'))
+const ReferenceApiSvgRender = page(() => import('pages/reference/api/svg/render/index.mdx'))
 const ReferenceApiSvgLayout = page(() => import('pages/reference/api/svg/layout/index.mdx'))
 const ReferenceApiSvgAttributes = page(() => import('pages/reference/api/svg/attributes/index.mdx'))
+const ReferenceApiSvgPattern = page(() => import('pages/reference/api/svg/pattern/index.mdx'))
 const ReferenceApiSvgAsrenderprops = page(
   () => import('pages/reference/api/svg/asrenderprops/index.mdx')
 )
+const ReferenceApiSvgDefs = page(() => import('pages/reference/api/svg/defs/index.mdx'))
 const ReferenceApiUtilsUnits = page(() => import('pages/reference/api/utils/units/index.mdx'))
 const ReferenceApiUtilsStretchtoscale = page(
   () => import('pages/reference/api/utils/stretchtoscale/index.mdx')
@@ -899,18 +911,6 @@ const ReferenceApiAttributesAspropsifprefixis = page(
   () => import('pages/reference/api/attributes/aspropsifprefixis/index.mdx')
 )
 const ReferenceApiAttributesAdd = page(() => import('pages/reference/api/attributes/add/index.mdx'))
-const HowtosEditorsFrontmatterStructure = page(
-  () => import('pages/howtos/editors/frontmatter/structure/index.mdx')
-)
-const HowtosEditorsFrontmatterMultiline = page(
-  () => import('pages/howtos/editors/frontmatter/multi-line/index.mdx')
-)
-const HowtosEditorsFrontmatterLists = page(
-  () => import('pages/howtos/editors/frontmatter/lists/index.mdx')
-)
-const HowtosEditorsFrontmatterAbout = page(
-  () => import('pages/howtos/editors/frontmatter/about/index.mdx')
-)
 const ReferencePackagesReactHooksUsestateobject = page(
   () => import('pages/reference/packages/react/hooks/usestateobject/index.mdx')
 )
@@ -1070,17 +1070,17 @@ const ReferencePackagesReactComponentsAdmin = page(
 const ReferencePackagesReactComponentsAccount = page(
   () => import('pages/reference/packages/react/components/account/index.mdx')
 )
-const ReferenceApiPartConfigName = page(
-  () => import('pages/reference/api/part/config/name/index.mdx')
-)
 const ReferenceApiPartConfigStack = page(
   () => import('pages/reference/api/part/config/stack/index.mdx')
 )
-const ReferenceApiPartConfigOptions = page(
-  () => import('pages/reference/api/part/config/options/index.mdx')
-)
 const ReferenceApiPartConfigPlugins = page(
   () => import('pages/reference/api/part/config/plugins/index.mdx')
+)
+const ReferenceApiPartConfigName = page(
+  () => import('pages/reference/api/part/config/name/index.mdx')
+)
+const ReferenceApiPartConfigOptions = page(
+  () => import('pages/reference/api/part/config/options/index.mdx')
 )
 const ReferenceApiPartConfigMeasurements = page(
   () => import('pages/reference/api/part/config/measurements/index.mdx')
@@ -1094,35 +1094,35 @@ const ReferenceApiPartConfigDependencies = page(
 const ReferenceApiPartConfigOptionsPct = page(
   () => import('pages/reference/api/part/config/options/pct/index.mdx')
 )
-const ReferenceApiPartConfigOptionsMm = page(
-  () => import('pages/reference/api/part/config/options/mm/index.mdx')
+const ReferenceApiPartConfigOptionsList = page(
+  () => import('pages/reference/api/part/config/options/list/index.mdx')
 )
 const ReferenceApiPartConfigOptionsDeg = page(
   () => import('pages/reference/api/part/config/options/deg/index.mdx')
 )
-const ReferenceApiPartConfigOptionsCounter = page(
-  () => import('pages/reference/api/part/config/options/counter/index.mdx')
-)
-const ReferenceApiPartConfigOptionsExtend = page(
-  () => import('pages/reference/api/part/config/options/extend/index.mdx')
-)
-const ReferenceApiPartConfigOptionsBool = page(
-  () => import('pages/reference/api/part/config/options/bool/index.mdx')
+const ReferenceApiPartConfigOptionsMm = page(
+  () => import('pages/reference/api/part/config/options/mm/index.mdx')
 )
 const ReferenceApiPartConfigOptionsConst = page(
   () => import('pages/reference/api/part/config/options/const/index.mdx')
 )
-const ReferenceApiPartConfigOptionsList = page(
-  () => import('pages/reference/api/part/config/options/list/index.mdx')
+const ReferenceApiPartConfigOptionsBool = page(
+  () => import('pages/reference/api/part/config/options/bool/index.mdx')
+)
+const ReferenceApiPartConfigOptionsExtend = page(
+  () => import('pages/reference/api/part/config/options/extend/index.mdx')
+)
+const ReferenceApiPartConfigOptionsCounter = page(
+  () => import('pages/reference/api/part/config/options/counter/index.mdx')
 )
 const ReferenceApiPartConfigOptionsPctToabs = page(
   () => import('pages/reference/api/part/config/options/pct/toabs/index.mdx')
 )
-const ReferenceApiPartConfigOptionsPctSnap = page(
-  () => import('pages/reference/api/part/config/options/pct/snap/index.mdx')
-)
 const ReferenceApiPartConfigOptionsPctFromabs = page(
   () => import('pages/reference/api/part/config/options/pct/fromabs/index.mdx')
+)
+const ReferenceApiPartConfigOptionsPctSnap = page(
+  () => import('pages/reference/api/part/config/options/pct/snap/index.mdx')
 )
 
 // Auto-generated Routes
@@ -1144,6 +1144,16 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/howtos"
+          element={
+            <PageWrapper title={`Howtos`}>
+              <MdxWrapper prose={true}>
+                <Howtos />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
           path="/reference"
           element={
             <PageWrapper title={`Reference`}>
@@ -1159,16 +1169,6 @@ export function AppRoutes() {
             <PageWrapper title={`Guides`}>
               <MdxWrapper prose={true}>
                 <Guides />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos"
-          element={
-            <PageWrapper title={`Howtos`}>
-              <MdxWrapper prose={true}>
-                <Howtos />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -1219,176 +1219,6 @@ export function AppRoutes() {
             <PageWrapper title={`Getting started on Linux`}>
               <MdxWrapper prose={true}>
                 <TutorialsGettingstartedlinux />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/store-methods"
-          element={
-            <PageWrapper title={`Store Methods`}>
-              <MdxWrapper prose={true}>
-                <ReferenceStoremethods />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/snippets"
-          element={
-            <PageWrapper title={`Snippets`}>
-              <MdxWrapper prose={true}>
-                <ReferenceSnippets />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/settings"
-          element={
-            <PageWrapper title={`Settings`}>
-              <MdxWrapper prose={true}>
-                <ReferenceSettings />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/plugins"
-          element={
-            <PageWrapper title={`Plugins`}>
-              <MdxWrapper prose={true}>
-                <ReferencePlugins />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/packages"
-          element={
-            <PageWrapper title={`Packages`}>
-              <MdxWrapper prose={true}>
-                <ReferencePackages />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/measurements"
-          element={
-            <PageWrapper title={`Measurements`}>
-              <MdxWrapper prose={true}>
-                <ReferenceMeasurements />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/macros"
-          element={
-            <PageWrapper title={`Macros`}>
-              <MdxWrapper prose={true}>
-                <ReferenceMacros />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks"
-          element={
-            <PageWrapper title={`Lifecycle hooks`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooks />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/css"
-          element={
-            <PageWrapper title={`CSS Classes`}>
-              <MdxWrapper prose={true}>
-                <ReferenceCss />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/backend"
-          element={
-            <PageWrapper title={`Backend REST API`}>
-              <MdxWrapper prose={true}>
-                <ReferenceBackend />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/api"
-          element={
-            <PageWrapper title={`Core API`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApi />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/prerequisites"
-          element={
-            <PageWrapper title={`Before you start`}>
-              <MdxWrapper prose={true}>
-                <GuidesPrerequisites />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/plugins"
-          element={
-            <PageWrapper title={`Plugin guide`}>
-              <MdxWrapper prose={true}>
-                <GuidesPlugins />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/faq"
-          element={
-            <PageWrapper title={`Frequently Asked Questions (FAQ)`}>
-              <MdxWrapper prose={true}>
-                <GuidesFaq />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/designs"
-          element={
-            <PageWrapper title={`Design guide`}>
-              <MdxWrapper prose={true}>
-                <GuidesDesigns />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/code-of-conduct"
-          element={
-            <PageWrapper title={`Code of Conduct`}>
-              <MdxWrapper prose={true}>
-                <GuidesCodeofconduct />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/guides/best-practices"
-          element={
-            <PageWrapper title={`Pattern design best practices`}>
-              <MdxWrapper prose={true}>
-                <GuidesBestpractices />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -1449,6 +1279,176 @@ export function AppRoutes() {
             <PageWrapper title={`Common code challenges`}>
               <MdxWrapper prose={true}>
                 <HowtosCode />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/store-methods"
+          element={
+            <PageWrapper title={`Store Methods`}>
+              <MdxWrapper prose={true}>
+                <ReferenceStoremethods />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/snippets"
+          element={
+            <PageWrapper title={`Snippets`}>
+              <MdxWrapper prose={true}>
+                <ReferenceSnippets />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/settings"
+          element={
+            <PageWrapper title={`Settings`}>
+              <MdxWrapper prose={true}>
+                <ReferenceSettings />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/plugins"
+          element={
+            <PageWrapper title={`Plugins`}>
+              <MdxWrapper prose={true}>
+                <ReferencePlugins />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/packages"
+          element={
+            <PageWrapper title={`Packages`}>
+              <MdxWrapper prose={true}>
+                <ReferencePackages />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks"
+          element={
+            <PageWrapper title={`Lifecycle hooks`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooks />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/css"
+          element={
+            <PageWrapper title={`CSS Classes`}>
+              <MdxWrapper prose={true}>
+                <ReferenceCss />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/macros"
+          element={
+            <PageWrapper title={`Macros`}>
+              <MdxWrapper prose={true}>
+                <ReferenceMacros />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/backend"
+          element={
+            <PageWrapper title={`Backend REST API`}>
+              <MdxWrapper prose={true}>
+                <ReferenceBackend />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api"
+          element={
+            <PageWrapper title={`Core API`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApi />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/measurements"
+          element={
+            <PageWrapper title={`Measurements`}>
+              <MdxWrapper prose={true}>
+                <ReferenceMeasurements />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/prerequisites"
+          element={
+            <PageWrapper title={`Before you start`}>
+              <MdxWrapper prose={true}>
+                <GuidesPrerequisites />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/plugins"
+          element={
+            <PageWrapper title={`Plugin guide`}>
+              <MdxWrapper prose={true}>
+                <GuidesPlugins />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/faq"
+          element={
+            <PageWrapper title={`Frequently Asked Questions (FAQ)`}>
+              <MdxWrapper prose={true}>
+                <GuidesFaq />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/designs"
+          element={
+            <PageWrapper title={`Design guide`}>
+              <MdxWrapper prose={true}>
+                <GuidesDesigns />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/code-of-conduct"
+          element={
+            <PageWrapper title={`Code of Conduct`}>
+              <MdxWrapper prose={true}>
+                <GuidesCodeofconduct />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/guides/best-practices"
+          element={
+            <PageWrapper title={`Pattern design best practices`}>
+              <MdxWrapper prose={true}>
+                <GuidesBestpractices />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -1609,6 +1609,346 @@ export function AppRoutes() {
             <PageWrapper title={`Setting up the FreeSewing development environment`}>
               <MdxWrapper prose={true}>
                 <TutorialsGettingstartedlinuxDevsetup />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/git/save-often"
+          element={
+            <PageWrapper title={`Save often, then rewrite history like a boss`}>
+              <MdxWrapper prose={true}>
+                <HowtosGitSaveoften />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/git/editing-content-on-github"
+          element={
+            <PageWrapper title={`Editing FreeSewing content on GitHub`}>
+              <MdxWrapper prose={true}>
+                <HowtosGitEditingcontentongithub />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/git/ammend"
+          element={
+            <PageWrapper title={`Change your commit message for the most recent commit`}>
+              <MdxWrapper prose={true}>
+                <HowtosGitAmmend />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/environments/nodejs"
+          element={
+            <PageWrapper title={`FreeSewing in Node.js`}>
+              <MdxWrapper prose={true}>
+                <HowtosEnvironmentsNodejs />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/environments/browser"
+          element={
+            <PageWrapper title={`FreeSewing in the browser`}>
+              <MdxWrapper prose={true}>
+                <HowtosEnvironmentsBrowser />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/showcase"
+          element={
+            <PageWrapper title={`Adding a showcase on freesewing.org`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsShowcase />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/frontmatter"
+          element={
+            <PageWrapper title={`Working with Frontmatter`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsFrontmatter />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/blogpost"
+          element={
+            <PageWrapper title={`Adding a blog post`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsBlogpost />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/trace"
+          element={
+            <PageWrapper title={`Trace an existing pattern`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignTrace />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/sprinkle-snippets"
+          element={
+            <PageWrapper title={`Add several of the same snippets with the sprinkle macro`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignSprinklesnippets />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/slash-spread"
+          element={
+            <PageWrapper title={`Slash and spread`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignSlashspread />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/seam-allowance"
+          element={
+            <PageWrapper title={`Add seam allowance and/or hem allowance`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignSeamallowance />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/fit-sleeve"
+          element={
+            <PageWrapper title={`Adapt the sleevecap length to fit the armhole`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignFitsleeve />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/design/cutlist"
+          element={
+            <PageWrapper title={`Include Cutting Instructions`}>
+              <MdxWrapper prose={true}>
+                <HowtosDesignCutlist />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/text-whitespace"
+          element={
+            <PageWrapper title={`Handling whitespace in text`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeTextwhitespace />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/storing-path-length"
+          element={
+            <PageWrapper title={`Storing the seam length to use in another part`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeStoringpathlength />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/store"
+          element={
+            <PageWrapper title={`Sharing data between parts`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeStore />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/shared-dimensions"
+          element={
+            <PageWrapper title={`Share dimensions between pattern parts`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeShareddimensions />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/macros"
+          element={
+            <PageWrapper title={`Using macros`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeMacros />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/hide-paths-show-text"
+          element={
+            <PageWrapper title={`Hide paths but still show text`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeHidepathsshowtext />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/hide-paths"
+          element={
+            <PageWrapper title={`Hide or remove paths from an inherited part`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeHidepaths />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/from"
+          element={
+            <PageWrapper title={`Part inheritance`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeFrom />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/drawing-circles"
+          element={
+            <PageWrapper title={`Drawing circles`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeDrawingcircles />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/create-snippet"
+          element={
+            <PageWrapper title={`Creating a new snippet to be used in your design`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeCreatesnippet />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/create-new-design"
+          element={
+            <PageWrapper title={`Creating a new design`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeCreatenewdesign />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/attributes"
+          element={
+            <PageWrapper title={`Using attributes`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAttributes />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/after"
+          element={
+            <PageWrapper title={`Part dependencies`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAfter />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/adding-text"
+          element={
+            <PageWrapper title={`Adding text`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAddingtext />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/adding-snippets"
+          element={
+            <PageWrapper title={`Adding snippets`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAddingsnippets />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/adding-points"
+          element={
+            <PageWrapper title={`Adding points`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAddingpoints />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/adding-paths"
+          element={
+            <PageWrapper title={`Adding paths`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAddingpaths />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/adding-parts"
+          element={
+            <PageWrapper title={`Adding pattern parts`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAddingparts />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/accessing-options"
+          element={
+            <PageWrapper title={`Accessing options`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAccessingoptions />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/code/accessing-measurements"
+          element={
+            <PageWrapper title={`Accessing measurements`}>
+              <MdxWrapper prose={true}>
+                <HowtosCodeAccessingmeasurements />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -2004,21 +2344,21 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/snippets/buttonhole"
-          element={
-            <PageWrapper title={`buttonhole`}>
-              <MdxWrapper prose={true}>
-                <ReferenceSnippetsButtonhole />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/snippets/button"
           element={
             <PageWrapper title={`button`}>
               <MdxWrapper prose={true}>
                 <ReferenceSnippetsButton />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/snippets/buttonhole"
+          element={
+            <PageWrapper title={`buttonhole`}>
+              <MdxWrapper prose={true}>
+                <ReferenceSnippetsButtonhole />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -2479,6 +2819,156 @@ export function AppRoutes() {
             <PageWrapper title={`@freesewing/collection`}>
               <MdxWrapper prose={true}>
                 <ReferencePackagesCollection />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/presetdraft"
+          element={
+            <PageWrapper title={`preSetDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPresetdraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/presample"
+          element={
+            <PageWrapper title={`preSample`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPresample />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/prerender"
+          element={
+            <PageWrapper title={`preRender`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPrerender />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/prepartdraft"
+          element={
+            <PageWrapper title={`prePartDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPrepartdraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/prelayout"
+          element={
+            <PageWrapper title={`preLayout`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPrelayout />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/preinit"
+          element={
+            <PageWrapper title={`preInit`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPreinit />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/predraft"
+          element={
+            <PageWrapper title={`preDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPredraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postsetdraft"
+          element={
+            <PageWrapper title={`postSetDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostsetdraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postsample"
+          element={
+            <PageWrapper title={`postSample`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostsample />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postrender"
+          element={
+            <PageWrapper title={`postRender`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostrender />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postpartdraft"
+          element={
+            <PageWrapper title={`postPartDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostpartdraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postlayout"
+          element={
+            <PageWrapper title={`postLayout`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostlayout />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postinit"
+          element={
+            <PageWrapper title={`postInit`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostinit />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/postdraft"
+          element={
+            <PageWrapper title={`postDraft`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksPostdraft />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/hooks/inserttext"
+          element={
+            <PageWrapper title={`insertText`}>
+              <MdxWrapper prose={true}>
+                <ReferenceHooksInserttext />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -2994,156 +3484,6 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/hooks/presetdraft"
-          element={
-            <PageWrapper title={`preSetDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPresetdraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/presample"
-          element={
-            <PageWrapper title={`preSample`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPresample />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/prerender"
-          element={
-            <PageWrapper title={`preRender`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPrerender />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/prepartdraft"
-          element={
-            <PageWrapper title={`prePartDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPrepartdraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/prelayout"
-          element={
-            <PageWrapper title={`preLayout`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPrelayout />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/preinit"
-          element={
-            <PageWrapper title={`preInit`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPreinit />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/predraft"
-          element={
-            <PageWrapper title={`preDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPredraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postsetdraft"
-          element={
-            <PageWrapper title={`postSetDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostsetdraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postsample"
-          element={
-            <PageWrapper title={`postSample`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostsample />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postrender"
-          element={
-            <PageWrapper title={`postRender`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostrender />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postpartdraft"
-          element={
-            <PageWrapper title={`postPartDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostpartdraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postlayout"
-          element={
-            <PageWrapper title={`postLayout`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostlayout />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postinit"
-          element={
-            <PageWrapper title={`postInit`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostinit />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/postdraft"
-          element={
-            <PageWrapper title={`postDraft`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksPostdraft />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/hooks/inserttext"
-          element={
-            <PageWrapper title={`insertText`}>
-              <MdxWrapper prose={true}>
-                <ReferenceHooksInserttext />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/api/svg"
           element={
             <PageWrapper title={`Svg`}>
@@ -3349,346 +3689,6 @@ export function AppRoutes() {
             <PageWrapper title={`Parts`}>
               <MdxWrapper prose={true}>
                 <GuidesDesignsParts />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/git/save-often"
-          element={
-            <PageWrapper title={`Save often, then rewrite history like a boss`}>
-              <MdxWrapper prose={true}>
-                <HowtosGitSaveoften />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/git/editing-content-on-github"
-          element={
-            <PageWrapper title={`Editing FreeSewing content on GitHub`}>
-              <MdxWrapper prose={true}>
-                <HowtosGitEditingcontentongithub />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/git/ammend"
-          element={
-            <PageWrapper title={`Change your commit message for the most recent commit`}>
-              <MdxWrapper prose={true}>
-                <HowtosGitAmmend />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/environments/nodejs"
-          element={
-            <PageWrapper title={`FreeSewing in Node.js`}>
-              <MdxWrapper prose={true}>
-                <HowtosEnvironmentsNodejs />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/environments/browser"
-          element={
-            <PageWrapper title={`FreeSewing in the browser`}>
-              <MdxWrapper prose={true}>
-                <HowtosEnvironmentsBrowser />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/showcase"
-          element={
-            <PageWrapper title={`Adding a showcase on freesewing.org`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsShowcase />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/frontmatter"
-          element={
-            <PageWrapper title={`Working with Frontmatter`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsFrontmatter />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/blogpost"
-          element={
-            <PageWrapper title={`Adding a blog post`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsBlogpost />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/trace"
-          element={
-            <PageWrapper title={`Trace an existing pattern`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignTrace />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/sprinkle-snippets"
-          element={
-            <PageWrapper title={`Add several of the same snippets with the sprinkle macro`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignSprinklesnippets />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/slash-spread"
-          element={
-            <PageWrapper title={`Slash and spread`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignSlashspread />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/seam-allowance"
-          element={
-            <PageWrapper title={`Add seam allowance and/or hem allowance`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignSeamallowance />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/fit-sleeve"
-          element={
-            <PageWrapper title={`Adapt the sleevecap length to fit the armhole`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignFitsleeve />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/design/cutlist"
-          element={
-            <PageWrapper title={`Include Cutting Instructions`}>
-              <MdxWrapper prose={true}>
-                <HowtosDesignCutlist />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/text-whitespace"
-          element={
-            <PageWrapper title={`Handling whitespace in text`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeTextwhitespace />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/storing-path-length"
-          element={
-            <PageWrapper title={`Storing the seam length to use in another part`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeStoringpathlength />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/store"
-          element={
-            <PageWrapper title={`Sharing data between parts`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeStore />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/shared-dimensions"
-          element={
-            <PageWrapper title={`Share dimensions between pattern parts`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeShareddimensions />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/macros"
-          element={
-            <PageWrapper title={`Using macros`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeMacros />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/hide-paths-show-text"
-          element={
-            <PageWrapper title={`Hide paths but still show text`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeHidepathsshowtext />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/hide-paths"
-          element={
-            <PageWrapper title={`Hide or remove paths from an inherited part`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeHidepaths />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/from"
-          element={
-            <PageWrapper title={`Part inheritance`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeFrom />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/drawing-circles"
-          element={
-            <PageWrapper title={`Drawing circles`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeDrawingcircles />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/create-snippet"
-          element={
-            <PageWrapper title={`Creating a new snippet to be used in your design`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeCreatesnippet />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/create-new-design"
-          element={
-            <PageWrapper title={`Creating a new design`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeCreatenewdesign />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/attributes"
-          element={
-            <PageWrapper title={`Using attributes`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAttributes />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/after"
-          element={
-            <PageWrapper title={`Part dependencies`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAfter />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/adding-text"
-          element={
-            <PageWrapper title={`Adding text`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAddingtext />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/adding-snippets"
-          element={
-            <PageWrapper title={`Adding snippets`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAddingsnippets />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/adding-points"
-          element={
-            <PageWrapper title={`Adding points`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAddingpoints />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/adding-paths"
-          element={
-            <PageWrapper title={`Adding paths`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAddingpaths />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/adding-parts"
-          element={
-            <PageWrapper title={`Adding pattern parts`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAddingparts />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/accessing-options"
-          element={
-            <PageWrapper title={`Accessing options`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAccessingoptions />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/code/accessing-measurements"
-          element={
-            <PageWrapper title={`Accessing measurements`}>
-              <MdxWrapper prose={true}>
-                <HowtosCodeAccessingmeasurements />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -3984,6 +3984,46 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/howtos/editors/frontmatter/structure"
+          element={
+            <PageWrapper title={`Structure`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsFrontmatterStructure />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/frontmatter/multi-line"
+          element={
+            <PageWrapper title={`Multi-line text`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsFrontmatterMultiline />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/frontmatter/lists"
+          element={
+            <PageWrapper title={`Lists or arrays`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsFrontmatterLists />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/howtos/editors/frontmatter/about"
+          element={
+            <PageWrapper title={`About Frontmatter`}>
+              <MdxWrapper prose={true}>
+                <HowtosEditorsFrontmatterAbout />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
           path="/reference/packages/react/hooks"
           element={
             <PageWrapper title={`React Hooks`}>
@@ -4014,16 +4054,6 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/svg/render"
-          element={
-            <PageWrapper title={`Svg.render()`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiSvgRender />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/api/svg/style"
           element={
             <PageWrapper title={`Svg.style`}>
@@ -4034,21 +4064,11 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/svg/pattern"
+          path="/reference/api/svg/render"
           element={
-            <PageWrapper title={`Svg.pattern`}>
+            <PageWrapper title={`Svg.render()`}>
               <MdxWrapper prose={true}>
-                <ReferenceApiSvgPattern />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/api/svg/defs"
-          element={
-            <PageWrapper title={`Svg.defs`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiSvgDefs />
+                <ReferenceApiSvgRender />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -4074,11 +4094,31 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/reference/api/svg/pattern"
+          element={
+            <PageWrapper title={`Svg.pattern`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiSvgPattern />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
           path="/reference/api/svg/asrenderprops"
           element={
             <PageWrapper title={`Svg.asRenderProps()`}>
               <MdxWrapper prose={true}>
                 <ReferenceApiSvgAsrenderprops />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/svg/defs"
+          element={
+            <PageWrapper title={`Svg.defs`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiSvgDefs />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -5784,46 +5824,6 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/howtos/editors/frontmatter/structure"
-          element={
-            <PageWrapper title={`Structure`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsFrontmatterStructure />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/frontmatter/multi-line"
-          element={
-            <PageWrapper title={`Multi-line text`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsFrontmatterMultiline />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/frontmatter/lists"
-          element={
-            <PageWrapper title={`Lists or arrays`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsFrontmatterLists />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/howtos/editors/frontmatter/about"
-          element={
-            <PageWrapper title={`About Frontmatter`}>
-              <MdxWrapper prose={true}>
-                <HowtosEditorsFrontmatterAbout />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/packages/react/hooks/usestateobject"
           element={
             <PageWrapper title={`useStateObject`}>
@@ -6354,16 +6354,6 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/name"
-          element={
-            <PageWrapper title={`Naming parts`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigName />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/api/part/config/stack"
           element={
             <PageWrapper title={`Assigning parts to stacks`}>
@@ -6374,21 +6364,31 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/options"
-          element={
-            <PageWrapper title={`Part options`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptions />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/api/part/config/plugins"
           element={
             <PageWrapper title={`Part plugins`}>
               <MdxWrapper prose={true}>
                 <ReferenceApiPartConfigPlugins />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/part/config/name"
+          element={
+            <PageWrapper title={`Naming parts`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiPartConfigName />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/part/config/options"
+          element={
+            <PageWrapper title={`Part options`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiPartConfigOptions />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -6434,11 +6434,11 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/options/mm"
+          path="/reference/api/part/config/options/list"
           element={
-            <PageWrapper title={`Millimeter options`}>
+            <PageWrapper title={`List options`}>
               <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsMm />
+                <ReferenceApiPartConfigOptionsList />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -6454,31 +6454,11 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/options/counter"
+          path="/reference/api/part/config/options/mm"
           element={
-            <PageWrapper title={`Counter options`}>
+            <PageWrapper title={`Millimeter options`}>
               <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsCounter />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/api/part/config/options/extend"
-          element={
-            <PageWrapper title={`Extending options`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsExtend />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/reference/api/part/config/options/bool"
-          element={
-            <PageWrapper title={`Boolean options`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsBool />
+                <ReferenceApiPartConfigOptionsMm />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -6494,11 +6474,31 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/options/list"
+          path="/reference/api/part/config/options/bool"
           element={
-            <PageWrapper title={`List options`}>
+            <PageWrapper title={`Boolean options`}>
               <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsList />
+                <ReferenceApiPartConfigOptionsBool />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/part/config/options/extend"
+          element={
+            <PageWrapper title={`Extending options`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiPartConfigOptionsExtend />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/part/config/options/counter"
+          element={
+            <PageWrapper title={`Counter options`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiPartConfigOptionsCounter />
               </MdxWrapper>
             </PageWrapper>
           }
@@ -6514,21 +6514,21 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/reference/api/part/config/options/pct/snap"
-          element={
-            <PageWrapper title={`Snapped percentage options`}>
-              <MdxWrapper prose={true}>
-                <ReferenceApiPartConfigOptionsPctSnap />
-              </MdxWrapper>
-            </PageWrapper>
-          }
-        />
-        <Route
           path="/reference/api/part/config/options/pct/fromabs"
           element={
             <PageWrapper title={`Setting a value in millimeter as a percentage option`}>
               <MdxWrapper prose={true}>
                 <ReferenceApiPartConfigOptionsPctFromabs />
+              </MdxWrapper>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/reference/api/part/config/options/pct/snap"
+          element={
+            <PageWrapper title={`Snapped percentage options`}>
+              <MdxWrapper prose={true}>
+                <ReferenceApiPartConfigOptionsPctSnap />
               </MdxWrapper>
             </PageWrapper>
           }

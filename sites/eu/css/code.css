@@ -225,3 +225,10 @@ code.hljs > span.highlighted-code-line {
   border-radius: 3px;
   margin-left: -0.5rem;
 }
+
+/* Avoid padding in code blocks */
+div.code-block-code > pre > code.hljs > span {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}

@@ -49,7 +49,9 @@ export default function HomePage() {
             <p>
               All you need is <a href="https://nodejs.org/">NodeJS</a>, then run:
             </p>
-            <Highlight title="Setup the FreeSewing studio">npx @freesewing/studio</Highlight>
+            <Highlight title="Setup the FreeSewing studio" language="bash">
+              npx @freesewing/studio
+            </Highlight>
             <p>
               This command will setup the stand-alone FreeSewing development environment for you.{' '}
               <Link href="/tutorials/getting-started-linux/dev-setup">Learn more</Link>.
@@ -63,7 +65,7 @@ export default function HomePage() {
               </a>
               , then run:
             </p>
-            <Highlight title="Setup the FreeSewing monorepo">
+            <Highlight title="Setup the FreeSewing monorepo" language="bash">
               {['git clone <url to your fork>', 'cd freesewing', 'npm run kickstart'].join('\n')}
             </Highlight>
             <p>This will set up the FreeSewing monorepo on your local system.</p>

@@ -202,7 +202,7 @@ export const Header = () => {
               <NavbarButton href="/reference" label="Reference">
                 Reference
               </NavbarButton>
-              <NavbarButton href="/tutorial" label="Tutorials">
+              <NavbarButton href="/tutorials" label="Tutorials">
                 Tutorials
               </NavbarButton>
             </div>

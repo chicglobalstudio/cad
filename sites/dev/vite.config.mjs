@@ -22,6 +22,9 @@ import { remarkHeadingId } from 'remark-custom-heading-id'
 
 // Rehype plugins
 import rehypeMdxImportMedia from 'rehype-mdx-import-media'
+import rehypeHighlight from 'rehype-highlight'
+import rehypeHighlightLines from 'rehype-highlight-code-lines'
+import { rehypeCodeblockTitle } from './src/rehype-codeblock-title.mjs'
 
 // Recma plugins
 import recmaIsMDXComponent from 'recma-mdx-is-mdx-component'
@@ -66,7 +69,12 @@ const config = {
           remarkSmartypants,
           remarkHeadingId,
         ],
-        rehypePlugins: [rehypeMdxImportMedia],
+        rehypePlugins: [
+          rehypeMdxImportMedia,
+          rehypeCodeblockTitle,
+          rehypeHighlight,
+          rehypeHighlightLines,
+        ],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
         providerImportSource: '@mdx-js/react',
       }),
