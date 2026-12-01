@@ -62,19 +62,14 @@ function teaganBack({
 
   // Set store values required to draft sleevecap
   store.set('sleevecapEase', 0)
-  store.set(
-    'library.sleeve.backArmholeLength',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
-      .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
-      .length()
-  )
-  points.armholeNotchBack = new Path()
+  const armhole = new Path()
     .move(points.armhole)
     .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
     .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
+  store.set('library.sleeve.backArmholeLength', armhole.length())
+  points.armholeNotchBack = armhole
     .shiftFractionAlong(0.5)
+    .shift(armhole.angleAt(armhole.shiftFractionAlong(0.5)) - 90, sa ?? 0)
   store.set(
     'library.sleeve.backArmholeToArmholePitch',
     store.get('library.sleeve.backArmholeLength') / 2

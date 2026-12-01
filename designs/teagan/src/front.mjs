@@ -151,19 +151,14 @@ function teaganFront({
       .attr('class', 'fabric sa')
 
   // Store front sleevecap length
-  store.set(
-    'library.sleeve.frontArmholeLength',
-    new Path()
-      .move(points.armhole)
-      .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
-      .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
-      .length()
-  )
-  points.armholeNotchFront = new Path()
+  const armhole = new Path()
     .move(points.armhole)
     .curve(points.armholeCp2, points.armholeHollowCp1, points.armholeHollow)
     .curve(points.armholeHollowCp2, points.shoulderCp1, points.shoulder)
+  store.set('library.sleeve.frontArmholeLength', armhole.length())
+  points.armholeNotchFront = armhole
     .shiftFractionAlong(0.5)
+    .shift(armhole.angleAt(armhole.shiftFractionAlong(0.5)) - 90, sa ?? 0)
   store.set(
     'library.sleeve.frontArmholeToArmholePitch',
     store.get('library.sleeve.frontArmholeLength') / 2

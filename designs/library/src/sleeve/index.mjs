@@ -294,13 +294,19 @@ export const sleeve = {
     // Notches
     if (options.mockSleeve || store.pget('frontArmholeToArmholePitch')) {
       points.frontNotch = paths.sleevecap.shiftAlong(store.pget('frontArmholeToArmholePitch', 150))
-      snippets.frontNotch = new Snippet('notch', points.frontNotch)
+      snippets.frontNotch = new Snippet(
+        'notch',
+        points.frontNotch.shift(paths.sleevecap.angleAt(points.frontNotch) - 90, sa ?? 0)
+      )
     }
     if (options.mockSleeve || store.pget('backArmholeToArmholePitch')) {
       points.backNotch = paths.sleevecap
         .reverse()
         .shiftAlong(store.pget('backArmholeToArmholePitch', 150))
-      snippets.backNotch = new Snippet('bnotch', points.backNotch)
+      snippets.backNotch = new Snippet(
+        'bnotch',
+        points.backNotch.shift(paths.sleevecap.angleAt(points.backNotch) - 90, sa ?? 0)
+      )
     }
 
     // Dimensions
