@@ -304,6 +304,56 @@ const saMacro = function (conf, props) {
 }
 
 /**
+ * returns a point on the seam allowance
+ *
+ * @property {object} point the original point
+ * @property {object} path the path that contains the original point
+ * @property {number} tangent the angle along the seam allowance, used instead of path when present
+ * @property {number} sa the size of the seam allowance
+ * @return {object} the point on the seam allowance, or the
+ * original point if there's no seam allowance or tagent is absent and the
+ * point is not on the path
+ */
+const toSeamAllowanceMacro = function ({ point, path, tangent, sa }) {
+  if (!sa) return point
+  const normal = !tangent && tangent !== 0 ? path.angleAt(point) - 90 : tangent - 90
+  if (!normal && normal !== 0) return point
+  return point.shift(normal, sa ?? 0)
+}
+
+/**
+ * returns a snippet on the seam allowance and a line to the seam
+ *
+ * @property {object} point the original point
+ * @property {object} path the path that contains the original point
+ * @property {number} tangent the angle along the seam allowance, used instead of path when present
+ * @property {number} sa the size of the seam allowance
+ * @property {string} notchType either 'notch' or 'bnotch' (or other types of snippet)
+ * @property {bool} autoAdd whether to add the snippet and line or just return them
+ * @property {object} props an object containing Path, Snippet, paths, snippets, usually part.shorthand()
+ * @return {object} a notch and a line from the notch to the seam
+ */
+const addNotchMacro = function ({
+  point,
+  path,
+  tangent,
+  sa,
+  notchType = 'notch',
+  autoAdd = false,
+  props,
+}) {
+  let { Path, Snippet, paths, snippets } = props
+  const pointOnSeamAllowance = toSeamAllowanceMacro({ point, path, tangent, sa })
+  const notch = new Snippet(notchType, pointOnSeamAllowance)
+  const lineFromNotch = new Path().move(point).line(pointOnSeamAllowance)
+  if (autoAdd) {
+    snippets['addNotchMacro' + crypto.randomUUID()] = notch
+    paths['addNotchMacro' + crypto.randomUUID] = lineFromNotch
+  }
+  return { notch, lineFromNotch }
+}
+
+/**
  * Creates a hem allowance path with trueing
  *
  * @param cssClass css class for resulting paths
@@ -511,6 +561,8 @@ export const plugin = {
     join: joinMacro,
     offset: offsetMacro,
     sa: saMacro,
+    toSeamAllowance: toSeamAllowanceMacro,
+    addNotch: addNotchMacro,
     hem: hemMacro,
   },
 }

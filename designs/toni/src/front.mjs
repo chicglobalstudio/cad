@@ -384,10 +384,18 @@ export const front = {
       )
       paths.raglanCollar = paths.frontCollar.split(points.raglanCollar)[1]
 
-      snippets.armholePitchNotch = new Snippet(
-        'notch',
-        paths.raglanFrontSplit.shiftAlong(store.get('library.sleeve.frontArmholeToArmholePitch'))
+      const armholePitchNotch = paths.raglanFrontSplit.shiftAlong(
+        store.get('library.sleeve.frontArmholeToArmholePitch')
       )
+
+      const { lineFromNotch: armholePitchNotchLine } = macro('addNotch', {
+        point: armholePitchNotch,
+        path: paths.raglanFrontSplit,
+        sa,
+        autoAdd: true,
+        props: part.shorthand(),
+      })
+      paths.armholePitchNotchLine = armholePitchNotchLine
 
       upperPaths = [
         { p: 'raglanFrontSplit', offset: sa },
@@ -407,7 +415,15 @@ export const front = {
         { p: 'shoulder', offset: sa },
         { p: 'frontCollar', offset: neckholeAllowance },
       ]
-      snippets.armholePitchNotch = new Snippet('notch', points.armholePitch)
+      const { notch: armholePitchNotch, lineFromNotch: armholePitchNotchLine } = macro('addNotch', {
+        point: points.armholePitch,
+        path: paths.armhole,
+        sa,
+        props: part.shorthand(),
+        autoAdd: true,
+      })
+      snippets.armholePitchNotch = armholePitchNotch
+      paths.armholePitchNotchLine = armholePitchNotchLine
     } else if (options.construction === 'dolman') {
       points.shoulderExtension = points.s3ArmholeSplit.translate(
         measurements.shoulderToWrist * options.dolmanSleeveLength,
@@ -562,6 +578,7 @@ export const front = {
     for (const path of Object.keys(paths)) {
       if (path !== 'dartMiddle') paths[path] = paths[path].hide()
     }
+    paths.armholePitchNotchLine?.unhide()
 
     buildOutlinePaths(part, pathBuilder)
     buildSaPaths(part, pathBuilder)
@@ -741,11 +758,13 @@ export const front = {
     delete points.logo
     delete snippets.logo
 
-    if (expand && snippets.armholePitchNotch) {
-      snippets.armholePitchNotchReversed = new Snippet(
-        'notch',
-        snippets.armholePitchNotch.anchor.flipX()
-      )
+    if (expand) {
+      macro('mirror', {
+        mirror: [points.cfNeck, points.cfHem],
+        clone: true,
+        paths: ['armholePitchNotchLine'],
+        snippets: ['armholePitchNotch'],
+      })
     }
 
     // Store length of the neck seam

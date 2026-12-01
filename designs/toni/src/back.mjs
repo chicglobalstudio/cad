@@ -96,10 +96,22 @@ export const back = {
 
       paths.raglanCollar = paths.backCollar.split(points.raglanCollar)[1]
 
-      snippets.armholePitchNotch = new Snippet(
-        'bnotch',
-        paths.raglanBackSplit.shiftAlong(store.get('library.sleeve.backArmholeToArmholePitch'))
+      const armholePitchNotch = paths.raglanBackSplit.shiftAlong(
+        store.get('library.sleeve.backArmholeToArmholePitch')
       )
+
+      const { notch: armholePitchNotchDrawn, lineFromNotch: armholePitchNotchLine } = macro(
+        'addNotch',
+        {
+          point: armholePitchNotch,
+          path: paths.raglanBackSplit,
+          sa,
+          notchType: 'bnotch',
+          props: part.shorthand(),
+        }
+      )
+      paths.armholePitchNotchLine = armholePitchNotchLine
+      snippets.armholePitchNotch = armholePitchNotchDrawn
 
       upperPaths = [
         { p: 'raglanBackSplit', offset: sa },
@@ -190,7 +202,18 @@ export const back = {
           { p: 'backCollar', offset: neckholeAllowance },
         ]
         // Notches
-        snippets.armholePitchNotch = new Snippet('bnotch', points.armholePitch)
+        const { notch: armholePitchNotch, lineFromNotch: armholePitchNotchLine } = macro(
+          'addNotch',
+          {
+            point: points.armholePitch,
+            path: paths.armhole,
+            sa,
+            notchType: 'bnotch',
+            props: part.shorthand(),
+          }
+        )
+        paths.armholePitchNotchLine = armholePitchNotchLine
+        snippets.armholePitchNotch = armholePitchNotch
       } else if (options.construction === 'sleeveless' || options.construction === 'racerback') {
         points.shoulderDummy = points.shoulder.shiftFractionTowards(
           points.neck,
@@ -383,6 +406,7 @@ export const back = {
     for (const path of Object.keys(paths)) {
       paths[path] = paths[path].hide()
     }
+    paths.armholePitchNotchLine?.unhide()
 
     let hemSa = store.get('ribbingHeight') === 0 ? absoluteOptions.hemAllowance : sa
     let pathBuilder = [
@@ -554,11 +578,13 @@ export const back = {
       snippets.logo = new Snippet('logo', points.logo)
     }
 
-    if (expand && snippets.armholePitchNotch) {
-      snippets.armholePitchNotchReversed = new Snippet(
-        'notch',
-        snippets.armholePitchNotch.anchor.flipX()
-      )
+    if (expand) {
+      macro('mirror', {
+        mirror: [points.cbNeck, points.cbHem],
+        clone: true,
+        paths: ['armholePitchNotchLine'],
+        snippets: ['armholePitchNotch'],
+      })
     }
 
     // Store length of the neck seam

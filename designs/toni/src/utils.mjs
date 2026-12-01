@@ -276,7 +276,7 @@ export function drawHelpLine(
   dartCorrection = false,
   design = 'toni'
 ) {
-  const { points, paths, Path, Point, Snippet, snippets, utils, macro, expand, complete } =
+  const { points, paths, Path, Point, Snippet, snippets, utils, macro, expand, complete, sa } =
     part.shorthand()
   if (!complete) return
 
@@ -289,7 +289,13 @@ export function drawHelpLine(
 
   if (sideOffset > 0) {
     points[id] = plotSidePoint(sideOffset, dartCorrection)
-    snippets[id] = new Snippet('notch', points[id])
+    macro('addNotch', {
+      point: points[id],
+      path: paths.sideHelper,
+      sa,
+      autoAdd: true,
+      props: part.shorthand(),
+    })
 
     const angle = paths.sideHelper.angleAt(points[id])
     const tmpId = '__tmp' + id
@@ -307,7 +313,14 @@ export function drawHelpLine(
         points: [id],
       })
       const s = 'mirrored' + utils.capitalize(id)
-      snippets[s] = new Snippet('notch', points[s])
+      const { notch, lineFromNotch } = macro('addNotch', {
+        point: points[s],
+        tangent: -angle,
+        sa,
+        props: part.shorthand(),
+      })
+      snippets[s] = notch
+      paths[s] = lineFromNotch
     }
 
     paths[lineId] = new Path()

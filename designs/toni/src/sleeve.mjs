@@ -315,8 +315,22 @@ export const sleeve = {
     points.backNotch = paths.sleevecap
       .reverse()
       .shiftAlong(store.get('library.sleeve.backArmholeToArmholePitch') * stretch)
-    snippets.frontNotch = new Snippet('notch', points.frontNotch)
-    snippets.backNotch = new Snippet('bnotch', points.backNotch)
+    macro('addNotch', {
+      point: points.frontNotch,
+      path: paths.sleevecap,
+      sa,
+      autoAdd: true,
+      props: part.shorthand(),
+    })
+    const { notch: backNotch, lineFromNotch: backNotchLine } = macro('addNotch', {
+      point: points.backNotch,
+      path: paths.sleevecap,
+      sa,
+      notchType: 'bnotch',
+      props: part.shorthand(),
+    })
+    snippets.backNotch = backNotch
+    paths.backNotchLine = backNotchLine
     shared.addText(part, paths.sleevecap, points.frontNotch, 'Front Armhole')
     shared.addText(part, paths.sleevecap, points.backNotch, 'Back Armhole')
 
@@ -324,7 +338,15 @@ export const sleeve = {
       points.shoulderNotch = paths.sleevecap.shiftAlong(
         store.get('library.sleeve.frontArmholeLength') * stretch
       )
-      snippets.shoulderNotch = new Snippet('notch', points.shoulderNotch)
+      const { notch: shoulderNotch, lineFromNotch: shoulderNotchLine } = macro('addNotch', {
+        point: points.shoulderNotch,
+        path: paths.sleevecap,
+        sa,
+        autoAdd: false,
+        props: part.shorthand(),
+      })
+      snippets.shoulderNotch = shoulderNotch
+      paths.shoulderNotchLine = shoulderNotchLine
       shared.addText(part, paths.sleevecap, points.shoulderNotch, 'Shoulder seam')
     }
 
