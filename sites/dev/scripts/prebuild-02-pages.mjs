@@ -53,13 +53,7 @@ const parseMdxOnDisk = async () => {
     // We add the date so we can sort by date
     all.frontmatter[urlPath] = data.data
     all.pages[Component] = file
-    all.routes[urlPath] = `<Route path="${urlPath}" element={(
-          <PageWrapper title={\`${data.data.title}\`}>
-            <MdxWrapper prose={true}>
-              <${Component} />
-            </MdxWrapper>
-          </PageWrapper>
-        )} />`
+    all.routes[urlPath] = `<Route path="${urlPath}" element={<${Component} />} />`
     // Check for jargon entries
     if (data.data.jargon) all.jargon[file] = { filePath, urlPath, frontmatter: data.data }
     // Check for terminology entries

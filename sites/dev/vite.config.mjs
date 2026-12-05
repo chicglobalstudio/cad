@@ -19,6 +19,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkSmartypants from 'remark-smartypants'
 import { remarkHeadingId } from 'remark-custom-heading-id'
+import { remarkMdxToc } from './src/remark-mdx-toc.mjs'
 
 // Rehype plugins
 import rehypeMdxImportMedia from 'rehype-mdx-import-media'
@@ -68,6 +69,7 @@ const config = {
           remarkGfm,
           remarkSmartypants,
           remarkHeadingId,
+          remarkMdxToc,
         ],
         rehypePlugins: [
           rehypeMdxImportMedia,

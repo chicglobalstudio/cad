@@ -1,5 +1,5 @@
 import fs from 'fs'
-import { header } from './prebuild-01-pages.mjs'
+import { header } from './prebuild-02-pages.mjs'
 import { mdxTree } from '../prebuild/sitetree-mdx.mjs'
 
 function generatePrerenderList() {

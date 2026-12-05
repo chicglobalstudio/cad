@@ -44,10 +44,24 @@ const PageLoading = () => (
   </div>
 )
 
+const tags = {}
+
 /*
  * Helper to lazy-load page components
  */
-const page = (loader) => lazy(loader)
+const page = (loader) => lazy(async () => {
+  const { default: Content, toc = [], frontmatter = {} } = await loader()
+
+  return {
+    default: (props) => (
+      <PageWrapper toc={toc} frontmatter={frontmatter} {...props}>
+        <MdxWrapper toc={toc} frontmatter={frontmatter} {...props}>
+          <Content toc={toc} frontmatter={frontmatter} {...props}/>
+        </MdxWrapper>
+      </PageWrapper>
+    )
+  }
+})
 
 // Auto-generated Imports
 `

@@ -11,6 +11,7 @@ import { Pre } from './pre.jsx'
 import { Details } from './details.jsx'
 import { SubPages } from './subpages.jsx'
 import { Example } from './example.jsx'
+import { SearchIcon } from '@freesewing/react/components/Icon'
 
 /**
  * The MDX components map — passed to MDXProvider
@@ -33,6 +34,15 @@ export const mdxComponents = {
   // Use client-side links
   a: (props) => <Link {...props}>{props.children}</Link>,
   // FreeSewing custom MDX components
+  ConsoleButton: ({ data }) => (
+    <button
+      className="hidden md:flex btn btn-secondary flex-row gap-2"
+      onClick={() => console.log(data)}
+    >
+      <SearchIcon /> Show in browser console
+    </button>
+  ),
+
   Example,
   Legend,
   Popout,

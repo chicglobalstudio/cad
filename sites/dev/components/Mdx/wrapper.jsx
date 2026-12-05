@@ -6,7 +6,8 @@ import { useEffect } from 'react'
 import { MDXProvider as MdxProvider, useMDXComponents } from '@mdx-js/react'
 
 // Export the Mdx wrapper
-export const MdxWrapper = ({ children, prose = true }) => {
+export const MdxWrapper = ({ children, prose = true, toc, frontmatter }) => {
+  console.log({ toc, frontmatter })
   // Avoid calling window in SSR static render
   const hash = typeof window === 'undefined' ? '' : window.location.hash
 

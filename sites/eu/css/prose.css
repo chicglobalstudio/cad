@@ -20,7 +20,7 @@ h2.prose {
 
 .prose h3,
 h3.prose {
-  @apply text-2xl pt-3 pb-2 font-extrabold tracking-tight m-0 lg:text-3xl;
+  @apply text-2xl pt-3 pb-2 font-bold tracking-tight m-0 lg:text-3xl;
 }
 
 .prose h4,
