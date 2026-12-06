@@ -10,20 +10,40 @@ import { usePath } from 'hooks/usePath'
 // Components
 import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
-import { RightIcon, NarrowIcon, UpIcon, WideIcon } from '@freesewing/react/components/Icon'
+import { RightIcon, CloseIcon, NarrowIcon, UpIcon, WideIcon } from '@freesewing/react/components/Icon'
 import { Breadcrumbs } from 'components/Navigation'
 import { Header } from './header.jsx'
 import { Footer } from './footer.jsx'
+import { Link } from 'components/Link'
+import { Icon as IconByName } from 'components/Mdx/icon.jsx'
 
-const DesktopToc = ({ toc }) =>
-  toc && toc.length > 1 ? (
-    <div className="hidden lg:block float-right border border-base-content/20 p-0 rounded-lg shadow sticky top-8 bg-base-100 z-2 ml-4 mb-4 w-full max-w-xs">
-      <div className="prose font-bold bg-base-content/10 rounded-t-lg p-2 px-4">On this page</div>
+const PageTags = ({ tags  }) => tags && tags.length > 0
+  ? (
+    <div className="mb-2">
+      {tags.map(tag => <Link key={tag} href={`/tags/${tag}`} className="badge badge-sm hover:badge-secondary badge-primary font-bold text-primary-content">{tag}</Link>)}
+    </div>
+  )
+ : null
+
+const DesktopToc = ({ toc }) => {
+  const [hide, setHide] = useState(false)
+
+  if (!toc || toc.length < 2 || hide) return null
+
+  return (
+    <div className="hidden lg:block float-right border border-base-content/20 p-0 rounded-lg shadow 2xl:sticky 2xl:top-8 bg-base-100 z-2 ml-4 mb-4 w-full max-w-xs">
+      <div className="prose font-bold bg-base-content/10 rounded-t-lg p-2 px-4 flex flex-row items-center justify-between">
+        <span>On this page</span>
+        <button className="btn btn-xs btn-ghost" onClick={() => setHide(!hide)} title="Hide table of contents">
+          <CloseIcon className="w-5 hj5" stroke={3}/>
+        </button>
+      </div>
       <div className="max-w-sm p-4 pl-2 pr-4">
         <InnerToc toc={toc} />
       </div>
     </div>
-  ) : null
+  )
+}
 
 const MobileToc = ({ toc }) =>
   toc && toc.length > 1 ? (
@@ -62,6 +82,7 @@ export const ContentWrapper = ({
   wide = false,
   children = null,
   frontmatter = {},
+  title = false, // Used by JSX pages
   toc = [],
   ...extraProps
 }) => {
@@ -71,7 +92,7 @@ export const ContentWrapper = ({
   return (
     <div className="px-4 pb-4 xl:px-8 w-full">
       <div className={`flex flex-row items-start justify-between ${wClass}`}>
-        <Breadcrumbs title={frontmatter.title} {...extraProps} />
+        <Breadcrumbs title={frontmatter.title || title} {...extraProps} />
         <button
           className="btn btn-ghost btn-sm hidden xl:block"
           onClick={() => setShowWide(!showWide)}
@@ -81,16 +102,25 @@ export const ContentWrapper = ({
         </button>
       </div>
       <h1 className={`prose flex justify-between ${wClass}`}>
-        {frontmatter.title}
+        {frontmatter.title || title}
         <div className="hidden xl:block">
-          {typeof Icon === 'function' ? <Icon className="w-16 h-16" /> : Icon}
+          <PageIcon icon={frontmatter.icon} Icon={Icon} />
         </div>
       </h1>
+      <PageTags tags={frontmatter.tags} />
       <MobileToc toc={toc} />
       <DesktopToc toc={toc} />
       <div className={wClass}>{children}</div>
     </div>
   )
+}
+
+const PageIcon = ({ Icon, icon }) => {
+  if (typeof Icon === 'function') return <Icon className="w-16 h-16" />
+  if (Icon) return Icon
+  if (icon) return <IconByName name={icon} className="w-16 h-16" />
+
+  return null
 }
 
 /*
@@ -107,7 +137,6 @@ export const PageWrapper = ({
   toc = [],
   ...props
 }) => {
-  console.log({ props, frontmatter, toc })
   /*
    * Contexts that are provided to all pages
    * - Modal: Simple access to modal window

@@ -7,18 +7,14 @@ draft method. The constructor for points is available in the `Point` key. You
 can destructure them for easy access.
 
 <Example caption="An example of adding a point" tutorial>
-```design/src/part.mjs
-function draftPart = ({ 
-  // highlight-start
+```js {2-3, 7} showLineNumbers
+function draftPart = ({
   Point,
   points,
-  // highlight-end
-  part 
+  part
 }) {
 
-// highlight-start
 points.demo = new Point(0,0).addText('hi')
-// highlight-end
 
 return part
 }

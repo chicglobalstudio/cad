@@ -123,6 +123,24 @@ export const Jargon = ({ term }) => {
   )
 }
 
+const writeTags = (frontmatter) => {
+  const tags = {}
+  for (const [slug, data] of Object.entries(frontmatter)) {
+    if (data.tags && Array.isArray(data.tags)) {
+      for (const Tag of data.tags) {
+        const tag = Tag.toLowerCase().replaceAll(' ', '-')
+        if (typeof tags[tag] === 'undefined') tags[tag] = {}
+        tags[tag][slug] = data.title
+      }
+    }
+  }
+
+  fs.writeFileSync(
+    `./prebuild/tags.mjs`,
+    header + '\n' + `export const tags = ${JSON.stringify(tags)}`
+  )
+}
+
 async function prebuild() {
   // Load data
   const { pages, routes, frontmatter, jargon, terminology } = await parseMdxOnDisk()
@@ -132,6 +150,9 @@ async function prebuild() {
 
   // Write frontmatter to disk
   writeMdxFrontmatter(frontmatter)
+
+  // Write tags to disk
+  writeTags(frontmatter)
 
   // Write jargon & terminology to disk
   await ensureKeywordImports('jargon', jargon)

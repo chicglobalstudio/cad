@@ -21,7 +21,7 @@ in `design/from-scratch`.
 
 Our part lives in `design/from-scratch/src/bib.mjs`, and it currently looks like this:
 
-```src/bib.mjs
+```js title="src/bib.mjs"
 function draftBib({ part }) {
   return part
 }
@@ -54,7 +54,7 @@ to create other designs.
 
 ### The part name
 
-```src/bib.mjs
+```js title="src/bib.mjs"
   name: 'fromscratch.bib',
 ```
 
@@ -70,7 +70,7 @@ This avoids naming conflicts when mixing parts from various designs to create a 
 
 ### The part's draft method
 
-```src/bib.mjs
+```js title="src/bib.mjs"
   draft: draftBib,
 ```
 

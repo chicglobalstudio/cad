@@ -18,7 +18,7 @@ So your snippet should be SVG content that can be referenced with a single ID.
 That ID will also be the name of the snippet. Let's say we want to add `smiley`
 then we would create it like this:
 
-```mjs
+```js
 const smiley = `
 <g id="smiley">
   <circle cx="-4" cy="4" r="1" style="fill: var(--pattern-mark)"></circle>
@@ -56,7 +56,7 @@ Make sure to explicitly close the tag in your defs:
 In your part config, we are going to add an ad-hoc plugin to our `plugins` key
 and load the snippet into the defs section of our SVG document:
 
-```mjs
+```js
   plugins: [{
     name: 'smiley-snippet-plugin',
     version: '1.0.0',
@@ -98,7 +98,7 @@ have to make a few small changes.
 First, adapt the defs definition and make it a method that accepts the current scale as a parameter.
 We then simply apply a transform and scale the snippet accordingly:
 
-```mjs
+```js
 const smiley = (scale) => `
 <g id="smiley" transform="scale(${scale})">
   <circle cx="-4" cy="4" r="1" style="fill: var(--pattern-mark)"></circle>
@@ -110,7 +110,7 @@ const smiley = (scale) => `
 
 Then adapt the lifecycle hook method to load the def by calling the method and passing the current scale:
 
-```mjs
+```js
   plugins: [{
     name: 'smiley-snippet-plugin',
     version: '1.0.0',

@@ -5,11 +5,9 @@ title: Accessing measurements
 [Measurements](/reference/measurements) are available on the `measurements` key of from the object passed
 to your part's draft method. You can destructure them for easy access.
 
-```design/src/part.mjs
+```js {2} showLineNumbers
 function draftPart = ({
-  // highlight-start
   measurements,
-  // highlight-end
   part
 }) {
 

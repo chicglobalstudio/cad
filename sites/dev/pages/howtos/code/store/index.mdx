@@ -12,16 +12,12 @@ via _destructuring_ in your part's draft method.
 
 Setting a value in one part:
 
-```mjs
+```js {2,5} showLineNumbers
 function draftPartA({
-  // highlight-start
   store,
-  // highlight-end
   part,
 }) {
-  // highlight-start
   store.set('hello', 'world')
-  // highlight-end
 
   return part()
 }
@@ -29,17 +25,13 @@ function draftPartA({
 
 Reading a value in another part:
 
-```mjs
+```js {2,5-6} showLineNumbers
 function draftPartB({
-  // highlight-start
   store,
-  // highlight-end
   part,
 }) {
-  // highlight-start
   const value = store.get('hello')
   // value now contains 'world'
-  // highlight-end
 
   return part()
 }

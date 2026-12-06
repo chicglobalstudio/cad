@@ -4,13 +4,17 @@ import mdxRoutes from '../prebuild/mdx-routes.json' with { type: 'json' }
 // Non-dynamic pages/routes
 const pages = [
   `// Home & misc pages`,
-  `const HomePage = page(() => import('pages/index.jsx'))`,
-  `const SitemapPage = page(() => import('pages/sitemap.jsx'))`,
+  `const HomePage = page(() => import('pages/index.jsx'), { jsx: true })`,
+  `const SitemapPage = page(() => import('pages/sitemap.jsx'), { jsx: true })`,
+  `const TagsPage = page(() => import('pages/tags.jsx'), { jsx: true })`,
+  `const TagPage = page(() => import('pages/_tag.jsx'), { jsx: true })`,
 ]
 const routes = [
   `{/* Home page */}`,
   `<Route path="/" element={<HomePage />} />`,
   `<Route path="/sitemap" element={<SitemapPage />} />`,
+  `<Route path="/tags" element={<TagsPage />} />`,
+  `<Route path="/tags/:tag" element={<TagPage />} />`,
 ]
 
 const routesTemplate = `/*
@@ -44,22 +48,22 @@ const PageLoading = () => (
   </div>
 )
 
-const tags = {}
-
 /*
  * Helper to lazy-load page components
  */
-const page = (loader) => lazy(async () => {
+const page = (loader, opts={}) => lazy(async () => {
   const { default: Content, toc = [], frontmatter = {} } = await loader()
 
   return {
-    default: (props) => (
-      <PageWrapper toc={toc} frontmatter={frontmatter} {...props}>
-        <MdxWrapper toc={toc} frontmatter={frontmatter} {...props}>
-          <Content toc={toc} frontmatter={frontmatter} {...props}/>
-        </MdxWrapper>
-      </PageWrapper>
-    )
+    default: (props) => opts.jsx
+      ? <Content toc={toc} frontmatter={frontmatter} {...props}/>
+      : (
+        <PageWrapper toc={toc} frontmatter={frontmatter} {...props}>
+          <MdxWrapper toc={toc} frontmatter={frontmatter} {...props}>
+            <Content toc={toc} frontmatter={frontmatter} {...props}/>
+          </MdxWrapper>
+        </PageWrapper>
+      )
   }
 })
 

@@ -9,7 +9,7 @@ Still, if you want a circle, you can draw one by calling
 [`Point.addCircle()`](/reference/api/point/addcircle):
 
 <Example caption="An example of adding a path" tutorial>
-```design/src/part.mjs
+```js {10-13} showLineNumbers
 function draftPart = ({
   Point,
   points,
@@ -19,12 +19,10 @@ function draftPart = ({
 }) {
 
 points.anchor = new Point(0,0)
-// highlight-start
 .addCircle(5, 'lining dotted')
 .addCircle(10, 'note dashed ')
 .addCircle(15, 'facing lashed')
 .addCircle(20, 'interfacing')
-// highlight-end
 
 // Prevent clipping
 paths.demo = new Path()

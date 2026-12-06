@@ -5,20 +5,20 @@ title: Hide or remove paths from an inherited part
 To hide paths from an inherited part, iterate over the `paths` object
 and call `Path.hide()` on all entries:
 
-```mjs
+```js
 for (const i in paths) paths[i].hide()
 ```
 
 To outright remove the paths all together, delete them:
 
-```mjs
+```js
 for (const i in paths) delete paths[i]
 ```
 
 :::warning
 Do **not** replace the `path` object:
 
-```mjs
+```js
 paths = {}
 ```
 

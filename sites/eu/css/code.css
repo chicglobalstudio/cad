@@ -214,21 +214,21 @@ code.hljs > span.numbered-code-line::before {
 }
 
 /* Highlighted lines in the code */
+div.code-block-code > pre > code.hljs > span,
 code.hljs > span {
   border-left: 4px var(--code-background-color);
+  border-radius: 0;
+  padding: 0;
   padding-left: 0.25rem;
   border-radius: 3px;
 }
+div.code-block-code > pre > code.hljs > span.highlighted-code-line,
 code.hljs > span.highlighted-code-line {
   border-left: 4px solid var(--color-accent);
   padding-left: 0.5rem;
   border-radius: 3px;
   margin-left: -0.5rem;
+  background: color-mix(in oklab, var(--color-accent) 15%, #00000000 85%);
+  padding-right: 0.5rem;
 }
 
-/* Avoid padding in code blocks */
-div.code-block-code > pre > code.hljs > span {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-}

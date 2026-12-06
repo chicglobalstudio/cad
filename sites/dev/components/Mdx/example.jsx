@@ -122,9 +122,7 @@ export const Example = ({
   tabNames.push('Preview')
   if (children) {
     const codeTab = (
-      <Tab>
-        <Highlight language="js">{children}</Highlight>
-      </Tab>
+      <Tab>{children}</Tab>
     )
     if (tutorial && !previewFirst) {
       tabs.unshift(codeTab)

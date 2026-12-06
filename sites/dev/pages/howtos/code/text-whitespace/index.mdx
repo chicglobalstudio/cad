@@ -15,30 +15,24 @@ When doing so, keep in mind that single-quoted strings in JavaScript
 will **not** pick up line breaks.
 
 <Example caption="An example of whitespace in text">
-```design/src/part.mjs
-function draftPart = ({ 
+```js {9,11,13-17} showLineNumbers
+function draftPart = ({
   Point,
   points,
   Path,
   paths,
-  part 
+  part
 }) {
   points.demo1 = new Point(10,20)
-  // highlight-start
     .addText('this\nwill\nwork')
-  // highlight-end
   points.demo2 = new Point(40,20)
-  // highlight-start
     .addText("this\nwill\nalso\nwork")
-  // highlight-end
   points.demo3 = new Point(70,20)
-  // highlight-start
     .addText(`And
   this
   will
   also
   work`).attr('data-text-lineheight', 7)
-  // highlight-end
 
 // Prevent clipping
 paths.diag = new Path()
@@ -63,10 +57,8 @@ Both in HTML and SVG they will get collapsed into a single space.
 
 To get around that, use `&#160;` for space.
 
-```mjs
+```js {2} showLineNumbers
  points.demo = new Point(0, 0)
-  // highlight-start
   .addText('far &#160;&#160;&#160;&#160; apart')
-  // highlight-end
 }
 ````

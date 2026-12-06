@@ -12,6 +12,7 @@ import { Details } from './details.jsx'
 import { SubPages } from './subpages.jsx'
 import { Example } from './example.jsx'
 import { SearchIcon } from '@freesewing/react/components/Icon'
+import { Icon } from './icon.jsx'
 
 /**
  * The MDX components map — passed to MDXProvider
@@ -42,7 +43,7 @@ export const mdxComponents = {
       <SearchIcon /> Show in browser console
     </button>
   ),
-
+  Icon,
   Example,
   Legend,
   Popout,

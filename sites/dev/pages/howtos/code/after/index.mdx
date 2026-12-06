@@ -16,16 +16,12 @@ Part dependencies are configured with [the `after`
 keyword](/reference/api/part/config/dependencies#after). Let's look at an
 example:
 
-```js
-// highlight-start
+```js {1,5} showLineNumbers
 import { otherPart } from './otherpart.mjs'
-// highlight-end
 
 export const myPart = {
   name: 'example.myPart',
-  // highlight-start
   after: otherPart,
-  // highlight-end
   draft: function ({ part }) {
     // Design part here
     return part

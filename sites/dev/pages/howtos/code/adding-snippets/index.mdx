@@ -7,23 +7,19 @@ draft method. The constructor for snippets is available in the `Snippets` key. Y
 destructure them for easy access.
 
 <Example caption="An example of adding a snippet" tutorial>
-```design/src/part.mjs
-function draftPart = ({ 
+```js {5-6,10-12} showLineNumbers
+function draftPart = ({
   Point,
   Path,
   paths,
-  // highlight-start
-  Snippet, 
+  Snippet,
   snippets,
-  // highlight-end
-  part 
+  part
 }) {
 
-// highlight-start
 snippets.logo = new Snippet('logo', new Point(50,50))
 .attr('data-scale', 0.5)
 .attr('data-rotate', 180)
-// highlight-end
 
 // prevent clipping
 paths.demo = new Path()

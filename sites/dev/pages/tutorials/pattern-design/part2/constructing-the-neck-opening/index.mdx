@@ -15,16 +15,14 @@ We'll be adding some points to our pattern to do just that. But we want to have
 access to our measurements and options to do so. For this, we first destructure
 `measurements` and `options` so we can access them:
 
-```design/src/bib.mjs
+```js title="design/src/bib.mjs" {6-7} showLineNumbers
 function draftBib({
   Path,
   Point,
   paths,
   points,
-// highlight-start
   measurements,
   options,
-// highlight-end
   part,
 }) {
 
@@ -39,7 +37,7 @@ Great. Now let's get to work.
 Let's add some points, and use them to draw our first curve:
 
 <Example tutorial caption="Our very first path forms a quarter of our neck opening">
-```design/src/bib.mjs
+```js title="design/src/bib.mjs" {11-35} showLineNumbers
 function draftBib({
   Path,
   Point,
@@ -50,37 +48,31 @@ function draftBib({
   part,
 }) {
 
-// highlight-start
-/\*
-
-- Construct the quarter neck opening
-  \*/
+  // Construct the quarter neck opening
   points.right = new Point(
-  measurements.head / 10,
-  0
+    measurements.head / 10,
+    0
   )
   points.bottom = new Point(
-  0,
-  measurements.head / 12
+    0,
+    measurements.head / 12
+  )
+  points.rightCp1 = points.right.shift(
+    90,
+    points.bottom.dy(points.right) / 2
+  )
+  points.bottomCp2 = points.bottom.shift(
+    0,
+    points.bottom.dx(points.right) / 2
   )
 
-points.rightCp1 = points.right.shift(
-90,
-points.bottom.dy(points.right) / 2
-)
-points.bottomCp2 = points.bottom.shift(
-0,
-points.bottom.dx(points.right) / 2
-)
-
-paths.quarterNeck = new Path()
-.move(points.right)
-.curve(
-points.rightCp1,
-points.bottomCp2,
-points.bottom
-)
-// highlight-end
+  paths.quarterNeck = new Path()
+    .move(points.right)
+    .curve(
+      points.rightCp1,
+      points.bottomCp2,
+      points.bottom
+  )
 
 return part
 }
