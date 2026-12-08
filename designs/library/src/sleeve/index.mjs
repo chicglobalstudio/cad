@@ -34,7 +34,7 @@ function draftSleevecap(part, run) {
       90,
       options.sleevecapTopFactorY *
         (measurements.biceps *
-          (1 + (options.bicepsEase || 0.15)) * // Option from block, defaults to 0.15 if not set
+          (1 + (options.bicepsEase ?? 0.15)) * // Option from block, defaults to 0.15 if not set
           options.armholeDepthFactor *
           store.pget('__sleevecapFactor'))
     )
@@ -59,7 +59,7 @@ function draftSleevecap(part, run) {
 
   // Left and right biceps points, limit impact of sleevecapFactor to 25%
   // Note that options.bicepsEase is from a block, we default to 0.15 if it is not set
-  let halfWidth = (measurements.biceps * (1 + (options.bicepsEase || 0.15))) / 2
+  let halfWidth = (measurements.biceps * (1 + (options.bicepsEase ?? 0.15))) / 2
   points.bicepsLeft = points.centerBiceps.shift(
     180,
     halfWidth * options.sleeveWidthGuarantee +
@@ -94,7 +94,7 @@ function draftSleevecap(part, run) {
   points.capQ3Base = points.backPitch.shiftFractionTowards(points.centerCap, 0.5)
   points.capQ4Base = points.backPitch.shiftFractionTowards(points.bicepsLeft, 0.5)
   // Offset points
-  let baseOffset = measurements.biceps * (1 + (options.bicepsEase || 0.15))
+  let baseOffset = measurements.biceps * (1 + (options.bicepsEase ?? 0.15))
   points.capQ1 = points.capQ1Base.shift(
     points.bicepsRight.angle(points.frontPitch) + 90,
     baseOffset * options.sleevecapQ1Offset
