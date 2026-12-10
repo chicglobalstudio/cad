@@ -12,15 +12,13 @@ When adding seam allowance to a pattern, there are 3 things that come into play:
 Let's whip up a quick example for a moment to clarify how we will handle this:
 
 <Example settings="sa: 10"caption="Some straight lines and some curves">
-```design/src/bib.mjs
+```js title="design/src/bib.mjs" {6,26} showLineNumbers
 function draftBib({
   Path,
   Point,
   paths,
   points,
-  // highlight-start
   sa,
-  // highlight-end
   part,
 }) {
 
@@ -40,9 +38,7 @@ paths.shape = new Path()
 .close()
 .addClass('fabric')
 
-// highlight-start
 if (sa) paths.sa = paths.shape.offset(sa).addClass('fabric sa')
-// highlight-end
 
 return part
 }
@@ -60,7 +56,7 @@ To add seam allowance to our path, we just `offset` it by `sa` and add
 some classes to it to style it. But, crucially, only if the user wants
 seam allowance:
 
-```mjs
+```js
 if (sa) paths.sa = paths.shape
   .offset(sa)
   .addClass('fabric sa')

@@ -1,3 +1,5 @@
+// Dependencies
+import { orderBy } from '@freesewing/utils'
 // Context
 import { ModalContext } from '@freesewing/react/context/Modal'
 // Hooks
@@ -28,7 +30,7 @@ const navClasses = [
  * @returns {JSX.Element}
  */
 export const MainDesktopMenu = ({ tree }) =>
-  Object.entries(tree).map(([path, page]) => <MainMenuTopLevelItem page={page} key={path} />)
+  orderBy(tree, 'order').map((page) => <MainMenuTopLevelItem page={page} key={page.path} />)
 
 /**
  * This is the MainMobileMenu component that renders the main navigation menu on mobile
@@ -58,11 +60,6 @@ export const MainMobileMenu = ({ tree }) => {
         </Link>
       </div>
       <SiteTreeNav mainMenu altTree={tree} />
-      <div className="flex flex-col items-start p-0 mt-4 gap-1 mb-8">
-        <Link className="btn btn-primary btn-outline w-full" href="/account">
-          Your Account
-        </Link>
-      </div>
     </div>
   )
 }

@@ -8,7 +8,7 @@ going to make sure it is. Here's how we'll make sure the neck opening is _just
 right_:
 
 <Example tutorial caption="It might look the same as before, but now it's just right">
-```design/src/bib.mjs
+```js title="design/src/bib.mjs" {12-15,17,22,34-37} showLineNumbers
 function draftBib({
   Path,
   Point,
@@ -19,52 +19,35 @@ function draftBib({
   part,
 }) {
 
-/\*
+// Construct the quarter neck opening
+let tweak = 1
+let target = (measurements.head _ options.neckRatio) /4
+let delta
+do {
+points.right = new Point(
+tweak _ measurements.head / 10,
+0
+)
+points.bottom = new Point(
+0,
+tweak \_ measurements.head / 12
+)
+points.rightCp1 = points.right.shift(90, points.bottom.dy(points.right) / 2)
+points.bottomCp2 = points.bottom.shift(0, points.bottom.dx(points.right) / 2)
+paths.quarterNeck = new Path()
+.move(points.right)
+.curve(
+points.rightCp1,
+points.bottomCp2,
+points.bottom
+)
 
-- Construct the quarter neck opening
-  _/
-  // highlight-start
-  let tweak = 1
-  let target = (measurements.head _ options.neckRatio) /4
-  let delta
-  do {
-  // highlight-end
-  points.right = new Point(
-  // highlight-start
-  tweak _ measurements.head / 10,
-  // highlight-end
-  0
-  )
-  points.bottom = new Point(
-  0,
-  // highlight-start
-  tweak _ measurements.head / 12
-  // highlight-end
-  )
+    delta = paths.quarterNeck.length() - target
+    if (delta > 0) tweak = tweak _ 0.99
+    else tweak = tweak _ 1.02
 
-    points.rightCp1 = points.right.shift(
-      90,
-      points.bottom.dy(points.right) / 2
-    )
-    points.bottomCp2 = points.bottom.shift(
-      0,
-      points.bottom.dx(points.right) / 2
-    )
-
-    paths.quarterNeck = new Path()
-      .move(points.right)
-      .curve(
-        points.rightCp1,
-        points.bottomCp2,
-        points.bottom
-      )
-
-// highlight-start
-delta = paths.quarterNeck.length() - target
-if (delta > 0) tweak = tweak _ 0.99
-else tweak = tweak _ 1.02
 } while (Math.abs(delta) > 1)
-// highlight-end
+
 return part
 }
 

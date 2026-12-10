@@ -50,8 +50,13 @@ const parseMdxOnDisk = async () => {
         .map((chunk) => capitalize(chunk))
         .join('')
     )
-    // We add the date so we can sort by date
-    all.frontmatter[urlPath] = data.data
+    // We add the order key so we can sort by taking sidebar_position into account
+    all.frontmatter[urlPath] = {
+      ...data.data,
+      order:
+        `${data.data.sidebar_position || ''}${data.data.sidebar_label || data.data.title}`.toLowerCase(),
+    }
+    delete all.frontmatter[urlPath].sidebar_position
     all.pages[Component] = file
     all.routes[urlPath] = `<Route path="${urlPath}" element={<${Component} />} />`
     // Check for jargon entries
@@ -71,9 +76,9 @@ function writeMdxFrontmatter(frontmatter) {
   for (const [path, data] of Object.entries(frontmatter)) {
     tree[path] = data.menuTitle || data.title
   }
-  const content = [header, `export const mdxTree = ${JSON.stringify(tree)}`, '']
+  const content = [header, `export const mdxTree = ${JSON.stringify(tree, null, 2)}`, '']
   fs.promises.writeFile(`./prebuild/sitetree-mdx.mjs`, content.join('\n'))
-  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter))
+  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter, null, 2))
 }
 
 /*

@@ -7,6 +7,7 @@ import { RightIcon, LeftIcon } from '@freesewing/react/components/Icon'
 import { MainDesktopMenu } from 'components/Navigation'
 
 export const Sidebar = ({ page, role }) => {
+  console.log(siteTree)
   const [dense, setDense] = useState(false)
 
   return (

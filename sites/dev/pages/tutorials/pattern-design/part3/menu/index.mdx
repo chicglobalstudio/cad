@@ -15,7 +15,7 @@ how your pattern options magically end up in the development environment under
 To make this happen, we add extra information to the options configuration.
 You can add anything you want, here is a made-up example:
 
-```mjs
+```js
 options: {
   shipWith: {
     dflt: 'pickUp',
@@ -55,7 +55,7 @@ menu.
 
 If the `menu` property of your option holds a function, that function will be called with the following signature:
 
-```mjs
+```js
 function(
   settings, // The settings provided by the user
   mergedOptions, // The user-provided options merged with the defaults
@@ -66,6 +66,4 @@ function(
 
 This is typically used to hide options conditionally.
 
-:::note [FIXME]
-Include example
-:::
+<Popout type="fixme">Include example</Popout>

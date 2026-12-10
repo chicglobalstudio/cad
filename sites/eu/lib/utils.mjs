@@ -11,13 +11,13 @@ export function capitalize(string) {
 /**
  * Build a tree from the site structure
  *
- * @param {object} structure - The (flat) site structure object
+ * @param {object} structure - The site frontmatter object
  * @return {object} tree - The hierarchical site structure object
  */
-export function buildTree(structure) {
+export function buildTree(frontmatter) {
   const root = { children: {} }
 
-  for (const path of Object.keys(structure).sort()) {
+  for (const path of Object.keys(frontmatter).sort()) {
     const parts = path.split('/').filter(Boolean)
     let node = root
     let currentPath = ''
@@ -27,7 +27,11 @@ export function buildTree(structure) {
       if (!node.children[part]) {
         node.children[part] = {
           section: parts[0],
-          title: structure[currentPath] || 'FIXME: No title for ' + currentPath,
+          title:
+            frontmatter[currentPath].sidebar_label ||
+            frontmatter[currentPath].title ||
+            'FIXME: No title for ' + currentPath,
+          order: frontmatter[currentPath].order,
           path,
           id: part,
           children: {},
