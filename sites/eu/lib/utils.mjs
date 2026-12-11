@@ -34,7 +34,7 @@ export function buildTree(frontmatter) {
         node.children[part] = {
           section: parts[0],
           title:
-            frontmatter[currentPath].sidebar_label ||
+            frontmatter[currentPath]?.sidebar_label ||
             frontmatter[currentPath].title ||
             'FIXME: No title for ' + currentPath,
           order: frontmatter[currentPath].order,
@@ -89,7 +89,7 @@ export const getBreadcrumbsAndTitle = (path, frontmatter = {}) => {
     if (frontmatter[href]) {
       crumbs.push({
         href,
-        label: frontmatter[href].sidebar_label || frontmatter[href].title,
+        label: frontmatter[href]?.sidebar_label || frontmatter[href].title,
       })
     }
   }

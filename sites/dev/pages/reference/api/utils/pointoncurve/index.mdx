@@ -31,18 +31,18 @@ bool utils.pointOnCurve(
   const scatter = []
   for (let i = 1; i < 19; i++) {
     for (let j = 1; j < 14; j++) {
-      scatter.push(new Point(i _ 10, j _ 10))
+      scatter.push(new Point(i * 10, j * 10))
     }
   }
   let snippet
   for (let point of scatter) {
     if (
-    utils.pointOnCurve(
-    points.start,
-    points.cp1,
-    points.cp2,
-    points.end,
-    point
+      utils.pointOnCurve(
+        points.start,
+        points.cp1,
+        points.cp2,
+        points.end,
+        point
     )
     ) {
       snippet = "notch"

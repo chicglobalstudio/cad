@@ -10,7 +10,7 @@ import { Link } from 'components/Link'
 export const Breadcrumbs = (props) => {
   const { path } = usePath()
   const crumbs = getBreadcrumbsAndTitle(path, frontmatter)
-  const title = frontmatter[path].sidebar_label || frontmatter[path].title || 'FreeSewing'
+  const title = frontmatter[path]?.sidebar_label || frontmatter[path]?.title || 'FreeSewing'
 
   return <PkgBreadcrumbs {...{ crumbs, title, Link }} />
 }
