@@ -24,17 +24,17 @@ macro('grainline', {
 ```js
 ({ Point, macro, Path, paths, part }) => {
 
-macro('grainline', {
-from: new Point(0,0),
-to: new Point(100,0),
-})
+  macro('grainline', {
+    from: new Point(0,0),
+    to: new Point(100,0),
+  })
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(-20,-10))
-.move(new Point(110, 0))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(-20,-10))
+    .move(new Point(110, 0))
 
-return part
+  return part
 }
 
 ```
@@ -55,4 +55,3 @@ return part
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
 
-```

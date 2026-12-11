@@ -17,18 +17,17 @@ float point.dx(Point point)
 ```js
 ({ Point, points, Path, paths, units, part }) => {
 
-points.from = new Point(10, 10)
-points.to = new Point(76.6, 10)
+  points.from = new Point(10, 10)
+  points.to = new Point(76.6, 10)
 
-paths.line = new Path()
-.move(points.from)
-.line(points.to)
-.setClass("dotted")
-.setText(units(points.from.dx(points.to)), 'center')
+  paths.line = new Path()
+    .move(points.from)
+    .line(points.to)
+    .setClass("dotted")
+    .setText(units(points.from.dx(points.to)), 'center')
 
-return part
+  return part
 }
 
 ```
 </Example>
-```

@@ -29,17 +29,17 @@ function draftPart = ({
     .addText("this\nwill\nalso\nwork")
   points.demo3 = new Point(70,20)
     .addText(`And
-  this
-  will
-  also
-  work`).attr('data-text-lineheight', 7)
+      this
+      will
+      also
+      work`).attr('data-text-lineheight', 7)
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(0,10))
-.move(new Point(90, 70))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(0,10))
+    .move(new Point(90, 70))
 
-return part
+  return part
 }
 
 ````
@@ -61,4 +61,3 @@ To get around that, use `&#160;` for space.
  points.demo = new Point(0, 0)
   .addText('far &#160;&#160;&#160;&#160; apart')
 }
-````

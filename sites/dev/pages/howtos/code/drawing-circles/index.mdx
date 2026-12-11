@@ -18,18 +18,18 @@ function draftPart = ({
   part
 }) {
 
-points.anchor = new Point(0,0)
-.addCircle(5, 'lining dotted')
-.addCircle(10, 'note dashed ')
-.addCircle(15, 'facing lashed')
-.addCircle(20, 'interfacing')
+  points.anchor = new Point(0,0)
+    .addCircle(5, 'lining dotted')
+    .addCircle(10, 'note dashed ')
+    .addCircle(15, 'facing lashed')
+    .addCircle(20, 'interfacing')
 
-// Prevent clipping
-paths.demo = new Path()
-.move(new Point(-20,-20))
-.move(new Point(20,20))
+  // Prevent clipping
+  paths.demo = new Path()
+    .move(new Point(-20,-20))
+    .move(new Point(20,20))
 
-return part
+  return part
 }
 
 ````

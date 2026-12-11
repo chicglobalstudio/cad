@@ -19,22 +19,22 @@ This method is chainable as it returns the `Point` object
 
 <Example caption="An example of the Point.clone() method">
 ```js
-({ Point, points, Path, paths, Snippet, snippets, part }) => {
+  ({ Point, points, Path, paths, Snippet, snippets, part }) => {
 
-points.A = new Point(25, 25)
-.setText("Point A", "text-xl")
-.attr("data-text-fill-opacity", "0.5")
-points.B = points.A.clone().setText("Point B")
+  points.A = new Point(25, 25)
+    .setText("Point A", "text-xl")
+    .attr("data-text-fill-opacity", "0.5")
+  points.B = points.A.clone().setText("Point B")
 
-snippets.x = new Snippet("notch", points.A)
+  snippets.x = new Snippet("notch", points.A)
 
-// Avoid the text getting cropped
-paths.hidden = new Path()
-.move(new Point(20,10))
-.move(new Point(75,30))
-.addClass('hidden')
+  // Avoid the text getting cropped
+  paths.hidden = new Path()
+    .move(new Point(20,10))
+    .move(new Point(75,30))
+    .addClass('hidden')
 
-return part
+  return part
 }
 
 ```
@@ -46,4 +46,3 @@ return part
 The [`Point.copy()`](/reference/api/point/copy/) method will only copy the
 point's coordinates, whereas this `Point.clone()` method will also copy its
 attributes.
-```

@@ -28,12 +28,12 @@ macro('banner', {
 ```js
 ({ macro, Point, part }) => {
 
-macro('bartack', {
-anchor: new Point(0,0),
-length: 25
-})
+  macro('bartack', {
+    anchor: new Point(0,0),
+    length: 25
+  })
 
-return part
+  return part
 }
 
 ```
@@ -54,4 +54,3 @@ return part
 ## Notes
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
-```

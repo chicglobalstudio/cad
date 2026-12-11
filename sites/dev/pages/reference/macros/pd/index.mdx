@@ -28,17 +28,17 @@ macro('pd', {
 ```js
 ({ Point, Path, paths, macro, part }) => {
 
-paths.example = new Path()
-.move(new Point(0,0))
-.curve(new Point(20,10), new Point(60,10), new Point(80,0))
+  paths.example = new Path()
+    .move(new Point(0,0))
+    .curve(new Point(20,10), new Point(60,10), new Point(80,0))
 
-macro('pd', {
-path: paths.example,
-d: 15,
-force: true,
-})
+  macro('pd', {
+    path: paths.example,
+    d: 15,
+    force: true,
+  })
 
-return part
+  return part
 }
 
 ```
@@ -60,4 +60,3 @@ return part
 
 This macro takes the `paperless` setting into account and won't output anything when both `paperless` and `force` are `false`.
 
-```

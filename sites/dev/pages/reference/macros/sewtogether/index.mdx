@@ -30,24 +30,24 @@ macro('sewTogether', {
   points.seamM = new Point(30,-10)
   points.seamTR = new Point(60,0)
 
-paths.seam = new Path()
-.move(points.seamTL)
-.line(points.seamM)
-.line(points.seamTR)
-.attr('class', 'fabric')
+  paths.seam = new Path()
+    .move(points.seamTL)
+    .line(points.seamM)
+    .line(points.seamTR)
+    .attr('class', 'fabric')
 
-points.from = new Point(45,-5)
-points.to = new Point(15,-5)
-points.middle = points.seamM.copy()
+  points.from = new Point(45,-5)
+  points.to = new Point(15,-5)
+  points.middle = points.seamM.copy()
 
-macro('sewTogether', {
-from: points.from,
-to: points.to,
-middle: points.middle,
-hinge: true,
-})
+  macro('sewTogether', {
+    from: points.from,
+    to: points.to,
+    middle: points.middle,
+    hinge: true,
+  })
 
-return part
+  return part
 }
 
 ```
@@ -72,4 +72,3 @@ This macro is aware of the `sa` setting. Normally it draws the
 hinge line on the inside of the part (following the counter-clockwise
 standard). When the `sa` is provided it draws the hinge line on the
 outside, up to the `sa` line.
-```

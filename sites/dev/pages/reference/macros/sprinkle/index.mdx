@@ -24,25 +24,25 @@ macro('sprinkle', {
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
 
-points.a = new Point(0,0)
-points.b = new Point(10,5)
-points.c = new Point(20,0)
-points.d = new Point(30,5)
-points.e = new Point(40,0)
-points.f = new Point(50,5)
-points.g = new Point(60,0)
+  points.a = new Point(0,0)
+  points.b = new Point(10,5)
+  points.c = new Point(20,0)
+  points.d = new Point(30,5)
+  points.e = new Point(40,0)
+  points.f = new Point(50,5)
+  points.g = new Point(60,0)
 
-macro('sprinkle', {
-snippet: 'button',
-on: ['a', 'b', 'c', 'd', 'e', 'f', 'g']
-})
+  macro('sprinkle', {
+    snippet: 'button',
+    on: ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+  })
 
-// Prevent clipping
-paths.diag = new Path()
-.move(points.a)
-.move(new Point(points.g.x, points.g.y + 5))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(points.a)
+    .move(new Point(points.g.x, points.g.y + 5))
 
-return part
+  return part
 }
 
 ```
@@ -57,4 +57,3 @@ return part
 | `scale`     | 1       | number           | Scale for the individual Snippets |
 | `rotate`    | 0       | number           | Rotation for the individual Snippets |
 
-```

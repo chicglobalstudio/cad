@@ -28,19 +28,19 @@ macro('vd', {
 ```js
 ({ Point, macro, Path, paths, part }) => {
 
-macro('vd', {
-from: new Point(0,0),
-to: new Point(0,40),
-x:10,
-force: true,
-})
+  macro('vd', {
+    from: new Point(0,0),
+    to: new Point(0,40),
+    x:10,
+    force: true,
+  })
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(-20,0))
-.move(new Point(90,40))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(-20,0))
+    .move(new Point(90,40))
 
-return part
+  return part
 }
 
 ```
@@ -62,4 +62,3 @@ return part
 ## Notes
 
 This macro takes the `paperless` setting into account and won't output anything when both `paperless` and `force` are `false`.
-```

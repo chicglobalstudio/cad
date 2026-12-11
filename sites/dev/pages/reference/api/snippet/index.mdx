@@ -35,14 +35,14 @@ for information about custom Attributes that can be used with Snippets.
 ```js
 ({ Point, Snippet, snippets, Path, paths, part }) => {
 
-snippets.logo = new Snippet('logo', new Point(0,0))
+  snippets.logo = new Snippet('logo', new Point(0,0))
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(-25,-40))
-.move(new Point(25,15))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(-25,-40))
+    .move(new Point(25,15))
 
-return part
+  return part
 }
 
 ```
@@ -53,4 +53,3 @@ return part
 A Snippet object exposes the following methods:
 
 <SubPages />
-```

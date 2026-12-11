@@ -17,16 +17,16 @@ function draftPart = ({
   part
 }) {
 
-snippets.logo = new Snippet('logo', new Point(50,50))
-.attr('data-scale', 0.5)
-.attr('data-rotate', 180)
+  snippets.logo = new Snippet('logo', new Point(50,50))
+    .attr('data-scale', 0.5)
+    .attr('data-rotate', 180)
 
-// prevent clipping
-paths.demo = new Path()
-.move(new Point(0,0))
-.move(new Point(100,100))
+  // prevent clipping
+  paths.demo = new Path()
+    .move(new Point(0,0))
+    .move(new Point(100,100))
 
-return part
+  return part
 }
 
 ```
@@ -46,4 +46,3 @@ You can scale and rotate a snippet by setting the `data-scale` and `data-rotate`
 See [Using attributes](/howtos/code/attributes/) for details on how to set attributes.
 
 :::
-```

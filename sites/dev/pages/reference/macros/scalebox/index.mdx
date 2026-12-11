@@ -30,13 +30,13 @@ macro('scalebox', {
 ```js
 ({ Point, macro, part }) => {
 
-macro('scalebox', {
-at: new Point(0,0),
-title: 'This is the title',
-number: 666,
-})
+  macro('scalebox', {
+    at: new Point(0,0),
+    title: 'This is the title',
+    number: 666,
+  })
 
-return part
+  return part
 }
 
 ```
@@ -59,4 +59,3 @@ return part
 ## Notes
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
-```

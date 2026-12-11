@@ -32,37 +32,37 @@ number|false utils.curveParameterFromPoint(
 ```js
 ({ Point, points, Path, paths, Snippet, snippets, getId, utils, part }) => {
 
-points.start = new Point(10, 10)
-points.cp1 = new Point(90, 30)
-points.cp2 = new Point(10, 40)
-points.end = new Point(90, 60)
+  points.start = new Point(10, 10)
+  points.cp1 = new Point(90, 30)
+  points.cp2 = new Point(10, 40)
+  points.end = new Point(90, 60)
 
-const scatter = []
-for (let i = 1; i < 19; i++) {
-for (let j = 1; j < 14; j++) {
-scatter.push(new Point(i _ 10, j _ 10))
-}
-}
-let snippet
-for (let point of scatter) {
-let t = utils.curveParameterFromPoint(
-points.start,
-points.cp1,
-points.cp2,
-points.end,
-point
-)
-if(t !== false) {
-points[getId()] = point.addText(` ${Math.round(t * 100) / 100}`, 'text-sm')
-snippets[getId()] = new Snippet('notch', point)
-}
-}
-paths.curve = new Path()
-.move(points.start)
-.curve(points.cp1, points.cp2, points.end)
-.addClass("fabric stroke-lg")
+  const scatter = []
+  for (let i = 1; i < 19; i++) {
+    for (let j = 1; j < 14; j++) {
+      scatter.push(new Point(i * 10, j * 10))
+    }
+  }
+  let snippet
+  for (let point of scatter) {
+    let t = utils.curveParameterFromPoint(
+      points.start,
+      points.cp1,
+      points.cp2,
+      points.end,
+      point
+    )
+    if(t !== false) {
+      points[getId()] = point.addText(` ${Math.round(t * 100) / 100}`, 'text-sm')
+      snippets[getId()] = new Snippet('notch', point)
+    }
+  }
+  paths.curve = new Path()
+    .move(points.start)
+    .curve(points.cp1, points.cp2, points.end)
+    .addClass("fabric stroke-lg")
 
-return part
+  return part
 }
 
 ```
@@ -76,4 +76,3 @@ Keep in mind that calculations with Bézier curves are often approximations.
 This method is mostly used as internal building block for methods like
 `utils.pointOnCurve()`, `Path.split()` or `Path.angleAt()` and probably is not very relevant
 for direct usage from pattern code.
-```

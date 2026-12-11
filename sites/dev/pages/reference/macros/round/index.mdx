@@ -27,15 +27,15 @@ macro('round', {
 ```js
 ({ Point, points, macro, part }) => {
 
-macro('round', {
-from: new Point(0, 0),
-to: new Point(100, 40),
-via: new Point(100, 0),
-radius: 30,
-hide: false,
-})
+  macro('round', {
+    from: new Point(0, 0),
+    to: new Point(100, 40),
+    via: new Point(100, 0),
+    radius: 30,
+    hide: false,
+  })
 
-return part
+  return part
 }
 
 ```
@@ -57,4 +57,3 @@ return part
 ## Notes
 
 This macro is only intended for 90 degree corners.
-```

@@ -36,40 +36,40 @@ macro('transform', {
     .move(points.from)
     .curve(points.cp1, points.cp2, points.to)
 
-macro('transform', {
-transform: 'rotate',
-c: points.center,
-angle: 145,
-clone: true,
-paths: ['example'],
-prefix: 'rotate\_',
-})
+  macro('transform', {
+    transform: 'rotate',
+    c: points.center,
+    angle: 145,
+    clone: true,
+    paths: ['example'],
+    prefix: 'rotate\_',
+    })
 
-macro('transform', {
-transform: 'scale',
-clone: true,
-x: 0.6,
-c: points.center,
-paths: ['example'],
-prefix: 'scale\_',
-})
+  macro('transform', {
+    transform: 'scale',
+    clone: true,
+    x: 0.6,
+    c: points.center,
+    paths: ['example'],
+    prefix: 'scale\_',
+  })
 
-macro('transform', {
-transform: 'translate',
-clone: true,
-x: 20,
-y: 10,
-paths: ['example'],
-prefix: (n, t) => `translated_${t}_${n}`
-})
+  macro('transform', {
+    transform: 'translate',
+    clone: true,
+    x: 20,
+    y: 10,
+    paths: ['example'],
+    prefix: (n, t) => `translated_${t}_${n}`
+  })
 
-paths.rotate_example.addText('rotate','note center')
-paths.rotate_example.addClass('note')
-paths.scale_example.addText('scale','canvas center')
-paths.scale_example.addClass('canvas')
-paths.translated_path_example.addText('translate','lining center')
-paths.translated_path_example.addClass('lining')
-return part
+  paths.rotate_example.addText('rotate','note center')
+  paths.rotate_example.addClass('note')
+  paths.scale_example.addText('scale','canvas center')
+  paths.scale_example.addClass('canvas')
+  paths.translated_path_example.addText('translate','lining center')
+  paths.translated_path_example.addClass('lining')
+  return part
 }
 
 ```
@@ -94,4 +94,3 @@ return part
 
 When using the `scale` option, a center point is recommended. The macro does not automatically calculate the center point
 for the arrays of `points` and `paths`. If omitted, a default of `new Point(0,0)` will be used.
-```

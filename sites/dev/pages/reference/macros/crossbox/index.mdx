@@ -27,16 +27,17 @@ macro('crossbox', {
 <Example caption="An example of the crossbox macro">
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
+
   points.tl = new Point(5,5)
   points.br = new Point(45,25)
 
-macro('crossbox', {
-topLeft: new Point(5, 5),
-bottomRight: new Point(45, 25),
-text: 'Attach here',
-})
+  macro('crossbox', {
+    topLeft: new Point(5, 5),
+    bottomRight: new Point(45, 25),
+    text: 'Attach here',
+  })
 
-return part
+  return part
 }
 
 ```
@@ -56,4 +57,3 @@ return part
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
 
-```

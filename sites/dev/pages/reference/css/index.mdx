@@ -22,7 +22,7 @@ But if you use them on text, they will set the `fill` property.
 Which is typically what you want.
 
 <Example caption="An overview of the contextual classes in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -45,28 +45,28 @@ Which is typically what you want.
   const w = 120
   let y = 0
 
-for (const color of colors) {
-y += 12
-paths[color] = new Path()
-.move(new Point(0, y))
-.line(new Point(w, y))
-.setClass(color)
-.addText(`path.${color}`, `left text-sm`)
-paths[`${color}Text`] = new Path()
-.move(new Point(0, y))
-.line(new Point(w, y))
-.setClass('hidden')
-.addText(`text.${color}`, `${color} right text-sm`)
+  for (const color of colors) {
+    y += 12
+    paths[color] = new Path()
+      .move(new Point(0, y))
+      .line(new Point(w, y))
+      .setClass(color)
+      .addText(`path.${color}`, `left text-sm`)
+    paths[`${color}Text`] = new Path()
+      .move(new Point(0, y))
+      .line(new Point(w, y))
+      .setClass('hidden')
+      .addText(`text.${color}`, `${color} right text-sm`)
+  }
+
+  paths.noClip = new Path()
+    .move(new Point(0, -1))
+    .move(new Point(10, -1))
+
+  return part
 }
 
-paths.noClip = new Path()
-.move(new Point(0, -1))
-.move(new Point(10, -1))
-
-return part
-}
-
-````
+```
 </Example>
 
 
@@ -75,7 +75,7 @@ return part
 These classes set the `stroke` property explicitly.
 
 <Example caption="An overview of the classes to set the stroke color in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -128,7 +128,7 @@ These classes set the `stroke-fill` property. Note that we've applied a backgrou
 to ensure the text remains readable.
 
 <Example caption="An overview of the classes to set the fill color in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -186,7 +186,7 @@ return part
 These classes set the `stroke-dasharray` property.
 
 <Example caption="An overview of the classes to set the stroke style in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -237,7 +237,7 @@ These classes set the `stroke-width` property.
 The default width is shown at the top.
 
 <Example caption="An overview of the classes to set the stroke width in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -294,7 +294,7 @@ These classes set the `stroke-width` property.
 The default width is shown at the top.
 
 <Example caption="An overview of the classes to set the font size in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -340,7 +340,7 @@ These classes set the `text-anchor` property.
 The default align is to the left (`text-anchor: start;`).
 
 <Example caption="An overview of the classes to align text in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,
@@ -378,7 +378,7 @@ return part
 ## Bold and italic text
 
 <Example caption="An overview of the classes to make text bold or italic in FreeSewing">
-```mjs
+```js
 ({
   Point,
   Path,

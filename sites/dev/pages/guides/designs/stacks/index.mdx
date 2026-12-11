@@ -24,18 +24,18 @@ you want parts to be stacked on top of each other:
   part
 }) => {
 
-const size = measurements.head
-paths.box = new Path()
-.move(new Point(0,0))
-.line(new Point(0, size/3))
-.line(new Point(size, size/3))
-.line(new Point(size, 0))
-.addClass('fabric')
-.close()
-points.logo = new Point(size/2, size/5)
-snippets.logo = new Snippet('logo', points.logo)
+  const size = measurements.head
+  paths.box = new Path()
+    .move(new Point(0,0))
+    .line(new Point(0, size/3))
+    .line(new Point(size, size/3))
+    .line(new Point(size, 0))
+    .addClass('fabric')
+    .close()
+  points.logo = new Point(size/2, size/5)
+  snippets.logo = new Snippet('logo', points.logo)
 
-return part
+  return part
 }
 
 ```
@@ -70,4 +70,3 @@ Please see [Assigning parts to stacks](/reference/api/part/config/stack)
 for information about how to use stacks.
 
 :::
-```

@@ -28,14 +28,14 @@ macro('ld', {
 ```js
 ({ Point, macro, part }) => {
 
-macro('ld', {
-from: new Point(0,0),
-to: new Point(100,20),
-d:15,
-force: true,
-})
+  macro('ld', {
+    from: new Point(0,0),
+    to: new Point(100,20),
+    d:15,
+    force: true,
+  })
 
-return part
+  return part
 }
 
 ```
@@ -57,4 +57,3 @@ return part
 ## Notes
 
 This macro takes the `paperless` setting into account and won't output anything when both `paperless` and `force` are `false`.
-```

@@ -28,11 +28,11 @@ macro('miniscale', {
 ```js
 ({ Point, macro, part }) => {
 
-macro('miniscale', {
-at: new Point(0,0),
-})
+  macro('miniscale', {
+    at: new Point(0,0),
+  })
 
-return part
+  return part
 }
 
 ```
@@ -49,4 +49,3 @@ return part
 ## Notes
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
-```

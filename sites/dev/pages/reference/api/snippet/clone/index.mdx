@@ -17,22 +17,21 @@ Snippet snippet.clone()
 ```js
 ({ Point, Path, paths, Snippet, snippets, part }) => {
 
-snippets.demo = new Snippet("logo", new Point(0,0))
-.attr("style", "color: currentColor; fill-opacity: 0.4")
+  snippets.demo = new Snippet("logo", new Point(0,0))
+    .attr("style", "color: currentColor; fill-opacity: 0.4")
 
-snippets.clone = snippets.demo
-.clone()
-.attr("data-scale", 0.5)
+  snippets.clone = snippets.demo
+    .clone()
+    .attr("data-scale", 0.5)
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(-25,-30))
-.move(new Point(25,15))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(-25,-30))
+    .move(new Point(25,15))
 
-return part
+  return part
 }
 
 ```
 </Example>
 
-```

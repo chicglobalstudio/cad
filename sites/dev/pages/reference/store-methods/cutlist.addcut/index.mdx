@@ -52,24 +52,23 @@ You can use any `string` you want for your material, but here are some standard 
 ```js
 ({ Point, Path, paths, macro, store, part }) => {
 
-store.cutlist.addCut({cut: 2, from: 'fabric' })
-store.cutlist.addCut({cut: 2, from: 'lining' })
+  store.cutlist.addCut({cut: 2, from: 'fabric' })
+  store.cutlist.addCut({cut: 2, from: 'lining' })
 
-macro('title', {
-nr: 9,
-title: 'The title',
-at: new Point(0,0),
-scale: 0.5,
-})
+  macro('title', {
+    nr: 9,
+    title: 'The title',
+    at: new Point(0,0),
+    scale: 0.5,
+  })
 
-// Prevent clipping
-paths.diag = new Path()
-.move(new Point(-10,-20))
-.move(new Point(80,35))
+  // Prevent clipping
+  paths.diag = new Path()
+    .move(new Point(-10,-20))
+    .move(new Point(80,35))
 
-return part
+  return part
 }
 
 ```
 </Example>
-```

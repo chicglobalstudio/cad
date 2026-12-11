@@ -28,20 +28,20 @@ macro('banner', {
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
 
-points.from = new Point(0,0)
-points.to = new Point(320,0)
+  points.from = new Point(0,0)
+  points.to = new Point(320,0)
 
-paths.banner = new Path()
-.move(points.from)
-.line(points.to)
-.move(new Point(0,-10)) // Prevent clipping
+  paths.banner = new Path()
+    .move(points.from)
+    .line(points.to)
+    .move(new Point(0,-10)) // Prevent clipping
 
-macro('banner', {
-path: paths.banner,
-text: 'banner',
-})
+  macro('banner', {
+    path: paths.banner,
+    text: 'banner',
+  })
 
-return part
+  return part
 }
 
 ```
@@ -67,5 +67,3 @@ Under the hood, this macro will:
 - Add `data-text`, `data-text-dy`, and `data-text-class` Attributes to the path to generate the text.
 
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
-
-```

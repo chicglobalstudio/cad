@@ -31,13 +31,13 @@ macro('bannerbox', {
 ```js
 ({ Point, points, Path, paths, macro, part }) => {
 
-macro('bannerbox', {
-text: 'a bannerbox example',
-topLeft: new Point(0,0),
-bottomRight: new Point(80, 30)
-})
+  macro('bannerbox', {
+    text: 'a bannerbox example',
+    topLeft: new Point(0,0),
+    bottomRight: new Point(80, 30)
+  })
 
-return part
+  return part
 }
 
 ```
@@ -80,4 +80,3 @@ fit around the box.
 This macro takes the `complete` setting into account and won't output anything when both complete and `force` are `false`.
 
 [banner]: /reference/macros/banner
-```
