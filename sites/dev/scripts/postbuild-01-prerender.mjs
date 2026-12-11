@@ -1,9 +1,5 @@
 /*
- * We pre-render most pages of FreeSewing.eu to static HTML
- * This improves SEO and also allows us to inject an open
- * graph image for every page which will work when fetched
- * from a social media site.
- *
+ * We pre-render most pages of FreeSewing.dev to static HTML
  * This is not _strictly_ required. It's more that we want to.
  *
  * It will automatically be handled by the SSR build script.
@@ -12,7 +8,7 @@
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { render } from '../dist/entry-server.js'
-import { pagesToPrerender } from '../prebuild/prerender.mjs'
+import frontmatter from '../prebuild/frontmatter.json' with { type: 'json' }
 
 const OUT = 'build'
 const SITE = 'https://freesewing.eu'
@@ -33,7 +29,7 @@ const esc = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   )
 
-const headTags = ({ path: url, title }) => {
+const headTags = (url, { title }) => {
   const t = esc(title)
   const og = `${SITE}/og${url === '/' ? '/index' : url}.png`
   return `
@@ -54,21 +50,21 @@ if (!rootRe.test(template)) throw new Error('Could not find <div id="root"></div
 
 const failed = []
 let done = 0
-for (const page of pagesToPrerender) {
+for (const [url, page] of Object.entries(frontmatter)) {
   try {
-    const html = await render(page.path)
+    const html = await render(url)
     const out = template
       .replace(/<title>[\s\S]*?<\/title>/, '') // drop the generic title
-      .replace('</head>', `${headTags(page)}</head>`)
+      .replace('</head>', `${headTags(url, page)}</head>`)
       .replace(rootRe, `<div id="root">${html}</div>`)
-    const file = path.join(OUT, page.path, 'index.html')
+    const file = path.join(OUT, url, 'index.html')
     await mkdir(path.dirname(file), { recursive: true })
     await writeFile(file, out)
     done++
   } catch (err) {
     console.log({ err })
-    failed.push(page.path)
-    console.error(`prerender: ${page.path} failed: ${err.message}`)
+    failed.push(url)
+    console.error(`prerender: ${url} failed: ${err.message}`)
   }
 }
 

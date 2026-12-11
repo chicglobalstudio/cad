@@ -1,3 +1,4 @@
+import { usePath } from 'hooks/usePath'
 import { Tab, Tabs } from '@freesewing/react/components/Tab'
 import { pluginFlip } from '@freesewing/plugin-flip'
 import { pluginGore } from '@freesewing/plugin-gore'
@@ -9,6 +10,7 @@ import { Pattern } from '@freesewing/react/components/Pattern'
 import { Xray } from '@freesewing/react/components/Xray'
 import Markdown from 'react-markdown'
 import { Highlight } from '@freesewing/react/components/Highlight'
+import { Popout } from '@freesewing/react/components/Popout'
 
 // Get code from children
 export const asText = (reactEl) => {
@@ -24,7 +26,13 @@ export const asText = (reactEl) => {
 }
 
 // Returns a FreeSewing pattern based on code in children
-const buildPattern = (children, settings = { margin: 5 }, tutorial = false, paperless = false) => {
+const buildPattern = (
+  children,
+  settings = { margin: 5 },
+  tutorial = false,
+  paperless = false,
+  pathname = ''
+) => {
   let code = asText(children)
   // FIXME: Refactor to not use eval
   let draft
@@ -36,7 +44,11 @@ const buildPattern = (children, settings = { margin: 5 }, tutorial = false, pape
   try {
     draft = eval(code)
   } catch (err) {
-    console.log(err, code)
+    console.log(`Error when trying to generate example pattern:`, {
+      pathname,
+      code: `${code}`,
+      err,
+    })
   }
   const part = {
     draft: draft,
@@ -68,7 +80,7 @@ export const ShowPattern = ({ renderProps, logs, mode = 'normal' }) => {
   if (logs.pattern.error.length > 0 || logs.sets[0].error.length > 0)
     return (
       <div className="max-w-full p-4">
-        <pre>fixme: Errors logged. Please implement log view</pre>
+        <PatternErrors logs={logs} />
       </div>
     )
 
@@ -76,6 +88,19 @@ export const ShowPattern = ({ renderProps, logs, mode = 'normal' }) => {
     <Xray {...{ renderProps }} className="freesewing pattern text-base-content" />
   ) : (
     <Pattern {...{ renderProps }} className="freesewing pattern text-base-content" />
+  )
+}
+
+const PatternErrors = ({ logs }) => {
+  const lines = { pattern: [], set: [] }
+  for (const line of logs.pattern?.error || []) lines.pattern.push(line)
+  for (const line of logs.sets?.[0]?.error || []) lines.set.push(line)
+
+  return (
+    <Popout type="error">
+      {lines.pattern}
+      {lines.set}
+    </Popout>
   )
 }
 
@@ -90,6 +115,8 @@ export const Example = ({
   settings,
   patternProps,
 }) => {
+  // Help in case of errors
+  const { pathname } = usePath()
   if (settings)
     settings = {
       margin: 5,
@@ -99,7 +126,7 @@ export const Example = ({
   if (withHead) settings.measurements = { head: 300 }
 
   if (children && !patternProps) {
-    const pattern = buildPattern(children, settings, tutorial, paperless)
+    const pattern = buildPattern(children, settings, tutorial, paperless, pathname)
 
     // Check that it's a valid pattern
     if (!pattern.sample) return null
@@ -121,9 +148,7 @@ export const Example = ({
   )
   tabNames.push('Preview')
   if (children) {
-    const codeTab = (
-      <Tab>{children}</Tab>
-    )
+    const codeTab = <Tab>{children}</Tab>
     if (tutorial && !previewFirst) {
       tabs.unshift(codeTab)
       tabNames.unshift('Code')

@@ -1,6 +1,7 @@
 // Dependencies
 import { dump } from 'js-yaml'
 import { isError } from '@freesewing/utils'
+import { renderToString } from 'react-dom/server'
 // Hooks
 import { useState } from 'react'
 // Components
@@ -16,47 +17,44 @@ const names = {
   yaml: 'YAML',
 }
 
-export const Highlight = (props) => {
+export const Highlight = ({ language = 'txt', raw, children, js, title, noReact, clipboard }) => {
   const [kiosk, setKiosk] = useState(false)
   const [wrapLines, setWrapLines] = useState(true)
 
-  let language = 'txt'
-  if (props.language) {
-    language = props.language
-  }
-  if (props.children?.props?.className) {
-    language = props.children.props.className.split('-').pop()
+  if (children?.props?.className) {
+    language = children.props.className.split('-').pop()
     if (language.indexOf('.') !== -1) {
       language = language.split('.')[0]
     }
   }
 
   const preProps = { language, className: `${language} whitespace-pre-wrap` }
-  if (props.raw) {
-    preProps.dangerouslySetInnerHTML = { __html: props.raw }
+  if (raw) {
+    preProps.dangerouslySetInnerHTML = { __html: raw }
   }
 
-  const content = props.js
-    ? isError(props.js)
-      ? JSON.stringify('' + props.js, null, 2)
+  let content = js
+    ? isError(js)
+      ? JSON.stringify('' + js, null, 2)
       : language === 'yaml'
-        ? dump(props.js)
-        : JSON.stringify(props.js, null, 2)
-    : props.children
+        ? dump(js)
+        : JSON.stringify(js, null, 2)
+    : children
 
   const wrapperProps = {
-    title: props.title,
+    title: title,
     language,
     kiosk,
     setKiosk,
     content,
     wrapLines,
     setWrapLines,
+    clipboard,
   }
 
   return kiosk ? (
     <KioskWrapper {...wrapperProps}>
-      {props.noReact ? (
+      {noReact ? (
         <pre {...preProps}>{content}</pre>
       ) : (
         <HighlightComponent {...preProps}>{content}</HighlightComponent>
@@ -64,10 +62,10 @@ export const Highlight = (props) => {
     </KioskWrapper>
   ) : (
     <InnerWrapper {...wrapperProps}>
-      {props.noReact ? (
+      {noReact ? (
         <pre {...preProps}>{content}</pre>
       ) : (
-        <HighlightComponent {...preProps}>{content}</HighlightComponent>
+        <HighlightComponent {...preProps}>{String(content)}</HighlightComponent>
       )}
     </InnerWrapper>
   )
@@ -82,6 +80,7 @@ const InnerWrapper = ({
   wrapLines,
   setWrapLines,
   children,
+  clipboard,
 }) => (
   <div
     className={`code-block-inner-wrapper bg-hljs ${!kiosk || wrapLines ? 'hljs-wrap' : ''} rounded my-4 shadow-lg
@@ -123,7 +122,7 @@ const InnerWrapper = ({
           )}
         </button>
         <CopyToClipboardButton
-          content={content}
+          content={clipboard || content}
           btnClasses="btn btn-ghost btn-xs hover:bg-transparent"
         />
       </div>

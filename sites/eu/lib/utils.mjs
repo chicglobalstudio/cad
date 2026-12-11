@@ -1,3 +1,5 @@
+import orderBy from 'lodash/orderBy.js'
+
 /**
  * A method to capitalize a string
  *
@@ -15,10 +17,14 @@ export function capitalize(string) {
  * @return {object} tree - The hierarchical site structure object
  */
 export function buildTree(frontmatter) {
+  // Update structure so we can use orderBy
+  const pages = []
+  for (const path of Object.keys(frontmatter))
+    pages.push({ path, ...frontmatter[path], chunks: path.split('/').length })
+  // Now get to work
   const root = { children: {} }
-
-  for (const path of Object.keys(frontmatter).sort()) {
-    const parts = path.split('/').filter(Boolean)
+  for (const page of orderBy(pages, ['chunks', 'order'])) {
+    const parts = page.path.split('/').filter(Boolean)
     let node = root
     let currentPath = ''
 
@@ -26,16 +32,16 @@ export function buildTree(frontmatter) {
       currentPath += '/' + part
       if (!node.children[part]) {
         node.children[part] = {
-          section: parts[0],
           title:
             frontmatter[currentPath].sidebar_label ||
             frontmatter[currentPath].title ||
             'FIXME: No title for ' + currentPath,
           order: frontmatter[currentPath].order,
-          path,
+          path: page.path,
           id: part,
           children: {},
         }
+        if (frontmatter[currentPath].hide_from_sidebar) node.children[part].hide_from_sidebar = true
       }
       node = node.children[part]
     }
@@ -45,40 +51,47 @@ export function buildTree(frontmatter) {
 }
 
 /**
+ * Flatten a site tree so we get site-wide page order
+ *
+ * @param {object} structure - The site tree object
+ * @return {object} tree - The ordered site pages as a flat array
+ */
+export function flattenTree(tree) {
+  const pages = []
+  // Now walk the tree
+  for (const page of Object.values(tree)) {
+    pages.push(page.path)
+    if (page.children) pages.push(...flattenTree(page.children))
+  }
+
+  return pages
+}
+
+/**
  * Extract a breadcrumbs path from the page path
  *
  * This is suitable to pass to @freesewing/components/Breadcrumbs
  *
  * @param {string} path - The current page path
- * @param {object} siteTree - The siteTree object
+ * @param {object} frontmatter - The frontmatter object
  * @return {array} crumbs - The breadcrumbs array
  */
-export const getBreadcrumbsAndTitle = (path, siteTree = {}) => {
+export const getBreadcrumbsAndTitle = (path, frontmatter = {}) => {
   const segments = path.split('/').filter(Boolean)
-  const breadcrumbs = []
+  const crumbs = []
 
-  // Start at the top
-  let current = siteTree
-  let currentPath = ''
-
+  let href = ''
   // Walk the pages
-  for (let i = 0; i < segments.length; i++) {
+  for (let i = 0; i < segments.length - 1; i++) {
     const segment = segments[i]
-    currentPath += `/${segment}`
-    const node = Object.values(current).find((item) => item.path === currentPath)
-    if (!node) break
-
-    if (i < segments.length - 1) {
-      breadcrumbs.push({
-        label: node.title,
-        href: node.path,
+    href += `/${segment}`
+    if (frontmatter[href]) {
+      crumbs.push({
+        href,
+        label: frontmatter[href].sidebar_label || frontmatter[href].title,
       })
-    } else return [breadcrumbs, node.title]
-
-    // Switch current to the children
-    current = node.children
+    }
   }
 
-  // Fallback
-  return [breadcrumbs, 'FreeSewing']
+  return crumbs
 }

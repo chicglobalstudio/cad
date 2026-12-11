@@ -1,7 +1,7 @@
 // Dependencies
 import { pageCount } from 'lib/sitetree.mjs'
 // Hooks
-import { useParams } from "react-router"
+import { useParams } from 'react-router'
 //s Components
 import { PageWrapper } from 'components/Layout'
 import { BookmarkIcon } from '@freesewing/react/components/Icon'
@@ -21,7 +21,9 @@ const TaggedPages = ({ tag }) => (
   <ul className="list list-disc list-inside prose ml-2">
     {Object.entries(tags[tag]).map(([path, title]) => (
       <li key={path}>
-        <Link href={path} title={title}>{title}</Link>
+        <Link href={path} title={title}>
+          {title}
+        </Link>
       </li>
     ))}
   </ul>

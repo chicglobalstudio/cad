@@ -30,7 +30,9 @@ const navClasses = [
  * @returns {JSX.Element}
  */
 export const MainDesktopMenu = ({ tree }) =>
-  orderBy(tree, 'order').map((page) => <MainMenuTopLevelItem page={page} key={page.path} />)
+  orderBy(tree, 'order')
+    .filter((page) => !page.hide_from_sidebar)
+    .map((page) => <MainMenuTopLevelItem page={page} key={page.path} />)
 
 /**
  * This is the MainMobileMenu component that renders the main navigation menu on mobile
@@ -49,14 +51,18 @@ export const MainMobileMenu = ({ tree }) => {
 
   return (
     <div className="min-h-screen w-full" onClickCapture={handleClick}>
-      <div className="flex flex-row items-center justify-between w-full">
+      <div className="flex flex-row items-center justify-between w-full mb-2">
         <Link
           href="/"
           label="Home"
           title="Home"
-          className="text-current hover:text-secondary mb-4 block"
+          className="text-current hover:text-secondary mb-4 block flex flex-row items-center gap-4"
         >
-          <FreeSewingIcon className="h-6" />
+          <FreeSewingIcon className="h-8 w-8" />
+
+          <span className="font-black text-2xl tracking-tighter">
+            FreeSewing<span className="text-base-content/50 pl-1">.dev</span>
+          </span>
         </Link>
       </div>
       <SiteTreeNav mainMenu altTree={tree} />

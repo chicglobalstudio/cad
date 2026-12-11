@@ -7,7 +7,6 @@ import { RightIcon, LeftIcon } from '@freesewing/react/components/Icon'
 import { MainDesktopMenu } from 'components/Navigation'
 
 export const Sidebar = ({ page, role }) => {
-  console.log(siteTree)
   const [dense, setDense] = useState(false)
 
   return (
@@ -17,12 +16,12 @@ export const Sidebar = ({ page, role }) => {
       transition-all
       ${dense ? 'lg:-ml-[13rem] 2xl:-ml-[21rem]' : 'ml-0'}`}
     >
-      <aside>
+      <aside className="sticky top-4">
         <div className="flex flex-col items-center w-full">
           <button
             onClick={() => setDense(!dense)}
             label="Navigation"
-            className="flex flex-row justify-between uppercase font-think text-sm text-secondary hover:bg-accent hover:text-accent-content w-full px-4 py-2 items-center rounded-r-lg"
+            className="flex flex-row justify-between uppercase font-think text-sm text-secondary hover:bg-accent hover:text-accent-content w-full px-4 py-2 items-center rounded-r-lg hover:cursor-pointer"
           >
             Navigation
             <div className="w-12 -mr-4 text-center flex items-center justify-center">

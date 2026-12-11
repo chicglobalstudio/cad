@@ -30,6 +30,7 @@ export const mdxComponents = {
   h4: (props) => <Heading as="h4" {...props} />,
   h5: (props) => <Heading as="h5" {...props} />,
   h6: (props) => <Heading as="h6" {...props} />,
+  table: (props) => <div className="table">{props.children}</div>,
   // `em` wraps term definitions
   em: Term,
   // Use client-side links

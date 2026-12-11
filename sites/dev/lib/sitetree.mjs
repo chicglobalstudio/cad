@@ -1,4 +1,4 @@
-import frontmatter from 'prebuild/frontmatter-mdx.json' with { type: 'json' }
+import frontmatter from 'prebuild/frontmatter.json' with { type: 'json' }
 import { buildTree, getBreadcrumbsAndTitle } from 'eu/lib/utils.mjs'
 
 /*

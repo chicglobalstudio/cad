@@ -9,5 +9,8 @@ export const Icon = (props) => {
   return <Component {...props} />
 }
 
-const NoSuchIcon = ({ name }) => <Popout type="fixme" title="Error in Icon component">No such icon: {name}</Popout>
-
+const NoSuchIcon = ({ name }) => (
+  <Popout type="fixme" title="Error in Icon component">
+    No such icon: {name}
+  </Popout>
+)

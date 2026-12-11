@@ -3,6 +3,7 @@ import { basename, dirname } from 'path'
 import { glob } from 'glob'
 import matter from 'gray-matter'
 import { capitalize, orderBy } from '../../../packages/utils/src/index.mjs'
+import { buildTree, flattenTree } from '../../eu/lib/utils.mjs'
 
 /*
  * Header to include in auto-generated files
@@ -69,16 +70,15 @@ const parseMdxOnDisk = async () => {
 }
 
 /*
- * Write post type sitetree and frontmatter
+ * Write sitetree and frontmatter
  */
 function writeMdxFrontmatter(frontmatter) {
-  const tree = {}
-  for (const [path, data] of Object.entries(frontmatter)) {
-    tree[path] = data.menuTitle || data.title
-  }
-  const content = [header, `export const mdxTree = ${JSON.stringify(tree, null, 2)}`, '']
-  fs.promises.writeFile(`./prebuild/sitetree-mdx.mjs`, content.join('\n'))
-  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter, null, 2))
+  const tree = buildTree(frontmatter)
+  const orderedFrontmatter = {}
+  for (const slug of flattenTree(tree)) orderedFrontmatter[slug] = frontmatter[slug]
+  const content = [header, `export const tree = ${JSON.stringify(tree, null, 2)}`, '']
+  fs.promises.writeFile(`./prebuild/sitetree.mjs`, content.join('\n'))
+  fs.promises.writeFile(`./prebuild/frontmatter.json`, JSON.stringify(orderedFrontmatter, null, 2))
 }
 
 /*

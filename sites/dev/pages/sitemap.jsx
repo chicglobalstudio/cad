@@ -10,7 +10,9 @@ export default function SitemapPage() {
   return (
     <PageWrapper title="FreeSewing.dev Sitemap" Icon={BookmarkIcon}>
       <Popout title="Can't find your way?" type="tip">
-        <p>The list below includes all {pageCount} pages that make up the FreeSewing.dev website.</p>
+        <p>
+          The list below includes all {pageCount} pages that make up the FreeSewing.dev website.
+        </p>
       </Popout>
       <Sitemap />
     </PageWrapper>

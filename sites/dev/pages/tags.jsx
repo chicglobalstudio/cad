@@ -20,22 +20,30 @@ const Tags = ({ tags }) => {
   return (
     <>
       <div className="flex flex-row flex-wrap items-center gap-1 mb-4">
-        {taglist.map(tag => (
+        {taglist.map((tag) => (
           <Link
             key={tag}
             href={`/tags/${tag}`}
             className="badge badge-primary badge-sm hover:badge-secondary font-bold text-primary-content"
-          >{tag}</Link>
+          >
+            {tag}
+          </Link>
         ))}
       </div>
       <ul className="list list-inside ml-2">
-        {taglist.map(tag => (
+        {taglist.map((tag) => (
           <li key={tag}>
-            <h5 className="prose"><Link href={`/tags/${tag}`} className="text-base-content">{tag}</Link></h5>
+            <h5 className="prose">
+              <Link href={`/tags/${tag}`} className="text-base-content">
+                {tag}
+              </Link>
+            </h5>
             <ul className="list list-disc list-inside prose">
               {Object.entries(tags[tag]).map(([path, title]) => (
                 <li key={path}>
-                  <Link href={path} title={title}>{title}</Link>
+                  <Link href={path} title={title}>
+                    {title}
+                  </Link>
                 </li>
               ))}
             </ul>

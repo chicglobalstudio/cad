@@ -141,49 +141,51 @@ export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = 
           : 'list-none ml-0 w-full overflow-auto'
       }
     >
-      {ordered.map((data) => {
-        const hasChildren = Object.keys(data.children).length > 0
+      {ordered
+        .filter((page) => !page.hide_from_sidebar)
+        .map((data) => {
+          const hasChildren = Object.keys(data.children).length > 0
 
-        return (
-          <li key={data.id} className="ml-2">
-            {hasChildren ? (
-              <details
-                className="[&[open]>summary_.doggle]:rotate-90 [&>summary:hover_.doggle]:rotate-15"
-                open={isActive(path, data.path)}
-              >
-                <summary
-                  className={`flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary px-0 -ml-1 border-l-4 border-primary/20 hover:border-secondary
+          return (
+            <li key={data.id} className="ml-2">
+              {hasChildren ? (
+                <details
+                  className="[&[open]>summary_.doggle]:rotate-90 [&>summary:hover_.doggle]:rotate-15"
+                  open={isActive(path, data.path)}
+                >
+                  <summary
+                    className={`flex items-center gap-1 cursor-pointer list-none py-1 hover:text-secondary px-0 -ml-1 border-l-4 border-primary/20 hover:border-secondary
                   ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
                 `}
-                >
-                  <RightIcon className="w-4 h-4 shrink-0 doggle transition-transform duration-200" />
-                  {/* We stop propagation here so clicking the link does not toggle the details tag */}
-                  <Link
-                    href={data.path}
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-base-content hover:text-secondary hover:underline"
                   >
-                    {data.title}
-                  </Link>
-                </summary>
-                <SiteTreeNav altTree={data.children} depth={depth + 1} mainMenu={mainMenu} />
-              </details>
-            ) : (
-              <Link
-                className={`flex items-center gap-1 p-0 -ml-1
+                    <RightIcon className="w-4 h-4 shrink-0 doggle transition-transform duration-200" />
+                    {/* We stop propagation here so clicking the link does not toggle the details tag */}
+                    <Link
+                      href={data.path}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-base-content hover:text-secondary hover:underline"
+                    >
+                      {data.title}
+                    </Link>
+                  </summary>
+                  <SiteTreeNav altTree={data.children} depth={depth + 1} mainMenu={mainMenu} />
+                </details>
+              ) : (
+                <Link
+                  className={`flex items-center gap-1 p-0 -ml-1
                   border-base-200 hover:border-secondary
                     ${mainMenu ? 'hover:text-secondary hover:underline' : linkClasses}
                     ${mainMenu && data.path === path ? 'border-secondary italic' : ''}
                     block w-full py-0.5 font-medium border-l-4 border-primary/20`}
-                href={data.path}
-              >
-                <RightIcon className="w-4 h-4 doggle shrink-0 opacity-0" />
-                {data.title}
-              </Link>
-            )}
-          </li>
-        )
-      })}
+                  href={data.path}
+                >
+                  <RightIcon className="w-4 h-4 doggle shrink-0 opacity-0" />
+                  {data.title}
+                </Link>
+              )}
+            </li>
+          )
+        })}
     </ul>
   )
 }

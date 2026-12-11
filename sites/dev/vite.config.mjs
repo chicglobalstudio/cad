@@ -26,6 +26,7 @@ import rehypeMdxImportMedia from 'rehype-mdx-import-media'
 import rehypeHighlight from 'rehype-highlight'
 import rehypeHighlightLines from 'rehype-highlight-code-lines'
 import { rehypeCodeblockTitle } from './src/rehype-codeblock-title.mjs'
+import { rehypeRawCode } from './src/rehype-raw-code.mjs'
 
 // Recma plugins
 import recmaIsMDXComponent from 'recma-mdx-is-mdx-component'
@@ -72,10 +73,11 @@ const config = {
           remarkMdxToc,
         ],
         rehypePlugins: [
+          rehypeRawCode,
           rehypeMdxImportMedia,
           rehypeCodeblockTitle,
           rehypeHighlight,
-          rehypeHighlightLines,
+          [rehypeHighlightLines, { showLineNumbers: true }],
         ],
         //recmaPlugins: [recmaIsMDXComponent, recmaFilePath],
         providerImportSource: '@mdx-js/react',

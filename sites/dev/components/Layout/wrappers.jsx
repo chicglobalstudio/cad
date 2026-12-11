@@ -10,20 +10,33 @@ import { usePath } from 'hooks/usePath'
 // Components
 import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
-import { RightIcon, CloseIcon, NarrowIcon, UpIcon, WideIcon } from '@freesewing/react/components/Icon'
+import {
+  RightIcon,
+  CloseIcon,
+  NarrowIcon,
+  UpIcon,
+  WideIcon,
+} from '@freesewing/react/components/Icon'
 import { Breadcrumbs } from 'components/Navigation'
 import { Header } from './header.jsx'
 import { Footer } from './footer.jsx'
 import { Link } from 'components/Link'
 import { Icon as IconByName } from 'components/Mdx/icon.jsx'
 
-const PageTags = ({ tags  }) => tags && tags.length > 0
-  ? (
+const PageTags = ({ tags }) =>
+  tags && tags.length > 0 ? (
     <div className="mb-2">
-      {tags.map(tag => <Link key={tag} href={`/tags/${tag}`} className="badge badge-sm hover:badge-secondary badge-primary font-bold text-primary-content">{tag}</Link>)}
+      {tags.map((tag) => (
+        <Link
+          key={tag}
+          href={`/tags/${tag}`}
+          className="badge badge-sm hover:badge-secondary badge-primary font-bold text-primary-content"
+        >
+          {tag}
+        </Link>
+      ))}
     </div>
-  )
- : null
+  ) : null
 
 const DesktopToc = ({ toc }) => {
   const [hide, setHide] = useState(false)
@@ -34,8 +47,12 @@ const DesktopToc = ({ toc }) => {
     <div className="hidden lg:block float-right border border-base-content/20 p-0 rounded-lg shadow 2xl:sticky 2xl:top-8 bg-base-100 z-2 ml-4 mb-4 w-full max-w-xs">
       <div className="prose font-bold bg-base-content/10 rounded-t-lg p-2 px-4 flex flex-row items-center justify-between">
         <span>On this page</span>
-        <button className="btn btn-xs btn-ghost" onClick={() => setHide(!hide)} title="Hide table of contents">
-          <CloseIcon className="w-5 hj5" stroke={3}/>
+        <button
+          className="btn btn-xs btn-ghost"
+          onClick={() => setHide(!hide)}
+          title="Hide table of contents"
+        >
+          <CloseIcon className="w-5 hj5" stroke={3} />
         </button>
       </div>
       <div className="max-w-sm p-4 pl-2 pr-4">
@@ -252,7 +269,6 @@ export const PageWrapper = ({
           className="btn btn-accent btn-sm xl:btn-lg -mt-2 lg:-mt-3 btn-base-100 fixed top-0 right-8 drop-shadow rounded-lg pt-1 xl:pt-3 hover:bg-accent"
           title="Scroll to top"
           onClick={() => {
-            console.log('scroll')
             window.scrollTo(0, 10)
           }}
         >

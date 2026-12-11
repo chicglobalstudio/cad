@@ -1,6 +1,6 @@
 import fs from 'fs'
 import { header } from './prebuild-02-pages.mjs'
-import { mdxTree } from '../prebuild/sitetree-mdx.mjs'
+import { tree } from '../prebuild/sitetree.mjs'
 
 function generatePrerenderList() {
   // Most are easy
@@ -9,8 +9,8 @@ function generatePrerenderList() {
     '/sitemap': 'Sitemap',
   }
   // But MDX needs a bit of work to filter outy dynamic pages
-  for (const path of Object.keys(mdxTree)) {
-    pages[path] = mdxTree[path]
+  for (const [id, page] of Object.entries(tree)) {
+    pages[page.path] = tree[id]
   }
 
   // Now massage it into the correct structure, which is an
