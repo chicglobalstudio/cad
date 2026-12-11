@@ -32,6 +32,7 @@ export function buildTree(frontmatter) {
       currentPath += '/' + part
       if (!node.children[part]) {
         node.children[part] = {
+          section: parts[0],
           title:
             frontmatter[currentPath].sidebar_label ||
             frontmatter[currentPath].title ||

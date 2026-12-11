@@ -11,7 +11,7 @@
   "homepage": "https://freesewing.org/",
   "license": "MIT",
   "scripts": {
-        "add": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
+    "add": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
     "build": "lerna run build",
     "bump": "git add . && git commit -m 'chore: Reconfigure packages'",
     "checkdeps": "node scripts/check-dependencies.mjs",
@@ -44,11 +44,6 @@
     "url": "https://codeberg.org/freesewing/freesewing/issues"
   },
   "prettier": "@freesewing/prettier-config",
-  "lint-staged": {
-    "*": [
-      "npx prettier --write"
-    ]
-  },
   "workspaces": [
     "designs/*",
     "packages/*",
@@ -59,8 +54,5 @@
   "version": "0.0.0",
   "engines": {
     "node": ">=24.0"
-  },
-  "devDependencies": {
-    "husky": "9.1.7"
   }
 }

@@ -44,11 +44,7 @@ const buildPattern = (
   try {
     draft = eval(code)
   } catch (err) {
-    console.log(`Error when trying to generate example pattern:`, {
-      pathname,
-      code: `${code}`,
-      err,
-    })
+    console.log(`Error in pattern code at ${pathname}`)
   }
   const part = {
     draft: draft,

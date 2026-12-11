@@ -4,6 +4,7 @@
 *.yaml
 *.yml
 *.md
+*.mdx
 *.mustache
 *.gif
 *.ico

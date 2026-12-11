@@ -11,7 +11,6 @@ export const Breadcrumbs = (props) => {
   const { path } = usePath()
   const crumbs = getBreadcrumbsAndTitle(path, frontmatter)
   const title = frontmatter[path].sidebar_label || frontmatter[path].title || 'FreeSewing'
-  console.log({ path, crumbs, title })
 
   return <PkgBreadcrumbs {...{ crumbs, title, Link }} />
 }
