@@ -4,13 +4,10 @@ title: Hiding parts
 
 The `hide` option of a part's configuration controls how to hide it and/or its dependencies.
 
-:::tip
-A hidden part will not be included in the output when it's rendered
-:::
-
-:::tip
-The `hide` configuration from parts that you include in your design will always override configuration from inherited parts.
-:::
+<Popout type="tip">
+- A hidden part will not be included in the output when it's rendered
+- The `hide` configuration from parts that you include in your design will always override configuration from inherited parts.
+</Popout>
 
 ## Settings
 
@@ -68,12 +65,12 @@ To hide parts that you have not explicitly included in this part that may be
 pulled in by the explicitly included `from` and `after` parts, set
 `hide.inherited` to a truthy value.
 
-:::note
+<Popout type="note">
 This setting will hide any part included as `from` or `after` by your
 explicitly included `from` part or its dependency chain. It will also hide any
 part included as `from` by your explicitly included `after` part or its
 dependency chain. It will not hide the `after` parts of `after` parts
-:::
+</Popout>
 
 ```js
 // the "after" chain
@@ -121,8 +118,7 @@ const mainBack = {
 
 ```
 
-:::tip
-
+<Popout type="tip">
 <details>
   <summary>Need more clarity?</summary>
 
@@ -141,7 +137,7 @@ In the above example, the dependency tree for the part `example.mainBack` resolv
 Dependencies are considered inherited if they have two or more dashes (-) next to them, and are either **bold** themselves, or underneath a **bold** part.
 
 </details>
-:::
+</Popout>
 
 ### hide.never
 
@@ -183,12 +179,12 @@ can pass a preset to the `hide` configuration as a string like `hide: <preset
 name>`, or you can use `import { hidePresets } from '@freesewing.core` and pass
 `hide: hidePresets.<preset name>`
 
-:::tip
+<Popout type="tip">
 If you don't like to remember strings and you're working in development a
 environment that has code completion, importing the presets from
 `@freesewing/core` will help you be sure you're definitely using an available
 preset
-:::
+</Popout>
 
 ### HIDE_ALL
 
@@ -196,7 +192,7 @@ For a shortcut to setting all `boolean` hiding options ([`after`](#hideafter),
 [`from`](#hidefrom), [`inherited`](#hideinherited), and [`self`](#hideself)) to
 true, use `HIDE_ALL`
 
-:::note
+<Popout type="note">
 This is equivalent to using
 
 ```js
@@ -207,8 +203,7 @@ This is equivalent to using
   inherited: true
 }
 ```
-
-:::
+</Popout>
 
 To use it as an imported preset:
 
@@ -249,7 +244,8 @@ const part = {
 
 For a shortcut to setting [`from: true`](#hidefrom) and [`inherited: true`](#hideinherited), use `HIDE_TREE`
 
-:::note
+
+<Popout type="note">
 This is equivalent to using
 
 ```js
@@ -258,12 +254,12 @@ This is equivalent to using
   inherited: true
 }
 ```
+</Popout>
 
-:::
 
-:::note RELATED
+<Popout type="related">
 See [`hide.inherited`](#hideinherited) for a full explanation of how that option works
-:::
+</Popout>
 
 To use it as an imported preset:
 

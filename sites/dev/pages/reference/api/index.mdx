@@ -47,8 +47,7 @@ I have grouped them below in different categories:
 | `goldenRatio` | The [golden ratio](https://en.wikipedia.org/wiki/Golden_ratio) constant: `1.618034`                               |
 | `version`     | The version of `@freesewing/core`                                                                                 |
 
-:::note RELATED
-
+<Popout type="related">
 The `cbqc` cubic Bézier quarter circle constant is used to draw circles
 using Bézier curves.
 An approximate quarter circle curve is:
@@ -60,8 +59,7 @@ const quarterCircle = new Path()
   .move(new Point(0, radius))
   .curve(new Point(cbqc * radius, radius), new Point(radius, cbqc * radius), new Point(radius, 0))
 ```
-
-:::
+</Popout>
 
 ### Utilities
 

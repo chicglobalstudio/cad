@@ -4,20 +4,19 @@ title: 'Include Cutting Instructions'
 
 To include cutting instructions with your part, use the [annotations plugin](/reference/plugins/annotations) (included by default via [core-plugins](/reference/plugins/core)) to add the `cutlist.addCut` method to your part's [`store`](/reference/api/store/extend).
 
-:::tip
+<Popout type="tip">
 The [grainline macro](/reference/macros/grainline) and the [cutonfold
 macro](/reference/macros/cutonfold) will automatically add grain and fold
 information to the cutting instructions
-:::
+</Popout>
 
-:::tip
+<Popout type="tip">
 These cutting instructions get used by the [title
 macro](/reference/macros/title), so be sure to add them before adding your
 part's title.
-:::
+</Popout>
 
-:::note
-
+<Popout type="note">
 <details>
 <summary>addCut() Parameters</summary>
 
@@ -47,7 +46,7 @@ If you want to use other materials, add these to your pattern's translation file
 For example, use `from: 'mydoll:redfabric'` to use the string `'redfabric'` from the translation file of a pattern named `mydoll`.
 
 </details>
-:::
+</Popout>
 
 ## Basic Usage
 

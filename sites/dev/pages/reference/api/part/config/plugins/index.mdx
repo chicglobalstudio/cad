@@ -16,12 +16,10 @@ const part = {
 }
 ```
 
-:::tip
-
+<Popout type="tip">
 You should only list the plugins that are required by the part itself,
 not those required by its dependencies
-
-:::
+</Popout>
 
 ## Passing data to a plugin
 
@@ -61,9 +59,7 @@ const myConditionalPlugin = {
 Where `myPlugin` is the plugin itself, and `condition` is a method
 that returns `true` if the plugin should be loaded.
 
-:::note RELATED
-
+<Popout type="tip">
 Refer to [the plugin guide](/guides/plugins) to learn
 about conditional plugins
-
-:::
+</Popout>

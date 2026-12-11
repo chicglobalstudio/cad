@@ -7,9 +7,9 @@ pattern's [lifecycle hooks](/reference/hooks/). It takes the
 lifecycle hook's name as the first argument and the function as the second.
 This method will then be triggered by the lifecycle hook.
 
-:::note
+<Popout type="note">
 This method is chainable as it returns the Pattern object
-:::
+</Popout>
 
 ## Pattern.on() signature
 
@@ -17,13 +17,11 @@ This method is chainable as it returns the Pattern object
 Pattern pattern.on(string hook, function method)
 ```
 
-:::tip
-
+<Popout type="tip">
 Refer to [the Lifecycle hooks documentation](/reference/hooks/) for a list
 of all available lifecycle hooks, as well as the signature of the function you
 should pass it.
-
-:::
+</Popout>
 
 ## Pattern.on() example
 
@@ -35,8 +33,6 @@ pattern.on('preRender', function (svg) {
 
 Your pattern now has a yellow background.
 
-:::tip
-
+<Popout type="tip">
 The [plugin guide](/guides/plugins/) contains more info on how you can use hooks
-
-:::
+</Popout>

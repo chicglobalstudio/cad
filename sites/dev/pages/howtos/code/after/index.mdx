@@ -6,11 +6,10 @@ Part dependencies control the order in which parts are drafted. FreeSewing will
 make sure to draft all of a part's dependencies before drafting the part
 itself.
 
-:::warning
+<Popout type="warning">
 Even though inherited parts are automatically included in a part's dependencies,
 do not confuse part dependencies with [part inheritance](/howtos/code/from).
-
-:::
+</Popout>
 
 Part dependencies are configured with [the `after`
 keyword](/reference/api/part/config/dependencies#after). Let's look at an
@@ -29,7 +28,7 @@ export const myPart = {
 }
 ```
 
-:::tip
+<Popout type="tip">
 Refer to [the part documentation on
 dependencies](/reference/api/part/config/dependencies) for all details.
-:::
+</Popout>

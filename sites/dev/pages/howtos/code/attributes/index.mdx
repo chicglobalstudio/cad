@@ -62,12 +62,10 @@ Not only is less more, the method is also _chainable_, which allows you to do th
 points.message = new Point(0, 0).attr('data-text', 'Hello world!').attr('data-text-class', 'note')
 ```
 
-:::note
-
+<Popout type="note">
 In this example, we're using attributes to add text to our pattern.
 The [adding-text](/howtos/code/adding-text) documentation explains this in detail.
-
-:::
+</Popout>
 
 ## Custom attributes
 
@@ -86,13 +84,12 @@ The custom attributes that can be added to Points:
 |          `data-circle` | Radius of the circle to display at the point                            |
 |    `data-circle-class` | [CSS classes](/reference/css) to apply to the circle to provide styling |
 
-:::note RELATED
-See [Drawing circles](/howtos/code/drawing-circles) for more information
+<Popout type="related">
+- See [Drawing circles](/howtos/code/drawing-circles) for more information
 and other ways to draw circles.
-
-See [Adding text](/howtos/code/adding-text) for other ways to add text
+- See [Adding text](/howtos/code/adding-text) for other ways to add text
 to points.
-:::
+</Popout>
 
 ### Paths
 
@@ -103,10 +100,10 @@ The custom attributes that can be added to Paths:
 |       `data-text` | Text to display along the path                                        |
 | `data-text-class` | [CSS classes](/reference/css) to apply to the text to provide styling |
 
-:::note RELATED
-See [Adding text](/howtos/code/adding-text) for other ways to add text
+<Popout type="related">
+- See [Adding text](/howtos/code/adding-text) for other ways to add text
 to paths.
-:::
+</Popout>
 
 ### Snippets
 
@@ -117,8 +114,7 @@ The custom attributes that can be added to Snippets:
 | `data-rotate` | Number of degrees to rotate the snippet                                                                                      |
 |  `data-scale` | Scaling factor to apply to the snippet. Either a single number or an array of 2 numbers for separate X and Y scaling factors |
 
-:::tip
-
+<Popout type="tip">
 When rendering an SVG document, FreeSewing will output all your attributes.
 This gives you the
 possibility to use any valid SVG attribute to control the appearance.
@@ -127,5 +123,4 @@ This is also why we use the _data-_ prefix for those attributes that have
 special meaning within FreeSewing, such as `data-text`. Adding a `text` attribute
 would result in invalid SVG as there is no such thing as a text attribute. But `data-text`
 is fine because the `data-` prefix indicates it is a [custom attribute](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/data-*).
-
-:::
+</Popout>

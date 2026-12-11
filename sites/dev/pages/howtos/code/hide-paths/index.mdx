@@ -15,7 +15,7 @@ To outright remove the paths all together, delete them:
 for (const i in paths) delete paths[i]
 ```
 
-:::warning
+<Popout type="warning">
 Do **not** replace the `path` object:
 
 ```js
@@ -23,8 +23,8 @@ paths = {}
 ```
 
 as the `paths` object is more than a pojo (plain old JavaScript object)
-:::
+</Popout>
 
-:::tip
+<Popout type="tip">
 You can use the same strategy for hiding or removing points or snippets.
-:::
+</Popout>

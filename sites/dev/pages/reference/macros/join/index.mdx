@@ -9,14 +9,11 @@ the `join` macro can extend line ends to meet in a sharp corner and
 will automatically trim useless path ends when adjacent paths in the
 array are intersecting.
 
-:::note
-
-##### Not a core-plugins macro
-
+<Popout type="note" title="Not a core-plugins macro">
 The `join` macro is not provided by the [core plugins](/reference/plugins/core),
 so you need to load the [path-utils plugin](/reference/plugins/path-utils)
 explicitly if you want to use it.
-:::
+</Popout>
 
 ## Signature
 
@@ -70,14 +67,12 @@ The `join` macro accepts an array of `Path` objects
 (either names in the `paths` array or direct references to `Path` objects).
 This array can contain `null` values or hidden paths (created with `Path.hide()`) to create gaps.
 
-:::warning
-
+<Popout type="warning">
 Since hidden paths will create gaps in the resulting paths, make sure that all the paths you want to
 include in the join are visible before calling the macro.
 
 You can hide them afterwards again, if needed.
-
-:::
+</Popout>
 
 By default, the `join` macro will join the paths in a circular fashion, joining the end
 of the last path in the array to the start of the first path, creating a full outline.

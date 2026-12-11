@@ -2,14 +2,13 @@
 title: Millimeter options
 ---
 
-:::warning
+import { Joost } from '@freesewing/react/components/Patrons'
 
-While FreeSewing supports millimeter options, we recommend
-using [percentage options][1]. While there are [good
-reasons](#when) to use millimeter options, we may reject
-contributions that (ab)use them outside of a valid use case.
-
-:::
+<Popout type="warning">
+While FreeSewing supports millimeter options, we recommend using [percentage
+options][1]. While there are [good reasons](#when) to use millimeter options,
+we may reject contributions that (ab)use them outside of a valid use case.
+</Popout>
 
 ## Structure
 
@@ -31,7 +30,7 @@ options: {
 }
 ```
 
-:::note COMMENT (by joost)
+<Popout type="comment">
 
 #### What's wrong with millimeter options?
 
@@ -49,13 +48,14 @@ percentage option][1] instead.
 There are some use-cases where a millimeter option makes sense.
 This is not an exhaustive list, so use your own judgement.
 
-###### When the option is a de-facto measurement {#when}
+##### When the option is a de-facto measurement {#when}
 
 When an option functions as a de-facto measurement, you should use a millimeter
 option. For example, when you are designing a tent pattern, the length of the
 tent makes perfect sense as a millimeter option as FreeSewing does not have a
 _length-of-tent_ measurements, and adding one does not make a lot of sense.
 
-:::
+<Joost />
+</Popout>
 
 [1]: /reference/api/part/config/options/pct

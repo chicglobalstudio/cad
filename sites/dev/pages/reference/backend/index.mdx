@@ -6,15 +6,15 @@ This is the reference documentation for the FreeSewing backend REST API.
 
 ## REST API docs
 
-:::tip
+<Popout type="tip">
 The documentation generated from the OpenAPI specification is available
 alt [backend3.freesewing.org/docs/](https://backend3.freesewing.org/docs/)
-:::
+</Popout>
 
-:::note FIXME
+<Popout type="fixme">
 This documentation is under construction.
 Meanwhile, check the Swagger docs, linked above.
-:::
+</Popout>
 
 ## About the FreeSewing backend
 
@@ -30,10 +30,7 @@ environments and so on.
 In other words, we no longer merely provide our own frontend, you can now also
 use our backend as a service to build your own projects.
 
-:::warning
-
-##### Use, don't abuse
-
+<Popout type="warning" title="Use, don't abuse">
 Our backend API runs in a cloud environment and while we do not charge for
 access to the API, we do need to pay the bills of said cloud provider.
 
@@ -42,18 +39,10 @@ have big plans, please reach out to us to discuss them first.
 
 We will monitor the use of our backend API and we may at any moment decide to
 revoke API keys if we feel the use is beyond what we can or want to support.
-
-:::
+</Popout>
 
 ## Database schema
 
 The database schema for the backend is available in the [prisma.schema][prisma]
 file in our monorepo.
 
-## Under the hood
-
-The FreeSewing backend is written in [NodeJS](https://nodejs.org/en/) on top of
-[Express](https://expressjs.com/). It uses [Prisma](https://www.prisma.io/) to
-interface with a [SQLite database](https://www.sqlite.org/) database,
-[Sanity](https://www.sanity.io/) to store images, [AWS SES](https://aws.amazon.com/ses/) to send out emails, and
-[pino](https://github.com/pinojs/pino) for logging.

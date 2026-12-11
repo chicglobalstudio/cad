@@ -18,17 +18,13 @@ Your snapped percentage option should be a plain object with these properties:
 - `snap`: Holds the snap configuration (see below)
 - `toAbs`: a method returning the **millimeter value** of the option ([see `toAbs()`][toabs])
 
-:::tip
-
-##### Values for snapped percentage options are available through `absoluteOptions`
-
+<Popout type="tip" title="Values for snapped percentage options are available through `absoluteOptions`">
 Your draft method can not only destructure the `options` property to get access to options,
 it can also destructure the `absoluteOptions` property to get access to the values
 for those options with snaps configured.
 
 See [the part `draft()` method](/reference/api/part/draft) for more details.
-
-:::
+</Popout>
 
 ## Snap configuration
 
@@ -55,13 +51,11 @@ myOption: {
 }
 ```
 
-:::note
-
+<Popout type="note">
 In a case like this, the value will **always** be snapped,
 because the snap points will be distributed equally across the entire range
 of all possible inputs.
-
-:::
+</Popout>
 
 ### snap holds an array of numbers
 
@@ -137,16 +131,13 @@ myOption: {
 will be distributed equally across the entire range, and
 the value will **always** be snapped,)
 
-:::note
-
-##### Read on for an in-depth look at snapped percentage options
+<Popout type="note" title="Read on for an in-depth look at snapped percentage options">
 
 While this information above tells you how to use snapped percentage options,
 it does not explain why or when you should use them, or how they work.
 
 Read on if you'd like to learn more about that.
-
-:::
+</Popout>
 
 ## Example use-case
 

@@ -9,14 +9,11 @@ Unlike the core [`Path.join()`](/reference/api/path/join) and
 macro can extend line ends to meet in a sharp corner and will automatically
 trim useless path ends when adjacent paths in the array are intersecting.
 
-:::note
-
-##### Not a core-plugins macro
-
+<Popout type="note" title="Not a core-plugins macro">
 The `offset` macro is not provided by the [core plugins](/reference/plugins/core),
 so you need to load the [path-utils plugin](/reference/plugins/path-utils)
 explicitly if you want to use it.
-:::
+</Popout>
 
 ## Signature
 
@@ -91,8 +88,8 @@ You can use `offset: 0` to include paths which don't need an additional offset.
 You can use `hidden: true` to omit path segments from the output, but still build corner joins as if they were there.
 This can be used for cut-on-fold lines, where no seam allowance is needed.
 
-:::note
+<Popout type="note">
 To create a seam allowance, prefer the [`sa`](/reference/macros/sa) macro
 instead of the `offset` macro. It does pretty much the same,
 but the `sa` macro defaults to offsetting paths by the user defined seam allowance.
-:::
+</Popout>
