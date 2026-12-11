@@ -60,8 +60,9 @@ points.D
 
 if (intersections) {
 if (intersections instanceof Array) {
-for (const p of intersections)
+for (const p of intersections) {
 snippets[getId()] = new Snippet('notch', p)
+}
 } else {
 snippets[getId()] = new Snippet('notch', intersections)
 }

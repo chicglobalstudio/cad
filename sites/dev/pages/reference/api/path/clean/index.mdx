@@ -51,7 +51,8 @@ paths.b = paths.a
 .addClass('interfacing')
 
 paths.a.addText(`${paths.a.ops.length} ops in a`, 'center fill-lining')
-paths.b.addText(`${paths.b.ops.length} ops in b`, 'center fill-note')
+paths.b
+.addText(`${paths.b.ops.length} ops in b`, 'center fill-note')
 .attr('data-text-dy', 7)
 
 return part

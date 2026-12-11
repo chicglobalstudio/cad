@@ -29,17 +29,16 @@ Here's a simple example:
   measurements,
   part
 }) => {
-
-const size = measurements.head
-paths.box = new Path()
-.move(new Point(0,0))
-.line(new Point(0, size/3))
-.line(new Point(size, size/3))
-.line(new Point(size, 0))
-.addClass('fabric')
-.close()
-points.logo = new Point(size/2, size/5)
-snippets.logo = new Snippet('logo', points.logo)
+  const size = measurements.head
+  paths.box = new Path()
+    .move(new Point(0,0))
+    .line(new Point(0, size/3))
+    .line(new Point(size, size/3))
+    .line(new Point(size, 0))
+    .addClass('fabric')
+    .close()
+  points.logo = new Point(size/2, size/5)
+  snippets.logo = new Snippet('logo', points.logo)
 
 return part
 }
@@ -218,7 +217,7 @@ pattern-wide store and a different store per set, the so-called _setStore(s)_.
 Below is an illustration of a pattern with a single set of settings which, once again, is the vast majority of use cases:
 
 <Example caption="A schematic overview of what goes on inside a FreeSewing pattern in a typical use-case: a single set of settings">
-```mjs
+```js
 ({ Point, points, Path, paths, options, part }) => {
 
 // Draws a w\*h box, returns a Path object
@@ -344,6 +343,4 @@ return part
 
 ```
 </Example>
-
-
 ```

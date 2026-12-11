@@ -27,7 +27,7 @@ standard methods to do so, but you can choose to ignore this info, or show it
 in a different way in your own frontend implementation.
 
 <Example previewFirst tutorial caption="We flagged something for the user">
-```js title="design/src/bib.mjs" {16,254-260} showLineNumbers
+```js title="design/src/bib.mjs" {16,239-245} showLineNumbers
 function draftBib({
   Path,
   Point,
@@ -43,7 +43,7 @@ function draftBib({
   store,
   complete,
   paperless,
-  units
+  units,
 }) {
 
 // Construct the quarter neck opening
@@ -51,14 +51,8 @@ let tweak = 1
 let target = (measurements.head _ options.neckRatio) /4
 let delta
 do {
-points.right = new Point(
-tweak _ measurements.head / 10,
-0
-)
-points.bottom = new Point(
-0,
-tweak \* measurements.head / 12
-)
+points.right = new Point(tweak _ measurements.head / 10, 0)
+points.bottom = new Point(0, tweak _ measurements.head / 12)
 points.rightCp1 = points.right.shift(90, points.bottom.dy(points.right) / 2)
 points.bottomCp2 = points.bottom.shift(0, points.bottom.dx(points.right) / 2)
 paths.quarterNeck = new Path()
@@ -68,11 +62,9 @@ points.rightCp1,
 points.bottomCp2,
 points.bottom
 )
-
-    delta = paths.quarterNeck.length() - target
-    if (delta > 0) tweak = tweak * 0.99
-    else tweak = tweak * 1.02
-
+delta = paths.quarterNeck.length() - target
+if (delta > 0) tweak = tweak _ 0.99
+else tweak = tweak \* 1.02
 } while (Math.abs(delta) > 1)
 
 // Construct the complete neck opening
@@ -219,72 +211,63 @@ points.snapRight = points.snapLeft.flipX()
 // Create one path for the bib outline
 paths.seam = new Path()
 .move(points.edgeLeft)
-/\*
-
-- We only need to replace the start:
-- .line(points.bottomLeft)
-- .line(points.bottomRight)
-- with the new lines below:
-  \*/
-  .line(points.bottomLeftStart)
-  .curve(points.bottomLeftCp1, points.bottomLeftCp2, points.bottomLeftEnd)
-  .line(points.bottomRightStart)
-  .curve(points.bottomRightCp1, points.bottomRightCp2, points.bottomRightEnd)
-  .line(points.edgeRight)
-  .curve(
-  points.edgeRightCp,
-  points.edgeTopRightCp,
-  points.tipLeftTopStart
-  )
-  .curve(
-  points.tipLeftTopCp1,
-  points.tipLeftTopCp2,
-  points.tipLeftTopEnd
-  )
-  .curve(
-  points.tipLeftBottomCp1,
-  points.tipLeftBottomCp2,
-  points.tipLeftBottomEnd
-  )
-  .curve(
-  points.topCp1,
-  points.rightCp2,
-  points.right
-  )
-  .curve(
-  points.rightCp1,
-  points.bottomCp2,
-  points.bottom
-  )
-  .curve(
-  points.bottomCp1,
-  points.leftCp2,
-  points.left
-  )
-  .curve(
-  points.leftCp1,
-  points.topCp2,
-  points.tipRightBottomEnd
-  )
-  .curve(
-  points.tipRightBottomCp2,
-  points.tipRightBottomCp1,
-  points.tipRightBottomStart
-  )
-  .curve(
-  points.tipRightTopCp2,
-  points.tipRightTopCp1,
-  points.tipRightTopStart
-  )
-  .curve(
-  points.edgeTopLeftCp,
-  points.edgeLeftCp,
-  points.edgeLeft
-  )
-  .close()
-  .addClass("fabric")
-
-// Annotations
+.line(points.bottomLeftStart)
+.curve(points.bottomLeftCp1, points.bottomLeftCp2, points.bottomLeftEnd)
+.line(points.bottomRightStart)
+.curve(points.bottomRightCp1, points.bottomRightCp2, points.bottomRightEnd)
+.line(points.edgeRight)
+.curve(
+points.edgeRightCp,
+points.edgeTopRightCp,
+points.tipLeftTopStart
+)
+.curve(
+points.tipLeftTopCp1,
+points.tipLeftTopCp2,
+points.tipLeftTopEnd
+)
+.curve(
+points.tipLeftBottomCp1,
+points.tipLeftBottomCp2,
+points.tipLeftBottomEnd
+)
+.curve(
+points.topCp1,
+points.rightCp2,
+points.right
+)
+.curve(
+points.rightCp1,
+points.bottomCp2,
+points.bottom
+)
+.curve(
+points.bottomCp1,
+points.leftCp2,
+points.left
+)
+.curve(
+points.leftCp1,
+points.topCp2,
+points.tipRightBottomEnd
+)
+.curve(
+points.tipRightBottomCp2,
+points.tipRightBottomCp1,
+points.tipRightBottomStart
+)
+.curve(
+points.tipRightTopCp2,
+points.tipRightTopCp1,
+points.tipRightTopStart
+)
+.curve(
+points.edgeTopLeftCp,
+points.edgeLeftCp,
+points.edgeLeft
+)
+.close()
+.addClass("fabric")
 
 // Let the user know about the bias tape and fabric requirements
 store.flag.note({
@@ -293,6 +276,8 @@ replace: {
 l: units(paths.seam.length()),
 },
 })
+
+// Annotations
 
 // Add the bias tape
 if (complete) paths.bias = paths.seam

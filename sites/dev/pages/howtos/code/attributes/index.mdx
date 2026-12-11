@@ -17,27 +17,19 @@ Let's use an example to see the different ways we can assign a CSS class:
 <Example caption="Various ways to set attributes on a point">
 ```js
 ({ points, Point, paths, Path, part }) => {
-  /*
-   * Via the high-level Point.addText method
-   */
+  // Via the high-level Point.addText method
   points.a = new Point(0,0)
     .addText('I am bold and colorful', 'bold fill-note')
 
-/\*
+// Via the lower-level Point.attr method
+points.b = new Point(0,10)
+.attr('data-text', 'I am bold and colorful')
+.attr('data-text-class', 'bold fill-lining')
 
-- Via the lower-level Point.attr method
-  \*/
-  points.b = new Point(0,10)
-  .attr('data-text', 'I am bold and colorful')
-  .attr('data-text-class', 'bold fill-lining')
-
-/\*
-
-- Via low-level access to the attributes property
-  \*/
-  points.c = new Point(0,20)
-  points.c.attributes.add('data-text', 'I am bold and colorful')
-  points.c.attributes.add('data-text-class', 'bold fill-contrast')
+// Via low-level access to the attributes property
+points.c = new Point(0,20)
+points.c.attributes.add('data-text', 'I am bold and colorful')
+points.c.attributes.add('data-text-class', 'bold fill-contrast')
 
 // Prevent clipping
 paths.diag = new Path()

@@ -12,7 +12,7 @@ This illustration is a good starting point to gain a better
 understanding of the structure of a FreeSewing design:
 
 <Example caption="A schematic overview of what goes on inside a FreeSewing design">
-```mjs
+```js
 ({ Point, points, Path, paths, options, part }) => {
 
 // Draws a w\*h box, returns a Path object
@@ -33,14 +33,14 @@ points[name + 'BottomRight'],
 )
 points[name + 'Mid'].y += 3
 
-    return new Path()
-      .move(points[name + 'TopLeft'])
-      .line(points[name + 'BottomLeft'])
-      .line(points[name + 'BottomRight'])
-      .line(points[name + 'TopRight'])
-      .line(points[name + 'TopLeft'])
-      .close()
-      .addClass(classes)
+      return new Path()
+        .move(points[name + 'TopLeft'])
+        .line(points[name + 'BottomLeft'])
+        .line(points[name + 'BottomRight'])
+        .line(points[name + 'TopRight'])
+        .line(points[name + 'TopLeft'])
+        .close()
+        .addClass(classes)
 
 }
 
@@ -63,9 +63,9 @@ const path = new Path()
 .addClass('lining stroke-lg')
 if (options.focus === name) path.addClass('note')
 
-    return text
-      ? path.addText('  ' + text, options.focus === name ? 'fill-note center' : 'center')
-      : path
+      return text
+        ? path.addText('  ' + text, options.focus === name ? 'fill-note center' : 'center')
+        : path
 
 }
 

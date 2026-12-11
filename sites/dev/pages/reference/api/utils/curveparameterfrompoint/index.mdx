@@ -54,8 +54,8 @@ point
 )
 if(t !== false) {
 points[getId()] = point.addText(` ${Math.round(t * 100) / 100}`, 'text-sm')
-snippets[getId()] = new Snippet('notch', point)  
- }
+snippets[getId()] = new Snippet('notch', point)
+}
 }
 paths.curve = new Path()
 .move(points.start)

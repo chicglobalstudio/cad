@@ -18,7 +18,7 @@ Snippet snippet.clone()
 ({ Point, Path, paths, Snippet, snippets, part }) => {
 
 snippets.demo = new Snippet("logo", new Point(0,0))
-.attr("style", "color: #f006")
+.attr("style", "color: currentColor; fill-opacity: 0.4")
 
 snippets.clone = snippets.demo
 .clone()

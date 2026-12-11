@@ -30,7 +30,7 @@ Understanding that each drawing operation builds upon the next one is an importa
 :::
 
 <Example caption="A schematic overview of where paths are kept inside a FreeSewing pattern">
-```mjs
+```js
 ({ Point, points, Path, paths, options, part }) => {
 
 // Draws a w\*h box, returns a Path object
@@ -110,16 +110,12 @@ return part
 ```
 </Example>
 
-:::tip
-
+<Popout type="tip">
 Our example image (which, if you hadn't realized was created with FreeSewing)
 has a lot of paths in it.
 Each box is a path made of 4 lines, and every text label is anchored on a path
 containing a hidden line.
 
-Click the **X-Ray** tab to reveal some of the lines in the paths.
-
-:::
-
-
+Click the **Inspector** tab to reveal some of the lines in the paths.
+</Popout>
 ```

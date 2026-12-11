@@ -18,9 +18,9 @@ undefined store.cutlist.removeCut(String from)
 ```js
 ({ Point, Path, paths, macro, store, part }) => {
 
-    store.cutlist.addCut({cut: 2, from: 'fabric' })
-    store.cutlist.addCut({cut: 2, from: 'lining' })
-    store.cutlist.removeCut('lining')
+store.cutlist.addCut({cut: 2, from: 'fabric' })
+store.cutlist.addCut({cut: 2, from: 'lining' })
+store.cutlist.removeCut('lining')
 
 macro('title', {
 nr: 9,
@@ -37,9 +37,7 @@ paths.diag = new Path()
 return part
 }
 
-````
+```
 </Example>
 
-```mjs
-store.cutlist.removeCut('fabric')
-````
+```

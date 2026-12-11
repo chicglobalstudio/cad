@@ -44,7 +44,8 @@ else snippet = "bnotch"
 snippets[getId()] = new Snippet(snippet, point)
 if (utils.pointOnBeam(points.from2, points.to2, point, 0.01)) {
 snippet = "notch"
-} else snippet = "bnotch"
+}
+else snippet = "bnotch"
 snippets[getId()] = new Snippet(snippet, point)
 }
 paths.line1 = new Path()
