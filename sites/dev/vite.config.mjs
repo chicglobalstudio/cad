@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 import tailwindcss from '@tailwindcss/vite'
 import matter from 'gray-matter'
 import { capitalize } from './lib/utils.mjs'
-import { convertPopouts } from '../eu/vite.config.mjs'
+import { convertPopouts } from './src/convert-popouts.mjs'
 
 // Remark plugins
 import remarkFrontmatter from 'remark-frontmatter'
