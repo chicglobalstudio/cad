@@ -4,6 +4,7 @@ import { pluginFlip } from '@freesewing/plugin-flip'
 import { pluginGore } from '@freesewing/plugin-gore'
 import { pluginPathUtils } from '@freesewing/plugin-path-utils'
 import { pluginRingsector } from '@freesewing/plugin-ringsector'
+import { i18n as pluginI18n } from '@freesewing/plugin-annotations'
 import { Design } from '@freesewing/core'
 import { load } from 'js-yaml'
 import { Pattern } from '@freesewing/react/components/Pattern'
@@ -80,10 +81,16 @@ export const ShowPattern = ({ renderProps, logs, mode = 'normal' }) => {
       </div>
     )
 
+  const props = {
+    renderProps,
+    strings: pluginI18n.en,
+    className: "freesewing pattern text-base-content",
+  }
+
   return mode === 'xray' ? (
-    <Xray {...{ renderProps }} className="freesewing pattern text-base-content" />
+    <Xray {...props} />
   ) : (
-    <Pattern {...{ renderProps }} className="freesewing pattern text-base-content" />
+    <Pattern {...props} />
   )
 }
 
