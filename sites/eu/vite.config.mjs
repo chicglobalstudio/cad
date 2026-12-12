@@ -54,20 +54,6 @@ const site = {
 // The vite config object
 const config = {
   plugins: [
-    // We pre-process MDX files to handle legacy Docusaurus-specific syntax
-    {
-      name: 'docusaurus-mdx-compat',
-      enforce: 'pre',
-      transform(code, id) {
-        if (!id.endsWith('.mdx') && !id.endsWith('.md')) return null
-        let processed = code
-
-        // Convert Docusaurus :::type ::: blocks to <Popout> JSX
-        processed = convertPopouts(processed)
-
-        return { code: processed, map: null }
-      },
-    },
     // MDX must come before React plugin
     {
       enforce: 'pre',
@@ -195,42 +181,3 @@ export default defineConfig(({ isSsrBuild }) => {
     },
   }
 })
-
-/**
- * Convert :::type [title]\n content \n::: to <Popout> JSX
- */
-export function convertPopouts(code) {
-  const lines = code.split('\n')
-  const result = []
-  const stack = [] // track nesting
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]
-    const openMatch = line.match(/^:::([\w-]+)\s*(.*)$/)
-
-    if (openMatch) {
-      const type = openMatch[1]
-      const title = openMatch[2].trim()
-      const titleAttr = title ? ` title={${JSON.stringify(title)}}` : ''
-      stack.push(type)
-      result.push(`<Popout type="${type}"${titleAttr}>`, '')
-      continue
-    }
-
-    if (stack.length > 0 && line.trim() === ':::') {
-      stack.pop()
-      result.push('', '</Popout>')
-      continue
-    }
-
-    result.push(line)
-  }
-
-  // Close any unclosed admonitions
-  while (stack.length > 0) {
-    stack.pop()
-    result.push('', '</Popout>')
-  }
-
-  return result.join('\n')
-}
