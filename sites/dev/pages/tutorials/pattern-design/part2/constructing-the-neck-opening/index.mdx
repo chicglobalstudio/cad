@@ -120,14 +120,11 @@ The next point is very similar again, except that this time we're shifting to
 the right (0 degrees) for half of the X-delta between points `bottom` and
 `right`.
 
-:::tip
-
-##### Further reading
-
+<Popout type="tip" title="Further reading">
 The `Point.shift()` and `Point.dy()` are just the tip of the iceberg.
 Points come with a bunch of these methods.
 You can find them all in [the Point API docs](/reference/api/point/).
-:::
+</Popout>
 
 ## Adding paths
 
@@ -153,11 +150,10 @@ case, we moved to our `right` points.
 From there, we drew a cubic Bézier curve to our `bottom` point by using
 `rightCp1` and `bottomCp2` as control points.
 
-:::tip
-
+<Popout type="tip">
 Many of the methods in the FreeSewing API are _chainable_ allowing you
 to string them together like in this example.
-:::
+</Popout>
 
 When all is said and done, we now have a quarter of our neck opening.
 The only problem is, we have no guarantee whatsoever that this opening is the correct size.

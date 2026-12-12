@@ -4,14 +4,11 @@ title: hem
 
 The `hem` macro drafts a hem allowance with fold lines.
 
-:::note
-
-##### Not a core-plugins macro
-
+<Popout type="note" title="Not a core-plugins macro">
 The `hem` macro is not provided by the [core plugins](/reference/plugins/core),
 so you need to load the [path-utils plugin](/reference/plugins/path-utils)
 explicitly if you want to use it.
-:::
+</Popout>
 
 ## Signature
 
@@ -97,9 +94,9 @@ paths.hem = macro('hem', {
 
 to get and use the actual hem path. You probably want to embed the hem path into the seam allowance path, the following example code shows how to do this using the `sa` macro.
 
-:::note
+<Popout type="note">
 The hem path already includes the seam allowance, so it doesn't need any additional offset.
-:::
+</Popout>
 
 <Example caption="Embedding the hem macro in the seam allowance path">
 
@@ -134,7 +131,8 @@ The hem path already includes the seam allowance, so it doesn't need any additio
 
 </Example>
 
-:::note
-When copying the example code for your design, you can probably omit the `sa`, `offset1` and `offset2` parameters.
-They're only needed here as there is no default seam allowance in this preview window.
-:::
+<Popout type="note">
+When copying the example code for your design, you can probably omit the `sa`,
+`offset1` and `offset2` parameters.  They're only needed here as there is no
+default seam allowance in this preview window.
+</Popout>

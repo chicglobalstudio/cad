@@ -11,7 +11,6 @@ import { fileURLToPath } from 'url'
 import tailwindcss from '@tailwindcss/vite'
 import matter from 'gray-matter'
 import { capitalize } from './lib/utils.mjs'
-import { convertPopouts } from './src/convert-popouts.mjs'
 
 // Remark plugins
 import remarkFrontmatter from 'remark-frontmatter'
@@ -46,20 +45,6 @@ const site = {
 // The vite config object
 const config = {
   plugins: [
-    // We pre-process MDX files to handle legacy Docusaurus-specific syntax
-    {
-      name: 'docusaurus-mdx-compat',
-      enforce: 'pre',
-      transform(code, id) {
-        if (!id.endsWith('.mdx') && !id.endsWith('.md')) return null
-        let processed = code
-
-        // Convert Docusaurus :::type ::: blocks to <Popout> JSX
-        processed = convertPopouts(processed)
-
-        return { code: processed, map: null }
-      },
-    },
     // MDX must come before React plugin
     {
       enforce: 'pre',

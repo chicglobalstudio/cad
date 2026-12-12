@@ -3,13 +3,20 @@ title: Getting started on Windows
 sidebar_position: 30
 ---
 
-:::warning
-Official support for FreeSewing is provided for Linux, Mac, and BSD-based operating systems.
-This _Getting started on Windows_ tutorial was written by FreeSewing community members and should be considered unofficial.
-However, if you encounter issues with this tutorial or require assistance with other Microsoft Windows issues, please feel free to [ask for help](/howtos/help) and our community members will be happy to assist you!
-:::
+<Popout type="warning">
+Official support for FreeSewing is provided for Linux, Mac, and BSD-based
+operating systems.
 
-You will first need to set up your development system either using Windows Subsystem for Linux or directly in Windows. Then, you can setup and start the FreeSewing development environment.
+This _Getting started on Windows_ tutorial was written by FreeSewing community
+members and should be considered unofficial.  However, if you encounter issues
+with this tutorial or require assistance with other Microsoft Windows issues,
+please feel free to [ask for help](/support) and our community members will
+be happy to assist you!
+</Popout>
+
+You will first need to set up your development system either using Windows
+Subsystem for Linux or directly in Windows. Then, you can setup and start the
+FreeSewing development environment.
 
 ## Setting up a development environment using Windows Subsystem for Linux (WSL) and Visual Studio Code (VSCode)
 
@@ -35,13 +42,13 @@ FreeSewing project.
 
 ### Install WSL
 
-:::warning
+<Popout type="warning">
 This guide uses WSL version 2, which requires installing the Hyper-V
 virtualisation system. If you have another virtualisation system installed (such
 as VirtualBox or VMWare) you may run into conflicts which require either
 updating that system to a version which can use the HyperV backend or porting
 your existing machines to use HyperV.
-:::
+</Popout>
 
 Follow the [Windows Subsystem for Linux Installation Guide for Windows
 10](https://docs.microsoft.com/en-gb/windows/wsl/install-win10) (requires a
@@ -65,13 +72,6 @@ then activate using `nvm use <version>`. You can determine what version the
 FreeSewing project uses by checking
 [freesewing/freesewing/.nvmrc](https://codeberg.org/freesewing/freesewing/src/branch/develop/.nvmrc).
 
-:::warning
-At the time this guide was written the latest version of Node.js/npm has
-a bug in the dependency resolution process which causes the freesewing project
-to fail to build. Use the latest LTS version (currently 20.19.1) or the specific
-version used by the main project to avoid this issue.
-:::
-
 Node.js comes with the Node Package Manager (npm) by default which is used to
 set up the project.
 
@@ -94,8 +94,7 @@ git config --global user.name "<your display name for your git account>"
 
 [Download and install VSCode](https://code.visualstudio.com/).
 
-:::note
-
+<Popout type="note">
 FreeSewing uses .editorconfig files to enforce a consistent style for the
 project. VSCode relies on extensions to provide this functionality and due to a
 design shortcoming it does not respect certain editorconfig options which will
@@ -108,8 +107,7 @@ your settings.json file to add an exemption for this file type:
 ```json
   "[markdown]": { "files.trimTrailingWhitespace": false },
 ```
-
-:::
+</Popout>
 
 #### Install VSCode Remote
 
@@ -143,13 +141,6 @@ string of the version you wish to use) to activate the newly installed version.
 You will receive a prompt for elevated permissions and will need to accept it in
 order to activate the new version of Node.js.
 
-:::warning
-At the time this guide was written the latest version of Node.js/npm has
-a bug in the dependency resolution process which causes the freesewing project
-to fail to build. Use the latest LTS version (currently 20.19.1 or the specific
-version used by the main project to avoid this issue.
-:::
-
 Node.js comes with the Node Package Manager (npm) by default which is used to
 set up the project.
 
@@ -160,14 +151,11 @@ In VSCode or in a terminal, navigate to the folder you wish to contain your new 
 After you've answered [some questions](#questions), it will take a while to set everything up.
 When it's done, you will have a new folder with the development environment inside.
 
-:::tip
+<Popout type="warning">
 The folder will have the name you chose above.
-:::
+</Popout>
 
-:::note
-
-### Questions
-
+<Popout type="note" title="Questions">
 #### What template to use
 
 Use `From scratch` unless you want to start from our of our blocks:
@@ -183,8 +171,7 @@ Use `From scratch` unless you want to start from our of our blocks:
 This will become the name of your design. Stick to \[a-z] here to avoid problems.
 
 If you're not certain what to pick, just mash some keys, it doesn't matter.
-
-:::
+</Popout>
 
 ## Start the development environment
 
@@ -199,19 +186,16 @@ and run `npm run org`.
 
 Then open your browser and go to http://localhost:8000
 
-:::tip
+<Popout type="tip">
 The development environment will watch for any changes you make to
 the pattern's source code or configuration.
 When you do, it will update automatically in your browser.
-:::
+</Popout>
 
-:::note
-
-##### Yay, you're done!
-
+<Popout type="note" title="Yay, you're done!">
 All you have to do now is design your pattern.
 Thankfully, we have a tutorial for that too:
 
-- [Pattern design tutorial](/tutorials/pattern-design/): A step-by-step guide to designing your first pattern
-
-:::
+- [Pattern design tutorial](/tutorials/pattern-design/): A step-by-step guide
+  to designing your first pattern
+</Popout>

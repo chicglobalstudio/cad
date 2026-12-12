@@ -197,16 +197,14 @@ If we look at our image through squinted eyes, we can identify three areas:
 - The[ **Render stage**](#rendering-your-pattern) on the right
 - The[ **Pattern**](#the-pattern) in the center
 
-:::note
-
+<Popout type="note">
 The left and right parts are all about how to integrate FreeSewing in your _frontend_.
 In other words, how you'll plug it into your website, or online store, or a mobile
 application.
 
 We'll briefly cover those areas in this page. But a deep-dive into those topics
 is outside the scope of this guide.
-
-:::
+</Popout>
 
 ## The settings
 
@@ -221,20 +219,18 @@ and [`options`](/reference/settings/options) keys as they are defined by the pat
 In other words, different patterns will required different measurements and provide different options.
 But all patterns will allow users to set the [`units`](/reference/settings/units) (for example).
 
-:::tip
+<Popout type="related">
 Settings are provided by passing them to the [Pattern constructor](/reference/api/pattern)
-:::
+</Popout>
 
-:::note
-##### Multiset support
+<Popout type="note" title="Multiset support">
+Since version 3 of FreeSewing, you can pass multiple sets of settings to
+`Pattern.draft()`. We call this _multset support_.
 
-Since version 3 of FreeSewing, you can pass multiple sets of settings to `Pattern.draft()`.
-We call this _multset support_.
-
-In 99% of the cases, you will only have a single set of settings, and you can mostly forget about this feature.
-It is typically used to compare different drafts or to draft for different sets of measurements (for example).
-:::
-
+In 99% of the cases, you will only have a single set of settings, and you can
+mostly forget about this feature.  It is typically used to compare different
+drafts or to draft for different sets of measurements (for example).
+</Popout>
 
 ## Rendering your pattern
 
@@ -255,9 +251,9 @@ If you'd like more fine-grained control over the output, you can use your own re
 To do so, call [`Pattern.getRenderProps()`](/reference/api/pattern/getrenderprops)
 which will return all the data you need to render your pattern in the way you prefer.
 
-:::note
+<Popout type="note">
 This is what we use on these documentation pages to render with React
-:::
+</Popout>
 
 ## The pattern
 

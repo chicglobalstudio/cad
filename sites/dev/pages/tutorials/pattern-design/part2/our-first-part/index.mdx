@@ -7,12 +7,10 @@ Much like garments themselves, patterns are made up of _parts_.
 Most patterns will have multiple parts. A sleeve, a back part, the collar, and
 so on. The pattern you create today is very simple, and only has one part: the bib.
 
-:::tip
-
+<Popout type="tip">
 It's a good idea to keep each part in its own file. You don't _have to_ do
 this, but it's a good habit to get into.
-
-:::
+</Popout>
 
 ## bib.mjs
 
@@ -39,18 +37,16 @@ method to do the actual work of drafting the part.
 
 The only mandatory keys on a part object are `name` and `draft`.
 
-:::note RELATED
-
+<Popout type="related">
 Refer to [the part reference documentation](/reference/api/part) for
 all details about configuring the part object
-:::
+</Popout>
 
-:::note
-
+<Popout type="note">
 A design in FreeSewing is a thin wrapper around a collection of parts.
 Each parts stands on its own, and parts from various designs can be combined
 to create other designs.
-:::
+</Popout>
 
 ### The part name
 
@@ -61,12 +57,11 @@ to create other designs.
 A part's `name` should be unique in a design. I used `fromscratch.bib` as the
 name, because that makes sense.
 
-:::warning
-
-I **strongly** recommend that you apply the same `designName.partName` naming scheme in all your parts.
-This avoids naming conflicts when mixing parts from various designs to create a new design.
-
-:::
+<Popout type="warning">
+I **strongly** recommend that you apply the same `designName.partName` naming
+scheme in all your parts. This avoids naming conflicts when mixing parts from
+various designs to create a new design.
+</Popout>
 
 ### The part's draft method
 
@@ -74,15 +69,18 @@ This avoids naming conflicts when mixing parts from various designs to create a 
   draft: draftBib,
 ```
 
-The second mandatory key on the part object is `draft` which should hold the method that drafts the part.
+The second mandatory key on the part object is `draft` which should hold the
+method that drafts the part.
 
-In the example above, it refers to the `draftBib` function that was defined at the top of the same `bib.mjs` file.
+In the example above, it refers to the `draftBib` function that was defined at
+the top of the same `bib.mjs` file.
 
 For now this function doesn't do much, but that will change soon enough.
 
-:::note
+<Popout type="note">
 This structure of putting the draft method at the top of the file and
 the part object at the bottom is a bit of a convention in FreeSewing.
-:::
+</Popout>
 
-We'll take a deeper look at our part's draft method soon. For now, let's look at adding measurements to our part.
+We'll take a deeper look at our part's draft method soon. For now, let's look
+at adding measurements to our part.

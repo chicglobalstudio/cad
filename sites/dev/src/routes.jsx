@@ -57,8 +57,8 @@ const TagPage = page(() => import('pages/_tag.jsx'), { jsx: true })
 const Support = page(() => import("pages/support.mdx"))
 const Tutorials = page(() => import("pages/tutorials/index.mdx"))
 const Howtos = page(() => import("pages/howtos/index.mdx"))
-const Guides = page(() => import("pages/guides/index.mdx"))
 const Reference = page(() => import("pages/reference/index.mdx"))
+const Guides = page(() => import("pages/guides/index.mdx"))
 const TutorialsPatterndesign = page(() => import("pages/tutorials/pattern-design/index.mdx"))
 const TutorialsGit = page(() => import("pages/tutorials/git/index.mdx"))
 const TutorialsGettingstartedwindows = page(() => import("pages/tutorials/getting-started-windows/index.mdx"))
@@ -67,27 +67,27 @@ const TutorialsGettingstartedlinux = page(() => import("pages/tutorials/getting-
 const HowtosEnvironments = page(() => import("pages/howtos/environments/index.mdx"))
 const HowtosDesign = page(() => import("pages/howtos/design/index.mdx"))
 const HowtosCode = page(() => import("pages/howtos/code/index.mdx"))
-const GuidesPrerequisites = page(() => import("pages/guides/prerequisites/index.mdx"))
-const GuidesFaq = page(() => import("pages/guides/faq/index.mdx"))
-const GuidesDesigns = page(() => import("pages/guides/designs/index.mdx"))
-const GuidesPlugins = page(() => import("pages/guides/plugins/index.mdx"))
-const GuidesCodeofconduct = page(() => import("pages/guides/code-of-conduct/index.mdx"))
-const GuidesBestpractices = page(() => import("pages/guides/best-practices/index.mdx"))
 const ReferenceStoremethods = page(() => import("pages/reference/store-methods/index.mdx"))
 const ReferenceSnippets = page(() => import("pages/reference/snippets/index.mdx"))
 const ReferenceSettings = page(() => import("pages/reference/settings/index.mdx"))
 const ReferenceMeasurements = page(() => import("pages/reference/measurements/index.mdx"))
+const ReferenceCss = page(() => import("pages/reference/css/index.mdx"))
 const ReferencePlugins = page(() => import("pages/reference/plugins/index.mdx"))
 const ReferenceHooks = page(() => import("pages/reference/hooks/index.mdx"))
-const ReferenceMacros = page(() => import("pages/reference/macros/index.mdx"))
 const ReferenceBackend = page(() => import("pages/reference/backend/index.mdx"))
-const ReferenceCss = page(() => import("pages/reference/css/index.mdx"))
 const ReferenceApi = page(() => import("pages/reference/api/index.mdx"))
+const ReferenceMacros = page(() => import("pages/reference/macros/index.mdx"))
+const GuidesPrerequisites = page(() => import("pages/guides/prerequisites/index.mdx"))
+const GuidesPlugins = page(() => import("pages/guides/plugins/index.mdx"))
+const GuidesFaq = page(() => import("pages/guides/faq/index.mdx"))
+const GuidesDesigns = page(() => import("pages/guides/designs/index.mdx"))
+const GuidesCodeofconduct = page(() => import("pages/guides/code-of-conduct/index.mdx"))
+const GuidesBestpractices = page(() => import("pages/guides/best-practices/index.mdx"))
 const TutorialsPatterndesignPart3 = page(() => import("pages/tutorials/pattern-design/part3/index.mdx"))
 const TutorialsPatterndesignPart2 = page(() => import("pages/tutorials/pattern-design/part2/index.mdx"))
 const TutorialsPatterndesignPart1 = page(() => import("pages/tutorials/pattern-design/part1/index.mdx"))
-const TutorialsGitVideo = page(() => import("pages/tutorials/git/video/index.mdx"))
 const TutorialsGitAudio = page(() => import("pages/tutorials/git/audio/index.mdx"))
+const TutorialsGitVideo = page(() => import("pages/tutorials/git/video/index.mdx"))
 const TutorialsGettingstartedmacNodeversions = page(() => import("pages/tutorials/getting-started-mac/node-versions/index.mdx"))
 const TutorialsGettingstartedmacInstallingxcode = page(() => import("pages/tutorials/getting-started-mac/installing-xcode/index.mdx"))
 const TutorialsGettingstartedmacInstallingnvm = page(() => import("pages/tutorials/getting-started-mac/installing-nvm/index.mdx"))
@@ -99,11 +99,11 @@ const TutorialsGettingstartedlinuxInstallingnvm = page(() => import("pages/tutor
 const TutorialsGettingstartedlinuxInstallingnode = page(() => import("pages/tutorials/getting-started-linux/installing-node/index.mdx"))
 const TutorialsGettingstartedlinuxDevstart = page(() => import("pages/tutorials/getting-started-linux/dev-start/index.mdx"))
 const TutorialsGettingstartedlinuxDevsetup = page(() => import("pages/tutorials/getting-started-linux/dev-setup/index.mdx"))
-const HowtosEnvironmentsBrowser = page(() => import("pages/howtos/environments/browser/index.mdx"))
 const HowtosEnvironmentsNodejs = page(() => import("pages/howtos/environments/nodejs/index.mdx"))
+const HowtosEnvironmentsBrowser = page(() => import("pages/howtos/environments/browser/index.mdx"))
 const HowtosDesignTrace = page(() => import("pages/howtos/design/trace/index.mdx"))
-const HowtosDesignSprinklesnippets = page(() => import("pages/howtos/design/sprinkle-snippets/index.mdx"))
 const HowtosDesignSlashspread = page(() => import("pages/howtos/design/slash-spread/index.mdx"))
+const HowtosDesignSprinklesnippets = page(() => import("pages/howtos/design/sprinkle-snippets/index.mdx"))
 const HowtosDesignSeamallowance = page(() => import("pages/howtos/design/seam-allowance/index.mdx"))
 const HowtosDesignFitsleeve = page(() => import("pages/howtos/design/fit-sleeve/index.mdx"))
 const HowtosDesignCutlist = page(() => import("pages/howtos/design/cutlist/index.mdx"))
@@ -121,33 +121,24 @@ const HowtosCodeCreatenewdesign = page(() => import("pages/howtos/code/create-ne
 const HowtosCodeAttributes = page(() => import("pages/howtos/code/attributes/index.mdx"))
 const HowtosCodeAfter = page(() => import("pages/howtos/code/after/index.mdx"))
 const HowtosCodeAddingtext = page(() => import("pages/howtos/code/adding-text/index.mdx"))
+const HowtosCodeAddingsnippets = page(() => import("pages/howtos/code/adding-snippets/index.mdx"))
 const HowtosCodeAddingpoints = page(() => import("pages/howtos/code/adding-points/index.mdx"))
 const HowtosCodeAddingpaths = page(() => import("pages/howtos/code/adding-paths/index.mdx"))
 const HowtosCodeAddingparts = page(() => import("pages/howtos/code/adding-parts/index.mdx"))
-const HowtosCodeAddingsnippets = page(() => import("pages/howtos/code/adding-snippets/index.mdx"))
 const HowtosCodeAccessingoptions = page(() => import("pages/howtos/code/accessing-options/index.mdx"))
 const HowtosCodeAccessingmeasurements = page(() => import("pages/howtos/code/accessing-measurements/index.mdx"))
-const GuidesFaqIscopyingok = page(() => import("pages/guides/faq/is-copying-ok/index.mdx"))
-const GuidesDesignsStore = page(() => import("pages/guides/designs/store/index.mdx"))
-const GuidesDesignsStacks = page(() => import("pages/guides/designs/stacks/index.mdx"))
-const GuidesDesignsSnippets = page(() => import("pages/guides/designs/snippets/index.mdx"))
-const GuidesDesignsSets = page(() => import("pages/guides/designs/sets/index.mdx"))
-const GuidesDesignsPoints = page(() => import("pages/guides/designs/points/index.mdx"))
-const GuidesDesignsPattern = page(() => import("pages/guides/designs/pattern/index.mdx"))
-const GuidesDesignsPaths = page(() => import("pages/guides/designs/paths/index.mdx"))
-const GuidesDesignsParts = page(() => import("pages/guides/designs/parts/index.mdx"))
 const ReferenceStoremethodsUnflag_warn = page(() => import("pages/reference/store-methods/unflag.warn/index.mdx"))
-const ReferenceStoremethodsUnflag_tip = page(() => import("pages/reference/store-methods/unflag.tip/index.mdx"))
 const ReferenceStoremethodsUnflag_preset = page(() => import("pages/reference/store-methods/unflag.preset/index.mdx"))
 const ReferenceStoremethodsUnflag_note = page(() => import("pages/reference/store-methods/unflag.note/index.mdx"))
+const ReferenceStoremethodsUnflag_tip = page(() => import("pages/reference/store-methods/unflag.tip/index.mdx"))
 const ReferenceStoremethodsUnflag_info = page(() => import("pages/reference/store-methods/unflag.info/index.mdx"))
 const ReferenceStoremethodsUnflag_fixme = page(() => import("pages/reference/store-methods/unflag.fixme/index.mdx"))
 const ReferenceStoremethodsUnflag_error = page(() => import("pages/reference/store-methods/unflag.error/index.mdx"))
 const ReferenceStoremethodsStoremacroids = page(() => import("pages/reference/store-methods/storemacroids/index.mdx"))
 const ReferenceStoremethodsRemovemacronodes = page(() => import("pages/reference/store-methods/removemacronodes/index.mdx"))
 const ReferenceStoremethodsPack = page(() => import("pages/reference/store-methods/pack/index.mdx"))
-const ReferenceStoremethodsLog_warn = page(() => import("pages/reference/store-methods/log.warn/index.mdx"))
 const ReferenceStoremethodsLog_info = page(() => import("pages/reference/store-methods/log.info/index.mdx"))
+const ReferenceStoremethodsLog_warn = page(() => import("pages/reference/store-methods/log.warn/index.mdx"))
 const ReferenceStoremethodsLog_error = page(() => import("pages/reference/store-methods/log.error/index.mdx"))
 const ReferenceStoremethodsLog_debug = page(() => import("pages/reference/store-methods/log.debug/index.mdx"))
 const ReferenceStoremethodsGetmacroids = page(() => import("pages/reference/store-methods/getmacroids/index.mdx"))
@@ -163,8 +154,8 @@ const ReferenceStoremethodsCutlist_setgrain = page(() => import("pages/reference
 const ReferenceStoremethodsCutlist_setcutonfold = page(() => import("pages/reference/store-methods/cutlist.setcutonfold/index.mdx"))
 const ReferenceStoremethodsCutlist_setcut = page(() => import("pages/reference/store-methods/cutlist.setcut/index.mdx"))
 const ReferenceStoremethodsCutlist_removegrain = page(() => import("pages/reference/store-methods/cutlist.removegrain/index.mdx"))
-const ReferenceStoremethodsCutlist_removecutonfold = page(() => import("pages/reference/store-methods/cutlist.removecutonfold/index.mdx"))
 const ReferenceStoremethodsCutlist_removecut = page(() => import("pages/reference/store-methods/cutlist.removecut/index.mdx"))
+const ReferenceStoremethodsCutlist_removecutonfold = page(() => import("pages/reference/store-methods/cutlist.removecutonfold/index.mdx"))
 const ReferenceStoremethodsCutlist_getgrainorigin = page(() => import("pages/reference/store-methods/cutlist.getgrainorigin/index.mdx"))
 const ReferenceStoremethodsCutlist_getcutfabrics = page(() => import("pages/reference/store-methods/cutlist.getcutfabrics/index.mdx"))
 const ReferenceStoremethodsCutlist_addcut = page(() => import("pages/reference/store-methods/cutlist.addcut/index.mdx"))
@@ -199,8 +190,8 @@ const ReferencePluginsVersionfreesvg = page(() => import("pages/reference/plugin
 const ReferencePluginsTransform = page(() => import("pages/reference/plugins/transform/index.mdx"))
 const ReferencePluginsTiming = page(() => import("pages/reference/plugins/timing/index.mdx"))
 const ReferencePluginsTheme = page(() => import("pages/reference/plugins/theme/index.mdx"))
-const ReferencePluginsSvgattr = page(() => import("pages/reference/plugins/svgattr/index.mdx"))
 const ReferencePluginsSprinkle = page(() => import("pages/reference/plugins/sprinkle/index.mdx"))
+const ReferencePluginsSvgattr = page(() => import("pages/reference/plugins/svgattr/index.mdx"))
 const ReferencePluginsRound = page(() => import("pages/reference/plugins/round/index.mdx"))
 const ReferencePluginsRingsector = page(() => import("pages/reference/plugins/ringsector/index.mdx"))
 const ReferencePluginsPathutils = page(() => import("pages/reference/plugins/path-utils/index.mdx"))
@@ -214,13 +205,13 @@ const ReferencePluginsBust = page(() => import("pages/reference/plugins/bust/ind
 const ReferencePluginsBinpack = page(() => import("pages/reference/plugins/bin-pack/index.mdx"))
 const ReferencePluginsAnnotations = page(() => import("pages/reference/plugins/annotations/index.mdx"))
 const ReferenceHooksPresetdraft = page(() => import("pages/reference/hooks/presetdraft/index.mdx"))
-const ReferenceHooksPresample = page(() => import("pages/reference/hooks/presample/index.mdx"))
 const ReferenceHooksPrerender = page(() => import("pages/reference/hooks/prerender/index.mdx"))
+const ReferenceHooksPresample = page(() => import("pages/reference/hooks/presample/index.mdx"))
 const ReferenceHooksPrepartdraft = page(() => import("pages/reference/hooks/prepartdraft/index.mdx"))
 const ReferenceHooksPrelayout = page(() => import("pages/reference/hooks/prelayout/index.mdx"))
 const ReferenceHooksPreinit = page(() => import("pages/reference/hooks/preinit/index.mdx"))
-const ReferenceHooksPredraft = page(() => import("pages/reference/hooks/predraft/index.mdx"))
 const ReferenceHooksPostsetdraft = page(() => import("pages/reference/hooks/postsetdraft/index.mdx"))
+const ReferenceHooksPredraft = page(() => import("pages/reference/hooks/predraft/index.mdx"))
 const ReferenceHooksPostsample = page(() => import("pages/reference/hooks/postsample/index.mdx"))
 const ReferenceHooksPostrender = page(() => import("pages/reference/hooks/postrender/index.mdx"))
 const ReferenceHooksPostpartdraft = page(() => import("pages/reference/hooks/postpartdraft/index.mdx"))
@@ -228,6 +219,18 @@ const ReferenceHooksPostlayout = page(() => import("pages/reference/hooks/postla
 const ReferenceHooksPostinit = page(() => import("pages/reference/hooks/postinit/index.mdx"))
 const ReferenceHooksPostdraft = page(() => import("pages/reference/hooks/postdraft/index.mdx"))
 const ReferenceHooksInserttext = page(() => import("pages/reference/hooks/inserttext/index.mdx"))
+const ReferenceApiSvg = page(() => import("pages/reference/api/svg/index.mdx"))
+const ReferenceApiUtils = page(() => import("pages/reference/api/utils/index.mdx"))
+const ReferenceApiStore = page(() => import("pages/reference/api/store/index.mdx"))
+const ReferenceApiStack = page(() => import("pages/reference/api/stack/index.mdx"))
+const ReferenceApiSnippet = page(() => import("pages/reference/api/snippet/index.mdx"))
+const ReferenceApiPoint = page(() => import("pages/reference/api/point/index.mdx"))
+const ReferenceApiPattern = page(() => import("pages/reference/api/pattern/index.mdx"))
+const ReferenceApiPart = page(() => import("pages/reference/api/part/index.mdx"))
+const ReferenceApiPath = page(() => import("pages/reference/api/path/index.mdx"))
+const ReferenceApiDesign = page(() => import("pages/reference/api/design/index.mdx"))
+const ReferenceApiDefs = page(() => import("pages/reference/api/defs/index.mdx"))
+const ReferenceApiAttributes = page(() => import("pages/reference/api/attributes/index.mdx"))
 const ReferenceMacrosVd = page(() => import("pages/reference/macros/vd/index.mdx"))
 const ReferenceMacrosTransform = page(() => import("pages/reference/macros/transform/index.mdx"))
 const ReferenceMacrosTitle = page(() => import("pages/reference/macros/title/index.mdx"))
@@ -265,8 +268,8 @@ const ReferenceMacrosPd = page(() => import("pages/reference/macros/pd/index.mdx
 const ReferenceMacrosOffset = page(() => import("pages/reference/macros/offset/index.mdx"))
 const ReferenceMacrosMirror = page(() => import("pages/reference/macros/mirror/index.mdx"))
 const ReferenceMacrosMiniscale = page(() => import("pages/reference/macros/miniscale/index.mdx"))
-const ReferenceMacrosLd = page(() => import("pages/reference/macros/ld/index.mdx"))
 const ReferenceMacrosJoin = page(() => import("pages/reference/macros/join/index.mdx"))
+const ReferenceMacrosLd = page(() => import("pages/reference/macros/ld/index.mdx"))
 const ReferenceMacrosHem = page(() => import("pages/reference/macros/hem/index.mdx"))
 const ReferenceMacrosHd = page(() => import("pages/reference/macros/hd/index.mdx"))
 const ReferenceMacrosGrainline = page(() => import("pages/reference/macros/grainline/index.mdx"))
@@ -279,20 +282,17 @@ const ReferenceMacrosBartackalong = page(() => import("pages/reference/macros/ba
 const ReferenceMacrosBartack = page(() => import("pages/reference/macros/bartack/index.mdx"))
 const ReferenceMacrosBannerbox = page(() => import("pages/reference/macros/bannerbox/index.mdx"))
 const ReferenceMacrosBanner = page(() => import("pages/reference/macros/banner/index.mdx"))
-const ReferenceApiUtils = page(() => import("pages/reference/api/utils/index.mdx"))
-const ReferenceApiSvg = page(() => import("pages/reference/api/svg/index.mdx"))
-const ReferenceApiStore = page(() => import("pages/reference/api/store/index.mdx"))
-const ReferenceApiStack = page(() => import("pages/reference/api/stack/index.mdx"))
-const ReferenceApiSnippet = page(() => import("pages/reference/api/snippet/index.mdx"))
-const ReferenceApiPoint = page(() => import("pages/reference/api/point/index.mdx"))
-const ReferenceApiPattern = page(() => import("pages/reference/api/pattern/index.mdx"))
-const ReferenceApiPart = page(() => import("pages/reference/api/part/index.mdx"))
-const ReferenceApiDesign = page(() => import("pages/reference/api/design/index.mdx"))
-const ReferenceApiPath = page(() => import("pages/reference/api/path/index.mdx"))
-const ReferenceApiDefs = page(() => import("pages/reference/api/defs/index.mdx"))
-const ReferenceApiAttributes = page(() => import("pages/reference/api/attributes/index.mdx"))
-const TutorialsPatterndesignPart3Tests = page(() => import("pages/tutorials/pattern-design/part3/tests/index.mdx"))
+const GuidesFaqIscopyingok = page(() => import("pages/guides/faq/is-copying-ok/index.mdx"))
+const GuidesDesignsStore = page(() => import("pages/guides/designs/store/index.mdx"))
+const GuidesDesignsStacks = page(() => import("pages/guides/designs/stacks/index.mdx"))
+const GuidesDesignsSnippets = page(() => import("pages/guides/designs/snippets/index.mdx"))
+const GuidesDesignsSets = page(() => import("pages/guides/designs/sets/index.mdx"))
+const GuidesDesignsPoints = page(() => import("pages/guides/designs/points/index.mdx"))
+const GuidesDesignsPattern = page(() => import("pages/guides/designs/pattern/index.mdx"))
+const GuidesDesignsPaths = page(() => import("pages/guides/designs/paths/index.mdx"))
+const GuidesDesignsParts = page(() => import("pages/guides/designs/parts/index.mdx"))
 const TutorialsPatterndesignPart3Sa = page(() => import("pages/tutorials/pattern-design/part3/sa/index.mdx"))
+const TutorialsPatterndesignPart3Tests = page(() => import("pages/tutorials/pattern-design/part3/tests/index.mdx"))
 const TutorialsPatterndesignPart3Paperless = page(() => import("pages/tutorials/pattern-design/part3/paperless/index.mdx"))
 const TutorialsPatterndesignPart3Menu = page(() => import("pages/tutorials/pattern-design/part3/menu/index.mdx"))
 const TutorialsPatterndesignPart3I18n = page(() => import("pages/tutorials/pattern-design/part3/i18n/index.mdx"))
@@ -320,11 +320,18 @@ const TutorialsPatterndesignPart1Structure = page(() => import("pages/tutorials/
 const TutorialsPatterndesignPart1Sde = page(() => import("pages/tutorials/pattern-design/part1/sde/index.mdx"))
 const TutorialsPatterndesignPart1Nodejs = page(() => import("pages/tutorials/pattern-design/part1/nodejs/index.mdx"))
 const TutorialsPatterndesignPart1Newdesign = page(() => import("pages/tutorials/pattern-design/part1/new-design/index.mdx"))
+const ReferenceApiSvgStyle = page(() => import("pages/reference/api/svg/style/index.mdx"))
+const ReferenceApiSvgRender = page(() => import("pages/reference/api/svg/render/index.mdx"))
+const ReferenceApiSvgLayout = page(() => import("pages/reference/api/svg/layout/index.mdx"))
+const ReferenceApiSvgPattern = page(() => import("pages/reference/api/svg/pattern/index.mdx"))
+const ReferenceApiSvgAttributes = page(() => import("pages/reference/api/svg/attributes/index.mdx"))
+const ReferenceApiSvgDefs = page(() => import("pages/reference/api/svg/defs/index.mdx"))
+const ReferenceApiSvgAsrenderprops = page(() => import("pages/reference/api/svg/asrenderprops/index.mdx"))
 const ReferenceApiUtilsUnits = page(() => import("pages/reference/api/utils/units/index.mdx"))
-const ReferenceApiUtilsStretchtoscale = page(() => import("pages/reference/api/utils/stretchtoscale/index.mdx"))
 const ReferenceApiUtilsSplitcurve = page(() => import("pages/reference/api/utils/splitcurve/index.mdx"))
 const ReferenceApiUtilsRound = page(() => import("pages/reference/api/utils/round/index.mdx"))
 const ReferenceApiUtilsRad2deg = page(() => import("pages/reference/api/utils/rad2deg/index.mdx"))
+const ReferenceApiUtilsStretchtoscale = page(() => import("pages/reference/api/utils/stretchtoscale/index.mdx"))
 const ReferenceApiUtilsProjectpointontoline = page(() => import("pages/reference/api/utils/projectpointontoline/index.mdx"))
 const ReferenceApiUtilsProjectpointontocurve = page(() => import("pages/reference/api/utils/projectpointontocurve/index.mdx"))
 const ReferenceApiUtilsPointonline = page(() => import("pages/reference/api/utils/pointonline/index.mdx"))
@@ -345,8 +352,8 @@ const ReferenceApiUtilsDeg2rad = page(() => import("pages/reference/api/utils/de
 const ReferenceApiUtilsCurvesintersect = page(() => import("pages/reference/api/utils/curvesintersect/index.mdx"))
 const ReferenceApiUtilsCurveparameterfrompoint = page(() => import("pages/reference/api/utils/curveparameterfrompoint/index.mdx"))
 const ReferenceApiUtilsCurveintersectsy = page(() => import("pages/reference/api/utils/curveintersectsy/index.mdx"))
-const ReferenceApiUtilsCurveedge = page(() => import("pages/reference/api/utils/curveedge/index.mdx"))
 const ReferenceApiUtilsCurveintersectsx = page(() => import("pages/reference/api/utils/curveintersectsx/index.mdx"))
+const ReferenceApiUtilsCurveedge = page(() => import("pages/reference/api/utils/curveedge/index.mdx"))
 const ReferenceApiUtilsCombinetransforms = page(() => import("pages/reference/api/utils/combinetransforms/index.mdx"))
 const ReferenceApiUtilsCirclesintersect = page(() => import("pages/reference/api/utils/circlesintersect/index.mdx"))
 const ReferenceApiUtilsCbqc = page(() => import("pages/reference/api/utils/cbqc/index.mdx"))
@@ -358,13 +365,6 @@ const ReferenceApiUtilsBeamintersectsline = page(() => import("pages/reference/a
 const ReferenceApiUtilsBeamintersectscurve = page(() => import("pages/reference/api/utils/beamintersectscurve/index.mdx"))
 const ReferenceApiUtilsBeamintersectscircle = page(() => import("pages/reference/api/utils/beamintersectscircle/index.mdx"))
 const ReferenceApiUtilsApplytransformtopoint = page(() => import("pages/reference/api/utils/applytransformtopoint/index.mdx"))
-const ReferenceApiSvgStyle = page(() => import("pages/reference/api/svg/style/index.mdx"))
-const ReferenceApiSvgRender = page(() => import("pages/reference/api/svg/render/index.mdx"))
-const ReferenceApiSvgPattern = page(() => import("pages/reference/api/svg/pattern/index.mdx"))
-const ReferenceApiSvgLayout = page(() => import("pages/reference/api/svg/layout/index.mdx"))
-const ReferenceApiSvgDefs = page(() => import("pages/reference/api/svg/defs/index.mdx"))
-const ReferenceApiSvgAttributes = page(() => import("pages/reference/api/svg/attributes/index.mdx"))
-const ReferenceApiSvgAsrenderprops = page(() => import("pages/reference/api/svg/asrenderprops/index.mdx"))
 const ReferenceApiStoreUnset = page(() => import("pages/reference/api/store/unset/index.mdx"))
 const ReferenceApiStoreSetifunset = page(() => import("pages/reference/api/store/setifunset/index.mdx"))
 const ReferenceApiStoreSet = page(() => import("pages/reference/api/store/set/index.mdx"))
@@ -380,8 +380,8 @@ const ReferenceApiStackGeneratetransform = page(() => import("pages/reference/ap
 const ReferenceApiStackAttr = page(() => import("pages/reference/api/stack/attr/index.mdx"))
 const ReferenceApiStackAsrenderprops = page(() => import("pages/reference/api/stack/asrenderprops/index.mdx"))
 const ReferenceApiStackAddpart = page(() => import("pages/reference/api/stack/addpart/index.mdx"))
-const ReferenceApiSnippetRotate = page(() => import("pages/reference/api/snippet/rotate/index.mdx"))
 const ReferenceApiSnippetScale = page(() => import("pages/reference/api/snippet/scale/index.mdx"))
+const ReferenceApiSnippetRotate = page(() => import("pages/reference/api/snippet/rotate/index.mdx"))
 const ReferenceApiSnippetClone = page(() => import("pages/reference/api/snippet/clone/index.mdx"))
 const ReferenceApiSnippetAttr = page(() => import("pages/reference/api/snippet/attr/index.mdx"))
 const ReferenceApiSnippetAsrenderprops = page(() => import("pages/reference/api/snippet/asrenderprops/index.mdx"))
@@ -497,21 +497,21 @@ const ReferenceApiAttributesClone = page(() => import("pages/reference/api/attri
 const ReferenceApiAttributesAsrenderprops = page(() => import("pages/reference/api/attributes/asrenderprops/index.mdx"))
 const ReferenceApiAttributesAspropsifprefixis = page(() => import("pages/reference/api/attributes/aspropsifprefixis/index.mdx"))
 const ReferenceApiAttributesAdd = page(() => import("pages/reference/api/attributes/add/index.mdx"))
-const ReferenceApiPartConfigPlugins = page(() => import("pages/reference/api/part/config/plugins/index.mdx"))
 const ReferenceApiPartConfigStack = page(() => import("pages/reference/api/part/config/stack/index.mdx"))
 const ReferenceApiPartConfigName = page(() => import("pages/reference/api/part/config/name/index.mdx"))
-const ReferenceApiPartConfigOptions = page(() => import("pages/reference/api/part/config/options/index.mdx"))
-const ReferenceApiPartConfigHide = page(() => import("pages/reference/api/part/config/hide/index.mdx"))
 const ReferenceApiPartConfigMeasurements = page(() => import("pages/reference/api/part/config/measurements/index.mdx"))
+const ReferenceApiPartConfigOptions = page(() => import("pages/reference/api/part/config/options/index.mdx"))
+const ReferenceApiPartConfigPlugins = page(() => import("pages/reference/api/part/config/plugins/index.mdx"))
+const ReferenceApiPartConfigHide = page(() => import("pages/reference/api/part/config/hide/index.mdx"))
 const ReferenceApiPartConfigDependencies = page(() => import("pages/reference/api/part/config/dependencies/index.mdx"))
 const ReferenceApiPartConfigOptionsPct = page(() => import("pages/reference/api/part/config/options/pct/index.mdx"))
-const ReferenceApiPartConfigOptionsList = page(() => import("pages/reference/api/part/config/options/list/index.mdx"))
 const ReferenceApiPartConfigOptionsMm = page(() => import("pages/reference/api/part/config/options/mm/index.mdx"))
-const ReferenceApiPartConfigOptionsExtend = page(() => import("pages/reference/api/part/config/options/extend/index.mdx"))
 const ReferenceApiPartConfigOptionsDeg = page(() => import("pages/reference/api/part/config/options/deg/index.mdx"))
 const ReferenceApiPartConfigOptionsCounter = page(() => import("pages/reference/api/part/config/options/counter/index.mdx"))
-const ReferenceApiPartConfigOptionsBool = page(() => import("pages/reference/api/part/config/options/bool/index.mdx"))
 const ReferenceApiPartConfigOptionsConst = page(() => import("pages/reference/api/part/config/options/const/index.mdx"))
+const ReferenceApiPartConfigOptionsBool = page(() => import("pages/reference/api/part/config/options/bool/index.mdx"))
+const ReferenceApiPartConfigOptionsList = page(() => import("pages/reference/api/part/config/options/list/index.mdx"))
+const ReferenceApiPartConfigOptionsExtend = page(() => import("pages/reference/api/part/config/options/extend/index.mdx"))
 const ReferenceApiPartConfigOptionsPctToabs = page(() => import("pages/reference/api/part/config/options/pct/toabs/index.mdx"))
 const ReferenceApiPartConfigOptionsPctSnap = page(() => import("pages/reference/api/part/config/options/pct/snap/index.mdx"))
 const ReferenceApiPartConfigOptionsPctFromabs = page(() => import("pages/reference/api/part/config/options/pct/fromabs/index.mdx"))
@@ -529,8 +529,8 @@ export function AppRoutes() {
         <Route path="/support" element={<Support />} />
         <Route path="/tutorials" element={<Tutorials />} />
         <Route path="/howtos" element={<Howtos />} />
-        <Route path="/guides" element={<Guides />} />
         <Route path="/reference" element={<Reference />} />
+        <Route path="/guides" element={<Guides />} />
         <Route path="/tutorials/pattern-design" element={<TutorialsPatterndesign />} />
         <Route path="/tutorials/git" element={<TutorialsGit />} />
         <Route path="/tutorials/getting-started-windows" element={<TutorialsGettingstartedwindows />} />
@@ -539,27 +539,27 @@ export function AppRoutes() {
         <Route path="/howtos/environments" element={<HowtosEnvironments />} />
         <Route path="/howtos/design" element={<HowtosDesign />} />
         <Route path="/howtos/code" element={<HowtosCode />} />
-        <Route path="/guides/prerequisites" element={<GuidesPrerequisites />} />
-        <Route path="/guides/faq" element={<GuidesFaq />} />
-        <Route path="/guides/designs" element={<GuidesDesigns />} />
-        <Route path="/guides/plugins" element={<GuidesPlugins />} />
-        <Route path="/guides/code-of-conduct" element={<GuidesCodeofconduct />} />
-        <Route path="/guides/best-practices" element={<GuidesBestpractices />} />
         <Route path="/reference/store-methods" element={<ReferenceStoremethods />} />
         <Route path="/reference/snippets" element={<ReferenceSnippets />} />
         <Route path="/reference/settings" element={<ReferenceSettings />} />
         <Route path="/reference/measurements" element={<ReferenceMeasurements />} />
+        <Route path="/reference/css" element={<ReferenceCss />} />
         <Route path="/reference/plugins" element={<ReferencePlugins />} />
         <Route path="/reference/hooks" element={<ReferenceHooks />} />
-        <Route path="/reference/macros" element={<ReferenceMacros />} />
         <Route path="/reference/backend" element={<ReferenceBackend />} />
-        <Route path="/reference/css" element={<ReferenceCss />} />
         <Route path="/reference/api" element={<ReferenceApi />} />
+        <Route path="/reference/macros" element={<ReferenceMacros />} />
+        <Route path="/guides/prerequisites" element={<GuidesPrerequisites />} />
+        <Route path="/guides/plugins" element={<GuidesPlugins />} />
+        <Route path="/guides/faq" element={<GuidesFaq />} />
+        <Route path="/guides/designs" element={<GuidesDesigns />} />
+        <Route path="/guides/code-of-conduct" element={<GuidesCodeofconduct />} />
+        <Route path="/guides/best-practices" element={<GuidesBestpractices />} />
         <Route path="/tutorials/pattern-design/part3" element={<TutorialsPatterndesignPart3 />} />
         <Route path="/tutorials/pattern-design/part2" element={<TutorialsPatterndesignPart2 />} />
         <Route path="/tutorials/pattern-design/part1" element={<TutorialsPatterndesignPart1 />} />
-        <Route path="/tutorials/git/video" element={<TutorialsGitVideo />} />
         <Route path="/tutorials/git/audio" element={<TutorialsGitAudio />} />
+        <Route path="/tutorials/git/video" element={<TutorialsGitVideo />} />
         <Route path="/tutorials/getting-started-mac/node-versions" element={<TutorialsGettingstartedmacNodeversions />} />
         <Route path="/tutorials/getting-started-mac/installing-xcode" element={<TutorialsGettingstartedmacInstallingxcode />} />
         <Route path="/tutorials/getting-started-mac/installing-nvm" element={<TutorialsGettingstartedmacInstallingnvm />} />
@@ -571,11 +571,11 @@ export function AppRoutes() {
         <Route path="/tutorials/getting-started-linux/installing-node" element={<TutorialsGettingstartedlinuxInstallingnode />} />
         <Route path="/tutorials/getting-started-linux/dev-start" element={<TutorialsGettingstartedlinuxDevstart />} />
         <Route path="/tutorials/getting-started-linux/dev-setup" element={<TutorialsGettingstartedlinuxDevsetup />} />
-        <Route path="/howtos/environments/browser" element={<HowtosEnvironmentsBrowser />} />
         <Route path="/howtos/environments/nodejs" element={<HowtosEnvironmentsNodejs />} />
+        <Route path="/howtos/environments/browser" element={<HowtosEnvironmentsBrowser />} />
         <Route path="/howtos/design/trace" element={<HowtosDesignTrace />} />
-        <Route path="/howtos/design/sprinkle-snippets" element={<HowtosDesignSprinklesnippets />} />
         <Route path="/howtos/design/slash-spread" element={<HowtosDesignSlashspread />} />
+        <Route path="/howtos/design/sprinkle-snippets" element={<HowtosDesignSprinklesnippets />} />
         <Route path="/howtos/design/seam-allowance" element={<HowtosDesignSeamallowance />} />
         <Route path="/howtos/design/fit-sleeve" element={<HowtosDesignFitsleeve />} />
         <Route path="/howtos/design/cutlist" element={<HowtosDesignCutlist />} />
@@ -593,33 +593,24 @@ export function AppRoutes() {
         <Route path="/howtos/code/attributes" element={<HowtosCodeAttributes />} />
         <Route path="/howtos/code/after" element={<HowtosCodeAfter />} />
         <Route path="/howtos/code/adding-text" element={<HowtosCodeAddingtext />} />
+        <Route path="/howtos/code/adding-snippets" element={<HowtosCodeAddingsnippets />} />
         <Route path="/howtos/code/adding-points" element={<HowtosCodeAddingpoints />} />
         <Route path="/howtos/code/adding-paths" element={<HowtosCodeAddingpaths />} />
         <Route path="/howtos/code/adding-parts" element={<HowtosCodeAddingparts />} />
-        <Route path="/howtos/code/adding-snippets" element={<HowtosCodeAddingsnippets />} />
         <Route path="/howtos/code/accessing-options" element={<HowtosCodeAccessingoptions />} />
         <Route path="/howtos/code/accessing-measurements" element={<HowtosCodeAccessingmeasurements />} />
-        <Route path="/guides/faq/is-copying-ok" element={<GuidesFaqIscopyingok />} />
-        <Route path="/guides/designs/store" element={<GuidesDesignsStore />} />
-        <Route path="/guides/designs/stacks" element={<GuidesDesignsStacks />} />
-        <Route path="/guides/designs/snippets" element={<GuidesDesignsSnippets />} />
-        <Route path="/guides/designs/sets" element={<GuidesDesignsSets />} />
-        <Route path="/guides/designs/points" element={<GuidesDesignsPoints />} />
-        <Route path="/guides/designs/pattern" element={<GuidesDesignsPattern />} />
-        <Route path="/guides/designs/paths" element={<GuidesDesignsPaths />} />
-        <Route path="/guides/designs/parts" element={<GuidesDesignsParts />} />
         <Route path="/reference/store-methods/unflag.warn" element={<ReferenceStoremethodsUnflag_warn />} />
-        <Route path="/reference/store-methods/unflag.tip" element={<ReferenceStoremethodsUnflag_tip />} />
         <Route path="/reference/store-methods/unflag.preset" element={<ReferenceStoremethodsUnflag_preset />} />
         <Route path="/reference/store-methods/unflag.note" element={<ReferenceStoremethodsUnflag_note />} />
+        <Route path="/reference/store-methods/unflag.tip" element={<ReferenceStoremethodsUnflag_tip />} />
         <Route path="/reference/store-methods/unflag.info" element={<ReferenceStoremethodsUnflag_info />} />
         <Route path="/reference/store-methods/unflag.fixme" element={<ReferenceStoremethodsUnflag_fixme />} />
         <Route path="/reference/store-methods/unflag.error" element={<ReferenceStoremethodsUnflag_error />} />
         <Route path="/reference/store-methods/storemacroids" element={<ReferenceStoremethodsStoremacroids />} />
         <Route path="/reference/store-methods/removemacronodes" element={<ReferenceStoremethodsRemovemacronodes />} />
         <Route path="/reference/store-methods/pack" element={<ReferenceStoremethodsPack />} />
-        <Route path="/reference/store-methods/log.warn" element={<ReferenceStoremethodsLog_warn />} />
         <Route path="/reference/store-methods/log.info" element={<ReferenceStoremethodsLog_info />} />
+        <Route path="/reference/store-methods/log.warn" element={<ReferenceStoremethodsLog_warn />} />
         <Route path="/reference/store-methods/log.error" element={<ReferenceStoremethodsLog_error />} />
         <Route path="/reference/store-methods/log.debug" element={<ReferenceStoremethodsLog_debug />} />
         <Route path="/reference/store-methods/getmacroids" element={<ReferenceStoremethodsGetmacroids />} />
@@ -635,8 +626,8 @@ export function AppRoutes() {
         <Route path="/reference/store-methods/cutlist.setcutonfold" element={<ReferenceStoremethodsCutlist_setcutonfold />} />
         <Route path="/reference/store-methods/cutlist.setcut" element={<ReferenceStoremethodsCutlist_setcut />} />
         <Route path="/reference/store-methods/cutlist.removegrain" element={<ReferenceStoremethodsCutlist_removegrain />} />
-        <Route path="/reference/store-methods/cutlist.removecutonfold" element={<ReferenceStoremethodsCutlist_removecutonfold />} />
         <Route path="/reference/store-methods/cutlist.removecut" element={<ReferenceStoremethodsCutlist_removecut />} />
+        <Route path="/reference/store-methods/cutlist.removecutonfold" element={<ReferenceStoremethodsCutlist_removecutonfold />} />
         <Route path="/reference/store-methods/cutlist.getgrainorigin" element={<ReferenceStoremethodsCutlist_getgrainorigin />} />
         <Route path="/reference/store-methods/cutlist.getcutfabrics" element={<ReferenceStoremethodsCutlist_getcutfabrics />} />
         <Route path="/reference/store-methods/cutlist.addcut" element={<ReferenceStoremethodsCutlist_addcut />} />
@@ -671,8 +662,8 @@ export function AppRoutes() {
         <Route path="/reference/plugins/transform" element={<ReferencePluginsTransform />} />
         <Route path="/reference/plugins/timing" element={<ReferencePluginsTiming />} />
         <Route path="/reference/plugins/theme" element={<ReferencePluginsTheme />} />
-        <Route path="/reference/plugins/svgattr" element={<ReferencePluginsSvgattr />} />
         <Route path="/reference/plugins/sprinkle" element={<ReferencePluginsSprinkle />} />
+        <Route path="/reference/plugins/svgattr" element={<ReferencePluginsSvgattr />} />
         <Route path="/reference/plugins/round" element={<ReferencePluginsRound />} />
         <Route path="/reference/plugins/ringsector" element={<ReferencePluginsRingsector />} />
         <Route path="/reference/plugins/path-utils" element={<ReferencePluginsPathutils />} />
@@ -686,13 +677,13 @@ export function AppRoutes() {
         <Route path="/reference/plugins/bin-pack" element={<ReferencePluginsBinpack />} />
         <Route path="/reference/plugins/annotations" element={<ReferencePluginsAnnotations />} />
         <Route path="/reference/hooks/presetdraft" element={<ReferenceHooksPresetdraft />} />
-        <Route path="/reference/hooks/presample" element={<ReferenceHooksPresample />} />
         <Route path="/reference/hooks/prerender" element={<ReferenceHooksPrerender />} />
+        <Route path="/reference/hooks/presample" element={<ReferenceHooksPresample />} />
         <Route path="/reference/hooks/prepartdraft" element={<ReferenceHooksPrepartdraft />} />
         <Route path="/reference/hooks/prelayout" element={<ReferenceHooksPrelayout />} />
         <Route path="/reference/hooks/preinit" element={<ReferenceHooksPreinit />} />
-        <Route path="/reference/hooks/predraft" element={<ReferenceHooksPredraft />} />
         <Route path="/reference/hooks/postsetdraft" element={<ReferenceHooksPostsetdraft />} />
+        <Route path="/reference/hooks/predraft" element={<ReferenceHooksPredraft />} />
         <Route path="/reference/hooks/postsample" element={<ReferenceHooksPostsample />} />
         <Route path="/reference/hooks/postrender" element={<ReferenceHooksPostrender />} />
         <Route path="/reference/hooks/postpartdraft" element={<ReferenceHooksPostpartdraft />} />
@@ -700,6 +691,18 @@ export function AppRoutes() {
         <Route path="/reference/hooks/postinit" element={<ReferenceHooksPostinit />} />
         <Route path="/reference/hooks/postdraft" element={<ReferenceHooksPostdraft />} />
         <Route path="/reference/hooks/inserttext" element={<ReferenceHooksInserttext />} />
+        <Route path="/reference/api/svg" element={<ReferenceApiSvg />} />
+        <Route path="/reference/api/utils" element={<ReferenceApiUtils />} />
+        <Route path="/reference/api/store" element={<ReferenceApiStore />} />
+        <Route path="/reference/api/stack" element={<ReferenceApiStack />} />
+        <Route path="/reference/api/snippet" element={<ReferenceApiSnippet />} />
+        <Route path="/reference/api/point" element={<ReferenceApiPoint />} />
+        <Route path="/reference/api/pattern" element={<ReferenceApiPattern />} />
+        <Route path="/reference/api/part" element={<ReferenceApiPart />} />
+        <Route path="/reference/api/path" element={<ReferenceApiPath />} />
+        <Route path="/reference/api/design" element={<ReferenceApiDesign />} />
+        <Route path="/reference/api/defs" element={<ReferenceApiDefs />} />
+        <Route path="/reference/api/attributes" element={<ReferenceApiAttributes />} />
         <Route path="/reference/macros/vd" element={<ReferenceMacrosVd />} />
         <Route path="/reference/macros/transform" element={<ReferenceMacrosTransform />} />
         <Route path="/reference/macros/title" element={<ReferenceMacrosTitle />} />
@@ -737,8 +740,8 @@ export function AppRoutes() {
         <Route path="/reference/macros/offset" element={<ReferenceMacrosOffset />} />
         <Route path="/reference/macros/mirror" element={<ReferenceMacrosMirror />} />
         <Route path="/reference/macros/miniscale" element={<ReferenceMacrosMiniscale />} />
-        <Route path="/reference/macros/ld" element={<ReferenceMacrosLd />} />
         <Route path="/reference/macros/join" element={<ReferenceMacrosJoin />} />
+        <Route path="/reference/macros/ld" element={<ReferenceMacrosLd />} />
         <Route path="/reference/macros/hem" element={<ReferenceMacrosHem />} />
         <Route path="/reference/macros/hd" element={<ReferenceMacrosHd />} />
         <Route path="/reference/macros/grainline" element={<ReferenceMacrosGrainline />} />
@@ -751,20 +754,17 @@ export function AppRoutes() {
         <Route path="/reference/macros/bartack" element={<ReferenceMacrosBartack />} />
         <Route path="/reference/macros/bannerbox" element={<ReferenceMacrosBannerbox />} />
         <Route path="/reference/macros/banner" element={<ReferenceMacrosBanner />} />
-        <Route path="/reference/api/utils" element={<ReferenceApiUtils />} />
-        <Route path="/reference/api/svg" element={<ReferenceApiSvg />} />
-        <Route path="/reference/api/store" element={<ReferenceApiStore />} />
-        <Route path="/reference/api/stack" element={<ReferenceApiStack />} />
-        <Route path="/reference/api/snippet" element={<ReferenceApiSnippet />} />
-        <Route path="/reference/api/point" element={<ReferenceApiPoint />} />
-        <Route path="/reference/api/pattern" element={<ReferenceApiPattern />} />
-        <Route path="/reference/api/part" element={<ReferenceApiPart />} />
-        <Route path="/reference/api/design" element={<ReferenceApiDesign />} />
-        <Route path="/reference/api/path" element={<ReferenceApiPath />} />
-        <Route path="/reference/api/defs" element={<ReferenceApiDefs />} />
-        <Route path="/reference/api/attributes" element={<ReferenceApiAttributes />} />
-        <Route path="/tutorials/pattern-design/part3/tests" element={<TutorialsPatterndesignPart3Tests />} />
+        <Route path="/guides/faq/is-copying-ok" element={<GuidesFaqIscopyingok />} />
+        <Route path="/guides/designs/store" element={<GuidesDesignsStore />} />
+        <Route path="/guides/designs/stacks" element={<GuidesDesignsStacks />} />
+        <Route path="/guides/designs/snippets" element={<GuidesDesignsSnippets />} />
+        <Route path="/guides/designs/sets" element={<GuidesDesignsSets />} />
+        <Route path="/guides/designs/points" element={<GuidesDesignsPoints />} />
+        <Route path="/guides/designs/pattern" element={<GuidesDesignsPattern />} />
+        <Route path="/guides/designs/paths" element={<GuidesDesignsPaths />} />
+        <Route path="/guides/designs/parts" element={<GuidesDesignsParts />} />
         <Route path="/tutorials/pattern-design/part3/sa" element={<TutorialsPatterndesignPart3Sa />} />
+        <Route path="/tutorials/pattern-design/part3/tests" element={<TutorialsPatterndesignPart3Tests />} />
         <Route path="/tutorials/pattern-design/part3/paperless" element={<TutorialsPatterndesignPart3Paperless />} />
         <Route path="/tutorials/pattern-design/part3/menu" element={<TutorialsPatterndesignPart3Menu />} />
         <Route path="/tutorials/pattern-design/part3/i18n" element={<TutorialsPatterndesignPart3I18n />} />
@@ -792,11 +792,18 @@ export function AppRoutes() {
         <Route path="/tutorials/pattern-design/part1/sde" element={<TutorialsPatterndesignPart1Sde />} />
         <Route path="/tutorials/pattern-design/part1/nodejs" element={<TutorialsPatterndesignPart1Nodejs />} />
         <Route path="/tutorials/pattern-design/part1/new-design" element={<TutorialsPatterndesignPart1Newdesign />} />
+        <Route path="/reference/api/svg/style" element={<ReferenceApiSvgStyle />} />
+        <Route path="/reference/api/svg/render" element={<ReferenceApiSvgRender />} />
+        <Route path="/reference/api/svg/layout" element={<ReferenceApiSvgLayout />} />
+        <Route path="/reference/api/svg/pattern" element={<ReferenceApiSvgPattern />} />
+        <Route path="/reference/api/svg/attributes" element={<ReferenceApiSvgAttributes />} />
+        <Route path="/reference/api/svg/defs" element={<ReferenceApiSvgDefs />} />
+        <Route path="/reference/api/svg/asrenderprops" element={<ReferenceApiSvgAsrenderprops />} />
         <Route path="/reference/api/utils/units" element={<ReferenceApiUtilsUnits />} />
-        <Route path="/reference/api/utils/stretchtoscale" element={<ReferenceApiUtilsStretchtoscale />} />
         <Route path="/reference/api/utils/splitcurve" element={<ReferenceApiUtilsSplitcurve />} />
         <Route path="/reference/api/utils/round" element={<ReferenceApiUtilsRound />} />
         <Route path="/reference/api/utils/rad2deg" element={<ReferenceApiUtilsRad2deg />} />
+        <Route path="/reference/api/utils/stretchtoscale" element={<ReferenceApiUtilsStretchtoscale />} />
         <Route path="/reference/api/utils/projectpointontoline" element={<ReferenceApiUtilsProjectpointontoline />} />
         <Route path="/reference/api/utils/projectpointontocurve" element={<ReferenceApiUtilsProjectpointontocurve />} />
         <Route path="/reference/api/utils/pointonline" element={<ReferenceApiUtilsPointonline />} />
@@ -817,8 +824,8 @@ export function AppRoutes() {
         <Route path="/reference/api/utils/curvesintersect" element={<ReferenceApiUtilsCurvesintersect />} />
         <Route path="/reference/api/utils/curveparameterfrompoint" element={<ReferenceApiUtilsCurveparameterfrompoint />} />
         <Route path="/reference/api/utils/curveintersectsy" element={<ReferenceApiUtilsCurveintersectsy />} />
-        <Route path="/reference/api/utils/curveedge" element={<ReferenceApiUtilsCurveedge />} />
         <Route path="/reference/api/utils/curveintersectsx" element={<ReferenceApiUtilsCurveintersectsx />} />
+        <Route path="/reference/api/utils/curveedge" element={<ReferenceApiUtilsCurveedge />} />
         <Route path="/reference/api/utils/combinetransforms" element={<ReferenceApiUtilsCombinetransforms />} />
         <Route path="/reference/api/utils/circlesintersect" element={<ReferenceApiUtilsCirclesintersect />} />
         <Route path="/reference/api/utils/cbqc" element={<ReferenceApiUtilsCbqc />} />
@@ -830,13 +837,6 @@ export function AppRoutes() {
         <Route path="/reference/api/utils/beamintersectscurve" element={<ReferenceApiUtilsBeamintersectscurve />} />
         <Route path="/reference/api/utils/beamintersectscircle" element={<ReferenceApiUtilsBeamintersectscircle />} />
         <Route path="/reference/api/utils/applytransformtopoint" element={<ReferenceApiUtilsApplytransformtopoint />} />
-        <Route path="/reference/api/svg/style" element={<ReferenceApiSvgStyle />} />
-        <Route path="/reference/api/svg/render" element={<ReferenceApiSvgRender />} />
-        <Route path="/reference/api/svg/pattern" element={<ReferenceApiSvgPattern />} />
-        <Route path="/reference/api/svg/layout" element={<ReferenceApiSvgLayout />} />
-        <Route path="/reference/api/svg/defs" element={<ReferenceApiSvgDefs />} />
-        <Route path="/reference/api/svg/attributes" element={<ReferenceApiSvgAttributes />} />
-        <Route path="/reference/api/svg/asrenderprops" element={<ReferenceApiSvgAsrenderprops />} />
         <Route path="/reference/api/store/unset" element={<ReferenceApiStoreUnset />} />
         <Route path="/reference/api/store/setifunset" element={<ReferenceApiStoreSetifunset />} />
         <Route path="/reference/api/store/set" element={<ReferenceApiStoreSet />} />
@@ -852,8 +852,8 @@ export function AppRoutes() {
         <Route path="/reference/api/stack/attr" element={<ReferenceApiStackAttr />} />
         <Route path="/reference/api/stack/asrenderprops" element={<ReferenceApiStackAsrenderprops />} />
         <Route path="/reference/api/stack/addpart" element={<ReferenceApiStackAddpart />} />
-        <Route path="/reference/api/snippet/rotate" element={<ReferenceApiSnippetRotate />} />
         <Route path="/reference/api/snippet/scale" element={<ReferenceApiSnippetScale />} />
+        <Route path="/reference/api/snippet/rotate" element={<ReferenceApiSnippetRotate />} />
         <Route path="/reference/api/snippet/clone" element={<ReferenceApiSnippetClone />} />
         <Route path="/reference/api/snippet/attr" element={<ReferenceApiSnippetAttr />} />
         <Route path="/reference/api/snippet/asrenderprops" element={<ReferenceApiSnippetAsrenderprops />} />
@@ -969,21 +969,21 @@ export function AppRoutes() {
         <Route path="/reference/api/attributes/asrenderprops" element={<ReferenceApiAttributesAsrenderprops />} />
         <Route path="/reference/api/attributes/aspropsifprefixis" element={<ReferenceApiAttributesAspropsifprefixis />} />
         <Route path="/reference/api/attributes/add" element={<ReferenceApiAttributesAdd />} />
-        <Route path="/reference/api/part/config/plugins" element={<ReferenceApiPartConfigPlugins />} />
         <Route path="/reference/api/part/config/stack" element={<ReferenceApiPartConfigStack />} />
         <Route path="/reference/api/part/config/name" element={<ReferenceApiPartConfigName />} />
-        <Route path="/reference/api/part/config/options" element={<ReferenceApiPartConfigOptions />} />
-        <Route path="/reference/api/part/config/hide" element={<ReferenceApiPartConfigHide />} />
         <Route path="/reference/api/part/config/measurements" element={<ReferenceApiPartConfigMeasurements />} />
+        <Route path="/reference/api/part/config/options" element={<ReferenceApiPartConfigOptions />} />
+        <Route path="/reference/api/part/config/plugins" element={<ReferenceApiPartConfigPlugins />} />
+        <Route path="/reference/api/part/config/hide" element={<ReferenceApiPartConfigHide />} />
         <Route path="/reference/api/part/config/dependencies" element={<ReferenceApiPartConfigDependencies />} />
         <Route path="/reference/api/part/config/options/pct" element={<ReferenceApiPartConfigOptionsPct />} />
-        <Route path="/reference/api/part/config/options/list" element={<ReferenceApiPartConfigOptionsList />} />
         <Route path="/reference/api/part/config/options/mm" element={<ReferenceApiPartConfigOptionsMm />} />
-        <Route path="/reference/api/part/config/options/extend" element={<ReferenceApiPartConfigOptionsExtend />} />
         <Route path="/reference/api/part/config/options/deg" element={<ReferenceApiPartConfigOptionsDeg />} />
         <Route path="/reference/api/part/config/options/counter" element={<ReferenceApiPartConfigOptionsCounter />} />
-        <Route path="/reference/api/part/config/options/bool" element={<ReferenceApiPartConfigOptionsBool />} />
         <Route path="/reference/api/part/config/options/const" element={<ReferenceApiPartConfigOptionsConst />} />
+        <Route path="/reference/api/part/config/options/bool" element={<ReferenceApiPartConfigOptionsBool />} />
+        <Route path="/reference/api/part/config/options/list" element={<ReferenceApiPartConfigOptionsList />} />
+        <Route path="/reference/api/part/config/options/extend" element={<ReferenceApiPartConfigOptionsExtend />} />
         <Route path="/reference/api/part/config/options/pct/toabs" element={<ReferenceApiPartConfigOptionsPctToabs />} />
         <Route path="/reference/api/part/config/options/pct/snap" element={<ReferenceApiPartConfigOptionsPctSnap />} />
         <Route path="/reference/api/part/config/options/pct/fromabs" element={<ReferenceApiPartConfigOptionsPctFromabs />} />
