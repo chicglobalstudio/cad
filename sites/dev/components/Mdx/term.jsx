@@ -13,7 +13,9 @@ function findTerm(text, data) {
   if (typeof text !== 'string') text = `${text}`
   const lower = text.toLowerCase()
 
-  if (data[lower]) return data[lower]
+  // Need to use `hasOwnProperty`, otherwise base object properties like
+  // e.g. `constructor` could be incorrectly returned.
+  if (data.hasOwnProperty(lower)) return data[lower]
 
   for (const val of Object.values(data)) {
     if (val.aliases?.includes(lower)) return val
