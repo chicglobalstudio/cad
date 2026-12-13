@@ -35,6 +35,19 @@ macro('ld', {
     force: true,
   })
 
+  macro('ld', {
+    from: new Point(10,15),
+    to: new Point(25,10),
+    y: 35,
+    force: 1,
+    id: 2,
+    classes: {
+      line: 'mark stroke-xs',
+      text: 'fill-mark center text-xs',
+      leaders: 'mark stroke-xs dotted'
+    }
+  })
+
   return part
 }
 
@@ -53,6 +66,23 @@ macro('ld', {
 | `noStartMarker` | `false` | Boolean             | Whether to not draw a start marker |
 | `noEndMarker`   | `false` | Boolean             | Whether to not draw an end marker |
 | `force`      | `false`    | `boolean`  | Set this to `true` to display the macro output even when `paperless` is `false` |
+| `classes`       | See below | `object` | You can override these classes to the dimension style. See below. |
+
+<Popout type="tip" title="A not about style and marker size">
+Note that the `classes` prop has the following defaults:
+```js
+classes: {
+  line: 'mark',
+  leaders: 'mark dotted',
+  text: 'fill-mark center',
+}
+```
+
+You can use this not only to control the style of the dimensions, but also the
+size of the markers (the arrrows). In SVG, marker size is directly
+proportional to stroke width, so you can make the markers smaller by settings
+a smaller stroke width.
+</Popout>
 
 ## Notes
 

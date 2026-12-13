@@ -39,7 +39,7 @@ const leaders = {
     if (typeof so.y === 'undefined' || so[type].y === so.y) point = so[type]
     else {
       point = new props.Point(so[type].x, so.y)
-      drawLeader(props, so[type], point, id)
+      drawLeader(props, so[type], point, id, so)
     }
 
     return point
@@ -49,7 +49,7 @@ const leaders = {
     if (typeof so.x === 'undefined' || so[type].x === so.x) point = so[type]
     else {
       point = new props.Point(so.x, so[type].y)
-      drawLeader(props, so[type], point, id)
+      drawLeader(props, so[type], point, id, so)
     }
 
     return point
@@ -66,7 +66,7 @@ const leaders = {
     if (typeof so.d === 'undefined') point = so[type]
     else {
       point = so[type].shiftTowards(so[other], so.d).rotate(90 * rot, so[type])
-      drawLeader(props, so[type], point, id)
+      drawLeader(props, so[type], point, id, so)
     }
 
     return point
@@ -76,8 +76,8 @@ const leaders = {
 /*
  * Low-level method to draw a leader
  */
-function drawLeader({ paths, Path }, from, to, id) {
-  paths[id] = new Path().move(from).line(to).attr('class', 'mark dotted')
+function drawLeader({ paths, Path }, from, to, id, mc) {
+  paths[id] = new Path().move(from).line(to).attr('class', mc.classes.leaders)
 }
 
 /*
@@ -87,9 +87,9 @@ function drawDimension(from, to, so, { Path, units }) {
   const dimension = new Path()
     .move(from)
     .line(to)
-    .attr('class', 'mark')
+    .attr('class', so.classes.line)
     .attr('data-text', so.text || units(from.dist(to)))
-    .attr('data-text-class', 'fill-mark center')
+    .attr('data-text-class', so.classes.text)
     .attr('data-macro-id', so.id)
   if (!so.noStartMarker) dimension.attributes.set('marker-start', 'url(#dimensionFrom)')
   if (!so.noEndMarker) dimension.attributes.set('marker-end', 'url(#dimensionTo)')
@@ -134,8 +134,8 @@ const addDimension = (config, props, type) => {
     if (!mc.noStartMarker)
       props.paths[ids.line].attributes.set('marker-start', 'url(#dimensionFrom)')
     if (!mc.noEndMarker) props.paths[ids.line].attributes.set('marker-end', 'url(#dimensionTo)')
-    drawLeader(props, mc.path.start(), props.paths[ids.line].start(), ids.from)
-    drawLeader(props, mc.path.end(), props.paths[ids.line].end(), ids.to)
+    drawLeader(props, mc.path.start(), props.paths[ids.line].start(), ids.from, mc)
+    drawLeader(props, mc.path.end(), props.paths[ids.line].end(), ids.to, mc)
   } else {
     props.paths[ids.line] = drawDimension(
       leaders[type](mc, 'from', props, ids.from),
