@@ -127,7 +127,7 @@ const TypographyPage = () => {
               <h3 className="capitalize">{type}</h3>
               <Popout by="joost" type={type} title={`This is the ${type} title`}>
                 {p}
-              </Popout>
+</Popout>
             </div>
           )
         )}

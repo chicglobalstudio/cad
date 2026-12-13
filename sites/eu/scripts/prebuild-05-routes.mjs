@@ -13,24 +13,27 @@ const pageCount = {
   blog: Math.ceil(Object.keys(blogFrontmatter).length / 20),
 }
 
-// Non-dynamic pages/routes
+/*
+ * All non-mdx pages are either:
+ * - Not using the default layout
+ * - A dynamic page that uses URL parameters
+ */
 const pages = [
   `// Home & misc pages`,
-  `const HomePage = page(() => import('pages/index.jsx'))`,
-  `const EditorPage = page(() => import('pages/editor.jsx'))`,
-  `const HangoutPage = page(() => import('pages/hangout.jsx'))`,
+  `const HomePage = page(() => import('pages/index.jsx'), { jsx: true })`,
+  `const EditorPage = page(() => import('pages/editor.jsx'), { jsx: true })`,
+  `const HangoutPage = page(() => import('pages/hangout.jsx'), { jsx: true })`,
   `const ThemePage = page(() => import('pages/theme.jsx'))`,
-  `const SitemapPage = page(() => import('pages/sitemap.jsx'))`,
   `const NotFoundPage = page(() => import('pages/404.jsx'))`,
 
   `// Login, Signin, and oauth flow pages`,
-  `const SigninPage = page(() => import('pages/signin.jsx'))`,
-  `const SignupPage = page(() => import('pages/signup.jsx'))`,
+  `const SigninPage = page(() => import('pages/signin.jsx'), { jsx: true })`,
+  `const SignupPage = page(() => import('pages/signup.jsx'), { jsx: true })`,
 
   `// Confirmation pages`,
-  `const SigninConfirmationPage = page(() => import('pages/confirm/signin.jsx'))`,
-  `const SignupConfirmationPage = page(() => import('pages/confirm/signup.jsx'))`,
-  `const EmailChangeConfirmationPage = page(() => import('pages/confirm/emailchange.jsx'))`,
+  `const SigninConfirmationPage = page(() => import('pages/confirm/signin.jsx'), { jsx: true })`,
+  `const SignupConfirmationPage = page(() => import('pages/confirm/signup.jsx'), { jsx: true })`,
+  `const EmailChangeConfirmationPage = page(() => import('pages/confirm/emailchange.jsx'), { jsx: true })`,
 
   `// Welcome pages`,
   `const WelcomePage = page(() => import('pages/welcome/index.jsx'))`,
@@ -41,13 +44,9 @@ const pages = [
   `const WelcomeBioPage = page(() => import('pages/welcome/bio.jsx'))`,
 
   `// Index pages for posts of various types`,
-  `const BlogPage = page(() => import('pages/blog.jsx'))`,
-  `const ShowcasePage = page(() => import('pages/showcase.jsx'))`,
-  `const ShowcaseTagPage = page(() => import('pages/showcasetag.jsx'))`,
-  `const NewsletterPage = page(() => import('pages/newsletter/index.jsx'))`,
-
-  `// Designs`,
-  `const DesignsPage = page(() => import('pages/designs/index.mdx'))`,
+  `const BlogPage = page(() => import('pages/blog.jsx'), { jsx: true })`,
+  `const ShowcasePage = page(() => import('pages/showcase.jsx'), { jsx: true })`,
+  `const ShowcaseTagPage = page(() => import('pages/showcasetag.jsx'), { jsx: true })`,
 
   `// Dynamic URL pages`,
   `const AccountMsetPage = page(() => import('pages/account/data/sets/__uuid.jsx'))`,
@@ -62,7 +61,6 @@ const routes = [
   `<Route path="/editor/:design?/:view?" element={<EditorPage />} />`,
   `<Route path="/hangout" element={<HangoutPage />} />`,
   `<Route path="/theme" element={<ThemePage />} />`,
-  `<Route path="/sitemap" element={<SitemapPage />} />`,
   `<Route path="/404" element={<NotFoundPage />} />`,
 
   `{/* Login, Signin, and oauth flow pages */}`,
@@ -89,7 +87,6 @@ const routes = [
 
   `{/* Welcome pages */}`,
   `<Route path="/welcome" element={<WelcomePage />} />`,
-  `<Route path="/welcome/newsletter" element={<WelcomeNewsletterPage />} />`,
   `<Route path="/welcome/units" element={<WelcomeUnitsPage />} />`,
   `<Route path="/welcome/compare" element={<WelcomeComparePage />} />`,
   `<Route path="/welcome/username" element={<WelcomeUsernamePage />} />`,
@@ -98,7 +95,6 @@ const routes = [
   `{/* Index pages for posts of various types */}`,
   `<Route path="/blog" element={<BlogPage />} />`,
   `<Route path="/showcase" element={<ShowcasePage page={1}/>} />`,
-  `<Route path="/newsletter" element={<NewsletterPage />} />`,
   `{/* Paging for showcase posts */}`,
 ]
 // Showcase pages according to pageCount
@@ -110,11 +106,6 @@ for (const tag of showcaseTags)
 // Blog pages according to pageCount
 for (let i = 1; i <= pageCount.blog; i++)
   routes.push(`<Route path="/blog/page/${i}" element={<BlogPage page={${i}}/>} />`)
-// Designs
-routes.push(
-  `{/* designs */}`,
-  `<Route path="/designs" element={<PageWrapper title="Designs" Icon={DesignIcon} wide><DesignsPage /></PageWrapper>} />`
-)
 
 const routesTemplate = `/*
  * Route configuration for the FreeSewing.eu
@@ -153,7 +144,22 @@ const PageLoading = () => (
 /*
  * Helper to lazy-load page components
  */
-const page = (loader) => lazy(loader)
+const page = (loader, opts={}) => lazy(async () => {
+  const { default: Content, toc = [], frontmatter = {} } = await loader()
+
+  return {
+    default: (props) => {
+      if (opts.jsx || opts.post) return <Content toc={toc} frontmatter={frontmatter} {...props}/>
+      return (
+        <PageWrapper toc={toc} frontmatter={frontmatter} {...props}>
+          <MdxWrapper toc={toc} frontmatter={frontmatter} {...props}>
+            <Content toc={toc} frontmatter={frontmatter} {...props}/>
+          </MdxWrapper>
+        </PageWrapper>
+      )
+    }
+  }
+})
 
 // Auto-generated Imports
 `
@@ -179,20 +185,22 @@ function generateRoutes() {
     routes: [...routes],
   }
 
-  // Cycle through pages to generate import code
+  // Cycle through post pages to generate import code
   for (const [Name, path] of Object.entries({
-    //...designRoutes.pages,
     ...blogRoutes.pages,
     ...showcaseRoutes.pages,
     ...newsletterRoutes.pages,
-    ...mdxRoutes.pages,
   })) {
+    all.pages.push(`const ${Name} = page(() => import("${path}"), { post: true })`)
+  }
+
+  // Cycle through regular mdx pages to generate import code
+  for (const [Name, path] of Object.entries(mdxRoutes.pages)) {
     all.pages.push(`const ${Name} = page(() => import("${path}"))`)
   }
 
-  // Cycle through elements to generate routing entries
+  // Cycle through elements to generate the routing entries
   for (const route of Object.values({
-    //...designRoutes.routes,
     ...blogRoutes.routes,
     ...showcaseRoutes.routes,
     ...newsletterRoutes.routes,

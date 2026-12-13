@@ -29,7 +29,14 @@ const toImportKey = (key) =>
     .join('__')
 
 const parseMdxOnDisk = async () => {
-  const mdx = await glob('./pages/**/*.mdx')
+  // Note that we do not want the post pages
+  const mdx = (await glob('./pages/**/[^_]*.mdx'))
+    .filter(page => {
+      const chunks = page.split('/')
+      return (chunks.length > 3 && ['blog','showcase','newsletter'].includes(chunks[1]))
+        ? false
+        : true
+    })
   const all = { pages: {}, routes: {}, frontmatter: {}, jargon: {}, terminology: {} }
   let i = 0
   for (const file of mdx) {
@@ -51,13 +58,7 @@ const parseMdxOnDisk = async () => {
     // We add the date so we can sort by date
     all.frontmatter[urlPath] = data.data
     all.pages[Component] = file
-    all.routes[urlPath] = `<Route path="${urlPath}" element={(
-          <PageWrapper title={\`${data.data.title}\`}>
-            <MdxWrapper prose={${mdxProsePage(urlPath) ? 'true' : 'false'}}>
-              <${Component} />
-            </MdxWrapper>
-          </PageWrapper>
-        )} />`
+    all.routes[urlPath] = `<Route path="${urlPath}" element={(<${Component} />)} />`
     // Check for jargon entries
     if (data.data.jargon) all.jargon[file] = { filePath, urlPath, frontmatter: data.data }
     // Check for terminology entries
@@ -77,7 +78,22 @@ function writeMdxFrontmatter(frontmatter) {
   }
   const content = [header, `export const mdxTree = ${JSON.stringify(tree)}`, '']
   fs.promises.writeFile(`./prebuild/sitetree-mdx.mjs`, content.join('\n'))
-  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter))
+  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(frontmatter, null, 2))
+  // Also write umbrella frontmatter file
+  fs.promises.writeFile(
+    `./prebuild/frontmatter.mjs`,
+    [
+      header,
+      `import designs from './frontmatter-designs.json' with { type: "json" }`,
+      `import mdx from './frontmatter-mdx.json' with { type: "json" }`,
+      `import blog from './frontmatter-blog.json' with { type: "json" }`,
+      `import newsletter from './frontmatter-newsletter.json' with { type: "json" }`,
+      `import showcase from './frontmatter-showcase.json' with { type: "json" }`,
+      `import { frontmatter as jsx } from '../lib/frontmatter-jsx.mjs'`,
+      `for (const key in jsx) jsx[key].order = jsx[key].title`,
+      `export const frontmatter = { ...designs, ...mdx, ...blog, ...newsletter, ...showcase, ...jsx }`
+    ].join("\n")
+  )
 }
 
 /*

@@ -10,21 +10,106 @@ import { usePath } from 'hooks/usePath'
 // Components
 import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
-//import { AuthWrapper } from 'components/Auth'
-//import { MorioWordmark } from 'components/Brand'
-import { NarrowIcon, UpIcon, WideIcon } from '@freesewing/react/components/Icon'
+import {
+  RightIcon,
+  CloseIcon,
+  NarrowIcon,
+  UpIcon,
+  WideIcon,
+} from '@freesewing/react/components/Icon'
 import { Breadcrumbs } from 'components/Navigation'
 import { Header } from './header.jsx'
 import { Footer } from './footer.jsx'
+import { Link } from 'components/Link'
+import { Icon as IconByName } from 'components/Mdx/icon.jsx'
 
-export const ContentWrapper = ({ title, Icon, wide = false, children = null, ...extraProps }) => {
-  const [showWide, setShowWide] = useState(wide)
+const PageTags = ({ tags }) =>
+  tags && tags.length > 0 ? (
+    <div className="mb-2">
+      {tags.map((tag) => (
+        <Link
+          key={tag}
+          href={`/tags/${tag}`}
+          className="badge badge-sm hover:badge-secondary badge-primary font-bold text-primary-content"
+        >
+          {tag}
+        </Link>
+      ))}
+    </div>
+  ) : null
+
+const DesktopToc = ({ toc }) => {
+  const [hide, setHide] = useState(false)
+
+  if (!toc || toc.length < 2 || hide) return null
+
+  return (
+    <div className="hidden lg:block float-right border border-base-content/20 p-0 rounded-lg shadow 2xl:sticky 2xl:top-8 bg-base-100 z-2 ml-4 mb-4 w-full max-w-xs">
+      <div className="prose font-bold bg-base-content/10 rounded-t-lg p-2 px-4 flex flex-row items-center justify-between">
+        <span>On this page</span>
+        <button
+          className="btn btn-xs btn-ghost"
+          onClick={() => setHide(!hide)}
+          title="Hide table of contents"
+        >
+          <CloseIcon className="w-5 hj5" stroke={3} />
+        </button>
+      </div>
+      <div className="max-w-sm p-4 pl-2 pr-4">
+        <InnerToc toc={toc} />
+      </div>
+    </div>
+  )
+}
+
+const MobileToc = ({ toc }) =>
+  toc && toc.length > 1 ? (
+    <details className="dropdown w-full lg:hidden border border-base-content/20 p-0 rounded-lg shadow bg-base-100 my-4 group">
+      <summary className="flex p-0 font-bold m-0 w-full hover:bg-base-content/10 hover:cursor-pointer group-open:bg-base-content/10">
+        <div className="flex flex-row gap-2 items-center p-2 group-open:p-2 font-bold">
+          <RightIcon
+            className="w-4 h-4 transition-transform group-open:rotate-90 shrink-0"
+            stroke={3}
+          />
+          On this page
+        </div>
+      </summary>
+      <div className="p-2">
+        <InnerToc toc={toc} />
+      </div>
+    </details>
+  ) : null
+
+const InnerToc = ({ toc }) =>
+  toc ? (
+    <ul className="list list-disc list-inside ml-2">
+      {toc.map((item) => (
+        <li key={item.id}>
+          <a href={`#${item.id}`} className="text-secondary hover:underline hover:decoration-2">
+            {item.title}
+          </a>
+          <InnerToc toc={item.children} />
+        </li>
+      ))}
+    </ul>
+  ) : null
+
+export const ContentWrapper = ({
+  Icon,
+  wide = false,
+  children = null,
+  frontmatter = {},
+  title = false, // Used by JSX pages
+  toc = [],
+  ...extraProps
+}) => {
+  const [showWide, setShowWide] = useState(wide || frontmatter.wide)
   const wClass = showWide ? 'max-w-screen' : 'max-w-4xl'
 
   return (
     <div className="px-4 pb-4 xl:px-8 w-full">
       <div className={`flex flex-row items-start justify-between ${wClass}`}>
-        <Breadcrumbs title={title} {...extraProps} />
+        <Breadcrumbs title={frontmatter.title || title} {...extraProps} />
         <button
           className="btn btn-ghost btn-sm hidden xl:block"
           onClick={() => setShowWide(!showWide)}
@@ -34,14 +119,25 @@ export const ContentWrapper = ({ title, Icon, wide = false, children = null, ...
         </button>
       </div>
       <h1 className={`prose flex justify-between ${wClass}`}>
-        {title}
+        {frontmatter.title || title}
         <div className="hidden xl:block">
-          {typeof Icon === 'function' ? <Icon className="w-16 h-16" /> : Icon}
+          <PageIcon icon={frontmatter.icon} Icon={Icon} />
         </div>
       </h1>
+      <PageTags tags={frontmatter.tags} />
+      <MobileToc toc={toc} />
+      <DesktopToc toc={toc} />
       <div className={wClass}>{children}</div>
     </div>
   )
+}
+
+const PageIcon = ({ Icon, icon }) => {
+  if (typeof Icon === 'function') return <Icon className="w-16 h-16" />
+  if (Icon) return Icon
+  if (icon) return <IconByName name={icon} className="w-16 h-16" />
+
+  return null
 }
 
 /*
@@ -54,6 +150,8 @@ export const PageWrapper = ({
   layout = DefaultLayout,
   withoutContentWrapper = false,
   limitMaxWidth = true,
+  frontmatter = {},
+  toc = [],
   ...props
 }) => {
   /*
@@ -106,7 +204,9 @@ export const PageWrapper = ({
   const content = withoutContentWrapper ? (
     children
   ) : (
-    <ContentWrapper {...props}>{children}</ContentWrapper>
+    <ContentWrapper frontmatter={frontmatter} toc={toc} {...props}>
+      {children}
+    </ContentWrapper>
   )
 
   const extraStyle = {}
@@ -124,11 +224,11 @@ export const PageWrapper = ({
       <Helmet>
         <title>{props.title || 'FreeSewing'}</title>
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://freesewing.eu/" />
+        <meta property="og:url" content="https://preview.freesewing.eu/" />
         <meta property="og:site_name" content="FreeSewing.eu" />
         <meta property="og:title" content="FreeSewing.eu" />
         <meta property="og:description" content={props.title || 'FreeSewing'} />
-        <meta property="og:image" content={`https://preview.freesewing.eu/img/og.png`} />
+        <meta property="og:image" content={`https://preview.freesewing.eu/og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
@@ -139,7 +239,7 @@ export const PageWrapper = ({
           property="twitter:description"
           content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
         />
-        <meta name="twitter:image" content={`https://preview.freesewing.eu/img/og.png`} />
+        <meta name="twitter:image" content={`https://preview.fresewing.eu/og.png`} />
         <meta
           property="description"
           content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
@@ -161,39 +261,20 @@ export const PageWrapper = ({
             content
           )}
         </main>
-        {footer && <Footer />}
       </div>
+      {footer && <Footer />}
       {typeof modalContent === 'function' ? modalContent() : modalContent}
       {scrolled ? (
         <button
           className="btn btn-accent btn-sm xl:btn-lg -mt-2 lg:-mt-3 btn-base-100 fixed top-0 right-8 drop-shadow rounded-lg pt-1 xl:pt-3 hover:bg-accent"
           title="Scroll to top"
           onClick={() => {
-            console.log('scroll')
             window.scrollTo(0, 10)
           }}
         >
           <UpIcon stroke={3} />
         </button>
       ) : null}
-    </div>
-  )
-}
-
-export const PostWrapper = ({ children, ...props }) => {
-  return (
-    <div>
-      <pre>{JSON.stringify(props, null, 2)}</pre>
-      {props.children}
-    </div>
-  )
-}
-
-export const MdxWrapper = ({ children, ...props }) => {
-  return (
-    <div>
-      <pre>{JSON.stringify(props, null, 2)}</pre>
-      {props.children}
     </div>
   )
 }

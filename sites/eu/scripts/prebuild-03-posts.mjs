@@ -34,7 +34,7 @@ const parsePostsOnDisk = async () => {
       const data = matter(content)
       // Store routing data
       i++
-      const path = '/' + file.slice(0, -10)
+      const path = '/' + file.slice(6, -10)
       const Component = `${capitalize(type)}Post${i}`
       // We add the date so we can sort by date
       routing[type].frontmatter[path] = data.data
@@ -132,7 +132,7 @@ function writePostsFrontmatter(type, frontmatter) {
     '',
   ]
   fs.promises.writeFile(`./prebuild/sitetree-${type}.mjs`, content.join('\n'))
-  fs.promises.writeFile(`./prebuild/frontmatter-${type}.json`, JSON.stringify(frontmatter))
+  fs.promises.writeFile(`./prebuild/frontmatter-${type}.json`, JSON.stringify(frontmatter, null, 2))
 }
 
 /*

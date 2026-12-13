@@ -4,6 +4,11 @@ import { Editor } from '@freesewing/react/components/Editor'
 import { PageWrapper } from 'components/Layout'
 import { SplashLayout } from 'components/Layout'
 
+export const frontmatter = {
+  title: 'Pattern Editor',
+  path: '/editor'
+}
+
 export default function EditorPage() {
   // We maintain the title page here
   const [title, setTitle] = useState('Pattern Editor')

@@ -1,0 +1,20 @@
+---
+title: FreeSewing Newsletter
+icon: newsletter
+---
+
+import { Link } from 'components/Link'
+import { orderBy } from '@freesewing/utils'
+import { TimeAgo } from '@freesewing/react/components/Time'
+import { Newsletter } from '@freesewing/react/components/Account'
+import { NewsletterSignup } from '@freesewing/react/components/Newsletter'
+import { UserVisitorContent } from '@freesewing/react/components/Role'
+
+<UserVisitorContent
+  userContent={<Newsletter Link={Link} />}
+  visitorContent={<NewsletterSignup />}
+/>
+
+## Previous editions
+
+<SubPages />

@@ -65,6 +65,30 @@ export const TimeAgo = (props) => <TimeForHumans {...props} future={false} />
 export const TimeToGo = (props) => <TimeForHumans {...props} future={true} />
 
 /**
+ * A component to render the time to the next FreeSewing hangout
+ *
+ * Note that the FreeSewing hangout happens ever 2 weeks
+ * on Saturday 18:00 Antwerp time. Every 2 weeks starts from
+ * Saturday 12 December 2026, but you can change this with the props
+ *
+ * @component
+ * @param {string} [zone='Europe/Brussels'] - The timezone
+ * @param {number} [hour=18] - The time it starts (the hour to be precise)
+ * @param {number} [minute=0] - The time it starts (the minute to be precise)
+ * @param {number} [epoch='2026-12-05'] - The day to start from
+ * @returns {JSX.Element}
+ */
+export const TimeToHangout = ({ zone = 'Europe/Brussels', hour = 18, minute = 0, epoch = '2026-12-05' }) => {
+  const now = Date.now()
+  let dt = DateTime.fromISO(epoch, { zone }).set({ hour, minute })
+  const weeks = Math.floor(DateTime.fromMillis(now, { zone }).diff(dt, 'weeks').weeks)
+  if (weeks > 0) dt = dt.plus({ weeks: weeks - (weeks % 2) })
+  while (dt.toMillis() <= now) dt = dt.plus({ weeks: 2 })
+
+  return <TimeToGo iso={dt.toISO()} />
+}
+
+/**
  * A component to render the time delta between now and a moment in the past.
  *
  * @component

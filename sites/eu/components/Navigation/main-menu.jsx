@@ -29,10 +29,9 @@ const navClasses = [
  * @component
  * @returns {JSX.Element}
  */
-export const MainDesktopMenu = ({ tree }) =>
-  orderBy(tree, 'order')
-    .filter((page) => !page.hide_from_sidebar)
-    .map((page) => <MainMenuTopLevelItem page={page} key={page.path} />)
+export const MainDesktopMenu = ({ tree }) => orderBy(tree, 'order')
+  .filter((page) => !page?.hide_from_sidebar)
+  .map((page) => <MainMenuTopLevelItem page={page} key={page.path} />)
 
 /**
  * This is the MainMobileMenu component that renders the main navigation menu on mobile

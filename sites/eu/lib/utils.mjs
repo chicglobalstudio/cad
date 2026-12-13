@@ -35,14 +35,14 @@ export function buildTree(frontmatter) {
           section: parts[0],
           title:
             frontmatter[currentPath]?.sidebar_label ||
-            frontmatter[currentPath].title ||
+            frontmatter[currentPath]?.title ||
             'FIXME: No title for ' + currentPath,
-          order: frontmatter[currentPath].order,
+          order: frontmatter[currentPath]?.order,
           path: page.path,
           id: part,
           children: {},
         }
-        if (frontmatter[currentPath].hide_from_sidebar) node.children[part].hide_from_sidebar = true
+        if (frontmatter[currentPath]?.hide_from_sidebar) node.children[part].hide_from_sidebar = true
       }
       node = node.children[part]
     }

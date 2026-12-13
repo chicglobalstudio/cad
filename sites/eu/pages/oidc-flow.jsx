@@ -101,7 +101,7 @@ const InvalidUrlWarning = () => (
             </Link>{' '}
             if you are not certain what to do next.
           </p>
-        </Popout>
+</Popout>
       </details>
     </div>
   </div>

@@ -344,7 +344,7 @@ export const DesignInfo = ({ Link = false, design = false, isLocal = false }) =>
   const techniques = meta.techniques || []
 
   return (
-    <Popout title={<h4>{meta.name || design}</h4>}>
+    <Popout type="tip" title={<h4>{meta.name || design}</h4>}>
       {/* flex row for horizontally spaced text and linedrawing */}
       <div className={`flex flex-row flex-wrap gap-4`}>
         {/* flex col for vertically spaced text */}

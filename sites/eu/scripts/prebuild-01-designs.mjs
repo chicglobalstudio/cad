@@ -21,7 +21,7 @@ function writeTranslations() {
     `export const designs = ${JSON.stringify(designTranslations)}`,
     '',
   ]
-  fs.writeFileSync(`./src/lib/i18n.mjs`, content.join('\n'))
+  fs.writeFileSync(`./prebuild/i18n.mjs`, content.join('\n'))
 }
 
 /*
@@ -29,17 +29,19 @@ function writeTranslations() {
  */
 function writeDesignInfo() {
   const content = [header, `export const designInfo = ${JSON.stringify(designInfo)}`, '']
-  fs.promises.writeFile(`./src/lib/designinfo.mjs`, content.join('\n'))
+  fs.promises.writeFile(`./prebuild/designinfo.mjs`, content.join('\n'))
 }
 
 /*
  * Write design sitetree
  */
-function writeDesignSitetree() {
-  const tree = {}
-  for (const design of Object.values(designInfo)) tree[`/designs/${design.id}`] = design.name
-  const content = [header, `export const designTree = ${JSON.stringify(tree)}`, '']
-  fs.promises.writeFile(`./prebuild/sitetree-designs.mjs`, content.join('\n'))
+function writeDesignFrontmatter() {
+  const frontmatter = {}
+  for (const design of Object.values(designInfo)) frontmatter[`/designs/${design.id}`] = {
+    design: design.id,
+    title: design.name,
+  }
+  fs.promises.writeFile(`./prebuild/frontmatter-designs.json`, JSON.stringify(frontmatter, null, 2))
 }
 
 /*
@@ -104,14 +106,14 @@ function generateDesignsLib() {
   )
 
   // Write to disk
-  fs.promises.writeFile(`./src/lib/designs.mjs`, content.join('\n'))
+  fs.promises.writeFile(`./prebuild/designs.mjs`, content.join('\n'))
 }
 
 function prebuild() {
   generateDesignsLib()
   writeTranslations()
   writeDesignInfo()
-  writeDesignSitetree()
+  writeDesignFrontmatter()
   writeDesignList()
 }
 

@@ -78,15 +78,12 @@ const config = {
     dedupe: ['@mdx-js/react', 'react', 'react-dom'],
     // Import aliases
     alias: {
-      blog: resolve('./blog'),
       components: resolve('./components'),
-      docs: resolve('./mdx/docs'),
+      includes: resolve('./includes'),
       lib: resolve('./lib'),
-      mdx: resolve('./mdx'),
-      newsletter: resolve('./newsletter'),
       pages: resolve('./pages'),
+      docs: resolve('./pages/docs'),
       prebuild: resolve('./prebuild'),
-      showcase: resolve('./showcase'),
       site: resolve('./'),
     },
     // Follow symlinks

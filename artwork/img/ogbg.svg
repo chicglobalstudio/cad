@@ -6,12 +6,13 @@
    viewBox="0 0 317.5 166.6875"
    id="svg669"
    sodipodi:docname="ogbg.svg"
-   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
-   inkscape:export-filename="../../sites/eu/static/img/og.png"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   inkscape:export-filename="../../sites/eu/static/og.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
@@ -25,15 +26,15 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      showguides="false"
-     inkscape:zoom="1.2995833"
-     inkscape:cx="327.79737"
-     inkscape:cy="306.252"
+     inkscape:zoom="0.91894416"
+     inkscape:cx="23.940519"
+     inkscape:cy="702.98069"
      inkscape:window-width="3840"
      inkscape:window-height="2091"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg669" />
+     inkscape:current-layer="g73" />
   <defs
      id="defs611">
     <rect
@@ -72,6 +73,48 @@
        width="1072.894"
        height="461.16528"
        id="rect719" />
+    <rect
+       x="44.527153"
+       y="247.76863"
+       width="1072.894"
+       height="461.16528"
+       id="rect64" />
+    <rect
+       x="44.527153"
+       y="247.76863"
+       width="1072.894"
+       height="461.16528"
+       id="rect65" />
+    <rect
+       x="44.527153"
+       y="247.76863"
+       width="1072.894"
+       height="461.16528"
+       id="rect66" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#bgrad"
+       id="radialGradient66"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.78104,0.94279,-0.8487,0.70309,107.17,-125.61)"
+       cx="160"
+       cy="85"
+       r="165" />
+    <rect
+       x="44.527153"
+       y="247.76863"
+       width="1072.894"
+       height="461.16528"
+       id="rect70" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#bgrad"
+       id="radialGradient73"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.78104,0.94279,-0.8487,0.70309,107.17,-125.61)"
+       cx="160"
+       cy="85"
+       r="165" />
   </defs>
   <style
      id="style613">
@@ -91,327 +134,324 @@
     .italic { font-style: italic; }
     .bold { font-weight: bold; }
   </style>
+  <text
+     class="bold"
+     x="8.6655216"
+     y="-37.288998"
+     id="text11733"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1"><tspan
+       dx="0"
+       fill="#f87171"
+       id="tspan11731"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.807489">F</tspan></text>
+  <text
+     class="bold"
+     x="14.945476"
+     y="-37.288998"
+     id="text11737"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#fb923c;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11735"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#fb923c;fill-opacity:1;stroke-width:1">r</tspan></text>
+  <text
+     class="bold"
+     x="18.75845"
+     y="-37.288998"
+     id="text11741"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#facc15;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11739"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#fb923c;fill-opacity:1;stroke-width:1">e</tspan></text>
+  <text
+     class="bold"
+     x="27.654446"
+     y="-37.288998"
+     id="text11745"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a3e635;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11743"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a3e635;fill-opacity:1;stroke-width:1">e</tspan></text>
+  <text
+     class="bold"
+     x="36.964272"
+     y="-37.288998"
+     id="text11749"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#4ade80;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11747"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#4ade80;fill-opacity:1;stroke-width:1">S</tspan></text>
+  <text
+     class="bold"
+     x="44.156868"
+     y="-37.288998"
+     id="text11753"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#22d3ee;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11751"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#22d3ee;fill-opacity:1;stroke-width:1">e</tspan></text>
+  <text
+     class="bold"
+     x="52.340984"
+     y="-37.288998"
+     id="text11757"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#60a5fa;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11755"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#60a5fa;fill-opacity:1;stroke-width:1">w</tspan></text>
+  <text
+     class="bold"
+     x="63.528187"
+     y="-37.288998"
+     id="text11761"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#818cf8;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11759"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#818cf8;fill-opacity:1;stroke-width:1">i</tspan></text>
+  <text
+     class="bold"
+     x="65.889053"
+     y="-37.288998"
+     id="text11765"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a78bfa;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11763"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a78bfa;fill-opacity:1;stroke-width:1">n</tspan></text>
+  <text
+     class="bold"
+     x="73.961067"
+     y="-37.288998"
+     id="text11769"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#c084fc;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan11767"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#c084fc;fill-opacity:1;stroke-width:1">g</tspan></text>
+  <text
+     class="bold"
+     x="97.961067"
+     y="-37.288998"
+     id="text22"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#c084fc;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan21"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#c084fc;fill-opacity:1;stroke-width:1"
+       dx="0 0 0 0 0 0 0 0 0 0 0 -1.2215455 -0.61077273"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.343958px"
+   id="tspan24">FreeSewing</tspan>.eu</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.8609px;line-height:0.8;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:justify;letter-spacing:-0.343958px;writing-mode:lr-tb;direction:ltr;fill:#6905cc;fill-opacity:1;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round"
+     x="91.412315"
+     y="-85.508179"
+     id="text27"><tspan
+       sodipodi:role="line"
+       id="tspan27"
+       style="stroke-width:0.7;-inkscape-font-specification:'Outfit Thin, Bold';font-family:'Outfit Thin';font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal;font-size:14.86089947px;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
+       x="91.412315"
+       y="-85.508179">FreeSewing.eu</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.8609px;line-height:0.8;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:justify;letter-spacing:-0.343958px;writing-mode:lr-tb;direction:ltr;fill:#6905cc;fill-opacity:1;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round"
+     x="-19.748316"
+     y="-86.11895"
+     id="text28"><tspan
+       sodipodi:role="line"
+       id="tspan28"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.7"
+       x="-19.748316"
+       y="-86.11895">FreeSewing.eu</tspan></text>
+  <text
+     class="bold"
+     x="8.2736721"
+     y="-13.319573"
+     id="text30"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan30"
+       style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"
+       dx="0 0 0 0 0 0 0 0 0 0 0 -1.2215455 -0.61077273"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#f87171;fill-opacity:1"
+   id="tspan31">F</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#fb923c;fill-opacity:1"
+   id="tspan32">re</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a3e635;fill-opacity:1"
+   id="tspan34">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#4ade80;fill-opacity:1"
+   id="tspan35">S</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#22d3ee;fill-opacity:1"
+   id="tspan36">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#60a5fa;fill-opacity:1"
+   id="tspan37">w</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#818cf8;fill-opacity:1"
+   id="tspan38">i</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a78bfa;fill-opacity:1"
+   id="tspan39">n</tspan>g<tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#ffffff;fill-opacity:0.797723"
+   id="tspan40"
+   dx="0 -0.071980253 0.21594076">.eu</tspan></tspan></text>
   <g
-     id="g617">
+     id="g50"
+     transform="matrix(0.96212121,0,0,0.92604167,-352.69501,4.6302084)"
+     style="stroke-width:1.05942">
     <rect
        x="-5"
        y="-5"
        width="330"
        height="180"
        fill="url(#bgrad)"
-       id="rect615"
-       style="fill:url(#bgrad)" />
-  </g>
-  <g
-     id="g1278"
-     transform="matrix(1.0920863,0,0,1.0920863,-2.1896094,0.37444729)"
-     style="stroke-width:0.915679">
-    <g
-       aria-label="F"
-       id="text10221"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="M 11.067394,22.826324 V 12.423695 h 1.709003 v 10.402629 z m 1.174011,-4.45827 V 16.80766 h 5.29048 v 1.560394 z m 0,-4.383965 v -1.560394 h 5.543116 v 1.560394 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;fill:#f87171;stroke-width:0.7394"
-         id="path11821" />
-    </g>
-    <g
-       aria-label="r"
-       id="text10227"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#fb923c;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="m 18.244182,22.826324 v -7.133232 h 1.634699 v 7.133232 z m 1.634699,-3.96786 -0.564714,-0.282357 q 0,-1.352342 0.594436,-2.184552 0.609297,-0.847072 1.827891,-0.847072 0.534992,0 0.965958,0.193192 0.430966,0.193192 0.802489,0.624158 l -1.069985,1.099707 q -0.193192,-0.208053 -0.430966,-0.297218 -0.237774,-0.08917 -0.549853,-0.08917 -0.683602,0 -1.129429,0.430966 -0.445827,0.430966 -0.445827,1.352342 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11818" />
-    </g>
-    <g
-       aria-label="e"
-       id="text10233"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#facc15;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="m 26.592684,22.974933 q -1.069985,0 -1.931917,-0.475548 -0.847071,-0.49041 -1.352342,-1.337481 -0.490409,-0.847072 -0.490409,-1.902196 0,-1.055123 0.490409,-1.887334 0.49041,-0.847071 1.32262,-1.337481 0.847072,-0.49041 1.872474,-0.49041 0.99568,0 1.753586,0.460688 0.772767,0.460688 1.203733,1.263177 0.445827,0.802488 0.445827,1.827891 0,0.17833 -0.02972,0.371522 -0.01486,0.178331 -0.05944,0.401244 h -5.855194 v -1.337481 h 5.008123 l -0.609297,0.534993 q -0.02972,-0.65388 -0.252635,-1.099707 -0.222914,-0.445827 -0.639019,-0.683601 -0.401244,-0.237775 -0.99568,-0.237775 -0.624158,0 -1.084846,0.267497 -0.460688,0.267496 -0.713323,0.757905 -0.252635,0.475549 -0.252635,1.14429 0,0.66874 0.267496,1.174011 0.267496,0.50527 0.757906,0.787628 0.49041,0.267496 1.129428,0.267496 0.549854,0 1.010541,-0.193192 0.475549,-0.193192 0.802489,-0.564714 l 1.040263,1.055124 q -0.520131,0.609297 -1.263176,0.921376 -0.743045,0.312078 -1.575256,0.312078 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11815" />
-    </g>
-    <g
-       aria-label="e"
-       id="text10239"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#a3e635;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="m 34.063544,22.974933 q -1.069985,0 -1.931917,-0.475548 -0.847072,-0.49041 -1.352342,-1.337481 -0.49041,-0.847072 -0.49041,-1.902196 0,-1.055123 0.49041,-1.887334 0.490409,-0.847071 1.32262,-1.337481 0.847071,-0.49041 1.872473,-0.49041 0.995681,0 1.753586,0.460688 0.772767,0.460688 1.203733,1.263177 0.445827,0.802488 0.445827,1.827891 0,0.17833 -0.02972,0.371522 -0.01486,0.178331 -0.05944,0.401244 h -5.855195 v -1.337481 h 5.008124 l -0.609297,0.534993 q -0.02972,-0.65388 -0.252636,-1.099707 -0.222913,-0.445827 -0.639018,-0.683601 -0.401245,-0.237775 -0.995681,-0.237775 -0.624157,0 -1.084845,0.267497 -0.460688,0.267496 -0.713323,0.757905 -0.252636,0.475549 -0.252636,1.14429 0,0.66874 0.267496,1.174011 0.267497,0.50527 0.757906,0.787628 0.49041,0.267496 1.129429,0.267496 0.549853,0 1.010541,-0.193192 0.475549,-0.193192 0.802489,-0.564714 l 1.040263,1.055124 q -0.520132,0.609297 -1.263177,0.921376 -0.743045,0.312078 -1.575255,0.312078 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11812" />
-    </g>
-    <g
-       aria-label="S"
-       id="text10245"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#4ade80;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="m 41.347861,22.974933 q -1.233455,0 -2.095387,-0.445827 -0.861933,-0.445827 -1.545534,-1.307759 l 1.15915,-1.15915 q 0.430966,0.624158 1.025402,0.980819 0.594436,0.341801 1.515812,0.341801 0.861932,0 1.367203,-0.356661 0.520131,-0.356662 0.520131,-0.98082 0,-0.520131 -0.267496,-0.847071 -0.267496,-0.32694 -0.713323,-0.534993 -0.430966,-0.222913 -0.965958,-0.386383 -0.520132,-0.178331 -1.055124,-0.386383 -0.520132,-0.222914 -0.965959,-0.549854 -0.430966,-0.326939 -0.698462,-0.847071 -0.267496,-0.520131 -0.267496,-1.32262 0,-0.921376 0.445827,-1.560394 0.460688,-0.65388 1.233454,-0.995681 0.772767,-0.3418 1.723865,-0.3418 1.025402,0 1.82789,0.401244 0.81735,0.401244 1.322621,1.025402 l -1.159151,1.15915 q -0.445827,-0.50527 -0.936236,-0.743045 -0.475549,-0.252635 -1.099707,-0.252635 -0.772767,0 -1.218594,0.312079 -0.430966,0.312079 -0.430966,0.876793 0,0.475549 0.267496,0.772767 0.267497,0.282357 0.698463,0.490409 0.445827,0.193192 0.965958,0.371523 0.534993,0.178331 1.055124,0.401244 0.534992,0.222914 0.965959,0.579575 0.445827,0.341801 0.713323,0.891654 0.267496,0.549853 0.267496,1.382064 0,1.396924 -0.99568,2.214274 -0.98082,0.817349 -2.660101,0.817349 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11809" />
-    </g>
-    <g
-       aria-label="e"
-       id="text10251"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#22d3ee;stroke-width:0.915679"
-       class="bold"
-       transform="translate(1.0515865,1.0403396)">
-      <path
-         d="m 49.109771,22.974933 q -1.069985,0 -1.931917,-0.475548 -0.847072,-0.49041 -1.352342,-1.337481 -0.49041,-0.847072 -0.49041,-1.902196 0,-1.055123 0.49041,-1.887334 0.490409,-0.847071 1.32262,-1.337481 0.847071,-0.49041 1.872473,-0.49041 0.995681,0 1.753586,0.460688 0.772767,0.460688 1.203733,1.263177 0.445827,0.802488 0.445827,1.827891 0,0.17833 -0.02972,0.371522 -0.01486,0.178331 -0.05944,0.401244 h -5.855195 v -1.337481 h 5.008124 l -0.609297,0.534993 q -0.02972,-0.65388 -0.252636,-1.099707 -0.222913,-0.445827 -0.639018,-0.683601 -0.401245,-0.237775 -0.995681,-0.237775 -0.624157,0 -1.084845,0.267497 -0.460688,0.267496 -0.713323,0.757905 -0.252636,0.475549 -0.252636,1.14429 0,0.66874 0.267496,1.174011 0.267497,0.50527 0.757906,0.787628 0.49041,0.267496 1.129429,0.267496 0.549853,0 1.010541,-0.193192 0.475549,-0.193192 0.802489,-0.564714 l 1.040263,1.055124 q -0.520132,0.609297 -1.263177,0.921376 -0.743045,0.312078 -1.575255,0.312078 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11806" />
-    </g>
-    <g
-       aria-label="w"
-       id="text10257"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#60a5fa;stroke-width:0.915679"
-       class="bold"
-       transform="translate(0.658788,1.0403396)">
-      <path
-         d="m 55.073535,22.826324 -2.868153,-7.133232 h 1.694142 l 1.931917,5.186455 -0.50527,0.01486 1.887334,-5.201315 h 0.951098 l 1.887334,5.201315 -0.505271,-0.01486 1.931917,-5.186455 h 1.694143 l -2.868154,7.133232 h -0.951097 l -1.931917,-4.933818 h 0.534992 l -1.931917,4.933818 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11803" />
-    </g>
-    <g
-       aria-label="i"
-       id="text10263"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#818cf8;stroke-width:0.915679"
-       class="bold"
-       transform="translate(0.55770636,1.0403396)">
-      <path
-         d="m 63.838791,22.826324 v -7.133232 h 1.634699 v 7.133232 z m 0.81735,-8.440991 q -0.416105,0 -0.698462,-0.282357 -0.267497,-0.282357 -0.267497,-0.698462 0,-0.416105 0.267497,-0.698462 0.282357,-0.282357 0.698462,-0.282357 0.430966,0 0.698462,0.282357 0.267496,0.282357 0.267496,0.698462 0,0.416105 -0.267496,0.698462 -0.267496,0.282357 -0.698462,0.282357 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11800" />
-    </g>
-    <g
-       aria-label="n"
-       id="text10269"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#a78bfa;stroke-width:0.915679"
-       class="bold"
-       transform="translate(0.32784755,1.0403396)">
-      <path
-         d="m 71.277624,22.826324 v -4.116469 q 0,-0.713323 -0.460688,-1.174011 -0.445827,-0.460688 -1.159151,-0.460688 -0.475548,0 -0.847071,0.208053 -0.371522,0.208052 -0.579575,0.579575 -0.208053,0.371522 -0.208053,0.847071 l -0.639018,-0.356661 q 0,-0.81735 0.356661,-1.441508 0.356662,-0.639018 0.98082,-0.99568 0.639018,-0.371523 1.426646,-0.371523 0.802489,0 1.426647,0.416106 0.624157,0.401244 0.980819,1.055124 0.356662,0.639018 0.356662,1.337481 v 4.47313 z m -4.889237,0 v -7.133232 h 1.634699 v 7.133232 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11797" />
-    </g>
-    <g
-       aria-label="g"
-       id="text10275"
-       style="font-weight:bold;font-size:14.8609px;font-family:Ubuntu;fill:#c084fc;stroke-width:0.915679"
-       class="bold"
-       transform="translate(0.34977903,1.0403396)">
-      <path
-         d="m 76.923601,25.947113 q -1.129428,0 -1.976499,-0.416105 -0.847071,-0.401244 -1.367203,-1.144289 l 1.069985,-1.069985 q 0.430966,0.534993 0.980819,0.802489 0.549854,0.267496 1.32262,0.267496 0.965959,0 1.530673,-0.505271 0.564714,-0.490409 0.564714,-1.352342 V 20.77552 l 0.282357,-1.575255 -0.282357,-1.590116 v -1.917057 h 1.634699 v 6.836014 q 0,1.025403 -0.475549,1.783308 -0.475548,0.772767 -1.32262,1.203733 -0.847071,0.430966 -1.961639,0.430966 z m -0.0743,-3.269398 q -0.951098,0 -1.723864,-0.460687 -0.757906,-0.475549 -1.203733,-1.292899 -0.430966,-0.817349 -0.430966,-1.82789 0,-1.010542 0.430966,-1.81303 0.445827,-0.802489 1.203733,-1.263177 0.772766,-0.475549 1.723864,-0.475549 0.847071,0 1.48609,0.341801 0.639019,0.341801 0.99568,0.951098 0.356662,0.594436 0.356662,1.396924 v 1.753587 q 0,0.787627 -0.371523,1.396924 -0.356661,0.609297 -0.99568,0.951098 -0.639019,0.3418 -1.471229,0.3418 z m 0.32694,-1.545533 q 0.594436,0 1.040263,-0.252635 0.445827,-0.252636 0.683601,-0.698463 0.252635,-0.460688 0.252635,-1.069985 0,-0.609296 -0.252635,-1.055123 -0.237774,-0.460688 -0.683601,-0.713324 -0.445827,-0.252635 -1.040263,-0.252635 -0.594436,0 -1.055124,0.252635 -0.445827,0.252636 -0.698462,0.713324 -0.252636,0.445827 -0.252636,1.055123 0,0.594436 0.252636,1.055124 0.252635,0.460688 0.698462,0.713324 0.460688,0.252635 1.055124,0.252635 z"
-         style="font-weight:normal;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variation-settings:'wght' 700;stroke-width:0.915679"
-         id="path11794" />
-    </g>
+       id="rect50"
+       style="fill:url(#radialGradient66);stroke-width:1.05942" />
   </g>
   <path
      class="gray-300"
-     d="m 299.26096,8.6600315 c -0.5004,0.3556965 -0.4746,0.3101593 -0.87887,0.4422173 -0.92693,0.3030757 -1.81592,0.1366118 -2.87087,0.048573 -0.31724,-0.035418 -0.63195,-0.056163 -0.93908,-0.058186 -1.55079,-0.010625 -2.86783,0.4442413 -3.11727,1.7142242 -0.45993,0.278789 -0.88291,0.616271 -1.30186,0.954259 -0.89456,0.705827 -1.568,1.568505 -2.02742,2.608272 -0.6274,1.535617 -0.0608,3.18356 0.22009,4.739922 0.0668,0.364297 0.13662,0.711393 0.17406,0.845475 0.0531,0.188726 0.14673,0.368851 0.24843,0.530762 0.0238,0.0041 0.14926,-0.189233 0.17911,-0.274742 0.0435,-0.124468 0.0389,-0.324326 -0.009,-0.496356 -0.10524,-0.387066 -0.20542,-0.701273 -0.21402,-0.859136 -0.0152,-0.296498 0.0425,-0.570228 0.15078,-0.705828 0.0385,-0.04807 0.12649,0.199858 0.10372,0.291945 -0.0268,0.110807 -0.047,0.300546 -0.0385,0.388079 0.0238,0.296498 0.0673,0.613741 0.12142,0.891012 0.0693,0.35772 0.0992,0.58743 0.0865,0.676481 -0.009,0.06476 -0.0394,0.130034 -0.15584,0.330398 -0.10119,0.175572 -0.15382,0.317749 -0.16191,0.44323 -0.009,0.122444 0.0284,0.428555 0.0628,0.503439 0.0501,0.116878 0.20087,0.239829 0.33242,0.270187 0.12599,0.04807 0.18924,0.147743 0.254,0.259563 0.15736,0.300039 0.27879,0.665349 0.39921,1.215844 0.0587,0.26361 0.10777,0.498886 0.12346,0.622343 -0.97147,0.001 -2.21564,0.0015 -3.34902,0.0015 -0.38149,0.0061 -1.07062,-0.173042 -1.70258,-0.214532 -0.0916,-0.988664 -0.5257,-2.137214 -1.26847,-2.204002 -0.50698,-0.04604 -0.92744,0.146731 -1.28313,0.947681 l 0.0101,0.043 c 0.20998,-0.175571 0.4316,-0.712406 1.23002,-0.675469 0.61323,0.02783 0.81764,1.188521 0.87836,1.88676 -0.37341,0.02732 -0.69116,0.142177 -0.85711,0.429061 h -0.004 c 0,5.07e-4 0,0.0015 0.002,0.0025 -0.002,0.001 -0.002,0.002 -0.002,0.0031 h 0.004 c 0.17101,0.293967 0.5004,0.407811 0.88746,0.430579 0.25855,7.311258 7.13114,8.254386 9.0093,8.254386 7.00667,0 9.4596,-4.761173 9.82845,-6.646921 0.17254,0.80348 -0.37087,1.827056 -0.50091,2.582469 1.47794,-1.708659 1.21079,-3.351542 0.9406,-5.004038 0.22465,0.267151 0.52874,0.432604 0.94111,0.341023 -0.29397,-0.196315 -0.69268,-0.0587 -0.93149,-0.886964 -0.10423,-0.35772 -0.1943,-0.625884 -0.28385,-0.85104 -0.19328,-0.725055 -0.46752,-1.417727 -0.8045,-2.09269 -0.28435,-0.732138 -0.0966,-1.206738 -0.12497,-1.835151 0.51154,1.686902 0.83131,2.135696 1.42835,2.31228 -1.50172,-1.809347 -0.98765,-4.6109 -1.83616,-7.1114 0.38403,0.225663 0.8222,0.293463 1.2887,0.01771 -0.45132,-0.128517 -0.90163,0.210989 -1.54928,-0.740739 -0.54694,-1.064055 -1.3393,-1.849825 -2.30064,-2.543003 -0.51508,-0.335964 -1.08683,-0.5616269 -1.6616,-0.7710981 0.5854,-0.1467307 1.23912,-0.6678795 1.26948,-1.0569699 z m -0.98208,5.6198035 c 0.7711,0.281318 1.62112,1.349926 1.61151,2.398294 v 0.05869 c -0.0208,1.423799 -0.66788,2.18933 -0.64056,3.137516 0.0349,1.116675 0.51558,1.506271 0.61121,1.692468 -0.16393,-0.688623 -0.26006,-1.554843 -0.0435,-2.240938 0.27828,-0.882411 0.55909,-1.613031 0.53885,-2.304185 -0.0101,-0.16191 -0.0789,-0.767556 -0.12497,-1.03572 0.82675,1.193077 -0.17912,2.928045 0.1103,4.063441 0.50293,1.977834 2.75702,2.227783 2.08611,6.212799 -0.59046,3.503332 -4.6362,6.162201 -8.78312,6.162201 -3.07427,0 -8.40162,-1.701575 -8.66473,-7.737285 0.62487,-0.04453 1.2968,-0.218578 1.67374,-0.212506 1.13945,0 2.4408,5.06e-4 3.42137,0.001 0.18417,0.830801 0.3223,1.031165 1.02105,1.584696 0.77717,0.611211 0.9583,0.685589 2.10787,0.69672 1.15007,0.01164 1.49109,-0.23477 2.60676,-1.290221 0.24083,-0.282332 0.34506,-0.652196 0.46195,-0.999796 1.14754,-0.01063 1.9844,-0.03086 2.80761,-0.06932 0.8384,-0.03794 0.9568,0 2.30773,-0.139141 -1.35093,-0.139142 -1.46933,-0.101194 -2.30773,-0.139648 -0.80145,-0.03643 -1.61302,-0.05718 -2.71047,-0.06729 0.0921,-0.413377 0.22364,-0.817141 0.36379,-1.21635 0.0865,-0.235276 0.18822,-0.464481 0.29245,-0.692672 l 0.11384,-0.03542 c 0.2196,-0.07792 0.41389,-0.244889 0.4913,-0.470553 0.0997,-0.299027 0.0288,-0.634991 -0.16393,-0.879374 -0.0663,-0.09158 -0.14876,-0.20846 -0.18265,-0.260068 -0.10171,-0.160898 -0.10424,-0.250455 -0.0182,-0.848511 0.0723,-0.50091 0.0805,-0.763002 0.0304,-1.016999 -0.0101,-0.145213 -0.0112,-0.443735 -0.0157,-0.524184 0.0385,0.02125 0.12193,0.211495 0.20643,0.469034 0.084,0.25855 0.0976,0.312183 0.11688,0.532279 0.0212,0.249949 -0.0723,0.435135 -0.14926,0.808033 -0.0385,0.192269 -0.0723,0.370877 -0.0723,0.395163 0,0.0258 0.0182,0.08045 0.0375,0.12295 0.045,0.09512 0.12952,0.228699 0.14521,0.228699 0.27576,-0.304088 0.43766,-0.679518 0.58187,-1.060512 0.15179,-0.431086 0.19631,-0.888483 0.30256,-1.332218 0.086,-0.38656 0.18519,-0.773627 0.21605,-1.170306 0.0623,-0.774134 0.0258,-1.320581 -0.1452,-2.127097 -0.0409,-0.182148 -0.15939,-0.52975 -0.24186,-0.693684 z m -2.712,3.813491 c 0.296,-0.0036 0.58895,0.03238 0.86773,0.112831 0.37898,0.145214 0.43211,0.483707 0.50193,0.86369 0.039,0.242866 0.0375,0.417425 -0.007,0.702791 -0.0309,0.413884 -0.19531,0.734162 -0.55454,0.959318 -0.5419,0.100183 -1.12123,0.196823 -1.58065,-0.161909 -0.38555,-0.531269 -0.61779,-1.20269 -0.52924,-1.857414 0.0562,-0.26867 0.18113,-0.408318 0.43816,-0.491803 0.27677,-0.07943 0.56973,-0.122951 0.86319,-0.127504 z m -4.49452,0.04807 c 0.27676,-0.0025 0.55656,0.02682 0.71037,0.124974 0.66029,0.446771 0.4483,1.173848 0.18722,1.811876 -0.37999,0.835356 -1.20169,0.804491 -1.99807,0.797913 -0.4407,-0.129021 -0.48118,-0.490283 -0.54494,-0.876339 -0.0546,-0.372898 -0.17102,-0.772615 -0.0739,-1.147538 0.24944,-0.603116 1.1612,-0.672433 1.71928,-0.710886 z m 10.0703,0.104229 c 0.004,1.605441 0.27777,2.394247 0.82827,3.53116 -0.32432,-0.618801 -0.78779,-0.970955 -0.96032,-1.710683 -0.32989,-1.428351 0.0258,-1.348408 0.13205,-1.820477 z m -8.00089,1.162717 c 0.087,0.08804 0.12902,0.209471 0.20441,0.306112 0.0582,-0.09968 0.11789,-0.198846 0.19277,-0.28739 0.039,10e-4 0.0865,0.07792 0.12954,0.215542 0.18417,0.509005 0.22009,1.069114 0.45891,1.558386 0.22313,0.354179 -0.0815,0.560614 -0.41591,0.576805 -0.24387,-5.06e-4 -0.3471,-0.16697 -0.49029,-0.331916 -0.0369,0.107772 -0.10726,0.17709 -0.19125,0.24995 -0.21352,0.179112 -0.63195,0.11283 -0.69672,-0.169501 0.086,-0.539363 0.36075,-1.034707 0.54088,-1.551808 0.0896,-0.188726 0.0906,-0.333434 0.26766,-0.56618 z m -3.13297,2.724646 c 0.10778,0 0.40377,0.200869 0.46398,0.314207 0.0414,0.07539 0.1361,0.368851 0.14269,0.440193 0.0107,0.085 -0.0152,0.286379 -0.0414,0.341024 -0.0192,0.03896 -0.034,0.04453 -0.0562,0.01923 -0.0187,-0.02125 -0.26664,-0.496862 -0.42502,-0.811575 -0.12446,-0.251973 -0.13762,-0.303076 -0.084,-0.303076 z m 6.18396,0.157357 c 0.004,5.05e-4 0.0101,0.002 0.0156,0.0036 0.0334,0.01366 0.0101,0.132058 -0.11536,0.562133 -0.0238,0.129528 -0.0815,0.231733 -0.16595,0.316737 -0.0278,0 -0.0405,-0.03239 -0.084,-0.212002 -0.037,-0.153309 -0.041,-0.289921 -0.0152,-0.412365 0.0445,-0.153309 0.22465,-0.200364 0.36481,-0.258044 z m -0.75034,0.937561 c 0.0107,-0.002 0.0207,0.0036 0.0339,0.01417 0.0455,0.03188 0.0521,0.115867 0.0217,0.280308 -0.037,0.211495 -0.045,0.234769 -0.0997,0.256525 -0.0238,0.01063 -0.0663,0.01821 -0.0946,0.01821 -0.0511,-0.0091 -0.0642,-0.0506 -0.0521,-0.113336 0,-0.131552 0.0385,-0.245901 0.12548,-0.380995 0.0329,-0.0506 0.0496,-0.07235 0.0652,-0.07488 z m -4.36804,0.0096 c 0.0349,0 0.14015,0.0759 0.17911,0.128517 0.0435,0.05566 0.0931,0.387066 0.0653,0.444241 -0.0319,0.07185 -0.18771,0.03592 -0.23072,-0.05363 -0.0263,-0.05363 -0.0885,-0.343049 -0.0885,-0.41186 0,-0.06375 0.0309,-0.107265 0.0749,-0.107265 z m 3.99261,0.08753 c 0.0425,0.06072 0.0537,0.138635 0.0445,0.309653 l -0.009,0.155839 -0.0445,0.04453 c -0.0268,0.0248 -0.0723,0.05515 -0.0997,0.0678 -0.0602,0.02833 -0.10625,0.03086 -0.11486,0.0081 -0.0101,-0.03036 0.007,-0.223639 0.0258,-0.288909 0.0217,-0.06729 0.11942,-0.268163 0.1518,-0.310665 0.0146,-0.03896 0.0319,0.0096 0.0455,0.01366 z m -2.54048,-0.0091 c 0.0916,0.02327 0.13206,0.105747 0.18216,0.180631 l 0.0339,0.06678 -0.0475,0.165453 c -0.0253,0.09107 -0.0521,0.173041 -0.0602,0.182149 -0.009,0.01012 -0.043,0.01518 -0.0931,0.01467 -0.13357,-0.0036 -0.14875,-0.0091 -0.18468,-0.06376 l -0.0334,-0.04958 0.0284,-0.139141 c 0.041,-0.200364 0.0608,-0.260575 0.10625,-0.312184 0.0238,-0.02783 0.0475,-0.04301 0.0683,-0.04503 z m -0.84548,0.143189 0.0754,0.07539 0.0126,0.170511 c 0.007,0.0931 0.01,0.17962 0.004,0.190245 -0.004,0.01467 -0.0319,0.01872 -0.11637,0.01872 h -0.1098 c -0.0587,-0.06425 -0.0769,-0.142683 -0.1017,-0.223638 -0.0577,-0.243372 -0.0577,-0.354178 0.002,-0.368852 0.0977,0.0061 0.16192,0.07691 0.23326,0.137624 z m 2.93463,-0.116878 c 0.11941,0.03188 0.0956,0.221614 0.0951,0.357214 -0.009,0.219591 -0.0177,0.265128 -0.046,0.293463 -0.049,0.04908 -0.18568,0.02176 -0.25197,-0.0511 -0.0217,-0.02631 -0.0238,-0.03441 -0.007,-0.141165 0.0197,-0.130035 0.045,-0.210989 0.10119,-0.322303 0.041,-0.07994 0.0794,-0.130034 0.10828,-0.136106 z m -2.69479,0.01012 c 0.007,-5.07e-4 0.0172,0 0.0273,10e-4 0.0759,0.0061 0.14673,0.05566 0.20947,0.146732 l 0.0506,0.07437 c 0.004,0.121938 0,0.250455 -0.0217,0.363792 -0.0132,0.0066 -0.0678,0.0167 -0.12144,0.02176 -0.0931,0.0086 -0.1017,0.0066 -0.13408,-0.02176 -0.045,-0.03845 -0.0577,-0.109796 -0.0688,-0.346589 -0.007,-0.19328 -0.002,-0.236288 0.0587,-0.239324 z m 1.14804,0.04048 c 0.0815,0.0172 0.13307,0.06072 0.15584,0.132058 0.0182,0.06122 0.0294,0.403764 0.0116,0.427544 -0.006,0.01012 -0.0445,0.02277 -0.0885,0.02833 -0.16393,0.02074 -0.30864,0.0051 -0.32281,-0.0339 -0.0182,-0.04453 0.10373,-0.48573 0.14876,-0.540374 0.0192,-0.04251 0.0658,-0.0096 0.0951,-0.01366 z m 1.06152,0.0031 c 0.036,-0.0036 0.0744,0.03086 0.11182,0.104231 0.0304,0.06122 0.0349,0.08247 0.0349,0.21959 0,0.109289 -0.007,0.156345 -0.0182,0.166464 -0.0101,0.0081 -0.0511,0.02277 -0.0946,0.0339 -0.0759,0.01973 -0.0926,0.02176 -0.11637,0.01367 l -0.11385,-0.02074 0.009,-0.0678 c 0.008,-0.08854 0.0662,-0.284861 0.10726,-0.369864 0.0243,-0.0506 0.0521,-0.0759 0.0805,-0.07944 z m -0.49484,0.0015 c 0.0238,-0.001 0.0349,0.0045 0.0501,0.02125 0.036,0.0425 0.0815,0.167982 0.1103,0.302064 0.0385,0.188727 0.0385,0.188221 -0.044,0.213013 -0.036,0.01114 -0.11181,0.02277 -0.16596,0.0258 -0.1786,0.0091 -0.19226,-0.0015 -0.17051,-0.159381 0.0172,-0.140659 0.0865,-0.362274 0.11638,-0.378465 0.0324,-0.0172 0.0698,-0.0167 0.10372,-0.02429 z m -9.1039,0.712911 c 0.002,-5.06e-4 0.004,0 0.004,0 0.004,0.09866 0.004,0.19834 0.007,0.29751 -0.25045,-0.01923 -0.43463,-0.07893 -0.43463,-0.149261 0,-0.06931 0.17759,-0.128516 0.42452,-0.148249 z m 0.43766,0.0086 c 0.20289,0.0253 0.34305,0.07843 0.34052,0.139647 0,0.06173 -0.1356,0.114348 -0.33698,0.139141 -0.002,-0.09259 -0.002,-0.18569 -0.004,-0.278788 z m 9.47478,0.269681 c 0.0172,-0.0015 0.0248,-0.0031 0.0511,-5.06e-4 0.10524,0.01063 0.12043,0.0172 0.12043,0.05262 0,0.04655 -0.0799,0.186703 -0.13408,0.235276 -0.0253,0.02429 -0.0602,0.04453 -0.0723,0.04453 -0.0608,0 -0.0961,-0.12801 -0.0678,-0.245901 0.0172,-0.06376 0.0485,-0.08348 0.1027,-0.08601 z m -0.382,0.042 c 0.047,-0.0041 0.0926,0.0086 0.13813,0.01467 -0.0132,0.133069 -0.0729,0.241853 -0.18367,0.314206 -0.0273,0 -0.041,-0.05211 -0.041,-0.165958 0,-0.135599 0.007,-0.161403 0.0865,-0.162922 z m -0.41895,0.04908 c 0.0977,0 0.18367,0.0045 0.18772,0.01012 0.0182,0.0172 -0.0344,0.147743 -0.11182,0.280307 -0.0663,0.117891 -0.0759,0.126492 -0.11688,0.129529 -0.16089,-0.01821 -0.15634,-0.206942 -0.18113,-0.336471 0,-0.0769 0.0172,-0.08348 0.22211,-0.08348 z m -1.52246,0.01467 c 0.11182,0.002 0.15533,0.01872 0.15533,0.06172 0,0.05464 -0.0414,0.163428 -0.0653,0.17709 -0.036,0.01973 -0.0389,0.01872 -0.10979,-0.05515 -0.11182,-0.12548 -0.12447,-0.148755 0.0197,-0.183667 z m 0.53836,0.0056 c 0.002,0.0031 0.0238,0.0425 0.0455,0.08703 0.0475,0.09259 0.0511,0.133071 0.0172,0.163935 -0.0799,0.04553 -0.0966,0.01973 -0.16899,-0.02631 -0.084,-0.07944 -0.15028,-0.186198 -0.12851,-0.20846 0.0749,-0.02682 0.15735,-0.0167 0.23476,-0.01619 z m 0.21352,0.0025 0.19985,0.0036 c 0.0779,0 0.14521,0.0041 0.14875,0.01012 0.0136,0.01214 -0.0304,0.272211 -0.0541,0.330904 -0.0273,0.06578 -0.12295,0.06629 -0.17254,-0.01163 -0.0708,-0.111819 -0.11738,-0.20593 -0.1189,-0.270694 z"
-     id="path667"
+     d="m -58.24466,8.6600315 c -0.5004,0.3556965 -0.4746,0.3101593 -0.87887,0.4422173 -0.92693,0.3030757 -1.81592,0.1366118 -2.87087,0.048573 -0.31724,-0.035418 -0.63195,-0.056163 -0.93908,-0.058186 -1.55079,-0.010625 -2.86783,0.4442413 -3.11727,1.7142242 -0.45993,0.278789 -0.88291,0.616271 -1.30186,0.954259 -0.89456,0.705827 -1.568,1.568505 -2.02742,2.608272 -0.6274,1.535617 -0.0608,3.18356 0.22009,4.739922 0.0668,0.364297 0.13662,0.711393 0.17406,0.845475 0.0531,0.188726 0.14673,0.368851 0.24843,0.530762 0.0238,0.0041 0.14926,-0.189233 0.17911,-0.274742 0.0435,-0.124468 0.0389,-0.324326 -0.009,-0.496356 -0.10524,-0.387066 -0.20542,-0.701273 -0.21402,-0.859136 -0.0152,-0.296498 0.0425,-0.570228 0.15078,-0.705828 0.0385,-0.04807 0.12649,0.199858 0.10372,0.291945 -0.0268,0.110807 -0.047,0.300546 -0.0385,0.388079 0.0238,0.296498 0.0673,0.613741 0.12142,0.891012 0.0693,0.35772 0.0992,0.58743 0.0865,0.676481 -0.009,0.06476 -0.0394,0.130034 -0.15584,0.330398 -0.10119,0.175572 -0.15382,0.317749 -0.16191,0.44323 -0.009,0.122444 0.0284,0.428555 0.0628,0.503439 0.0501,0.116878 0.20087,0.239829 0.33242,0.270187 0.12599,0.04807 0.18924,0.147743 0.254,0.259563 0.15736,0.300039 0.27879,0.665349 0.39921,1.215844 0.0587,0.26361 0.10777,0.498886 0.12346,0.622343 -0.97147,0.001 -2.21564,0.0015 -3.34902,0.0015 -0.38149,0.0061 -1.07062,-0.173042 -1.70258,-0.214532 -0.0916,-0.988664 -0.5257,-2.137214 -1.26847,-2.204002 -0.50698,-0.04604 -0.92744,0.146731 -1.28313,0.947681 l 0.0101,0.043 c 0.20998,-0.175571 0.4316,-0.712406 1.23002,-0.675469 0.61323,0.02783 0.81764,1.188521 0.87836,1.88676 -0.37341,0.02732 -0.69116,0.142177 -0.85711,0.429061 h -0.004 c 0,5.07e-4 0,0.0015 0.002,0.0025 -0.002,0.001 -0.002,0.002 -0.002,0.0031 h 0.004 c 0.17101,0.293967 0.5004,0.407811 0.88746,0.430579 0.25855,7.311258 7.13114,8.254386 9.0093,8.254386 7.00667,0 9.4596,-4.761173 9.82845,-6.646921 0.17254,0.80348 -0.37087,1.827056 -0.50091,2.582469 1.47794,-1.708659 1.21079,-3.351542 0.9406,-5.004038 0.22465,0.267151 0.52874,0.432604 0.94111,0.341023 -0.29397,-0.196315 -0.69268,-0.0587 -0.93149,-0.886964 -0.10423,-0.35772 -0.1943,-0.625884 -0.28385,-0.85104 -0.19328,-0.725055 -0.46752,-1.417727 -0.8045,-2.09269 -0.28435,-0.732138 -0.0966,-1.206738 -0.12497,-1.835151 0.51154,1.686902 0.83131,2.135696 1.42835,2.31228 -1.50172,-1.809347 -0.98765,-4.6109 -1.83616,-7.1114 0.38403,0.225663 0.8222,0.293463 1.2887,0.01771 -0.45132,-0.128517 -0.90163,0.210989 -1.54928,-0.740739 -0.54694,-1.064055 -1.3393,-1.849825 -2.30064,-2.543003 -0.51508,-0.335964 -1.08683,-0.5616269 -1.6616,-0.7710981 0.5854,-0.1467307 1.23912,-0.6678795 1.26948,-1.0569699 z m -0.98208,5.6198035 c 0.7711,0.281318 1.62112,1.349926 1.61151,2.398294 v 0.05869 c -0.0208,1.423799 -0.66788,2.18933 -0.64056,3.137516 0.0349,1.116675 0.51558,1.506271 0.61121,1.692468 -0.16393,-0.688623 -0.26006,-1.554843 -0.0435,-2.240938 0.27828,-0.882411 0.55909,-1.613031 0.53885,-2.304185 -0.0101,-0.16191 -0.0789,-0.767556 -0.12497,-1.03572 0.82675,1.193077 -0.17912,2.928045 0.1103,4.063441 0.50293,1.977834 2.75702,2.227783 2.08611,6.212799 -0.59046,3.503332 -4.6362,6.162201 -8.78312,6.162201 -3.07427,0 -8.40162,-1.701575 -8.66473,-7.737285 0.62487,-0.04453 1.2968,-0.218578 1.67374,-0.212506 1.13945,0 2.4408,5.06e-4 3.42137,0.001 0.18417,0.830801 0.3223,1.031165 1.02105,1.584696 0.77717,0.611211 0.9583,0.685589 2.10787,0.69672 1.15007,0.01164 1.49109,-0.23477 2.60676,-1.290221 0.24083,-0.282332 0.34506,-0.652196 0.46195,-0.999796 1.14754,-0.01063 1.9844,-0.03086 2.80761,-0.06932 0.8384,-0.03794 0.9568,0 2.30773,-0.139141 -1.35093,-0.139142 -1.46933,-0.101194 -2.30773,-0.139648 -0.80145,-0.03643 -1.61302,-0.05718 -2.71047,-0.06729 0.0921,-0.413377 0.22364,-0.817141 0.36379,-1.21635 0.0865,-0.235276 0.18822,-0.464481 0.29245,-0.692672 l 0.11384,-0.03542 c 0.2196,-0.07792 0.41389,-0.244889 0.4913,-0.470553 0.0997,-0.299027 0.0288,-0.634991 -0.16393,-0.879374 -0.0663,-0.09158 -0.14876,-0.20846 -0.18265,-0.260068 -0.10171,-0.160898 -0.10424,-0.250455 -0.0182,-0.848511 0.0723,-0.50091 0.0805,-0.763002 0.0304,-1.016999 -0.0101,-0.145213 -0.0112,-0.443735 -0.0157,-0.524184 0.0385,0.02125 0.12193,0.211495 0.20643,0.469034 0.084,0.25855 0.0976,0.312183 0.11688,0.532279 0.0212,0.249949 -0.0723,0.435135 -0.14926,0.808033 -0.0385,0.192269 -0.0723,0.370877 -0.0723,0.395163 0,0.0258 0.0182,0.08045 0.0375,0.12295 0.045,0.09512 0.12952,0.228699 0.14521,0.228699 0.27576,-0.304088 0.43766,-0.679518 0.58187,-1.060512 0.15179,-0.431086 0.19631,-0.888483 0.30256,-1.332218 0.086,-0.38656 0.18519,-0.773627 0.21605,-1.170306 0.0623,-0.774134 0.0258,-1.320581 -0.1452,-2.127097 -0.0409,-0.182148 -0.15939,-0.52975 -0.24186,-0.693684 z m -2.712,3.813491 c 0.296,-0.0036 0.58895,0.03238 0.86773,0.112831 0.37898,0.145214 0.43211,0.483707 0.50193,0.86369 0.039,0.242866 0.0375,0.417425 -0.007,0.702791 -0.0309,0.413884 -0.19531,0.734162 -0.55454,0.959318 -0.5419,0.100183 -1.12123,0.196823 -1.58065,-0.161909 -0.38555,-0.531269 -0.61779,-1.20269 -0.52924,-1.857414 0.0562,-0.26867 0.18113,-0.408318 0.43816,-0.491803 0.27677,-0.07943 0.56973,-0.122951 0.86319,-0.127504 z m -4.49452,0.04807 c 0.27676,-0.0025 0.55656,0.02682 0.71037,0.124974 0.66029,0.446771 0.4483,1.173848 0.18722,1.811876 -0.37999,0.835356 -1.20169,0.804491 -1.99807,0.797913 -0.4407,-0.129021 -0.48118,-0.490283 -0.54494,-0.876339 -0.0546,-0.372898 -0.17102,-0.772615 -0.0739,-1.147538 0.24944,-0.603116 1.1612,-0.672433 1.71928,-0.710886 z m 10.0703,0.104229 c 0.004,1.605441 0.27777,2.394247 0.82827,3.53116 -0.32432,-0.618801 -0.78779,-0.970955 -0.96032,-1.710683 -0.32989,-1.428351 0.0258,-1.348408 0.13205,-1.820477 z m -8.00089,1.162717 c 0.087,0.08804 0.12902,0.209471 0.20441,0.306112 0.0582,-0.09968 0.11789,-0.198846 0.19277,-0.28739 0.039,10e-4 0.0865,0.07792 0.12954,0.215542 0.18417,0.509005 0.22009,1.069114 0.45891,1.558386 0.22313,0.354179 -0.0815,0.560614 -0.41591,0.576805 -0.24387,-5.06e-4 -0.3471,-0.16697 -0.49029,-0.331916 -0.0369,0.107772 -0.10726,0.17709 -0.19125,0.24995 -0.21352,0.179112 -0.63195,0.11283 -0.69672,-0.169501 0.086,-0.539363 0.36075,-1.034707 0.54088,-1.551808 0.0896,-0.188726 0.0906,-0.333434 0.26766,-0.56618 z m -3.13297,2.724646 c 0.10778,0 0.40377,0.200869 0.46398,0.314207 0.0414,0.07539 0.1361,0.368851 0.14269,0.440193 0.0107,0.085 -0.0152,0.286379 -0.0414,0.341024 -0.0192,0.03896 -0.034,0.04453 -0.0562,0.01923 -0.0187,-0.02125 -0.26664,-0.496862 -0.42502,-0.811575 -0.12446,-0.251973 -0.13762,-0.303076 -0.084,-0.303076 z m 6.18396,0.157357 c 0.004,5.05e-4 0.0101,0.002 0.0156,0.0036 0.0334,0.01366 0.0101,0.132058 -0.11536,0.562133 -0.0238,0.129528 -0.0815,0.231733 -0.16595,0.316737 -0.0278,0 -0.0405,-0.03239 -0.084,-0.212002 -0.037,-0.153309 -0.041,-0.289921 -0.0152,-0.412365 0.0445,-0.153309 0.22465,-0.200364 0.36481,-0.258044 z m -0.75034,0.937561 c 0.0107,-0.002 0.0207,0.0036 0.0339,0.01417 0.0455,0.03188 0.0521,0.115867 0.0217,0.280308 -0.037,0.211495 -0.045,0.234769 -0.0997,0.256525 -0.0238,0.01063 -0.0663,0.01821 -0.0946,0.01821 -0.0511,-0.0091 -0.0642,-0.0506 -0.0521,-0.113336 0,-0.131552 0.0385,-0.245901 0.12548,-0.380995 0.0329,-0.0506 0.0496,-0.07235 0.0652,-0.07488 z m -4.36804,0.0096 c 0.0349,0 0.14015,0.0759 0.17911,0.128517 0.0435,0.05566 0.0931,0.387066 0.0653,0.444241 -0.0319,0.07185 -0.18771,0.03592 -0.23072,-0.05363 -0.0263,-0.05363 -0.0885,-0.343049 -0.0885,-0.41186 0,-0.06375 0.0309,-0.107265 0.0749,-0.107265 z m 3.99261,0.08753 c 0.0425,0.06072 0.0537,0.138635 0.0445,0.309653 l -0.009,0.155839 -0.0445,0.04453 c -0.0268,0.0248 -0.0723,0.05515 -0.0997,0.0678 -0.0602,0.02833 -0.10625,0.03086 -0.11486,0.0081 -0.0101,-0.03036 0.007,-0.223639 0.0258,-0.288909 0.0217,-0.06729 0.11942,-0.268163 0.1518,-0.310665 0.0146,-0.03896 0.0319,0.0096 0.0455,0.01366 z m -2.54048,-0.0091 c 0.0916,0.02327 0.13206,0.105747 0.18216,0.180631 l 0.0339,0.06678 -0.0475,0.165453 c -0.0253,0.09107 -0.0521,0.173041 -0.0602,0.182149 -0.009,0.01012 -0.043,0.01518 -0.0931,0.01467 -0.13357,-0.0036 -0.14875,-0.0091 -0.18468,-0.06376 l -0.0334,-0.04958 0.0284,-0.139141 c 0.041,-0.200364 0.0608,-0.260575 0.10625,-0.312184 0.0238,-0.02783 0.0475,-0.04301 0.0683,-0.04503 z m -0.84548,0.143189 0.0754,0.07539 0.0126,0.170511 c 0.007,0.0931 0.01,0.17962 0.004,0.190245 -0.004,0.01467 -0.0319,0.01872 -0.11637,0.01872 h -0.1098 c -0.0587,-0.06425 -0.0769,-0.142683 -0.1017,-0.223638 -0.0577,-0.243372 -0.0577,-0.354178 0.002,-0.368852 0.0977,0.0061 0.16192,0.07691 0.23326,0.137624 z m 2.93463,-0.116878 c 0.11941,0.03188 0.0956,0.221614 0.0951,0.357214 -0.009,0.219591 -0.0177,0.265128 -0.046,0.293463 -0.049,0.04908 -0.18568,0.02176 -0.25197,-0.0511 -0.0217,-0.02631 -0.0238,-0.03441 -0.007,-0.141165 0.0197,-0.130035 0.045,-0.210989 0.10119,-0.322303 0.041,-0.07994 0.0794,-0.130034 0.10828,-0.136106 z m -2.69479,0.01012 c 0.007,-5.07e-4 0.0172,0 0.0273,10e-4 0.0759,0.0061 0.14673,0.05566 0.20947,0.146732 l 0.0506,0.07437 c 0.004,0.121938 0,0.250455 -0.0217,0.363792 -0.0132,0.0066 -0.0678,0.0167 -0.12144,0.02176 -0.0931,0.0086 -0.1017,0.0066 -0.13408,-0.02176 -0.045,-0.03845 -0.0577,-0.109796 -0.0688,-0.346589 -0.007,-0.19328 -0.002,-0.236288 0.0587,-0.239324 z m 1.14804,0.04048 c 0.0815,0.0172 0.13307,0.06072 0.15584,0.132058 0.0182,0.06122 0.0294,0.403764 0.0116,0.427544 -0.006,0.01012 -0.0445,0.02277 -0.0885,0.02833 -0.16393,0.02074 -0.30864,0.0051 -0.32281,-0.0339 -0.0182,-0.04453 0.10373,-0.48573 0.14876,-0.540374 0.0192,-0.04251 0.0658,-0.0096 0.0951,-0.01366 z m 1.06152,0.0031 c 0.036,-0.0036 0.0744,0.03086 0.11182,0.104231 0.0304,0.06122 0.0349,0.08247 0.0349,0.21959 0,0.109289 -0.007,0.156345 -0.0182,0.166464 -0.0101,0.0081 -0.0511,0.02277 -0.0946,0.0339 -0.0759,0.01973 -0.0926,0.02176 -0.11637,0.01367 l -0.11385,-0.02074 0.009,-0.0678 c 0.008,-0.08854 0.0662,-0.284861 0.10726,-0.369864 0.0243,-0.0506 0.0521,-0.0759 0.0805,-0.07944 z m -0.49484,0.0015 c 0.0238,-0.001 0.0349,0.0045 0.0501,0.02125 0.036,0.0425 0.0815,0.167982 0.1103,0.302064 0.0385,0.188727 0.0385,0.188221 -0.044,0.213013 -0.036,0.01114 -0.11181,0.02277 -0.16596,0.0258 -0.1786,0.0091 -0.19226,-0.0015 -0.17051,-0.159381 0.0172,-0.140659 0.0865,-0.362274 0.11638,-0.378465 0.0324,-0.0172 0.0698,-0.0167 0.10372,-0.02429 z m -9.1039,0.712911 c 0.002,-5.06e-4 0.004,0 0.004,0 0.004,0.09866 0.004,0.19834 0.007,0.29751 -0.25045,-0.01923 -0.43463,-0.07893 -0.43463,-0.149261 0,-0.06931 0.17759,-0.128516 0.42452,-0.148249 z m 0.43766,0.0086 c 0.20289,0.0253 0.34305,0.07843 0.34052,0.139647 0,0.06173 -0.1356,0.114348 -0.33698,0.139141 -0.002,-0.09259 -0.002,-0.18569 -0.004,-0.278788 z m 9.47478,0.269681 c 0.0172,-0.0015 0.0248,-0.0031 0.0511,-5.06e-4 0.10524,0.01063 0.12043,0.0172 0.12043,0.05262 0,0.04655 -0.0799,0.186703 -0.13408,0.235276 -0.0253,0.02429 -0.0602,0.04453 -0.0723,0.04453 -0.0608,0 -0.0961,-0.12801 -0.0678,-0.245901 0.0172,-0.06376 0.0485,-0.08348 0.1027,-0.08601 z m -0.382,0.042 c 0.047,-0.0041 0.0926,0.0086 0.13813,0.01467 -0.0132,0.133069 -0.0729,0.241853 -0.18367,0.314206 -0.0273,0 -0.041,-0.05211 -0.041,-0.165958 0,-0.135599 0.007,-0.161403 0.0865,-0.162922 z m -0.41895,0.04908 c 0.0977,0 0.18367,0.0045 0.18772,0.01012 0.0182,0.0172 -0.0344,0.147743 -0.11182,0.280307 -0.0663,0.117891 -0.0759,0.126492 -0.11688,0.129529 -0.16089,-0.01821 -0.15634,-0.206942 -0.18113,-0.336471 0,-0.0769 0.0172,-0.08348 0.22211,-0.08348 z m -1.52246,0.01467 c 0.11182,0.002 0.15533,0.01872 0.15533,0.06172 0,0.05464 -0.0414,0.163428 -0.0653,0.17709 -0.036,0.01973 -0.0389,0.01872 -0.10979,-0.05515 -0.11182,-0.12548 -0.12447,-0.148755 0.0197,-0.183667 z m 0.53836,0.0056 c 0.002,0.0031 0.0238,0.0425 0.0455,0.08703 0.0475,0.09259 0.0511,0.133071 0.0172,0.163935 -0.0799,0.04553 -0.0966,0.01973 -0.16899,-0.02631 -0.084,-0.07944 -0.15028,-0.186198 -0.12851,-0.20846 0.0749,-0.02682 0.15735,-0.0167 0.23476,-0.01619 z m 0.21352,0.0025 0.19985,0.0036 c 0.0779,0 0.14521,0.0041 0.14875,0.01012 0.0136,0.01214 -0.0304,0.272211 -0.0541,0.330904 -0.0273,0.06578 -0.12295,0.06629 -0.17254,-0.01163 -0.0708,-0.111819 -0.11738,-0.20593 -0.1189,-0.270694 z"
+     id="path50"
      style="fill:#ffffff;fill-opacity:1;stroke-width:1.66602" />
-  <g
-     transform="matrix(1.2384064,0,0,1.2384064,0.65967245,-241.95319)"
-     id="g11771"
-     style="stroke-width:0.807489">
-    <text
-       class="bold"
-       x="7.4921227"
-       y="165.26416"
-       id="text11733"
-       style="font-weight:bold;font-family:Ubuntu;stroke-width:0.807489"><tspan
-         dx="0"
-         fill="#f87171"
-         id="tspan11731"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;stroke-width:0.652039">F<tspan
-   style="fill:#c084fc;fill-opacity:1;stroke-width:0.807489"
-   id="tspan11729" /></tspan></text>
-    <text
-       class="bold"
-       x="13.467304"
-       y="165.26416"
-       id="text11737"
-       style="font-weight:bold;font-family:Ubuntu;fill:#fb923c;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11735"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#fb923c;fill-opacity:1;stroke-width:0.807489">r</tspan></text>
-    <text
-       class="bold"
-       x="17.532625"
-       y="165.26416"
-       id="text11741"
-       style="font-weight:bold;font-family:Ubuntu;fill:#facc15;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11739"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#facc15;fill-opacity:1;stroke-width:0.807489">e</tspan></text>
-    <text
-       class="bold"
-       x="23.565266"
-       y="165.26416"
-       id="text11745"
-       style="font-weight:bold;font-family:Ubuntu;fill:#a3e635;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11743"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#a3e635;fill-opacity:1;stroke-width:0.807489">e</tspan></text>
-    <text
-       class="bold"
-       x="29.603273"
-       y="165.26416"
-       id="text11749"
-       style="font-weight:bold;font-family:Ubuntu;fill:#4ade80;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11747"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#4ade80;fill-opacity:1;stroke-width:0.807489">S</tspan></text>
-    <text
-       class="bold"
-       x="35.822212"
-       y="165.26416"
-       id="text11753"
-       style="font-weight:bold;font-family:Ubuntu;fill:#22d3ee;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11751"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#22d3ee;fill-opacity:1;stroke-width:0.807489">e</tspan></text>
-    <text
-       class="bold"
-       x="41.526611"
-       y="165.26416"
-       id="text11757"
-       style="font-weight:bold;font-family:Ubuntu;fill:#60a5fa;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11755"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#60a5fa;fill-opacity:1;stroke-width:0.807489">w</tspan></text>
-    <text
-       class="bold"
-       x="50.272465"
-       y="165.26416"
-       id="text11761"
-       style="font-weight:bold;font-family:Ubuntu;fill:#818cf8;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11759"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#818cf8;fill-opacity:1;stroke-width:0.807489">i</tspan></text>
-    <text
-       class="bold"
-       x="52.343235"
-       y="165.26416"
-       id="text11765"
-       style="font-weight:bold;font-family:Ubuntu;fill:#a78bfa;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11763"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#a78bfa;fill-opacity:1;stroke-width:0.807489">n</tspan></text>
-    <text
-       class="bold"
-       x="58.45031"
-       y="165.26416"
-       id="text11769"
-       style="font-weight:bold;font-family:Ubuntu;fill:#c084fc;fill-opacity:1;stroke-width:0.807489"><tspan
-         fill="#f87171"
-         id="tspan11767"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, @wght=700';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 700;fill:#c084fc;fill-opacity:1;stroke-width:0.807489">g</tspan></text>
-  </g>
-  <g
-     aria-label="FreeSewing.eu"
-     id="text3337"
-     style="font-weight:300;font-size:8.5048px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Light';fill:#ffffff;fill-opacity:1;stroke-width:0.523681;stroke-linecap:round;stroke-linejoin:round"
-     transform="matrix(1.3366912,0,0,1.3366912,-103.1836,-53.733954)">
-    <path
-       d="m 251.94782,157.80818 v -5.95336 h 0.97805 v 5.95336 z m 0.67188,-2.55144 v -0.893 h 3.02771 v 0.893 z m 0,-2.50891 v -0.89301 h 3.17229 v 0.89301 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3516" />
-    <path
-       d="m 256.63396,157.80818 v -4.0823 h 0.93553 v 4.0823 z m 0.93553,-2.27078 -0.32318,-0.16159 q 0,-0.77394 0.34019,-1.25021 0.3487,-0.48477 1.04609,-0.48477 0.30617,0 0.55281,0.11056 0.24664,0.11056 0.45926,0.3572 l -0.61234,0.62936 q -0.11057,-0.11907 -0.24664,-0.1701 -0.13608,-0.051 -0.31468,-0.051 -0.39122,0 -0.64637,0.24664 -0.25514,0.24664 -0.25514,0.77394 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3518" />
-    <path
-       d="m 261.87292,157.89323 q -0.61235,0 -1.10563,-0.27215 -0.48477,-0.28066 -0.77394,-0.76544 -0.28065,-0.48477 -0.28065,-1.08861 0,-0.60384 0.28065,-1.08011 0.28066,-0.48477 0.75693,-0.76543 0.48478,-0.28066 1.07161,-0.28066 0.56982,0 1.00356,0.26365 0.44225,0.26365 0.68889,0.72291 0.25515,0.45926 0.25515,1.04609 0,0.10205 -0.017,0.21262 -0.009,0.10205 -0.034,0.22963 h -3.35089 v -0.76544 h 2.86611 l -0.34869,0.30618 q -0.017,-0.37421 -0.14459,-0.62936 -0.12757,-0.25514 -0.3657,-0.39122 -0.22963,-0.13608 -0.56982,-0.13608 -0.3572,0 -0.62085,0.15309 -0.26365,0.15309 -0.40823,0.43375 -0.14459,0.27215 -0.14459,0.65487 0,0.38271 0.15309,0.67187 0.15309,0.28917 0.43375,0.45076 0.28065,0.15309 0.64636,0.15309 0.31468,0 0.57833,-0.11057 0.27215,-0.11056 0.45926,-0.32318 l 0.59533,0.60384 q -0.29767,0.3487 -0.72291,0.5273 -0.42524,0.1786 -0.9015,0.1786 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3520" />
-    <path
-       d="m 266.41448,157.89323 q -0.61234,0 -1.10562,-0.27215 -0.48478,-0.28066 -0.77394,-0.76544 -0.28066,-0.48477 -0.28066,-1.08861 0,-0.60384 0.28066,-1.08011 0.28066,-0.48477 0.75693,-0.76543 0.48477,-0.28066 1.0716,-0.28066 0.56982,0 1.00357,0.26365 0.44225,0.26365 0.68889,0.72291 0.25514,0.45926 0.25514,1.04609 0,0.10205 -0.017,0.21262 -0.008,0.10205 -0.034,0.22963 h -3.35089 v -0.76544 h 2.86612 l -0.3487,0.30618 q -0.017,-0.37421 -0.14458,-0.62936 -0.12757,-0.25514 -0.3657,-0.39122 -0.22963,-0.13608 -0.56983,-0.13608 -0.3572,0 -0.62085,0.15309 -0.26365,0.15309 -0.40823,0.43375 -0.14458,0.27215 -0.14458,0.65487 0,0.38271 0.15309,0.67187 0.15308,0.28917 0.43374,0.45076 0.28066,0.15309 0.64637,0.15309 0.31467,0 0.57832,-0.11057 0.27216,-0.11056 0.45926,-0.32318 l 0.59534,0.60384 q -0.29767,0.3487 -0.72291,0.5273 -0.42524,0.1786 -0.90151,0.1786 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3522" />
-    <path
-       d="m 270.84549,157.89323 q -0.7059,0 -1.19918,-0.25514 -0.49328,-0.25515 -0.8845,-0.74843 l 0.66337,-0.66337 q 0.24664,0.3572 0.58684,0.56132 0.34019,0.19561 0.86749,0.19561 0.49327,0 0.78244,-0.20412 0.29767,-0.20411 0.29767,-0.56132 0,-0.29766 -0.15309,-0.48477 -0.15309,-0.1871 -0.40823,-0.30617 -0.24664,-0.12757 -0.55281,-0.22113 -0.29767,-0.10205 -0.60384,-0.22112 -0.29767,-0.12757 -0.55282,-0.31468 -0.24664,-0.1871 -0.39972,-0.48477 -0.15309,-0.29767 -0.15309,-0.75693 0,-0.5273 0.25515,-0.893 0.26364,-0.37422 0.70589,-0.56983 0.44225,-0.19561 0.98656,-0.19561 0.58683,0 1.04609,0.22963 0.46777,0.22963 0.75693,0.58683 l -0.66338,0.66338 q -0.25514,-0.28916 -0.5358,-0.42524 -0.27215,-0.14458 -0.62935,-0.14458 -0.44225,0 -0.6974,0.1786 -0.24664,0.1786 -0.24664,0.50178 0,0.27216 0.15309,0.44225 0.15309,0.16159 0.39973,0.28066 0.25514,0.11056 0.55281,0.21262 0.30617,0.10206 0.60384,0.22963 0.30617,0.12757 0.55281,0.33169 0.25514,0.19561 0.40823,0.51028 0.15309,0.31468 0.15309,0.79095 0,0.79945 -0.56982,1.26722 -0.56132,0.46776 -1.52236,0.46776 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3524" />
-    <path
-       d="m 275.63368,157.89323 q -0.61234,0 -1.10562,-0.27215 -0.48478,-0.28066 -0.77394,-0.76544 -0.28066,-0.48477 -0.28066,-1.08861 0,-0.60384 0.28066,-1.08011 0.28066,-0.48477 0.75693,-0.76543 0.48477,-0.28066 1.0716,-0.28066 0.56982,0 1.00357,0.26365 0.44225,0.26365 0.68889,0.72291 0.25514,0.45926 0.25514,1.04609 0,0.10205 -0.017,0.21262 -0.008,0.10205 -0.034,0.22963 h -3.35089 v -0.76544 h 2.86612 l -0.3487,0.30618 q -0.017,-0.37421 -0.14458,-0.62936 -0.12757,-0.25514 -0.3657,-0.39122 -0.22963,-0.13608 -0.56983,-0.13608 -0.3572,0 -0.62085,0.15309 -0.26365,0.15309 -0.40823,0.43375 -0.14458,0.27215 -0.14458,0.65487 0,0.38271 0.15309,0.67187 0.15308,0.28917 0.43374,0.45076 0.28066,0.15309 0.64637,0.15309 0.31467,0 0.57832,-0.11057 0.27216,-0.11056 0.45926,-0.32318 l 0.59534,0.60384 q -0.29767,0.3487 -0.72291,0.5273 -0.42524,0.1786 -0.90151,0.1786 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3526" />
-    <path
-       d="m 279.41832,157.80818 -1.64143,-4.0823 h 0.96955 l 1.10562,2.96817 -0.28916,0.009 1.08011,-2.97668 h 0.5443 l 1.08011,2.97668 -0.28916,-0.009 1.10562,-2.96817 h 0.96955 l -1.64142,4.0823 h -0.54431 l -1.10563,-2.82359 h 0.30618 l -1.10563,2.82359 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3528" />
-    <path
-       d="m 284.58073,157.80818 v -4.0823 h 0.93553 v 4.0823 z m 0.46777,-4.83072 q -0.23814,0 -0.39973,-0.1616 -0.15308,-0.16159 -0.15308,-0.39972 0,-0.23814 0.15308,-0.39973 0.16159,-0.16159 0.39973,-0.16159 0.24664,0 0.39972,0.16159 0.15309,0.16159 0.15309,0.39973 0,0.23813 -0.15309,0.39972 -0.15308,0.1616 -0.39972,0.1616 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3530" />
-    <path
-       d="m 289.36042,157.80818 v -2.35583 q 0,-0.40823 -0.26364,-0.67188 -0.25515,-0.26365 -0.66338,-0.26365 -0.27215,0 -0.48477,0.11907 -0.21262,0.11907 -0.33169,0.33169 -0.11907,0.21262 -0.11907,0.48477 l -0.3657,-0.20411 q 0,-0.46777 0.20411,-0.82497 0.20412,-0.3657 0.56132,-0.56982 0.36571,-0.21262 0.81646,-0.21262 0.45926,0 0.81646,0.23813 0.3572,0.22963 0.56132,0.60385 0.20411,0.3657 0.20411,0.76543 v 2.55994 z m -2.79807,0 v -4.0823 h 0.93552 v 4.0823 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3532" />
-    <path
-       d="m 292.94945,159.59419 q -0.64636,0 -1.13113,-0.23813 -0.48478,-0.22963 -0.78245,-0.65487 l 0.61235,-0.61235 q 0.24664,0.30617 0.56132,0.45926 0.31467,0.15309 0.75692,0.15309 0.55282,0 0.876,-0.28917 0.32318,-0.28066 0.32318,-0.77393 v -1.00357 l 0.16159,-0.90151 -0.16159,-0.91001 v -1.09712 h 0.93553 v 3.91221 q 0,0.58683 -0.27215,1.02057 -0.27216,0.44225 -0.75693,0.68889 -0.48478,0.24664 -1.12264,0.24664 z m -0.0425,-1.87106 q -0.54431,0 -0.98656,-0.26365 -0.43374,-0.27215 -0.68888,-0.73991 -0.24664,-0.46777 -0.24664,-1.04609 0,-0.57833 0.24664,-1.03759 0.25514,-0.45926 0.68888,-0.72291 0.44225,-0.27215 0.98656,-0.27215 0.48477,0 0.85048,0.19561 0.36571,0.19561 0.56982,0.54431 0.20412,0.34019 0.20412,0.79945 v 1.00356 q 0,0.45076 -0.21262,0.79946 -0.20412,0.34869 -0.56982,0.5443 -0.36571,0.19561 -0.84198,0.19561 z m 0.18711,-0.8845 q 0.34019,0 0.59533,-0.14458 0.25515,-0.14458 0.39122,-0.39972 0.14458,-0.26365 0.14458,-0.61235 0,-0.34869 -0.14458,-0.60384 -0.13607,-0.26365 -0.39122,-0.40823 -0.25514,-0.14458 -0.59533,-0.14458 -0.3402,0 -0.60384,0.14458 -0.25515,0.14458 -0.39973,0.40823 -0.14458,0.25515 -0.14458,0.60384 0,0.34019 0.14458,0.60384 0.14458,0.26365 0.39973,0.40823 0.26364,0.14458 0.60384,0.14458 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3534" />
-    <path
-       d="m 296.85316,157.89323 q -0.27215,0 -0.45075,-0.1786 -0.1701,-0.18711 -0.1701,-0.45076 0,-0.27215 0.1701,-0.45075 0.1786,-0.1786 0.45075,-0.1786 0.27216,0 0.44225,0.1786 0.1786,0.1786 0.1786,0.45075 0,0.26365 -0.1786,0.45076 -0.17009,0.1786 -0.44225,0.1786 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3536" />
-    <path
-       d="m 300.36565,157.89323 q -0.61235,0 -1.10563,-0.27215 -0.48477,-0.28066 -0.77393,-0.76544 -0.28066,-0.48477 -0.28066,-1.08861 0,-0.60384 0.28066,-1.08011 0.28065,-0.48477 0.75692,-0.76543 0.48478,-0.28066 1.07161,-0.28066 0.56982,0 1.00356,0.26365 0.44225,0.26365 0.68889,0.72291 0.25515,0.45926 0.25515,1.04609 0,0.10205 -0.017,0.21262 -0.009,0.10205 -0.034,0.22963 h -3.35089 v -0.76544 h 2.86611 l -0.34869,0.30618 q -0.017,-0.37421 -0.14458,-0.62936 -0.12758,-0.25514 -0.36571,-0.39122 -0.22963,-0.13608 -0.56982,-0.13608 -0.3572,0 -0.62085,0.15309 -0.26365,0.15309 -0.40823,0.43375 -0.14458,0.27215 -0.14458,0.65487 0,0.38271 0.15308,0.67187 0.15309,0.28917 0.43375,0.45076 0.28066,0.15309 0.64636,0.15309 0.31468,0 0.57833,-0.11057 0.27215,-0.11056 0.45926,-0.32318 l 0.59533,0.60384 q -0.29767,0.3487 -0.72291,0.5273 -0.42524,0.1786 -0.9015,0.1786 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3538" />
-    <path
-       d="m 304.68609,157.89323 q -0.51879,0 -0.92702,-0.22963 -0.39973,-0.22963 -0.62936,-0.62936 -0.22112,-0.40823 -0.22112,-0.93552 v -2.37284 h 0.93552 v 2.33031 q 0,0.29767 0.0936,0.51029 0.10206,0.20412 0.28916,0.31468 0.19561,0.11056 0.45926,0.11056 0.40823,0 0.62085,-0.23813 0.22113,-0.24664 0.22113,-0.6974 v -2.33031 h 0.93552 v 2.37284 q 0,0.5358 -0.22963,0.94403 -0.22112,0.39973 -0.62085,0.62935 -0.39972,0.22113 -0.92702,0.22113 z"
-       style="font-weight:500;-inkscape-font-specification:'Outfit Thin, Medium';stroke-width:0.523681;fill:#ffffff;fill-opacity:1"
-       id="path3540" />
-  </g>
   <text
      xml:space="preserve"
-     transform="matrix(0.42953679,0,0,0.42953679,-6.4334296,11.330293)"
-     id="text650"
-     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:34.4945px;line-height:1;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;white-space:pre;shape-inside:url(#rect652);display:inline;fill:#ffffff;fill-opacity:0.69;stroke-width:1.62966;stroke-linecap:round;stroke-linejoin:round"
+     transform="matrix(0.25932546,0,0,0.25932546,-322.45639,81.626642)"
+     id="text51"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:34.7845px;line-height:1;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;white-space:pre;shape-inside:url(#rect64);display:inline;fill:#ffffff;fill-opacity:0.69;stroke-width:2.69931;stroke-linecap:round;stroke-linejoin:round"
      x="702.54962"
      y="0"><tspan
        x="44.527344"
-       y="275.14612"
-       id="tspan2223"><tspan
-         style="font-weight:300;-inkscape-font-specification:'Outfit Thin, Light';text-align:justify"
-         id="tspan2221">Join the slow fashion revolution
+       y="275.37628"
+       id="tspan2"><tspan
+         style="font-style:oblique;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold Oblique';text-align:justify"
+         id="tspan1">FreeSewing guides, tutorials, and reference documentation</tspan></tspan></text>
+  <text
+     xml:space="preserve"
+     transform="matrix(0.3992382,0,0,0.3992382,-354.42397,-46.400485)"
+     id="text53"
+     style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:45.3543px;line-height:1;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-1.9835px;white-space:pre;shape-inside:url(#rect65);display:inline;fill:#ffffff;fill-opacity:0.84;stroke-width:1.75333;stroke-linecap:round;stroke-linejoin:round"><tspan
+       x="44.527344"
+       y="283.76501"
+       id="tspan4">Documentation for <tspan
+   style="font-weight:600;-inkscape-font-specification:'Outfit Thin, Semi-Bold'"
+   id="tspan3">FreeSewing
 </tspan></tspan><tspan
        x="44.527344"
-       y="309.64062"
-       id="tspan2227"><tspan
-         style="font-weight:300;-inkscape-font-specification:'Outfit Thin, Light';text-align:justify"
-         id="tspan2225">and enjoy clothes that fit you.</tspan></tspan></text>
-  <text
-     xml:space="preserve"
-     transform="matrix(0.4842127,0,0,0.4842127,-11.288689,-65.733846)"
-     id="text711"
-     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:45.3543px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;white-space:pre;shape-inside:url(#rect713);display:inline;fill:#ffffff;fill-opacity:0.84;stroke-width:1.44564;stroke-linecap:round;stroke-linejoin:round"><tspan
+       y="329.11932"
+       id="tspan5">developers, designers, and 
+</tspan><tspan
        x="44.527344"
-       y="289.4343"
-       id="tspan2229">Free bespoke sewing patterns</tspan></text>
+       y="374.47363"
+       id="tspan7"><tspan
+   style="fill-opacity:0.601079"
+   id="tspan6">(aspiring) </tspan>contributors</tspan></text>
   <text
-     xml:space="preserve"
-     transform="matrix(0.42953679,0,0,0.42953679,-7.2038956,-13.371013)"
-     id="text717"
-     style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:34.4945px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;white-space:pre;shape-inside:url(#rect719);display:inline;fill:#ffffff;fill-opacity:0.69;stroke-width:1.62966;stroke-linecap:round;stroke-linejoin:round"><tspan
-       x="44.527344"
-       y="279.45793"
-       id="tspan2233"><tspan
-         style="font-weight:300;-inkscape-font-specification:'Outfit Thin, Light'"
-         id="tspan2231">Industry sizing is a bunch of lies.</tspan></tspan></text>
+     class="bold"
+     x="-347.24332"
+     y="20.943027"
+     id="text64"
+     style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"><tspan
+       fill="#f87171"
+       id="tspan64"
+       style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"
+       dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#f87171;fill-opacity:1"
+   id="tspan55">F</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#fb923c;fill-opacity:1"
+   id="tspan56">re</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a3e635;fill-opacity:1"
+   id="tspan57">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#4ade80;fill-opacity:1"
+   id="tspan58">S</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#22d3ee;fill-opacity:1"
+   id="tspan59">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#60a5fa;fill-opacity:1"
+   id="tspan60">w</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#818cf8;fill-opacity:1"
+   id="tspan61">i</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a78bfa;fill-opacity:1"
+   id="tspan62">n</tspan>g<tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#ffffff;fill-opacity:0.797723"
+   id="tspan63"
+   dx="0 0 0 0">.dev</tspan></tspan></text>
+  <g
+     id="g73"
+     transform="translate(-220.25958,237.82275)">
+    <g
+       id="g617"
+       transform="matrix(0.96212121,0,0,0.92604167,4.810606,4.6302084)"
+       style="stroke-width:1.05942">
+      <rect
+         x="-5"
+         y="-5"
+         width="330"
+         height="180"
+         fill="url(#bgrad)"
+         id="rect615"
+         style="fill:url(#radialGradient73);stroke-width:1.05942" />
+    </g>
+    <path
+       class="gray-300"
+       d="m 299.26096,8.6600315 c -0.5004,0.3556965 -0.4746,0.3101593 -0.87887,0.4422173 -0.92693,0.3030757 -1.81592,0.1366118 -2.87087,0.048573 -0.31724,-0.035418 -0.63195,-0.056163 -0.93908,-0.058186 -1.55079,-0.010625 -2.86783,0.4442413 -3.11727,1.7142242 -0.45993,0.278789 -0.88291,0.616271 -1.30186,0.954259 -0.89456,0.705827 -1.568,1.568505 -2.02742,2.608272 -0.6274,1.535617 -0.0608,3.18356 0.22009,4.739922 0.0668,0.364297 0.13662,0.711393 0.17406,0.845475 0.0531,0.188726 0.14673,0.368851 0.24843,0.530762 0.0238,0.0041 0.14926,-0.189233 0.17911,-0.274742 0.0435,-0.124468 0.0389,-0.324326 -0.009,-0.496356 -0.10524,-0.387066 -0.20542,-0.701273 -0.21402,-0.859136 -0.0152,-0.296498 0.0425,-0.570228 0.15078,-0.705828 0.0385,-0.04807 0.12649,0.199858 0.10372,0.291945 -0.0268,0.110807 -0.047,0.300546 -0.0385,0.388079 0.0238,0.296498 0.0673,0.613741 0.12142,0.891012 0.0693,0.35772 0.0992,0.58743 0.0865,0.676481 -0.009,0.06476 -0.0394,0.130034 -0.15584,0.330398 -0.10119,0.175572 -0.15382,0.317749 -0.16191,0.44323 -0.009,0.122444 0.0284,0.428555 0.0628,0.503439 0.0501,0.116878 0.20087,0.239829 0.33242,0.270187 0.12599,0.04807 0.18924,0.147743 0.254,0.259563 0.15736,0.300039 0.27879,0.665349 0.39921,1.215844 0.0587,0.26361 0.10777,0.498886 0.12346,0.622343 -0.97147,0.001 -2.21564,0.0015 -3.34902,0.0015 -0.38149,0.0061 -1.07062,-0.173042 -1.70258,-0.214532 -0.0916,-0.988664 -0.5257,-2.137214 -1.26847,-2.204002 -0.50698,-0.04604 -0.92744,0.146731 -1.28313,0.947681 l 0.0101,0.043 c 0.20998,-0.175571 0.4316,-0.712406 1.23002,-0.675469 0.61323,0.02783 0.81764,1.188521 0.87836,1.88676 -0.37341,0.02732 -0.69116,0.142177 -0.85711,0.429061 h -0.004 c 0,5.07e-4 0,0.0015 0.002,0.0025 -0.002,0.001 -0.002,0.002 -0.002,0.0031 h 0.004 c 0.17101,0.293967 0.5004,0.407811 0.88746,0.430579 0.25855,7.311258 7.13114,8.254386 9.0093,8.254386 7.00667,0 9.4596,-4.761173 9.82845,-6.646921 0.17254,0.80348 -0.37087,1.827056 -0.50091,2.582469 1.47794,-1.708659 1.21079,-3.351542 0.9406,-5.004038 0.22465,0.267151 0.52874,0.432604 0.94111,0.341023 -0.29397,-0.196315 -0.69268,-0.0587 -0.93149,-0.886964 -0.10423,-0.35772 -0.1943,-0.625884 -0.28385,-0.85104 -0.19328,-0.725055 -0.46752,-1.417727 -0.8045,-2.09269 -0.28435,-0.732138 -0.0966,-1.206738 -0.12497,-1.835151 0.51154,1.686902 0.83131,2.135696 1.42835,2.31228 -1.50172,-1.809347 -0.98765,-4.6109 -1.83616,-7.1114 0.38403,0.225663 0.8222,0.293463 1.2887,0.01771 -0.45132,-0.128517 -0.90163,0.210989 -1.54928,-0.740739 -0.54694,-1.064055 -1.3393,-1.849825 -2.30064,-2.543003 -0.51508,-0.335964 -1.08683,-0.5616269 -1.6616,-0.7710981 0.5854,-0.1467307 1.23912,-0.6678795 1.26948,-1.0569699 z m -0.98208,5.6198035 c 0.7711,0.281318 1.62112,1.349926 1.61151,2.398294 v 0.05869 c -0.0208,1.423799 -0.66788,2.18933 -0.64056,3.137516 0.0349,1.116675 0.51558,1.506271 0.61121,1.692468 -0.16393,-0.688623 -0.26006,-1.554843 -0.0435,-2.240938 0.27828,-0.882411 0.55909,-1.613031 0.53885,-2.304185 -0.0101,-0.16191 -0.0789,-0.767556 -0.12497,-1.03572 0.82675,1.193077 -0.17912,2.928045 0.1103,4.063441 0.50293,1.977834 2.75702,2.227783 2.08611,6.212799 -0.59046,3.503332 -4.6362,6.162201 -8.78312,6.162201 -3.07427,0 -8.40162,-1.701575 -8.66473,-7.737285 0.62487,-0.04453 1.2968,-0.218578 1.67374,-0.212506 1.13945,0 2.4408,5.06e-4 3.42137,0.001 0.18417,0.830801 0.3223,1.031165 1.02105,1.584696 0.77717,0.611211 0.9583,0.685589 2.10787,0.69672 1.15007,0.01164 1.49109,-0.23477 2.60676,-1.290221 0.24083,-0.282332 0.34506,-0.652196 0.46195,-0.999796 1.14754,-0.01063 1.9844,-0.03086 2.80761,-0.06932 0.8384,-0.03794 0.9568,0 2.30773,-0.139141 -1.35093,-0.139142 -1.46933,-0.101194 -2.30773,-0.139648 -0.80145,-0.03643 -1.61302,-0.05718 -2.71047,-0.06729 0.0921,-0.413377 0.22364,-0.817141 0.36379,-1.21635 0.0865,-0.235276 0.18822,-0.464481 0.29245,-0.692672 l 0.11384,-0.03542 c 0.2196,-0.07792 0.41389,-0.244889 0.4913,-0.470553 0.0997,-0.299027 0.0288,-0.634991 -0.16393,-0.879374 -0.0663,-0.09158 -0.14876,-0.20846 -0.18265,-0.260068 -0.10171,-0.160898 -0.10424,-0.250455 -0.0182,-0.848511 0.0723,-0.50091 0.0805,-0.763002 0.0304,-1.016999 -0.0101,-0.145213 -0.0112,-0.443735 -0.0157,-0.524184 0.0385,0.02125 0.12193,0.211495 0.20643,0.469034 0.084,0.25855 0.0976,0.312183 0.11688,0.532279 0.0212,0.249949 -0.0723,0.435135 -0.14926,0.808033 -0.0385,0.192269 -0.0723,0.370877 -0.0723,0.395163 0,0.0258 0.0182,0.08045 0.0375,0.12295 0.045,0.09512 0.12952,0.228699 0.14521,0.228699 0.27576,-0.304088 0.43766,-0.679518 0.58187,-1.060512 0.15179,-0.431086 0.19631,-0.888483 0.30256,-1.332218 0.086,-0.38656 0.18519,-0.773627 0.21605,-1.170306 0.0623,-0.774134 0.0258,-1.320581 -0.1452,-2.127097 -0.0409,-0.182148 -0.15939,-0.52975 -0.24186,-0.693684 z m -2.712,3.813491 c 0.296,-0.0036 0.58895,0.03238 0.86773,0.112831 0.37898,0.145214 0.43211,0.483707 0.50193,0.86369 0.039,0.242866 0.0375,0.417425 -0.007,0.702791 -0.0309,0.413884 -0.19531,0.734162 -0.55454,0.959318 -0.5419,0.100183 -1.12123,0.196823 -1.58065,-0.161909 -0.38555,-0.531269 -0.61779,-1.20269 -0.52924,-1.857414 0.0562,-0.26867 0.18113,-0.408318 0.43816,-0.491803 0.27677,-0.07943 0.56973,-0.122951 0.86319,-0.127504 z m -4.49452,0.04807 c 0.27676,-0.0025 0.55656,0.02682 0.71037,0.124974 0.66029,0.446771 0.4483,1.173848 0.18722,1.811876 -0.37999,0.835356 -1.20169,0.804491 -1.99807,0.797913 -0.4407,-0.129021 -0.48118,-0.490283 -0.54494,-0.876339 -0.0546,-0.372898 -0.17102,-0.772615 -0.0739,-1.147538 0.24944,-0.603116 1.1612,-0.672433 1.71928,-0.710886 z m 10.0703,0.104229 c 0.004,1.605441 0.27777,2.394247 0.82827,3.53116 -0.32432,-0.618801 -0.78779,-0.970955 -0.96032,-1.710683 -0.32989,-1.428351 0.0258,-1.348408 0.13205,-1.820477 z m -8.00089,1.162717 c 0.087,0.08804 0.12902,0.209471 0.20441,0.306112 0.0582,-0.09968 0.11789,-0.198846 0.19277,-0.28739 0.039,10e-4 0.0865,0.07792 0.12954,0.215542 0.18417,0.509005 0.22009,1.069114 0.45891,1.558386 0.22313,0.354179 -0.0815,0.560614 -0.41591,0.576805 -0.24387,-5.06e-4 -0.3471,-0.16697 -0.49029,-0.331916 -0.0369,0.107772 -0.10726,0.17709 -0.19125,0.24995 -0.21352,0.179112 -0.63195,0.11283 -0.69672,-0.169501 0.086,-0.539363 0.36075,-1.034707 0.54088,-1.551808 0.0896,-0.188726 0.0906,-0.333434 0.26766,-0.56618 z m -3.13297,2.724646 c 0.10778,0 0.40377,0.200869 0.46398,0.314207 0.0414,0.07539 0.1361,0.368851 0.14269,0.440193 0.0107,0.085 -0.0152,0.286379 -0.0414,0.341024 -0.0192,0.03896 -0.034,0.04453 -0.0562,0.01923 -0.0187,-0.02125 -0.26664,-0.496862 -0.42502,-0.811575 -0.12446,-0.251973 -0.13762,-0.303076 -0.084,-0.303076 z m 6.18396,0.157357 c 0.004,5.05e-4 0.0101,0.002 0.0156,0.0036 0.0334,0.01366 0.0101,0.132058 -0.11536,0.562133 -0.0238,0.129528 -0.0815,0.231733 -0.16595,0.316737 -0.0278,0 -0.0405,-0.03239 -0.084,-0.212002 -0.037,-0.153309 -0.041,-0.289921 -0.0152,-0.412365 0.0445,-0.153309 0.22465,-0.200364 0.36481,-0.258044 z m -0.75034,0.937561 c 0.0107,-0.002 0.0207,0.0036 0.0339,0.01417 0.0455,0.03188 0.0521,0.115867 0.0217,0.280308 -0.037,0.211495 -0.045,0.234769 -0.0997,0.256525 -0.0238,0.01063 -0.0663,0.01821 -0.0946,0.01821 -0.0511,-0.0091 -0.0642,-0.0506 -0.0521,-0.113336 0,-0.131552 0.0385,-0.245901 0.12548,-0.380995 0.0329,-0.0506 0.0496,-0.07235 0.0652,-0.07488 z m -4.36804,0.0096 c 0.0349,0 0.14015,0.0759 0.17911,0.128517 0.0435,0.05566 0.0931,0.387066 0.0653,0.444241 -0.0319,0.07185 -0.18771,0.03592 -0.23072,-0.05363 -0.0263,-0.05363 -0.0885,-0.343049 -0.0885,-0.41186 0,-0.06375 0.0309,-0.107265 0.0749,-0.107265 z m 3.99261,0.08753 c 0.0425,0.06072 0.0537,0.138635 0.0445,0.309653 l -0.009,0.155839 -0.0445,0.04453 c -0.0268,0.0248 -0.0723,0.05515 -0.0997,0.0678 -0.0602,0.02833 -0.10625,0.03086 -0.11486,0.0081 -0.0101,-0.03036 0.007,-0.223639 0.0258,-0.288909 0.0217,-0.06729 0.11942,-0.268163 0.1518,-0.310665 0.0146,-0.03896 0.0319,0.0096 0.0455,0.01366 z m -2.54048,-0.0091 c 0.0916,0.02327 0.13206,0.105747 0.18216,0.180631 l 0.0339,0.06678 -0.0475,0.165453 c -0.0253,0.09107 -0.0521,0.173041 -0.0602,0.182149 -0.009,0.01012 -0.043,0.01518 -0.0931,0.01467 -0.13357,-0.0036 -0.14875,-0.0091 -0.18468,-0.06376 l -0.0334,-0.04958 0.0284,-0.139141 c 0.041,-0.200364 0.0608,-0.260575 0.10625,-0.312184 0.0238,-0.02783 0.0475,-0.04301 0.0683,-0.04503 z m -0.84548,0.143189 0.0754,0.07539 0.0126,0.170511 c 0.007,0.0931 0.01,0.17962 0.004,0.190245 -0.004,0.01467 -0.0319,0.01872 -0.11637,0.01872 h -0.1098 c -0.0587,-0.06425 -0.0769,-0.142683 -0.1017,-0.223638 -0.0577,-0.243372 -0.0577,-0.354178 0.002,-0.368852 0.0977,0.0061 0.16192,0.07691 0.23326,0.137624 z m 2.93463,-0.116878 c 0.11941,0.03188 0.0956,0.221614 0.0951,0.357214 -0.009,0.219591 -0.0177,0.265128 -0.046,0.293463 -0.049,0.04908 -0.18568,0.02176 -0.25197,-0.0511 -0.0217,-0.02631 -0.0238,-0.03441 -0.007,-0.141165 0.0197,-0.130035 0.045,-0.210989 0.10119,-0.322303 0.041,-0.07994 0.0794,-0.130034 0.10828,-0.136106 z m -2.69479,0.01012 c 0.007,-5.07e-4 0.0172,0 0.0273,10e-4 0.0759,0.0061 0.14673,0.05566 0.20947,0.146732 l 0.0506,0.07437 c 0.004,0.121938 0,0.250455 -0.0217,0.363792 -0.0132,0.0066 -0.0678,0.0167 -0.12144,0.02176 -0.0931,0.0086 -0.1017,0.0066 -0.13408,-0.02176 -0.045,-0.03845 -0.0577,-0.109796 -0.0688,-0.346589 -0.007,-0.19328 -0.002,-0.236288 0.0587,-0.239324 z m 1.14804,0.04048 c 0.0815,0.0172 0.13307,0.06072 0.15584,0.132058 0.0182,0.06122 0.0294,0.403764 0.0116,0.427544 -0.006,0.01012 -0.0445,0.02277 -0.0885,0.02833 -0.16393,0.02074 -0.30864,0.0051 -0.32281,-0.0339 -0.0182,-0.04453 0.10373,-0.48573 0.14876,-0.540374 0.0192,-0.04251 0.0658,-0.0096 0.0951,-0.01366 z m 1.06152,0.0031 c 0.036,-0.0036 0.0744,0.03086 0.11182,0.104231 0.0304,0.06122 0.0349,0.08247 0.0349,0.21959 0,0.109289 -0.007,0.156345 -0.0182,0.166464 -0.0101,0.0081 -0.0511,0.02277 -0.0946,0.0339 -0.0759,0.01973 -0.0926,0.02176 -0.11637,0.01367 l -0.11385,-0.02074 0.009,-0.0678 c 0.008,-0.08854 0.0662,-0.284861 0.10726,-0.369864 0.0243,-0.0506 0.0521,-0.0759 0.0805,-0.07944 z m -0.49484,0.0015 c 0.0238,-0.001 0.0349,0.0045 0.0501,0.02125 0.036,0.0425 0.0815,0.167982 0.1103,0.302064 0.0385,0.188727 0.0385,0.188221 -0.044,0.213013 -0.036,0.01114 -0.11181,0.02277 -0.16596,0.0258 -0.1786,0.0091 -0.19226,-0.0015 -0.17051,-0.159381 0.0172,-0.140659 0.0865,-0.362274 0.11638,-0.378465 0.0324,-0.0172 0.0698,-0.0167 0.10372,-0.02429 z m -9.1039,0.712911 c 0.002,-5.06e-4 0.004,0 0.004,0 0.004,0.09866 0.004,0.19834 0.007,0.29751 -0.25045,-0.01923 -0.43463,-0.07893 -0.43463,-0.149261 0,-0.06931 0.17759,-0.128516 0.42452,-0.148249 z m 0.43766,0.0086 c 0.20289,0.0253 0.34305,0.07843 0.34052,0.139647 0,0.06173 -0.1356,0.114348 -0.33698,0.139141 -0.002,-0.09259 -0.002,-0.18569 -0.004,-0.278788 z m 9.47478,0.269681 c 0.0172,-0.0015 0.0248,-0.0031 0.0511,-5.06e-4 0.10524,0.01063 0.12043,0.0172 0.12043,0.05262 0,0.04655 -0.0799,0.186703 -0.13408,0.235276 -0.0253,0.02429 -0.0602,0.04453 -0.0723,0.04453 -0.0608,0 -0.0961,-0.12801 -0.0678,-0.245901 0.0172,-0.06376 0.0485,-0.08348 0.1027,-0.08601 z m -0.382,0.042 c 0.047,-0.0041 0.0926,0.0086 0.13813,0.01467 -0.0132,0.133069 -0.0729,0.241853 -0.18367,0.314206 -0.0273,0 -0.041,-0.05211 -0.041,-0.165958 0,-0.135599 0.007,-0.161403 0.0865,-0.162922 z m -0.41895,0.04908 c 0.0977,0 0.18367,0.0045 0.18772,0.01012 0.0182,0.0172 -0.0344,0.147743 -0.11182,0.280307 -0.0663,0.117891 -0.0759,0.126492 -0.11688,0.129529 -0.16089,-0.01821 -0.15634,-0.206942 -0.18113,-0.336471 0,-0.0769 0.0172,-0.08348 0.22211,-0.08348 z m -1.52246,0.01467 c 0.11182,0.002 0.15533,0.01872 0.15533,0.06172 0,0.05464 -0.0414,0.163428 -0.0653,0.17709 -0.036,0.01973 -0.0389,0.01872 -0.10979,-0.05515 -0.11182,-0.12548 -0.12447,-0.148755 0.0197,-0.183667 z m 0.53836,0.0056 c 0.002,0.0031 0.0238,0.0425 0.0455,0.08703 0.0475,0.09259 0.0511,0.133071 0.0172,0.163935 -0.0799,0.04553 -0.0966,0.01973 -0.16899,-0.02631 -0.084,-0.07944 -0.15028,-0.186198 -0.12851,-0.20846 0.0749,-0.02682 0.15735,-0.0167 0.23476,-0.01619 z m 0.21352,0.0025 0.19985,0.0036 c 0.0779,0 0.14521,0.0041 0.14875,0.01012 0.0136,0.01214 -0.0304,0.272211 -0.0541,0.330904 -0.0273,0.06578 -0.12295,0.06629 -0.17254,-0.01163 -0.0708,-0.111819 -0.11738,-0.20593 -0.1189,-0.270694 z"
+       id="path667"
+       style="fill:#ffffff;fill-opacity:1;stroke-width:1.66602" />
+    <text
+       xml:space="preserve"
+       transform="matrix(0.25932546,0,0,0.25932546,26.699522,81.509371)"
+       id="text650"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:34.7845px;line-height:1;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;white-space:pre;shape-inside:url(#rect652);display:inline;fill:#ffffff;fill-opacity:0.69;stroke-width:2.69931;stroke-linecap:round;stroke-linejoin:round"
+       x="702.54962"
+       y="0"><tspan
+         x="44.527344"
+         y="275.37628"
+         id="tspan9"><tspan
+           style="font-style:oblique;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold Oblique';text-align:justify"
+           id="tspan8">Join the slow fashion revolution, and enjoy clothes that fit you</tspan></tspan></text>
+    <text
+       class="bold"
+       x="10.2623"
+       y="20.943027"
+       id="text50"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:14.8609px;font-family:'URW Gothic';-inkscape-font-specification:'URW Gothic, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"><tspan
+         fill="#f87171"
+         id="tspan50"
+         style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#c084fc;fill-opacity:1;stroke-width:1"
+         dx="0 0 0 0 0 0 0 0 0 0 0 -1.2215455 -0.61077273"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#f87171;fill-opacity:1"
+   id="tspan41">F</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#fb923c;fill-opacity:1"
+   id="tspan42">re</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a3e635;fill-opacity:1"
+   id="tspan43">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#4ade80;fill-opacity:1"
+   id="tspan44">S</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#22d3ee;fill-opacity:1"
+   id="tspan45">e</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#60a5fa;fill-opacity:1"
+   id="tspan46">w</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#818cf8;fill-opacity:1"
+   id="tspan47">i</tspan><tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#a78bfa;fill-opacity:1"
+   id="tspan48">n</tspan>g<tspan
+   style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:14.8609px;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Ultra-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-0.650875px;fill:#ffffff;fill-opacity:0.797723"
+   id="tspan49"
+   dx="0 -0.071980253 0.21594076">.eu</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       transform="matrix(0.3992382,0,0,0.3992382,8.0685831,-44.097117)"
+       id="text70"
+       style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:45.3543px;line-height:1;font-family:'Outfit Thin';-inkscape-font-specification:'Outfit Thin, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:-1.9835px;white-space:pre;shape-inside:url(#rect70);display:inline;fill:#ffffff;fill-opacity:0.84;stroke-width:1.75333;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="44.527344"
+         y="283.76501"
+         id="tspan12">Free<tspan
+   style="font-weight:600;-inkscape-font-specification:'Outfit Thin, Semi-Bold'"
+   id="tspan10"> bespoke </tspan><tspan
+   style="font-family:Sans;-inkscape-font-specification:'Sans, Light'"
+   id="tspan11">sewing patterns,
+</tspan></tspan><tspan
+         x="44.527344"
+         y="329.51733"
+         id="tspan14"><tspan
+           style="font-family:Sans;-inkscape-font-specification:'Sans, Light'"
+           id="tspan13">with step-by-step instructions
+</tspan></tspan><tspan
+         x="44.527344"
+         y="375.26965"
+         id="tspan16"><tspan
+           style="font-family:Sans;-inkscape-font-specification:'Sans, Light'"
+           id="tspan15">and real-world examples</tspan></tspan></text>
+  </g>
 </svg>

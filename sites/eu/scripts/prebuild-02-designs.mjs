@@ -111,7 +111,7 @@ terminology: true
 import { Link } from 'components/Link'
 import { DesignInfo } from '@freesewing/react/components/Collection'
 import { DesignExamples } from 'components/Examples'
-import Notes from 'docs/designs/${design}/notes.mdx'
+import Notes from 'docs/designs/${design}/_notes.mdx'
 
 <DesignInfo design="${design}" Link={Link} />
 

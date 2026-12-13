@@ -10,15 +10,7 @@ import { PageWrapper } from 'components/Layout'
 import { Popout } from '@freesewing/react/components/Popout'
 import { Link } from 'components/Link'
 import { RoleBlock } from '@freesewing/react/components/Role'
-
-// Re-use this
-const p = (
-  <p>
-    This paragraph is here to show the vertical spacing between headings and paragraphs. In
-    addition, let&apos;s <Link href="#">make it a bit longer</Link> so we can see the line height as
-    the text wraps.
-  </p>
-)
+import { TimeToHangout } from '@freesewing/react/components/Time'
 
 const HangoutPage = () => {
   const { account } = useAccount()
@@ -33,8 +25,16 @@ const HangoutPage = () => {
 
   return (
     <PageWrapper title="Join the FreeSewing hangout" Icon={ChatIcon}>
-      <div className="grid grid-cols-2 gap-4 align-end">
-        <div>
+      <div className="flex flex-col gap-4">
+        <p>
+          The FreeSewing hangout is an online hangout/call by and for the FreeSewing community.
+          Everyone is ready to join. The hangout happens bi-weekly (once ever two weeks) on Saturdays 18:00CET.
+        </p>
+        <Popout type="tip" title="When is the next hangout?">
+          The next one is: <b><TimeToHangout /></b>
+        </Popout>
+        <div className="prose">
+          <h2>Join with your FreeSewing account</h2>
           <RoleBlock role="user">
             <button
               className="btn btn-primary btn-lg w-full my-8"
@@ -44,7 +44,8 @@ const HangoutPage = () => {
             </button>
           </RoleBlock>
         </div>
-        <div>
+        <div className="prose">
+          <h2>Join as guest</h2>
           <button
             className="btn btn-primary btn-lg btn-outline w-full my-8"
             onClick={() => getJitsiToken(true, backend, setToken, setError)}

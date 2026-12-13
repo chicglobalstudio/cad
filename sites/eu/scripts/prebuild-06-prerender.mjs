@@ -1,10 +1,6 @@
 import fs from 'fs'
 import { header } from './prebuild-01-designs.mjs'
-import { blogTree } from '../prebuild/sitetree-blog.mjs'
-import { designTree } from '../prebuild/sitetree-designs.mjs'
-import { mdxTree } from '../prebuild/sitetree-mdx.mjs'
-import { newsletterTree } from '../prebuild/sitetree-newsletter.mjs'
-import { showcaseTree } from '../prebuild/sitetree-showcase.mjs'
+import { frontmatter } from '../prebuild/frontmatter.mjs'
 
 /*
  * A little helper function to determine whether we want
@@ -20,28 +16,19 @@ function prerender(path) {
 }
 
 function generatePrerenderList() {
-  // Most are easy
-  const pages = {
-    '/': 'Welcome to FreeSewing.eu',
-    ...blogTree,
-    ...designTree,
-    ...newsletterTree,
-    ...showcaseTree,
+  // We need an array holding { path, title } objects
+  const pages = [
+    { path: '/', title: 'Welcome to FreeSewing.eu' }
+  ]
+  for (const [path, page] of Object.entries(frontmatter)) {
+    // Pages with a _ in the path are dynamic
+    if (!path.includes('_')) pages.push ({ path, title: page.title })
   }
-  // But MDX needs a bit of work to filter outy dynamic pages
-  for (const path of Object.keys(mdxTree)) {
-    if (prerender(path)) pages[path] = mdxTree[path]
-  }
-
-  // Now massage it into the correct structure, which is an
-  // array holding { path, title } objects
-  const pagesToPrerender = []
-  for (const [path, title] of Object.entries(pages)) pagesToPrerender.push({ path, title })
 
   // Write prerender list to disk
   fs.writeFileSync(
     `./prebuild/prerender.mjs`,
-    header + '\n' + `export const pagesToPrerender = ${JSON.stringify(pagesToPrerender, null, 2)}`
+    header + '\n' + `export const pagesToPrerender = ${JSON.stringify(pages, null, 2)}`
   )
 }
 

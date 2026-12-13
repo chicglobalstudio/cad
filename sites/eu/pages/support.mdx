@@ -1,11 +1,23 @@
 ---
 title: Support
+hide_from_sidebar: true
 ---
 
 import { RoleBlock } from '@freesewing/react/components/Role'
 import { PleaseSubscribe } from '@freesewing/react/components/Patrons'
+import { TimeToHangout } from '@freesewing/react/components/Time'
 
 <div className="prose">
+<Popout type="tip" title="Bi-weekly Hangout & office hours">
+  Every two weeks -- on Satuday at 18:00 Antwerp time -- there is the
+  FreeSewing hangout. A community call for and by members of the community.
+
+  It also serves as the _office hours_ where you can ask questions to the FreeSewing maintainer(s).
+
+  <div className="text-xl font-bold">
+    The next call is: <TimeToHangout /> and you can [join the call here](/hangout)
+  </div>
+</Popout>
 
 ## Where to find us
 
@@ -19,9 +31,6 @@ These are services we host ourselves on servers in Europe.
 - On **[forum.freesewing.eu](https://forum.freesewing.eu/)** you will find the
   FreeSewing Forum. This is probably the best place to turn to for answers for
   commonly aked questions.
-- On **[chat.freesewing.eu](https://chat.freesewing.eu/)** you will find the
-  FreeSewing Matrix instance (for chat). Less populated than the forum, but the
-  people who are there are typically the hardcore FreeSewing crowd.
 - On **[freesewing.social](https://freesewing.social/)** you'll find our
   Mastodon instance.
 - Finally, we also do our best to answer **E-mail** sent to `support@freesewing.eu`
