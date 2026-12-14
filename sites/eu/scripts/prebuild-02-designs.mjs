@@ -105,6 +105,8 @@ const designPageTemplate = (design) => `---
 title: ${about[design].name}
 description: ${i18n[design].en.d}
 terminology: true
+tags:
+  - ${design}
 ---
 
 {/* This page is auto-generated. Manual changes will be lost. */}
@@ -134,7 +136,7 @@ async function generateDesignsDocs() {
   for (const [name, design] of Object.entries(designs)) {
     // Routing for the top-level design page
     const Name = capitalize(name)
-    const pathname = `mdx/designs/${name}.mdx`
+    const pathname = `pages/designs/${name}.mdx`
     routing.pages[`DesignPage${Name}`] = pathname
     routing.routes[pathname] = `<Route path="/designs/${name}" element={<DesignPage${Name} />} />`
 
@@ -166,6 +168,8 @@ async function generateDesignsDocs() {
         `---`,
         `title: "${designTranslations[name].t}: Design Options"`,
         `menuTitle: Design Options`,
+        `tags:`,
+        `  - ${name}`,
         `---`,
         '',
         ...imports,
@@ -215,8 +219,6 @@ async function generateDesignsDocs() {
         fs.writeFileSync(`${dir}/index.mdx`, [...start, '', ...toc, '', ...content].join('\n'))
       }
       fs.writeFileSync(`./pages/designs/${name}.mdx`, designPageTemplate(name))
-      // Handled by the MDX script
-      //fs.writeFileSync(`./prebuild/design-routes.json`, JSON.stringify(routing, null, 2))
     }
   }
 }

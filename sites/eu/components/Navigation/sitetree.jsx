@@ -1,6 +1,7 @@
 // Dependencies
 import { linkClasses } from '@freesewing/utils'
 import { siteTree } from 'lib/sitetree.mjs'
+import { frontmatter } from 'prebuild/frontmatter.mjs'
 import orderBy from 'lodash/orderBy.js'
 // Hooks
 import { useState } from 'react'
@@ -9,16 +10,6 @@ import { usePath } from 'hooks/usePath'
 import { Link } from 'components/Link'
 import { RightIcon } from '@freesewing/react/components/Icon'
 import { FilterInput } from '@freesewing/react/components/Input'
-
-// Not need to do this at run time
-const sitePages = []
-addPages(siteTree, sitePages)
-function addPages(obj, list) {
-  for (const page of Object.values(obj)) {
-    list.push({ path: page.path, title: page.title })
-    if (page.children) addPages(Object.values(page.children), list)
-  }
-}
 
 /**
  * This SiteTree component shows a nested list of the page's sitetree object (site structure)
@@ -77,14 +68,14 @@ export const Sitemap = () => {
   const [filter, setFilter] = useState('')
 
   // Order entries alphabetically by title
-  const ordered = orderBy(sitePages, 'path')
+  const ordered = orderBy(Object.entries(frontmatter).map(([path, data]) => ({ path, ...data })), 'path')
 
   // Apply filter
-  const filtered = filter
+  const filtered = (filter
     ? ordered.filter((entry) =>
         `${entry.path}${entry.title}`.toLowerCase().includes(filter.toLowerCase())
       )
-    : ordered
+    : ordered).filter(entry => !entry.hide_from_sitemap)
 
   return (
     <>

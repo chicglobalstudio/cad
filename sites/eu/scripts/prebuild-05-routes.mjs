@@ -24,7 +24,8 @@ const pages = [
   `const EditorPage = page(() => import('pages/editor.jsx'), { jsx: true })`,
   `const HangoutPage = page(() => import('pages/hangout.jsx'), { jsx: true })`,
   `const ThemePage = page(() => import('pages/theme.jsx'))`,
-  `const NotFoundPage = page(() => import('pages/404.jsx'))`,
+  `const TagsPage = page(() => import('pages/tags.jsx'), { jsx: true })`,
+  `const TagPage = page(() => import('pages/_tag.jsx'), { jsx: true })`,
 
   `// Login, Signin, and oauth flow pages`,
   `const SigninPage = page(() => import('pages/signin.jsx'), { jsx: true })`,
@@ -61,7 +62,8 @@ const routes = [
   `<Route path="/editor/:design?/:view?" element={<EditorPage />} />`,
   `<Route path="/hangout" element={<HangoutPage />} />`,
   `<Route path="/theme" element={<ThemePage />} />`,
-  `<Route path="/404" element={<NotFoundPage />} />`,
+  `<Route path="/tags" element={<TagsPage />} />`,
+  `<Route path="/tags/:tag" element={<TagPage />} />`,
 
   `{/* Login, Signin, and oauth flow pages */}`,
   `<Route path="/signin" element={<SigninPage />} />`,

@@ -51,13 +51,10 @@ export const frontmatter = {
     title: 'Blog',
     sidebar_position: '030',
   },
-  '/404': {
-    title: 'Page not found',
-    hide_from_sidebar: true,
-  },
   '/users/__uuid': {
     title: 'User',
     hide_from_sidebar: true,
+    hide_from_sitemap: true,
   },
   '/welcome/username': {
     title: 'Username',
@@ -90,10 +87,12 @@ export const frontmatter = {
   '/patterns/__uuid': {
     title: 'Pattern',
     hide_from_sidebar: true,
+    hide_from_sitemap: true,
   },
   '/curated-sets/__uuid': {
     title: 'Curated set',
     hide_from_sidebar: true,
+    hide_from_sitemap: true,
   },
   '/confirm/signup': {
     title: 'Sign up',
@@ -110,10 +109,12 @@ export const frontmatter = {
   '/account/data/sets/__uuid': {
     title: 'Set',
     hide_from_sidebar: true,
+    hide_from_sitemap: true,
   },
   '/account/data/patterns/__uuid': {
     title: 'Pattern',
     hide_from_sidebar: true,
+    hide_from_sitemap: true,
   },
 }
 
