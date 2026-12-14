@@ -18,7 +18,7 @@
     "cleanall": "npx nx run-many --target=clean",
     "dev": "cd sites/dev && npm run start",
     "eu": "cd sites/org && npm run start",
-    "kickstart": "npm install && husky && npm run reconfigure && npm run tips",
+    "kickstart": "npm install && npm run reconfigure && npm run tips",
     "lint": "LINTER=1 nx run-many --target=lint -- ",
     "new": "node --experimental-json-modules --no-warnings scripts/add-software.mjs",
     "?": "node scripts/help.mjs",
