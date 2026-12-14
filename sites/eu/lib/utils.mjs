@@ -78,13 +78,14 @@ export function flattenTree(tree) {
  * @param {object} frontmatter - The frontmatter object
  * @return {array} crumbs - The breadcrumbs array
  */
-export const getBreadcrumbsAndTitle = (path, frontmatter = {}) => {
+export const getBreadcrumbs = (path, frontmatter = {}) => {
   const segments = path.split('/').filter(Boolean)
   const crumbs = []
+  console.log({path, segments, frontmatter})
 
   let href = ''
   // Walk the pages
-  for (let i = 0; i < segments.length - 1; i++) {
+  for (let i = 0; i < segments.length; i++) {
     const segment = segments[i]
     href += `/${segment}`
     if (frontmatter[href]) {

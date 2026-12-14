@@ -108,7 +108,7 @@ export const ContentWrapper = ({
   return (
     <div className="px-4 pb-4 xl:px-8 w-full">
       <div className={`flex flex-row items-start justify-between ${wClass}`}>
-        <Breadcrumbs title={frontmatter.title} {...extraProps} />
+        <Breadcrumbs frontmatter={frontmatter} {...extraProps} />
         <button
           className="btn btn-ghost btn-sm hidden xl:block"
           onClick={() => setShowWide(!showWide)}

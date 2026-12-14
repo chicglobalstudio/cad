@@ -9,10 +9,9 @@ import React from 'react'
  * @param {object} props - All component props
  * @param {React.Component} props.Link - A framework specific Link component for client-side routing
  * @param {array} [props.crumbs = []] - The crumbs, an array with objects with href & label properties
- * @param {text} title - The title of the current (final) page the breadcrumbs lead to
  * @returns {JSX.Element}
  */
-export const Breadcrumbs = ({ crumbs = [], title, Link = false }) => {
+export const Breadcrumbs = ({ crumbs = [], Link = false }) => {
   if (Link === false) Link = RegularLink
 
   return (
@@ -24,17 +23,19 @@ export const Breadcrumbs = ({ crumbs = [], title, Link = false }) => {
           </Link>
         </li>
         <Spacer />
-        {crumbs.map((crumb, i) => (
-          <React.Fragment key={i}>
-            <li key={i} className="inline">
-              <Link href={crumb.href}>{crumb.label}</Link>
-            </li>
-            <li key={i} className="inline">
-              <Spacer />
-            </li>
-          </React.Fragment>
-        ))}
-        <li className="inline">{title}</li>
+        {crumbs.map((crumb, i) => i === crumbs.length - 1
+          ? <li key={i} className="inline">{crumb.label}</li>
+          : (
+            <React.Fragment key={i}>
+              <li className="inline">
+                <Link href={crumb.href}>{crumb.label}</Link>
+              </li>
+              <li className="inline">
+                <Spacer />
+              </li>
+            </React.Fragment>
+          )
+        )}
       </ul>
     </div>
   )
