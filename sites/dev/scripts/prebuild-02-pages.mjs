@@ -51,11 +51,11 @@ const parseMdxOnDisk = async () => {
         .map((chunk) => capitalize(chunk))
         .join('')
     )
-    // We add the order key so we can sort by taking sidebar_position into account
+    // We add the order key so we can sort by taking order into account
     all.frontmatter[urlPath] = {
       ...data.data,
       order:
-        `${data.data.sidebar_position || ''}${data.data.sidebar_label || data.data.title}`.toLowerCase(),
+        `${data.data.order || ''}${data.data.sidebar_label || data.data.title}`.toLowerCase(),
     }
     delete all.frontmatter[urlPath].sidebar_position
     all.pages[Component] = file
@@ -78,7 +78,18 @@ function writeMdxFrontmatter(frontmatter) {
   for (const slug of flattenTree(tree)) orderedFrontmatter[slug] = frontmatter[slug]
   const content = [header, `export const tree = ${JSON.stringify(tree, null, 2)}`, '']
   fs.promises.writeFile(`./prebuild/sitetree.mjs`, content.join('\n'))
-  fs.promises.writeFile(`./prebuild/frontmatter.json`, JSON.stringify(orderedFrontmatter, null, 2))
+  fs.promises.writeFile(`./prebuild/frontmatter-mdx.json`, JSON.stringify(orderedFrontmatter, null, 2))
+  // Also write umbrella frontmatter file
+  fs.promises.writeFile(
+    `./prebuild/frontmatter.mjs`,
+    [
+      header,
+      `import mdx from './frontmatter-mdx.json' with { type: "json" }`,
+      `import { frontmatter as jsx } from '../lib/frontmatter-jsx.mjs'`,
+      `for (const key in jsx) jsx[key].order = jsx[key].title`,
+      `export const frontmatter = { ...mdx, ...jsx }`
+    ].join("\n")
+  )
 }
 
 /*

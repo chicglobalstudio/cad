@@ -1,5 +1,5 @@
-import frontmatter from 'prebuild/frontmatter.json' with { type: 'json' }
-import { buildTree, getBreadcrumbsAndTitle } from 'eu/lib/utils.mjs'
+import { frontmatter } from 'prebuild/frontmatter.mjs'
+import { buildTree, getBreadcrumbs } from 'eu/lib/utils.mjs'
 
 /*
  * This object represents the navigation structure
@@ -12,7 +12,4 @@ const siteStructure = frontmatter
 // Run this once only as it never changes
 export const siteTree = buildTree(frontmatter)
 
-// Number of pages on the site
-export const pageCount = Object.keys(siteStructure).length
-
-export { getBreadcrumbsAndTitle }
+export { getBreadcrumbs }

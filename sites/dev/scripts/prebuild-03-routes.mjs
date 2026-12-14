@@ -5,14 +5,12 @@ import mdxRoutes from '../prebuild/mdx-routes.json' with { type: 'json' }
 const pages = [
   `// Home & misc pages`,
   `const HomePage = page(() => import('pages/index.jsx'), { jsx: true })`,
-  `const SitemapPage = page(() => import('pages/sitemap.jsx'), { jsx: true })`,
   `const TagsPage = page(() => import('pages/tags.jsx'), { jsx: true })`,
   `const TagPage = page(() => import('pages/_tag.jsx'), { jsx: true })`,
 ]
 const routes = [
   `{/* Home page */}`,
   `<Route path="/" element={<HomePage />} />`,
-  `<Route path="/sitemap" element={<SitemapPage />} />`,
   `<Route path="/tags" element={<TagsPage />} />`,
   `<Route path="/tags/:tag" element={<TagPage />} />`,
 ]

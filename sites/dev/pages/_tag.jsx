@@ -1,8 +1,6 @@
-// Dependencies
-import { pageCount } from 'lib/sitetree.mjs'
 // Hooks
 import { useParams } from 'react-router'
-//s Components
+// Components
 import { PageWrapper } from 'components/Layout'
 import { BookmarkIcon } from '@freesewing/react/components/Icon'
 import { tags } from 'prebuild/tags.mjs'
@@ -22,7 +20,9 @@ const TaggedPages = ({ tag }) => (
     {Object.entries(tags[tag]).map(([path, title]) => (
       <li key={path}>
         <Link href={path} title={title}>
-          {title}
+          <b>{title}</b>
+          <br />
+          <span className="text-sm pl-4 text-base-content">{path}</span>
         </Link>
       </li>
     ))}

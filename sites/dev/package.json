@@ -7,6 +7,7 @@
     "bdev": "npm run prebuild && VITE_BACKEND_URL=http://localhost:3001 vite",
     "dev": "npm run prebuild && vite",
     "build": "npm run prebuild && vite build",
+    "jsxlist": "node ./scripts/list-jsx-pages.mjs",
     "ssrbuild": "npm run prebuild && vite build && vite build --ssr src/entry-server.jsx",
     "prebuild": "mkdir -p ./prebuild && ./scripts/prebuild-00-jsdoc.sh && node ./scripts/prebuild-01* && node ./scripts/prebuild-02* && node ./scripts/prebuild-03* && node ./scripts/prebuild-04*",
     "postbuild": "cp -R static/* build/",

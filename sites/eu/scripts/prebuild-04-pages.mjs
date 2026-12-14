@@ -56,9 +56,11 @@ const parseMdxOnDisk = async () => {
         .join('')
     )
     // We add the date so we can sort by date
-    all.frontmatter[urlPath] = data.data
-    if (typeof all.frontmatter[urlPath].order === 'undefined') all.frontmatter[urlPath].order = all.frontmatter[urlPath].title
-    else all.frontmatter[urlPath].order += all.frontmatter[urlPath].title
+    all.frontmatter[urlPath] = {
+      ...data.data
+      order:
+        `${data.data.order || ''}${data.data.sidebar_label || data.data.title}`.toLowerCase(),
+    }
     all.pages[Component] = file
     all.routes[urlPath] = `<Route path="${urlPath}" element={(<${Component} />)} />`
     // Check for jargon entries

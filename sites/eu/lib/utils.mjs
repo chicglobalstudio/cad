@@ -81,8 +81,6 @@ export function flattenTree(tree) {
 export const getBreadcrumbs = (path, frontmatter = {}) => {
   const segments = path.split('/').filter(Boolean)
   const crumbs = []
-  console.log({path, segments, frontmatter})
-
   let href = ''
   // Walk the pages
   for (let i = 0; i < segments.length; i++) {
@@ -92,6 +90,13 @@ export const getBreadcrumbs = (path, frontmatter = {}) => {
       crumbs.push({
         href,
         label: frontmatter[href]?.sidebar_label || frontmatter[href].title,
+      })
+    }
+    // Dynamic URLS: tags
+    else if (segments.length === 2 && segments[0] === 'tags') {
+      crumbs.push({
+        href,
+        label: segment
       })
     }
   }

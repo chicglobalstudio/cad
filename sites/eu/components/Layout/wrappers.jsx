@@ -25,7 +25,7 @@ import { Icon as IconByName } from 'components/Mdx/icon.jsx'
 
 const PageTags = ({ tags }) =>
   tags && tags.length > 0 ? (
-    <div className="mb-2">
+    <div className="mb-2 flex flex-row flex-wrap items-center gap-1">
       {tags.map((tag) => (
         <Link
           key={tag}

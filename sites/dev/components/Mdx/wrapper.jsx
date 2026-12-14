@@ -1,6 +1,6 @@
 // Dependencies
 import { mdxComponents } from './components.jsx'
-import frontmatter from 'prebuild/frontmatter.json' with { type: 'json' }
+import { frontmatter } from 'prebuild/frontmatter.mjs'
 // Hooks
 import { useEffect } from 'react'
 import { usePath } from 'hooks/usePath'

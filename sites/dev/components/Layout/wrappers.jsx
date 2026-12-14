@@ -22,9 +22,8 @@ import { Footer } from './footer.jsx'
 import { Link } from 'components/Link'
 import { Icon as IconByName } from 'components/Mdx/icon.jsx'
 
-const PageTags = ({ tags }) =>
-  tags && tags.length > 0 ? (
-    <div className="mb-2">
+const PageTags = ({ tags }) => tags && tags.length > 0 ? (
+    <div className="mb-2 flex flex-row flex-wrap items-center gap-1">
       {tags.map((tag) => (
         <Link
           key={tag}
@@ -209,7 +208,7 @@ export const PageWrapper = ({
   )
 
   const extraStyle = {}
-  if (limitMaxWidth) extraStyle.maxWidth = '1800px'
+  if (limitMaxWidth) extraStyle.maxWidth = '2200px'
 
   /*
    * Return wrapper

@@ -1,6 +1,6 @@
 // Dependencies
-import { getBreadcrumbsAndTitle } from 'lib/sitetree.mjs'
-import frontmatter from 'prebuild/frontmatter.json' with { type: 'json' }
+import { getBreadcrumbs } from 'lib/sitetree.mjs'
+import { frontmatter } from 'prebuild/frontmatter.mjs'
 // Hooks
 import { usePath } from 'hooks/usePath'
 // Components
@@ -9,8 +9,6 @@ import { Link } from 'components/Link'
 
 export const Breadcrumbs = (props) => {
   const { path } = usePath()
-  const crumbs = getBreadcrumbsAndTitle(path, frontmatter)
-  const title = frontmatter[path]?.sidebar_label || frontmatter[path]?.title || 'FreeSewing'
 
-  return <PkgBreadcrumbs {...{ crumbs, title, Link }} />
+  return <PkgBreadcrumbs crumbs={getBreadcrumbs(path, frontmatter)} Link={Link} />
 }

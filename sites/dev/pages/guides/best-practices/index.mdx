@@ -1,5 +1,7 @@
 ---
 title: Pattern design best practices
+tags:
+  - beginner
 ---
 
 Here is a list of best practices when designing patterns:
@@ -169,7 +171,7 @@ part.paths.seam = new Path()
   .curve(points.waistSideCp2, points.armholeCp1, points.armhole)
 ```
 
-<Popout type="tip" title="This convention helps with `Path.offset()` too">
+<Popout type="tip" title={<>This convention helps with <code>Path.offset()</code> too</>}>
 Constructing a path counter-clockwise will also ensure that the path offset
 goes outwards rather than inwards.
 </Popout>
