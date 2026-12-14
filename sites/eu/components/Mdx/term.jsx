@@ -8,6 +8,7 @@ import { Jargon } from 'prebuild/Jargon.jsx'
 const findJargon = (text) => findTerm(text, jargon)
 const findTerminology = (text) => findTerm(text, terminology)
 import { MdxWrapper } from './wrapper.jsx'
+import { Link } from 'components/Link'
 
 function findTerm(text, data) {
   if (typeof text !== 'string') text = `${text}`
@@ -25,7 +26,7 @@ function findTerm(text, data) {
 const JargonModal = ({ term }) => {
   return (
     <ModalWrapper wide keepOpenOnClick>
-      <div className="in-modal">
+      <div className="in-modal prose">
         <h1>{term.title}</h1>
         <MdxWrapper>
           <Jargon term={term.key} />
@@ -53,9 +54,9 @@ export const Term = ({ children }) => {
   term = findTerminology(children)
   if (term)
     return (
-      <a href={term.url} title={term.title}>
+      <Link href={term.url} title={term.title}>
         {children}
-      </a>
+      </Link>
     )
 
   // It's just an em tag
