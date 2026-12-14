@@ -52,7 +52,7 @@ export const ImageCard = ({
   if (Link === false) Link = RegularLink
 
   return (
-    <Link className={`card bg-base-100 ${width} drop-shadow hover:bg-secondary/20`} {...aProps}>
+    <Link className={`card bg-secondary/10 ${width} drop-shadow hover:bg-secondary/20`} {...aProps}>
       <figure>
         <img src={img} alt={alt} />
       </figure>

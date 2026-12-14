@@ -5,10 +5,13 @@ hide_from_sidebar: true
 ---
 
 import { Sitemap } from 'components/Navigation'
-import { pageCount } from 'lib/sitetree.mjs'
 
 <Popout type="tip" title="Can't find your way?">
-The list below includes all {pageCount} pages that make up the FreeSewing.eu website.
+The list below includes most pages that make up the FreeSewing.eu website.
+
+By default, it focuses on documentation and other often sought-out pages, and
+does not include blog posts and so on. To change that, toggle the __include
+all pages__ setting.
 </Popout>
 
 <Sitemap />

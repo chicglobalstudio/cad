@@ -9,7 +9,7 @@ import { usePath } from 'hooks/usePath'
 // Components
 import { Link } from 'components/Link'
 import { RightIcon } from '@freesewing/react/components/Icon'
-import { FilterInput } from '@freesewing/react/components/Input'
+import { FilterInput, ToggleInput } from '@freesewing/react/components/Input'
 
 /**
  * This SiteTree component shows a nested list of the page's sitetree object (site structure)
@@ -30,7 +30,6 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }
   if (depth > 5) return <p>Navigation depth exceeded</p>
 
   // Order entries alphabetically by title
-    console.log(tree)
   const ordered = orderBy(tree, 'order')
 
   return (
@@ -67,10 +66,11 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }
  */
 export const Sitemap = () => {
   const [filter, setFilter] = useState('')
+  const [all, setAll] = useState(false)
 
   // Order entries alphabetically by title
   const ordered = orderBy(Object.entries(frontmatter).map(([path, data]) => ({ path, ...data })), 'path')
-  console.log(frontmatter)
+    .filter(entry  => all ? true : entry.hide_from_sitemap ? false : true)
 
   // Apply filter
   const filtered = (filter
@@ -79,13 +79,30 @@ export const Sitemap = () => {
       )
     : ordered).filter(entry => !entry.hide_from_sitemap)
 
+
   return (
     <>
-      <FilterInput
-        {...{ filter, setFilter }}
-        placeholder={`Filter ${ordered.length} pages`}
-        hitCount={filter ? filtered.length : 0}
-      />
+      <fieldset className="fieldset border-base-300 rounded-box border p-4 lg:pt-0 w-full">
+        <legend className="fieldset-legend">Filter {ordered.length} pages</legend>
+        <div className="flex flex-col items-start gap-0 lg:flex-row lg:items-end lg:gap-2">
+          <div className="-mt-2 w-full lg:mt-0">
+            <FilterInput
+              {...{ filter, setFilter }}
+              placeholder="Enter your search term here"
+              hitCount={filter ? filtered.length : 0}
+            />
+          </div>
+          <div className="grow max-w-xs -mt-8 -mb-6 lg:my-0">
+            <ToggleInput
+              box={false}
+              current={all}
+              label='Include all pages'
+              update={() => setAll(!all)}
+              on={all}
+            />
+          </div>
+        </div>
+      </fieldset>
       <ul className="list list-disc ml-4">
         {filtered.map((page) => {
           const level = page.path.split('/').length

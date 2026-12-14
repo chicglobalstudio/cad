@@ -57,8 +57,7 @@ const parsePostsOnDisk = async () => {
 
       // Hide from sidebar & sitemap
       data.data.hide_from_sidebar = true
-      data.data.hide_from_sidemap = true
-
+      data.data.hide_from_sitemap = true
 
       // Showcase-specific logic
       if (type === 'showcase') {
