@@ -33,13 +33,7 @@ export const Sidebar = ({ page, role }) => {
             current={page}
             dense={dense}
             role={role}
-            tree={{
-              blog: siteTree.blog,
-              designs: siteTree.designs,
-              docs: siteTree.docs,
-              editor: siteTree.editor,
-              showcase: siteTree.showcase,
-            }}
+            tree={siteTree}
           />
         </div>
       </aside>

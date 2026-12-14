@@ -30,7 +30,8 @@ export const SiteTree = ({ from = '', depth = 0, altTree = false, maxDepth = 5 }
   if (depth > 5) return <p>Navigation depth exceeded</p>
 
   // Order entries alphabetically by title
-  const ordered = orderBy(tree, 'path')
+    console.log(tree)
+  const ordered = orderBy(tree, 'order')
 
   return (
     <ul className="list list-disc ml-4">
@@ -69,6 +70,7 @@ export const Sitemap = () => {
 
   // Order entries alphabetically by title
   const ordered = orderBy(Object.entries(frontmatter).map(([path, data]) => ({ path, ...data })), 'path')
+  console.log(frontmatter)
 
   // Apply filter
   const filtered = (filter
@@ -122,7 +124,7 @@ export const SiteTreeNav = ({ from = '', depth = 0, mainMenu = false, altTree = 
    * We do not enforce alphabetical order when it's the top-level nagivation
    * because it is ordered by relative importance instead (designs before blog and so on)
    */
-  const ordered = depth === 0 && !from ? Object.values(tree) : orderBy(tree, 'order')
+  const ordered = depth === 0 && !from ? Object.values(tree) : orderBy(tree, 'order', 'asc')
 
   return (
     <ul

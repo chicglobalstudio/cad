@@ -51,6 +51,15 @@ const parsePostsOnDisk = async () => {
       } else if (type === 'showcase') {
         console.log('Missing design tag in showcase post:', { file, data: data.data })
       }
+
+      // Add order based on date
+      data.data.order = data.data.date + data.data.title
+
+      // Hide from sidebar & sitemap
+      data.data.hide_from_sidebar = true
+      data.data.hide_from_sidemap = true
+
+
       // Showcase-specific logic
       if (type === 'showcase') {
         for (const tag of data.data.tags) {

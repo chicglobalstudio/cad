@@ -8,7 +8,6 @@ import { useAccount } from '@freesewing/react/hooks/useAccount'
 import { useTheme } from '@freesewing/react/hooks/useTheme'
 import { usePath } from 'hooks/usePath'
 // Components
-import { Helmet } from 'react-helmet'
 import { DefaultLayout } from './layouts.jsx'
 import {
   RightIcon,
@@ -221,31 +220,31 @@ export const PageWrapper = ({
       key={currentTheme} // This forces the data-theme update
       className="bg-base-100 min-h-screen"
     >
-      <Helmet>
-        <title>{props.title || 'FreeSewing'}</title>
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://freesewing.dev/" />
-        <meta property="og:site_name" content="FreeSewing.dev" />
-        <meta property="og:title" content="FreeSewing.dev" />
-        <meta property="og:description" content={props.title || 'FreeSewing'} />
-        <meta property="og:image" content={`https://freesewing.dev/img/og.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
-        <meta property="og:locale" content="en_GB" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="FreeSewing.dev" />
-        <meta
-          property="twitter:description"
-          content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
-        />
-        <meta name="twitter:image" content={`https://fresewing.dev/img/og.png`} />
-        <meta
-          property="description"
-          content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
-        />
-        <link rel="canonical" href="https://freesewing.dev/" />
-      </Helmet>
+      {/* Start of head tags */}
+      <title>{props.title || 'FreeSewing'}</title>
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://freesewing.dev/" />
+      <meta property="og:site_name" content="FreeSewing.dev" />
+      <meta property="og:title" content="FreeSewing.dev" />
+      <meta property="og:description" content={props.title || 'FreeSewing'} />
+      <meta property="og:image" content={`https://freesewing.dev/img/og.png`} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
+      <meta property="og:locale" content="en_GB" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="FreeSewing.dev" />
+      <meta
+        property="twitter:description"
+        content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
+      />
+      <meta name="twitter:image" content={`https://fresewing.dev/img/og.png`} />
+      <meta
+        property="description"
+        content="FreeSewing is open source software to generate bespoke sewing patterns, loved by home sewers and fashion entrepreneurs alike."
+      />
+      <link rel="canonical" href="https://freesewing.dev/" />
+      {/* End of head tags */}
       <LoadingStatus />
       <div
         className="flex flex-col justify-between bg-base-100 w-full mx-auto overflow-clip"

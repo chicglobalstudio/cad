@@ -3,6 +3,7 @@ import { data } from "react-router";
 import { BackendContextProvider } from '@freesewing/react/context/Backend'
 import { ModalContextProvider } from '@freesewing/react/context/Modal'
 import { LoadingStatusContextProvider } from '@freesewing/react/context/LoadingStatus'
+import { TitleContextProvider } from '@freesewing/react/context/Title'
 import { Robot } from '@freesewing/react/components/Robot'
 
 const BACKEND_URL =
@@ -26,11 +27,13 @@ const BACKEND_URL =
 export default function App({ children }) {
   return (
     <ErrorBoundary>
-      <BackendContextProvider url={BACKEND_URL}>
-        <ModalContextProvider>
-          <LoadingStatusContextProvider>{children}</LoadingStatusContextProvider>
-        </ModalContextProvider>
-      </BackendContextProvider>
+      <TitleContextProvider>
+        <BackendContextProvider url={BACKEND_URL}>
+          <ModalContextProvider>
+            <LoadingStatusContextProvider>{children}</LoadingStatusContextProvider>
+          </ModalContextProvider>
+        </BackendContextProvider>
+      </TitleContextProvider>
     </ErrorBoundary>
   )
 }

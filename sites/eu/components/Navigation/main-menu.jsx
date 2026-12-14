@@ -9,6 +9,7 @@ import { usePath } from 'hooks/usePath'
 import { Link } from 'components/Link'
 import { SiteTreeNav, isActive } from './sitetree.jsx'
 import { DocsIcon, FreeSewingIcon, HelpIcon, SearchIcon } from '@freesewing/react/components/Icon'
+import { Icon } from 'components/Mdx/icon.jsx'
 
 // Base classes for navigation links
 const navClasses = [
@@ -39,7 +40,7 @@ export const MainDesktopMenu = ({ tree }) => orderBy(tree, 'order')
  * @component
  * @returns {JSX.Element}
  */
-export const MainMobileMenu = ({ tree }) => {
+export const MainMobileMenu = () => {
   const { clearModal } = useContext(ModalContext)
 
   // When we click a link to navigate to a new page, close the modal
@@ -64,7 +65,7 @@ export const MainMobileMenu = ({ tree }) => {
           </span>
         </Link>
       </div>
-      <SiteTreeNav mainMenu altTree={tree} />
+      <SiteTreeNav mainMenu />
     </div>
   )
 }
@@ -133,7 +134,7 @@ const MainMenuTopLevelItem = ({ page }) => {
  */
 const IconDiv = ({ page, stroke = 2 }) => (
   <div className="-mr-4 w-12 text-center flex items-center justify-center">
-    <AutoPageIcon path={page.path} stroke={stroke} className="w-6 h-6 shrink-0 grow-0" />
+    <Icon name={page.icon} className="w-6 h-6 shrink-0 grow-0" />
   </div>
 )
 
@@ -150,19 +151,3 @@ const TitleSpan = ({ page, sub = false }) => (
   <span className={`block grow text-left ${sub ? 'pl-4' : 'pl-0'}`}>{page.title}</span>
 )
 
-/**
- * AutoPageIcon - An icon that automatically attempts to pick the correct icon for a page
- *
- * @component
- * @param {object} props - All component props are passed through
- * @returns {JSX.Element}
- */
-export const AutoPageIcon = ({ path, ...props }) => {
-  if (path === '/') return <WrenchIcon {...props} />
-  if (path.startsWith('/guides')) return <DocsIcon {...props} />
-  if (path.startsWith('/howtos')) return <HelpIcon {...props} />
-  if (path.startsWith('/reference')) return <SearchIcon {...props} />
-  if (path.startsWith('/tutorials')) return <DocsIcon {...props} />
-
-  return <FreeSewingIcon {...props} />
-}

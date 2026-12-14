@@ -38,6 +38,7 @@ export function buildTree(frontmatter) {
             frontmatter[currentPath]?.title ||
             'FIXME: No title for ' + currentPath,
           order: frontmatter[currentPath]?.order,
+          icon: frontmatter[currentPath]?.icon,
           path: page.path,
           id: part,
           children: {},

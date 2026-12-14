@@ -127,6 +127,7 @@ packageJson:
       "./context/LoadingStatus": "./context/LoadingStatus/index.jsx"
       "./context/Modal": "./context/Modal/index.jsx"
       "./context/Morio": "./context/Morio/index.jsx"
+      "./context/Title": "./context/Title/index.jsx"
       # Hooks
       "./hooks/useAccount": "./hooks/useAccount/index.jsx"
       "./hooks/useBackend": "./hooks/useBackend/index.jsx"

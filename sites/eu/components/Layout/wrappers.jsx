@@ -2,6 +2,7 @@
 import { LoadingStatusContext } from '@freesewing/react/context/LoadingStatus'
 import { ModalContext } from '@freesewing/react/context/Modal'
 import { useWindowScrollPosition } from '@n8tb1t/use-scroll-position'
+import { TitleContext } from '@freesewing/react/context/Title'
 // Hooks
 import { useContext, useEffect, useState } from 'react'
 import { useAccount } from '@freesewing/react/hooks/useAccount'
@@ -98,7 +99,6 @@ export const ContentWrapper = ({
   wide = false,
   children = null,
   frontmatter = {},
-  title = false, // Used by JSX pages
   toc = [],
   ...extraProps
 }) => {
@@ -108,7 +108,7 @@ export const ContentWrapper = ({
   return (
     <div className="px-4 pb-4 xl:px-8 w-full">
       <div className={`flex flex-row items-start justify-between ${wClass}`}>
-        <Breadcrumbs title={frontmatter.title || title} {...extraProps} />
+        <Breadcrumbs title={frontmatter.title} {...extraProps} />
         <button
           className="btn btn-ghost btn-sm hidden xl:block"
           onClick={() => setShowWide(!showWide)}
@@ -118,7 +118,7 @@ export const ContentWrapper = ({
         </button>
       </div>
       <h1 className={`prose flex justify-between ${wClass}`}>
-        {frontmatter.title || title}
+        {frontmatter.title}
         <div className="hidden xl:block">
           <PageIcon icon={frontmatter.icon} Icon={Icon} />
         </div>
@@ -160,6 +160,8 @@ export const PageWrapper = ({
    */
   const { modalContent } = useContext(ModalContext)
   const { LoadingStatus } = useContext(LoadingStatusContext)
+  const { title, setTitle } = useContext(TitleContext)
+
 
   /*
    * Load the account so signing out forces a rerender
@@ -183,6 +185,12 @@ export const PageWrapper = ({
       setCurrentTheme(theme)
     }
   }, [currentTheme, theme])
+
+  useEffect(() => {
+    if (title !== frontmatter.title) {
+      setTitle(frontmatter.title)
+    }
+  }, [frontmatter.title])
 
   // Add scroll-to-top button when scrolled
   useWindowScrollPosition(
@@ -221,16 +229,16 @@ export const PageWrapper = ({
       className="bg-base-100 min-h-screen"
     >
       {/* Start of head tags */}
-      <title>{props.title || 'FreeSewing'}</title>
+      <title>{title || 'FreeSewing'}</title>
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://preview.freesewing.eu/" />
       <meta property="og:site_name" content="FreeSewing.eu" />
-      <meta property="og:title" content="FreeSewing.eu" />
-      <meta property="og:description" content={props.title || 'FreeSewing'} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={title || 'FreeSewing'} />
       <meta property="og:image" content={`https://preview.freesewing.eu/og.png`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={props.title || 'FreeSewing'} />
+      <meta property="og:image:alt" content={title || 'FreeSewing'} />
       <meta property="og:locale" content="en_GB" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="FreeSewing.eu" />
