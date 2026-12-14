@@ -69,26 +69,11 @@ packages/new-design/shared/public/locales/*/*.json
 packages/new-design/shared/.gitignore
 packages/new-design/lib/banner.mjs
 sites/*/public/img/og/*
-sites/org/src/lib/i18n.mjs
-sites/org/authors.json
-sites/org/src/lib/designinfo.mjs
-sites/eu/src/lib/*
 sites/eu/design-examples.mjs
 sites/eu/src/routes.jsx
 sites/eu/mdx/docs/designs/*/options/index.mdx
 sites/eu/mdx/designs/*.mdx
 !sites/eu/mdx/designs/index.mdx
-
-# Org prebuild artifacts
-sites/org/src/lib/designs.mjs
-sites/org/src/lib/designinfo.mjs
-sites/org/src/lib/i18n.mjs
-sites/org/docs/docs/designs/*/options/readme.mdx
-sites/org/authors.json
-sites/org/showcase-tags.mjs
-sites/org/design-examples.mjs
-sites/org/docs/designs/*.mdx
-sites/org/recent-blog-posts.mjs
 
 # sde auto-generated content
 sites/sde/public/android-chrome-192x192.png

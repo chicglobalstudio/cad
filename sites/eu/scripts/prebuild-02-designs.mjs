@@ -5,7 +5,7 @@ import { designs, about, i18n } from '@freesewing/collection'
 import {
   designs as designTranslations,
   optiongroups as optiongroupTranslations,
-} from '../src/lib/i18n.mjs'
+} from '../prebuild/i18n.mjs'
 import {
   capitalize,
   optionsMenuStructure,
