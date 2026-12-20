@@ -8,7 +8,7 @@
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { render } from '../dist/entry-server.js'
-import frontmatter from '../prebuild/frontmatter.json' with { type: 'json' }
+import { frontmatter } from '../prebuild/frontmatter.mjs'
 
 const OUT = 'build'
 const SITE = 'https://freesewing.eu'
