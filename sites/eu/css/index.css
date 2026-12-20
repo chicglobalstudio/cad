@@ -39,7 +39,3 @@
 @source '../../../packages/utils/src/*.mjs';
 @source '../node_modules/daisyui/**/*.{js,mjs,ts,tsx}';
 
-/* Set base font size */
-html {
-  font-size: 20px;
-}
