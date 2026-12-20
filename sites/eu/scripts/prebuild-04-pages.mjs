@@ -57,7 +57,7 @@ const parseMdxOnDisk = async () => {
     )
     // We add the date so we can sort by date
     all.frontmatter[urlPath] = {
-      ...data.data
+      ...data.data,
       order:
         `${data.data.order || ''}${data.data.sidebar_label || data.data.title}`.toLowerCase(),
     }
