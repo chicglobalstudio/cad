@@ -1,7 +1,9 @@
 import { measurements, optionalMeasurements, options, BuildMainShape } from './shape.mjs'
+import { front } from './front.mjs'
 
 export const back = {
   name: 'penelope.back',
+  after: front,
   measurements,
   optionalMeasurements,
   options,
