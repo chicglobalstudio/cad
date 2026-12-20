@@ -32,7 +32,7 @@ const toImportKey = (key) =>
     .join('_')
 
 const parseMdxOnDisk = async () => {
-  const mdx = await glob('./pages/**/*.mdx')
+  const mdx = await glob('./pages/**/[^_]*.mdx')
   const all = { pages: {}, routes: {}, frontmatter: {}, jargon: {}, terminology: {} }
   let i = 0
   for (const file of mdx) {

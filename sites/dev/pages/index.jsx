@@ -1,13 +1,9 @@
 // Dependencies
-import { linkClasses } from '@freesewing/utils'
 import { urls } from '@freesewing/config'
 // Components
 import { Link } from 'components/Link'
 import { PageWrapper, SplashLayout } from 'components/Layout'
-import { ModalWrapper } from '@freesewing/react/components/Modal'
-import { ModalContext } from '@freesewing/react/context/Modal'
 import { FreeSewingIcon } from '@freesewing/react/components/Icon'
-import { Highlight } from '@freesewing/react/components/Highlight'
 import SetupStudio from 'includes/setup-studio.mdx'
 import SetupMonorepo from 'includes/setup-monorepo.mdx'
 
@@ -49,9 +45,7 @@ export default function HomePage() {
             <p>
               All you need is <a href="https://nodejs.org/">NodeJS</a>, then run:
             </p>
-            <Highlight title="Setup the FreeSewing studio" language="bash">
-              npx @freesewing/studio
-            </Highlight>
+            <SetupStudio />
             <p>
               This command will setup the stand-alone FreeSewing development environment for you.{' '}
               <Link href="/tutorials/getting-started-linux/dev-setup">Learn more</Link>.
@@ -65,9 +59,7 @@ export default function HomePage() {
               </a>
               , then run:
             </p>
-            <Highlight title="Setup the FreeSewing monorepo" language="bash">
-              {['git clone <url to your fork>', 'cd freesewing', 'npm run kickstart'].join('\n')}
-            </Highlight>
+            <SetupMonorepo />
             <p>This will set up the FreeSewing monorepo on your local system.</p>
           </Card>
           <Card title="Documentation for developers & contributors" icon="📖">
@@ -107,3 +99,4 @@ const Card = ({ title, icon, children }) => (
     <div className="text-lg">{children}</div>
   </div>
 )
+

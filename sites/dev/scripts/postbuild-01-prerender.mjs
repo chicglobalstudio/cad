@@ -51,20 +51,22 @@ if (!rootRe.test(template)) throw new Error('Could not find <div id="root"></div
 const failed = []
 let done = 0
 for (const [url, page] of Object.entries(frontmatter)) {
-  try {
-    const html = await render(url)
-    const out = template
-      .replace(/<title>[\s\S]*?<\/title>/, '') // drop the generic title
-      .replace('</head>', `${headTags(url, page)}</head>`)
-      .replace(rootRe, `<div id="root">${html}</div>`)
-    const file = path.join(OUT, url, 'index.html')
-    await mkdir(path.dirname(file), { recursive: true })
-    await writeFile(file, out)
-    done++
-  } catch (err) {
-    console.log({ err })
-    failed.push(url)
-    console.error(`prerender: ${url} failed: ${err.message}`)
+  if (!url.includes('/_')) { // Filter out dynamic pages
+    try {
+      const html = await render(url)
+      const out = template
+        .replace(/<title>[\s\S]*?<\/title>/, '') // drop the generic title
+        .replace('</head>', `${headTags(url, page)}</head>`)
+        .replace(rootRe, `<div id="root">${html}</div>`)
+      const file = path.join(OUT, url, 'index.html')
+      await mkdir(path.dirname(file), { recursive: true })
+      await writeFile(file, out)
+      done++
+    } catch (err) {
+      console.log({ url, page, err })
+      failed.push(url)
+      console.error(`prerender: ${url} failed: ${err.message}`)
+    }
   }
 }
 
