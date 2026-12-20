@@ -125,7 +125,7 @@ export function BuildMainShape(
       options.hipCurveDividerDown
   )
   let waistFactor = 0.99
-  let sideFactor = 0.97
+  let sideFactor = 1.5
   let wdelta = 1
   let sdelta = 1
   let iteration = 1
@@ -140,14 +140,14 @@ export function BuildMainShape(
 
   do {
     if (wdelta < -1) {
-      waistFactor *= 0.98
+      waistFactor *= 0.97
     } else if (wdelta > 1) {
-      waistFactor *= 1.02
+      waistFactor *= 1.01
     }
     if (sdelta < -1) {
-      sideFactor *= 0.97
+      sideFactor *= 0.85
     } else if (sdelta > 1) {
-      sideFactor *= 1.03
+      sideFactor *= 1.1
     }
     points.rWaistTemp1 = points.lWaist.shift(0, (waist / 4) * waistFactor)
     points.rWaistTemp2 = points.rWaistTemp1.shift(0, dartSize * nrOfDarts)
