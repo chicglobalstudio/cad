@@ -1,0 +1,13 @@
+{
+  "id": "alan",
+  "name": "Alan reversible hat",
+  "code": ["Eric Bygodt"],
+  "description": "A FreeSewing pattern for a reversible hat",
+  "design": "Eric Bygodt",
+  "difficulty": 2,
+  "tags": ["accessories", "hats"],
+  "techniques": ["curved-seam", "lining"],
+  "version": "4.10.2",
+  "pkg": "@freesewing/alan",
+  "collection": true
+}

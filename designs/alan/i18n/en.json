@@ -1,0 +1,37 @@
+{
+  "t": "Alan reversible hat",
+  "d": "A reversible hat for women, men, and children. Shape the sides and the brim to your taste, from a classic bucket hat to a wide-brimmed hat. The only measurement you need is your head circumference.",
+  "p": {
+    "profile": "Profile",
+    "crown": "Crown",
+    "sidewall": "Sidewall",
+    "brim": "Brim"
+  },
+  "s": {},
+  "o": {
+    "headEase": {
+      "t": "Head ease",
+      "d": "The amount of ease around your head"
+    },
+    "sidewallWidth": {
+      "t": "Sidewall width",
+      "d": "Width of the sidewall, measured along the slope. The crown follows from it"
+    },
+    "sidewallAngle": {
+      "t": "Sidewall angle",
+      "d": "Slope of the sides from the horizontal: the larger the angle, the straighter the sides"
+    },
+    "brimWidth": {
+      "t": "Brim width",
+      "d": "Width of the brim, measured along the slope"
+    },
+    "brimAngle": {
+      "t": "Brim angle",
+      "d": "Slope of the brim from the horizontal: the larger the angle, the more the brim droops"
+    },
+    "panels": {
+      "t": "Number of panels",
+      "d": "Cut the sidewall and the brim in one panel (one seam at the back) or in two panels (seams at the sides)"
+    }
+  }
+}

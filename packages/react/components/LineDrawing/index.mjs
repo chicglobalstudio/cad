@@ -1,4 +1,5 @@
 import { Aaron, AaronFront, AaronBack } from './aaron.mjs'
+import { Alan, AlanFront } from './alan.mjs'
 import { Albert, AlbertFront } from './albert.mjs'
 import { Ashley, AshleyFront, AshleyBack } from './ashley.mjs'
 import { Bee, BeeFront } from './bee.mjs'
@@ -71,6 +72,7 @@ import { Yuri, YuriFront, YuriBack } from './yuri.mjs'
  */
 export const lineDrawingsFront = {
   aaron: AaronFront,
+  alan: AlanFront,
   albert: AlbertFront,
   ashley: AshleyFront,
   bee: BeeFront,
@@ -198,6 +200,7 @@ export const lineDrawingsBack = {
  */
 export const lineDrawings = {
   aaron: Aaron,
+  alan: Alan,
   albert: Albert,
   ashley: Ashley,
   bee: Bee,
@@ -271,6 +274,9 @@ export {
   Aaron,
   AaronFront,
   AaronBack,
+  // Alan
+  Alan,
+  AlanFront,
   // Albert
   Albert,
   AlbertFront,

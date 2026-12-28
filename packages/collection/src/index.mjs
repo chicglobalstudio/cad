@@ -1,5 +1,6 @@
 // Designs
 import { Aaron as aaron } from '@freesewing/aaron'
+import { Alan as alan } from '@freesewing/alan'
 import { Albert as albert } from '@freesewing/albert'
 import { Ashley as ashley } from '@freesewing/ashley'
 import { Bee as bee } from '@freesewing/bee'
@@ -81,6 +82,7 @@ import { i18n as translations } from './i18n.mjs'
  */
 export const designs = {
   aaron,
+  alan,
   albert,
   ashley,
   bee,

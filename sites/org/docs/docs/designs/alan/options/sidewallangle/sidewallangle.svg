@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 370" width="1260" height="370" font-family="Arial, Helvetica, sans-serif"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1d5fb0"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.8" markerHeight="2.8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1d5fb0"/></marker></defs>
+<style>
+.a{fill:#c98f75;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.b{fill:#dcae97;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.c{stroke:#1d5fb0;stroke-width:3;stroke-dasharray:6 4}
+.d{fill:none;stroke:#1d5fb0;stroke-width:3.5}
+.e{font-size:22px;font-weight:bold;text-anchor:middle;fill:#222}
+.f{font-size:20px;text-anchor:middle;fill:#1d5fb0}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon class="a" points="109.7,190 310.3,190 357.5,271.8 62.5,271.8"/>
+<polygon class="b" points="109.7,190 149.2,81.5 270.8,81.5 310.3,190"/>
+<line class="c" x1="109.7" y1="190" x2="167.7" y2="190"/>
+<path class="d" d="M149.7,190 A40,40 0 0 0 123.4,152.4"/>
+<text class="e" x="210" y="322">Lampshade</text>
+<text class="f" x="210" y="350">sidewall angle 70°</text>
+<polygon class="a" points="529.7,190 730.3,190 769.4,242 490.6,242"/>
+<polygon class="b" points="529.7,190 552.6,98.3 707.4,98.3 730.3,190"/>
+<line class="c" x1="529.7" y1="190" x2="587.7" y2="190"/>
+<path class="d" d="M569.7,190 A40,40 0 0 0 539.4,151.2"/>
+<text class="e" x="630" y="322">Classic bucket hat</text>
+<text class="f" x="630" y="350">sidewall angle 76° (default)</text>
+<polygon class="a" points="949.7,190 1150.3,190 1168.8,208.6 931.2,208.6"/>
+<polygon class="b" points="949.7,190 958.9,85.4 1141.1,85.4 1150.3,190"/>
+<line class="c" x1="949.7" y1="190" x2="1007.7" y2="190"/>
+<path class="d" d="M989.7,190 A40,40 0 0 0 953.2,150.2"/>
+<text class="e" x="1050" y="322">Narrow brim, straight sides</text>
+<text class="f" x="1050" y="350">sidewall angle 85°</text>
+</svg>

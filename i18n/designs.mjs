@@ -3,6 +3,7 @@
  * Any changes will be overwritten next time the repo is reconfigured
  */
 import { i18n as aaron } from '@freesewing/aaron'
+import { i18n as alan } from '@freesewing/alan'
 import { i18n as albert } from '@freesewing/albert'
 import { i18n as bee } from '@freesewing/bee'
 import { i18n as bella } from '@freesewing/bella'
@@ -76,6 +77,7 @@ import { i18n as yuri } from '@freesewing/yuri'
 
 export const designs = {
   aaron: aaron.en,
+  alan: alan.en,
   albert: albert.en,
   bee: bee.en,
   bella: bella.en,

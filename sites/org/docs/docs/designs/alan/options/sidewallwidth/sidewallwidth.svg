@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 370" width="1260" height="370" font-family="Arial, Helvetica, sans-serif"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1d5fb0"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.8" markerHeight="2.8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1d5fb0"/></marker></defs>
+<style>
+.a{fill:#c98f75;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.b{fill:#dcae97;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.c{stroke:#1d5fb0;stroke-width:3;marker-start:url(#m);marker-end:url(#m)}
+.d{font-size:22px;font-weight:bold;text-anchor:middle;fill:#222}
+.e{font-size:20px;text-anchor:middle;fill:#1d5fb0}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon class="a" points="109.7,190 310.3,190 343.7,223.4 76.3,223.4"/>
+<polygon class="b" points="109.7,190 126.2,123.8 293.8,123.8 310.3,190"/>
+<line class="c" x1="324.8" y1="186.4" x2="308.3" y2="120.1"/>
+<text class="d" x="210" y="322">Low bucket hat</text>
+<text class="e" x="210" y="350">sidewall width 6.5 cm</text>
+<polygon class="a" points="529.7,190 730.3,190 769.4,242 490.6,242"/>
+<polygon class="b" points="529.7,190 552.6,98.3 707.4,98.3 730.3,190"/>
+<line class="c" x1="744.8" y1="186.4" x2="722" y2="94.7"/>
+<text class="d" x="630" y="322">Classic bucket hat</text>
+<text class="e" x="630" y="350">sidewall width 9 cm (default)</text>
+<polygon class="a" points="949.7,190 1150.3,190 1171.3,226.4 928.7,226.4"/>
+<polygon class="b" points="949.7,190 973.4,55.6 1126.6,55.6 1150.3,190"/>
+<line class="c" x1="1165" y1="187.4" x2="1141.3" y2="53"/>
+<text class="d" x="1050" y="322">Cloche style</text>
+<text class="e" x="1050" y="350">sidewall width 13 cm</text>
+</svg>

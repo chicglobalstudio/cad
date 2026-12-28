@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 820" width="1260" height="820" font-family="Arial">
+<style>
+.a{fill:#cd977f;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.b{fill:#dcae97;stroke:#5e3426;stroke-width:3;stroke-linejoin:round}
+.c{font-size:21px;font-weight:bold;text-anchor:middle}
+.d{font-size:16px;text-anchor:middle;fill:#555}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon class="a" points="122.1,205 297.9,205 332.2,250.6 87.8,250.6"/>
+<polygon class="b" points="122.1,205 142.2,124.7 277.8,124.7 297.9,205"/>
+<text class="c" x="210" y="323">Classic bucket hat</text>
+<text class="d" x="210" y="349">sidewall 9 cm, 76° · brim 6.2 cm, 53°</text>
+<polygon class="a" points="542.1,205 717.9,205 747.1,234.3 512.9,234.3"/>
+<polygon class="b" points="542.1,205 556.6,147 703.4,147 717.9,205"/>
+<text class="c" x="630" y="323">Low bucket hat</text>
+<text class="d" x="630" y="349">sidewall 6.5 cm, 76° · brim 4.5 cm, 45°</text>
+<polygon class="a" points="962.1,205 1137.9,205 1209.6,246.4 890.4,246.4"/>
+<polygon class="b" points="962.1,205 976.5,123.5 1123.5,123.5 1137.9,205"/>
+<text class="c" x="1050" y="323">Wide-brimmed sun hat</text>
+<text class="d" x="1050" y="349">sidewall 9 cm, 80° · brim 9 cm, 30°</text>
+<polygon class="a" points="122.1,605 297.9,605 316.3,636.9 103.7,636.9"/>
+<polygon class="b" points="122.1,605 142.9,487.2 277.1,487.2 297.9,605"/>
+<text class="c" x="210" y="723">Cloche style</text>
+<text class="d" x="210" y="749">sidewall 13 cm, 80° · brim 4 cm, 60°</text>
+<polygon class="a" points="542.1,605 717.9,605 759.3,676.7 500.7,676.7"/>
+<polygon class="b" points="542.1,605 576.8,509.9 683.2,509.9 717.9,605"/>
+<text class="c" x="630" y="723">Lampshade</text>
+<text class="d" x="630" y="749">sidewall 11 cm, 70° · brim 9 cm, 60°</text>
+<polygon class="a" points="962.1,605 1137.9,605 1154.1,621.3 945.9,621.3"/>
+<polygon class="b" points="962.1,605 970.2,513.4 1129.8,513.4 1137.9,605"/>
+<text class="c" x="1050" y="723">Narrow brim, straight sides</text>
+<text class="d" x="1050" y="749">sidewall 10 cm, 85° · brim 2.5 cm, 45°</text>
+</svg>
